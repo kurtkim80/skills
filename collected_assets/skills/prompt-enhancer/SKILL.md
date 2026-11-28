@@ -1,14 +1,13 @@
 ---
 name: prompt-enhancer
 description: Transform vague prompts into actionable specs using intelligent analysis and session memory. Use when user input contains -e or --enhance flag.
-allowed-tools: (none)
 ---
 
 # prompt-enhancer
 
 **Transform**: Vague intent → Structured specification (Memory-based, Direct Output)
 
-**Languages**: English + Chinese (中英文语义识别)
+**Languages**: Match the user's input language (defaults to English)
 
 ## Process (Internal → Direct Output)
 

@@ -1,51 +1,46 @@
 ---
 name: react-email-skill
-description: Build, integrate, and verify transactional email templates with React Email in a TypeScript application. Use for welcome, verification, password reset, notification, receipt, or lifecycle emails when the project has selected React Email; verify current package and provider documentation before implementation.
+description: Build, integrate, and verify transactional email templates with React Email in a TypeScript application (e.g. with Resend). Use for welcome, verification, password reset, notification, receipt, or contact emails when the project uses React Email.
 ---
 
-# React Email
+# React Email Skill
 
-Create reliable transactional email markup while respecting the project's existing mail provider, localization, brand system, and delivery architecture.
+Build reliable, accessible transactional HTML emails using React Email components.
 
-## Inspect the Project
+## 1. Inspect the Project
 
-Before adding code, identify:
+Check `package.json` for `react-email` / `@react-email/components` and the mail provider (`resend`, `nodemailer`, etc.), and route all sends through the project's server email service.
 
-- installed React Email packages and versions;
-- the existing email service boundary and provider;
-- template location, rendering workflow, and preview command;
-- sender identity, domains, reply behavior, and environment handling;
-- localization, brand assets, tracking, and compliance requirements.
+## 2. Template Pattern
 
-Do not introduce a new provider or bypass an existing service layer without an explicit request.
+```tsx
+import { Body, Button, Container, Head, Html, Preview, Section, Text } from '@react-email/components';
 
-## Template Design
+interface WelcomeEmailProps {
+  name: string;
+  actionUrl: string;
+}
 
-- Use React Email primitives supported by the installed version.
-- Keep the layout useful on narrow screens and common desktop clients.
-- Use conservative email-compatible styling and inline-safe patterns.
-- Include a clear subject, preview text, heading, body, primary action, and fallback URL where appropriate.
-- Provide meaningful image alt text and do not rely on images for essential information.
-- Keep copy concise and make the reason for the email immediately clear.
-- Support long localized text and avoid hard-coded user-facing strings when the app localizes email.
+export function WelcomeEmail({ name, actionUrl }: WelcomeEmailProps) {
+  return (
+    <Html>
+      <Head />
+      <Preview>Hesabınız hazır — hemen başlayın</Preview>
+      <Body style={{ backgroundColor: '#f6f7f9', fontFamily: 'sans-serif' }}>
+        <Container style={{ backgroundColor: '#ffffff', padding: '24px', borderRadius: '8px' }}>
+          <Text>Merhaba {name},</Text>
+          <Section>
+            <Button href={actionUrl}>Devam Et</Button>
+          </Section>
+        </Container>
+      </Body>
+    </Html>
+  );
+}
+```
 
-## Security and Privacy
+## 3. Security, Compatibility & Verification
 
-- Never expose secrets, internal identifiers, stack traces, or sensitive account data.
-- Treat verification and reset tokens as short-lived secrets; do not log them.
-- Build action URLs from an approved application origin and validate configuration.
-- Avoid open redirects and user-controlled HTML.
-- Include only the personal data necessary for the message.
-- Confirm legal footer, unsubscribe, and consent requirements for non-transactional mail.
-
-## Integration
-
-Render templates in the server-side mail layer and pass typed template data. Separate template rendering from provider delivery so either can be tested independently. Handle provider errors, idempotency, retry behavior, and duplicate-send risk according to the business event.
-
-Current provider APIs and package exports can change; verify official documentation rather than copying stale examples.
-
-## Verification
-
-Preview representative variants and render the final HTML. Test long names, missing optional fields, multiple locales, dark mode behavior where supported, images disabled, plain-text fallback, and absolute links. Send to real test inboxes across important clients when delivery fidelity matters.
-
-Confirm that provider responses and delivery events are observed without leaking message content or tokens.
+- Use table-safe layouts and inline styles (avoid CSS Grid, `position: fixed`, or external JS).
+- Escape/validate dynamic values; never embed secrets, full tokens in logs, or unvalidated redirect URLs.
+- Always provide plain-text fallback (`text` option) alongside rendered HTML and test both light/dark email clients and mobile widths.

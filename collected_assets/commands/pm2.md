@@ -1,63 +1,63 @@
-# PM2 Init
+# PM2 初始化
 
-Projeyi otomatik analiz et ve PM2 servis komutları oluştur.
+自动分析项目并生成 PM2 服务命令。
 
-**Komut**: `$ARGUMENTS`
+**命令**: `$ARGUMENTS`
 
----
+***
 
-## İş Akışı
+## 工作流程
 
-1. PM2'yi kontrol et (yoksa `npm install -g pm2` ile yükle)
-2. Servisleri (frontend/backend/database) tanımlamak için projeyi tara
-3. Config dosyaları ve bireysel komut dosyaları oluştur
+1. 检查 PM2（如果缺失，通过 `npm install -g pm2` 安装）
+2. 扫描项目以识别服务（前端/后端/数据库）
+3. 生成配置文件和各命令文件
 
----
+***
 
-## Servis Tespiti
+## 服务检测
 
-| Tip | Tespit | Varsayılan Port |
+| 类型 | 检测方式 | 默认端口 |
 |------|-----------|--------------|
-| Vite | vite.config.* | 5173 |
-| Next.js | next.config.* | 3000 |
-| Nuxt | nuxt.config.* | 3000 |
-| CRA | package.json'da react-scripts | 3000 |
-| Express/Node | server/backend/api dizini + package.json | 3000 |
+| Vite | vite.config.\* | 5173 |
+| Next.js | next.config.\* | 3000 |
+| Nuxt | nuxt.config.\* | 3000 |
+| CRA | package.json 中的 react-scripts | 3000 |
+| Express/Node | server/backend/api 目录 + package.json | 3000 |
 | FastAPI/Flask | requirements.txt / pyproject.toml | 8000 |
 | Go | go.mod / main.go | 8080 |
 
-**Port Tespit Önceliği**: Kullanıcı belirtimi > .env > config dosyası > script argümanları > varsayılan port
+**端口检测优先级**: 用户指定 > .env 文件 > 配置文件 > 脚本参数 > 默认端口
 
----
+***
 
-## Oluşturulan Dosyalar
+## 生成的文件
 
 ```
 project/
-├── ecosystem.config.cjs              # PM2 config
-├── {backend}/start.cjs               # Python wrapper (geçerliyse)
+├── ecosystem.config.cjs              # PM2 配置文件
+├── {backend}/start.cjs               # Python 包装器（如适用）
 └── .claude/
     ├── commands/
-    │   ├── pm2-all.md                # Hepsini başlat + monit
-    │   ├── pm2-all-stop.md           # Hepsini durdur
-    │   ├── pm2-all-restart.md        # Hepsini yeniden başlat
-    │   ├── pm2-{port}.md             # Tekli başlat + logs
-    │   ├── pm2-{port}-stop.md        # Tekli durdur
-    │   ├── pm2-{port}-restart.md     # Tekli yeniden başlat
-    │   ├── pm2-logs.md               # Tüm logları göster
-    │   └── pm2-status.md             # Durumu göster
+    │   ├── pm2-all.md                # 启动所有 + 监控
+    │   ├── pm2-all-stop.md           # 停止所有
+    │   ├── pm2-all-restart.md        # 重启所有
+    │   ├── pm2-{port}.md             # 启动单个 + 日志
+    │   ├── pm2-{port}-stop.md        # 停止单个
+    │   ├── pm2-{port}-restart.md     # 重启单个
+    │   ├── pm2-logs.md               # 查看所有日志
+    │   └── pm2-status.md             # 查看状态
     └── scripts/
-        ├── pm2-logs-{port}.ps1       # Tekli servis logları
-        └── pm2-monit.ps1             # PM2 monitor
+        ├── pm2-logs-{port}.ps1       # 单个服务日志
+        └── pm2-monit.ps1             # PM2 监控器
 ```
 
----
+***
 
-## Windows Konfigürasyonu (ÖNEMLİ)
+## Windows 配置（重要）
 
 ### ecosystem.config.cjs
 
-**`.cjs` uzantısı kullanmalı**
+**必须使用 `.cjs` 扩展名**
 
 ```javascript
 module.exports = {
@@ -83,16 +83,16 @@ module.exports = {
 }
 ```
 
-**Framework script yolları:**
+**框架脚本路径:**
 
-| Framework | script | args |
+| 框架 | script | args |
 |-----------|--------|------|
 | Vite | `node_modules/vite/bin/vite.js` | `--port {port}` |
 | Next.js | `node_modules/next/dist/bin/next` | `dev -p {port}` |
 | Nuxt | `node_modules/nuxt/bin/nuxt.mjs` | `dev --port {port}` |
-| Express | `src/index.js` veya `server.js` | - |
+| Express | `src/index.js` 或 `server.js` | - |
 
-### Python Wrapper Script (start.cjs)
+### Python 包装脚本 (start.cjs)
 
 ```javascript
 const { spawn } = require('child_process');
@@ -102,171 +102,182 @@ const proc = spawn('python', ['-m', 'uvicorn', 'app.main:app', '--host', '0.0.0.
 proc.on('close', (code) => process.exit(code));
 ```
 
----
+***
 
-## Komut Dosyası Şablonları (Minimal İçerik)
+## 命令文件模板（最简内容）
 
-### pm2-all.md (Hepsini başlat + monit)
+### pm2-all.md (启动所有 + 监控)
+
 ````markdown
-Tüm servisleri başlat ve PM2 monitör aç.
+启动所有服务并打开 PM2 监控器。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 start ecosystem.config.cjs && start wt.exe -d "{PROJECT_ROOT}" pwsh -NoExit -c "pm2 monit"
 ```
 ````
 
 ### pm2-all-stop.md
+
 ````markdown
-Tüm servisleri durdur.
+停止所有服务。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 stop all
 ```
 ````
 
 ### pm2-all-restart.md
+
 ````markdown
-Tüm servisleri yeniden başlat.
+重启所有服务。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 restart all
 ```
 ````
 
-### pm2-{port}.md (Tekli başlat + logs)
+### pm2-{port}.md (启动单个 + 日志)
+
 ````markdown
-{name} ({port}) başlat ve logları aç.
+启动 {name} ({port}) 并打开日志。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 start ecosystem.config.cjs --only {name} && start wt.exe -d "{PROJECT_ROOT}" pwsh -NoExit -c "pm2 logs {name}"
 ```
 ````
 
 ### pm2-{port}-stop.md
+
 ````markdown
-{name} ({port}) durdur.
+停止 {name} ({port})。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 stop {name}
 ```
 ````
 
 ### pm2-{port}-restart.md
+
 ````markdown
-{name} ({port}) yeniden başlat.
+重启 {name} ({port})。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 restart {name}
 ```
 ````
 
 ### pm2-logs.md
+
 ````markdown
-Tüm PM2 loglarını göster.
+查看所有 PM2 日志。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 logs
 ```
 ````
 
 ### pm2-status.md
+
 ````markdown
-PM2 durumunu göster.
+查看 PM2 状态。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 status
 ```
 ````
 
-### PowerShell Scripts (pm2-logs-{port}.ps1)
+### PowerShell 脚本 (pm2-logs-{port}.ps1)
+
 ```powershell
 Set-Location "{PROJECT_ROOT}"
 pm2 logs {name}
 ```
 
-### PowerShell Scripts (pm2-monit.ps1)
+### PowerShell 脚本 (pm2-monit.ps1)
+
 ```powershell
 Set-Location "{PROJECT_ROOT}"
 pm2 monit
 ```
 
----
+***
 
-## Ana Kurallar
+## 关键规则
 
-1. **Config dosyası**: `ecosystem.config.cjs` (.js değil)
-2. **Node.js**: Bin yolunu doğrudan belirt + interpreter
-3. **Python**: Node.js wrapper script + `windowsHide: true`
-4. **Yeni pencere aç**: `start wt.exe -d "{path}" pwsh -NoExit -c "command"`
-5. **Minimal içerik**: Her komut dosyası sadece 1-2 satır açıklama + bash bloğu
-6. **Doğrudan çalıştırma**: AI ayrıştırması gerekmez, sadece bash komutunu çalıştır
+1. **配置文件**: `ecosystem.config.cjs` (不是 .js)
+2. **Node.js**: 直接指定 bin 路径 + 解释器
+3. **Python**: Node.js 包装脚本 + `windowsHide: true`
+4. **打开新窗口**: `start wt.exe -d "{path}" pwsh -NoExit -c "command"`
+5. **最简内容**: 每个命令文件只有 1-2 行描述 + bash 代码块
+6. **直接执行**: 无需 AI 解析，直接运行 bash 命令
 
----
+***
 
-## Çalıştır
+## 执行
 
-`$ARGUMENTS`'a göre init'i çalıştır:
+基于 `$ARGUMENTS`，执行初始化：
 
-1. Servisleri taramak için projeyi tara
-2. `ecosystem.config.cjs` oluştur
-3. Python servisleri için `{backend}/start.cjs` oluştur (geçerliyse)
-4. `.claude/commands/` dizininde komut dosyaları oluştur
-5. `.claude/scripts/` dizininde script dosyaları oluştur
-6. **Proje CLAUDE.md'yi PM2 bilgisiyle güncelle** (aşağıya bakın)
-7. **Terminal komutlarıyla tamamlama özetini göster**
+1. 扫描项目服务
+2. 生成 `ecosystem.config.cjs`
+3. 为 Python 服务生成 `{backend}/start.cjs`（如果适用）
+4. 在 `.claude/commands/` 中生成命令文件
+5. 在 `.claude/scripts/` 中生成脚本文件
+6. **更新项目 CLAUDE.md**，添加 PM2 信息（见下文）
+7. **显示完成摘要**，包含终端命令
 
----
+***
 
-## Post-Init: CLAUDE.md'yi Güncelle
+## 初始化后：更新 CLAUDE.md
 
-Dosyalar oluşturulduktan sonra, projenin `CLAUDE.md` dosyasına PM2 bölümünü ekle (yoksa oluştur):
+生成文件后，将 PM2 部分追加到项目的 `CLAUDE.md`（如果不存在则创建）：
 
 ````markdown
-## PM2 Services
+## PM2 服务
 
-| Port | Name | Type |
+| 端口 | 名称 | 类型 |
 |------|------|------|
 | {port} | {name} | {type} |
 
-**Terminal Commands:**
+**终端命令：**
 ```bash
-pm2 start ecosystem.config.cjs   # İlk seferinde
-pm2 start all                    # İlk seferinden sonra
+pm2 start ecosystem.config.cjs   # First time
+pm2 start all                    # After first time
 pm2 stop all / pm2 restart all
 pm2 start {name} / pm2 stop {name}
 pm2 logs / pm2 status / pm2 monit
-pm2 save                         # Process listesini kaydet
-pm2 resurrect                    # Kaydedilen listeyi geri yükle
+pm2 save                         # Save process list
+pm2 resurrect                    # Restore saved list
 ```
 ````
 
-**CLAUDE.md güncelleme kuralları:**
-- PM2 bölümü varsa, değiştir
-- Yoksa, sona ekle
-- İçeriği minimal ve temel tut
+**更新 CLAUDE.md 的规则：**
 
----
+* 如果存在 PM2 部分，替换它
+* 如果不存在，追加到末尾
+* 保持内容精简且必要
 
-## Post-Init: Özet Göster
+***
 
-Tüm dosyalar oluşturulduktan sonra, çıktı:
+## 初始化后：显示摘要
+
+所有文件生成后，输出：
 
 ```
-## PM2 Init Complete
+## PM2 初始化完成
 
-**Services:**
+**服务列表：**
 
-| Port | Name | Type |
+| 端口 | 名称 | 类型 |
 |------|------|------|
 | {port} | {name} | {type} |
 
-**Claude Commands:** /pm2-all, /pm2-all-stop, /pm2-{port}, /pm2-{port}-stop, /pm2-logs, /pm2-status
+**Claude 指令：** /pm2-all, /pm2-all-stop, /pm2-{port}, /pm2-{port}-stop, /pm2-logs, /pm2-status
 
-**Terminal Commands:**
-## İlk seferinde (config dosyasıyla)
+**终端命令：**
+## 首次运行（使用配置文件）
 pm2 start ecosystem.config.cjs && pm2 save
 
-## İlk seferinden sonra (basitleştirilmiş)
-pm2 start all          # Hepsini başlat
-pm2 stop all           # Hepsini durdur
-pm2 restart all        # Hepsini yeniden başlat
-pm2 start {name}       # Tekli başlat
-pm2 stop {name}        # Tekli durdur
-pm2 logs               # Logları göster
-pm2 monit              # Monitor paneli
-pm2 resurrect          # Kaydedilen process'leri geri yükle
+## 首次之后（简化命令）
+pm2 start all          # 启动全部
+pm2 stop all           # 停止全部
+pm2 restart all        # 重启全部
+pm2 start {name}       # 启动单个
+pm2 stop {name}        # 停止单个
+pm2 logs               # 查看日志
+pm2 monit              # 监控面板
+pm2 resurrect          # 恢复已保存进程
 
-**İpucu:** Basitleştirilmiş komutları etkinleştirmek için ilk başlatmadan sonra `pm2 save` çalıştırın.
+**提示：** 首次启动后运行 `pm2 save` 以启用简化命令。
 ```

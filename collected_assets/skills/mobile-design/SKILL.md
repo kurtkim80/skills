@@ -1,289 +1,89 @@
 ---
 name: mobile-design
-description: Mobile-first design and engineering doctrine for iOS and Android apps. Covers touch interaction, performance, platform conventions, offline behavior, and mobile-specific decision-making. Teaches principles and constraints, not fixed layouts. Use for React Native, Flutter, or native mobile apps.
-allowed-tools: Read, Glob, Grep, Bash
+description: Mobile-first engineering and interaction constraints doctrine for iOS and Android apps (React Native, Flutter, or native). Covers MFRI feasibility scoring, touch psychology, offline behavior, list/rendering performance, secure storage, and platform divergence rules. Use for mobile architecture/engineering constraints; use mobile-ui-ux for iOS-first visual tokens and Flutter UI components.
 ---
 
-# Mobile Design System
+# Mobile Design Doctrine
 
-**(Mobile-First · Touch-First · Platform-Respectful)**
+**(Mobile-First · Touch-First · Platform-Respectful · Offline-Capable)**
 
-> **Philosophy:** Touch-first. Battery-conscious. Platform-respectful. Offline-capable.
-> **Core Law:** Mobile is NOT a small desktop.
-> **Operating Rule:** Think constraints first, aesthetics second.
-
-This skill exists to **prevent desktop-thinking, AI-defaults, and unsafe assumptions** when designing or building mobile applications.
-
----
+Mobile is not a small desktop. Think constraints, battery, network reliability, and one-handed ergonomics before visual polish.
 
 ## 1. Mobile Feasibility & Risk Index (MFRI)
 
-Before designing or implementing **any mobile feature or screen**, assess feasibility.
+Assess feasibility before designing or building a non-trivial mobile feature. Score each dimension 1–5:
 
-### MFRI Dimensions (1–5)
+- **Platform Clarity:** Is iOS, Android, or both explicitly defined?
+- **Accessibility Readiness:** Are motor, contrast, and screen-reader needs accounted for?
+- **Interaction Complexity:** Complexity of gestures, transitions, and navigation flows.
+- **Performance Risk:** Heavy lists, animations, media, or large client state.
+- **Offline Dependence:** Impact when network connectivity drops or fluctuates.
 
-| Dimension                  | Question                                                          |
-| -------------------------- | ----------------------------------------------------------------- |
-| **Platform Clarity**       | Is the target platform (iOS / Android / both) explicitly defined? |
-| **Interaction Complexity** | How complex are gestures, flows, or navigation?                   |
-| **Performance Risk**       | Does this involve lists, animations, heavy state, or media?       |
-| **Offline Dependence**     | Does the feature break or degrade without network?                |
-| **Accessibility Risk**     | Does this impact motor, visual, or cognitive accessibility?       |
-
-### Score Formula
-
-```
+```text
 MFRI = (Platform Clarity + Accessibility Readiness)
-       − (Interaction Complexity + Performance Risk + Offline Dependence)
+     - (Interaction Complexity + Performance Risk + Offline Dependence)
 ```
 
-**Range:** `-10 → +10`
+- **6 to 10 (Safe):** Proceed normally.
+- **3 to 5 (Moderate):** Add explicit performance and UX validation.
+- **0 to 2 (Risky):** Simplify interactions or architecture before coding.
+- **< 0 (Dangerous):** Redesign before implementation.
 
-### Interpretation
+## 2. Clarify Before Assuming
 
-| MFRI     | Meaning   | Required Action                       |
-| -------- | --------- | ------------------------------------- |
-| **6–10** | Safe      | Proceed normally                      |
-| **3–5**  | Moderate  | Add performance + UX validation       |
-| **0–2**  | Risky     | Simplify interactions or architecture |
-| **< 0**  | Dangerous | Redesign before implementation        |
+If unresolved constraints materially change navigation, offline sync, or performance, confirm first:
 
----
+- Target platform(s): iOS, Android, or both?
+- Framework: React Native, Flutter, or native (SwiftUI / Compose)?
+- Offline behavior, device classes (phone vs. tablet), and accessibility requirements?
 
-## 2. Mandatory Thinking Before Any Work
+## 3. Non-Negotiable Mobile Anti-Patterns
 
-### ⛔ STOP: Ask Before Assuming (Required)
+### Performance
 
-If **any of the following are not explicitly stated**, you MUST ask before proceeding:
+- **Never** use `ScrollView` for unbounded/long lists — use `FlatList` / `FlashList` / `ListView.builder` with stable keys.
+- **Never** create inline `renderItem` closures or omit memoization (`React.memo`, `useCallback`, `const` constructors in Flutter).
+- **Never** run animations on the JS thread or leave `console.log` calls in production bundles.
 
-| Aspect     | Question                                   | Why                                      |
-| ---------- | ------------------------------------------ | ---------------------------------------- |
-| Platform   | iOS, Android, or both?                     | Affects navigation, gestures, typography |
-| Framework  | React Native, Flutter, or native?          | Determines performance and patterns      |
-| Navigation | Tabs, stack, drawer?                       | Core UX architecture                     |
-| Offline    | Must it work offline?                      | Data & sync strategy                     |
-| Devices    | Phone only or tablet too?                  | Layout & density rules                   |
-| Audience   | Consumer, enterprise, accessibility needs? | Touch & readability                      |
+### Touch & UX
 
-🚫 **Never default to your favorite stack or pattern.**
+- **Never** ship targets smaller than **44 pt (iOS) / 48 dp (Android)** or gesture-only actions without accessible button alternatives.
+- **Never** assume hover states; place primary CTAs in the thumb zone and destructive actions away from accidental taps.
+- **Always** model loading, empty, offline, and error-recovery states explicitly.
 
----
+### Security
 
-## 3. Mandatory Reference Reading (Enforced)
+- **Never** store tokens/secrets in `AsyncStorage` or `SharedPreferences` plaintext — use Keychain / Keystore / `SecureStore` / `FlutterSecureStorage`.
+- **Never** hardcode secrets or log PII/credentials. Use certificate pinning where threat models require it.
 
-### Universal (Always Read First)
+## 4. Platform Unification vs. Divergence
 
-| File                          | Purpose                            | Status            |
-| ----------------------------- | ---------------------------------- | ----------------- |
-| **mobile-design-thinking.md** | Anti-memorization, context-forcing | 🔴 REQUIRED FIRST |
-| **touch-psychology.md**       | Fitts’ Law, thumb zones, gestures  | 🔴 REQUIRED       |
-| **mobile-performance.md**     | 60fps, memory, battery             | 🔴 REQUIRED       |
-| **mobile-backend.md**         | Offline sync, push, APIs           | 🔴 REQUIRED       |
-| **mobile-testing.md**         | Device & E2E testing               | 🔴 REQUIRED       |
-| **mobile-debugging.md**       | Native vs JS debugging             | 🔴 REQUIRED       |
+| Unify Across Platforms        | Diverge by Platform                                                      |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| Business logic & domain rules | Navigation & back behavior (edge swipe vs. system back)                  |
+| Data models & API contracts   | Typography (`SF Pro` vs. `Roboto`) & icons (`SF Symbols` vs. `Material`) |
+| Validation & error semantics  | Modals, sheets, pickers, and minimum touch targets (`44 pt` vs. `48 dp`) |
 
-### Platform-Specific (Conditional)
+## 5. Framework Selection & Checkpoint
 
-| Platform       | File                |
-| -------------- | ------------------- |
-| iOS            | platform-ios.md     |
-| Android        | platform-android.md |
-| Cross-platform | BOTH above          |
+- **OTA updates + React/web team:** React Native (+ Expo)
+- **High-control custom cross-platform UI:** Flutter
+- **iOS-only:** SwiftUI (`ios-developer`) | **Android-only:** Jetpack Compose
 
-> ❌ If you haven’t read the platform file, you are not allowed to design UI.
+Verify current framework/package versions (`package.json`, `pubspec.yaml`, Podfile/Gradle) before choosing APIs.
 
----
+## 6. Release Readiness Checklist
 
-## 4. AI Mobile Anti-Patterns (Hard Bans)
+- [ ] Touch targets >= 44 pt (iOS) / 48 dp (Android) with accessible labels
+- [ ] Offline, slow-network, loading, and error states handled
+- [ ] Sensitive tokens stored in Keychain / Keystore / SecureStore
+- [ ] Lists virtualized with stable IDs and memoized items; production logs stripped
+- [ ] Tested on constrained/older devices and `MFRI >= 3`
 
-### 🚫 Performance Sins (Non-Negotiable)
+## Related Skills
 
-| ❌ Never                  | Why                  | ✅ Always                               |
-| ------------------------- | -------------------- | --------------------------------------- |
-| ScrollView for long lists | Memory explosion     | FlatList / FlashList / ListView.builder |
-| Inline renderItem         | Re-renders all rows  | useCallback + memo                      |
-| Index as key              | Reorder bugs         | Stable ID                               |
-| JS-thread animations      | Jank                 | Native driver / GPU                     |
-| console.log in prod       | JS thread block      | Strip logs                              |
-| No memoization            | Battery + perf drain | React.memo / const widgets              |
-
----
-
-### 🚫 Touch & UX Sins
-
-| ❌ Never              | Why                  | ✅ Always         |
-| --------------------- | -------------------- | ----------------- |
-| Touch <44–48px        | Miss taps            | Min touch target  |
-| Gesture-only action   | Excludes users       | Button fallback   |
-| No loading state      | Feels broken         | Explicit feedback |
-| No error recovery     | Dead end             | Retry + message   |
-| Ignore platform norms | Muscle memory broken | iOS ≠ Android     |
-
----
-
-### 🚫 Security Sins
-
-| ❌ Never               | Why                | ✅ Always              |
-| ---------------------- | ------------------ | ---------------------- |
-| Tokens in AsyncStorage | Easily stolen      | SecureStore / Keychain |
-| Hardcoded secrets      | Reverse engineered | Env + secure storage   |
-| No SSL pinning         | MITM risk          | Cert pinning           |
-| Log sensitive data     | PII leakage        | Never log secrets      |
-
----
-
-## 5. Platform Unification vs Divergence Matrix
-
-```
-UNIFY                          DIVERGE
-──────────────────────────     ─────────────────────────
-Business logic                Navigation behavior
-Data models                    Gestures
-API contracts                  Icons
-Validation                     Typography
-Error semantics                Pickers / dialogs
-```
-
-### Platform Defaults
-
-| Element   | iOS          | Android        |
-| --------- | ------------ | -------------- |
-| Font      | SF Pro       | Roboto         |
-| Min touch | 44pt         | 48dp           |
-| Back      | Edge swipe   | System back    |
-| Sheets    | Bottom sheet | Dialog / sheet |
-| Icons     | SF Symbols   | Material Icons |
-
----
-
-## 6. Mobile UX Psychology (Non-Optional)
-
-### Fitts’ Law (Touch Reality)
-
-- Finger ≠ cursor
-- Accuracy is low
-- Reach matters more than precision
-
-**Rules:**
-
-- Primary CTAs live in **thumb zone**
-- Destructive actions pushed away
-- No hover assumptions
-
----
-
-## 7. Performance Doctrine
-
-### React Native (Required Pattern)
-
-```ts
-const Row = React.memo(({ item }) => (
-  <View><Text>{item.title}</Text></View>
-));
-
-
-const renderItem = useCallback(
-  ({ item }) => <Row item={item} />,
-  []
-);
-
-
-<FlatList
-  data={items}
-  renderItem={renderItem}
-  keyExtractor={(i) => i.id}
-  getItemLayout={(_, i) => ({
-    length: ITEM_HEIGHT,
-    offset: ITEM_HEIGHT * i,
-    index: i,
-  })}
-/>
-```
-
-### Flutter (Required Pattern)
-
-```dart
-class Item extends StatelessWidget {
-  const Item({super.key});
-
-
-  @override
-  Widget build(BuildContext context) {
-    return const Text('Static');
-  }
-}
-```
-
-- `const` everywhere possible
-- Targeted rebuilds only
-
----
-
-## 8. Mandatory Mobile Checkpoint
-
-Before writing **any code**, you must complete this:
-
-```
-🧠 MOBILE CHECKPOINT
-
-
-Platform:     ___________
-Framework:    ___________
-Files Read:   ___________
-
-
-3 Principles I Will Apply:
-1.
-2.
-3.
-
-
-Anti-Patterns I Will Avoid:
-1.
-2.
-```
-
-❌ Cannot complete → go back and read.
-
----
-
-## 9. Framework Decision Tree (Canonical)
-
-```
-Need OTA + web team → React Native + Expo
-High-perf UI → Flutter
-iOS only → SwiftUI
-Android only → Compose
-```
-
-No debate without justification.
-
----
-
-## 10. Release Readiness Checklist
-
-### Before Shipping
-
-- [ ] Touch targets ≥ 44–48px
-- [ ] Offline handled
-- [ ] Secure storage used
-- [ ] Lists optimized
-- [ ] Logs stripped
-- [ ] Tested on low-end devices
-- [ ] Accessibility labels present
-- [ ] MFRI ≥ 3
-
----
-
-## 11. Related Skills
-
-- **frontend-design** – Visual systems & components
-- **frontend-dev-guidelines** – RN/TS architecture
-- **backend-dev-guidelines** – Mobile-safe APIs
-- **error-tracking** – Crash & performance telemetry
-
----
-
-> **Final Law:**
-> Mobile users are distracted, interrupted, and impatient—often using one hand on a bad network with low battery.
-> **Design for that reality, or your app will fail quietly.**
+- `mobile-ui-ux` — iOS-first visual systems, typography/color tokens, and Flutter UI templates
+- `mobile-flutter-dev` — Flutter/Dart feature implementation and state management
+- `ios-developer` — Native Swift / SwiftUI implementation
+- `api-design-skill` — Mobile-safe API contracts, pagination, and error semantics
+- `system-monitoring-expert` — Crash, latency, and client telemetry dashboards

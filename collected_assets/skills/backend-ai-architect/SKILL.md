@@ -1,43 +1,40 @@
 ---
 name: backend-ai-architect
-description: Design backend architecture for AI-powered features, including provider abstraction, prompt and schema versioning, retrieval, tool execution, streaming, rate limits, cost, privacy, observability, and failure handling. Use for production AI service boundaries rather than prompt wording alone.
+description: Design and evaluate backend architecture for AI-powered features and conversational/agentic systems, including provider abstraction, prompt and schema versioning, retrieval, tool execution, streaming, rate limits, cost, privacy, observability, and failure handling. Use for production AI services and chatbot backends rather than prompt wording alone.
 ---
 
 # Backend AI Architect
 
-Design AI capabilities as unreliable, probabilistic external dependencies behind stable application contracts.
+Design AI capabilities — both single-turn extraction/enrichment services and multi-turn conversational systems — as unreliable, probabilistic external dependencies behind stable application contracts.
 
-## Establish the Contract
+## 1. Establish the Contract
 
-Define the user-visible capability, accepted inputs, structured outputs, latency budget, quality threshold, data classification, authorization, cost envelope, and fallback behavior. Separate product requirements from a particular model or provider.
+Define the user-visible capability, accepted inputs, structured outputs (validated with Zod or JSON Schema), latency budget, quality threshold, data classification, authorization, cost envelope, and fallback behavior. Separate product requirements from any single model or provider.
 
-## Service Boundaries
+For conversational systems, also define dialogue boundaries, tone, supported languages, refusal, escalation, handoff, and recovery behavior before optimizing personality.
 
-- Keep provider SDKs behind an adapter owned by the trusted backend.
-- Validate and normalize all model output before returning it to clients or downstream code.
-- Version prompts, schemas, evaluation sets, and material model configuration.
-- Keep secrets, retrieval credentials, and tool authorization out of the client.
-- Use typed domain errors instead of leaking provider responses.
-- Preserve request identifiers and safe operational metadata for debugging.
+## 2. Service Boundaries & Provider Abstraction
 
-## Reliability
+- Keep provider SDKs behind a server-side adapter (`lib/server/ai/*` or equivalent).
+- Never expose provider keys, system prompts, retrieval credentials, or privileged tool definitions to the client.
+- Version prompts, output schemas, evaluation datasets, and model configurations together.
+- Validate and normalize all model output server-side before returning it to clients or persisting to DB.
+- Map provider errors (rate limits, timeouts, malformed JSON, safety blocks) to typed domain errors rather than leaking raw responses.
 
-Set bounded timeouts, retries, concurrency, and rate limits. Retry only errors that are safe and likely transient, with idempotency for operations that can duplicate effects. Define behavior for timeout, malformed output, refusal, safety block, quota exhaustion, provider outage, and partial streaming failure.
+## 3. Reliability, Streaming & Jobs
 
-Use queues or durable jobs when work exceeds interactive latency or must survive restarts. Support cancellation and result expiry where relevant.
+- Set explicit request timeouts, bounded retries (only on transient errors), and circuit breakers or model fallbacks.
+- Stream partial responses over SSE/WebSockets only after verifying auth and quota; enforce per-user/per-tenant rate limits.
+- Move heavy multi-step workflows, document ingestion, or batch enrichment into background jobs with idempotency keys and progress state.
 
-## Retrieval and Tools
+## 4. Retrieval, Tools & Memory
 
-Treat retrieved content as untrusted data, preserve citations or provenance, and evaluate retrieval independently. Tool calls require typed inputs, server-side authorization, impact-aware confirmation, execution limits, and output sanitization. The model never grants itself permission.
+- Enforce authorization **before** retrieval and **inside** every tool call (never rely on prompt instructions for access control).
+- Separate short-term conversation turns, durable user/session memory, and authoritative application records.
+- Require explicit confirmation for state-changing or destructive tool actions.
 
-## Privacy, Safety, and Cost
+## 5. Privacy, Cost & Evaluation
 
-Minimize data sent to providers, document retention and regional behavior, redact sensitive fields where possible, and verify contractual requirements. Track usage and cost by feature without logging raw sensitive prompts. Apply content and domain safeguards proportionate to user harm.
-
-## Evaluation and Operations
-
-Build representative offline evaluations before changing models or prompts. Observe task success, schema validity, groundedness, tool correctness, latency, errors, and cost. Roll out material changes gradually when regressions would affect users.
-
-## Deliverable
-
-Provide the requested design or implementation with contracts, sequence, failure behavior, security boundary, evaluation plan, observability, rollout, and rollback. Verify current provider APIs and model capabilities rather than relying on remembered names.
+- Redact PII/secrets from logs and telemetry; verify retention and training policies for each provider.
+- Track token usage, latency (`P50`/`P95`), schema failure rate, fallback rate, and cost per request.
+- Maintain representative offline eval sets (happy path, ambiguous inputs, prompt injection, malformed outputs) before changing models or prompts.

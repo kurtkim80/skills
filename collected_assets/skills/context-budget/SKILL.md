@@ -1,143 +1,133 @@
 ---
 name: context-budget
-description: 审核Claude Code上下文窗口在代理、技能、MCP服务器和规则中的消耗情况。识别膨胀、冗余组件，并提供优先的令牌节省建议。
-origin: ECC
+description: Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded static component audit only when explicitly requested. Use for context-budget requests about remaining capacity or installed context overhead.
+metadata:
+  origin: ECC
 ---
 
-# 上下文预算
+# Context Budget
 
-分析 Claude Code 会话中每个已加载组件的令牌开销，并提供可操作的优化建议以回收上下文空间。
+Use the provider's native meter for live session usage. Keep the separate,
+estimated installation audit behind an explicit opt-in.
 
-## 使用时机
+## Default: Live Context
 
-* 会话性能感觉迟缓或输出质量下降
-* 你最近添加了许多技能、代理或 MCP 服务器
-* 你想知道实际有多少上下文余量
-* 计划添加更多组件，需要知道是否有空间
-* 运行 `/context-budget` 命令（本技能为其提供支持）
+Treat an invocation with no audit request as a live-context request. This
+includes requests for the current window, remaining capacity, headroom, token
+usage, or a context breakdown.
 
-## 工作原理
+For this default path:
 
-### 阶段 1：清单
+- Do not call or use tools.
+- Do not scan or read files.
+- Do not run shell commands, provider CLIs, debug logging, or MCP discovery.
+- Reply with only the native command and one short explanation.
 
-扫描所有组件目录并估算令牌消耗：
+Route by the active harness:
 
-**代理** (`agents/*.md`)
+| Harness | Native command | Guidance |
+| --- | --- | --- |
+| Codex CLI | `/status` | Shows current token usage and remaining context capacity. Use `/statusline` and enable **Context stats** plus **Token counters** for a persistent footer meter. |
+| Codex app | `/status` | Shows current thread context usage and rate limits. |
+| Claude Code | `/context` | Shows the live context breakdown. Use `/context all` for expanded items. |
+| Other or unknown | None verified | State that ECC cannot read live provider state and ask which harness is active. |
 
-* 统计每个文件的行数和令牌数（单词数 × 1.3）
-* 提取 `description` 前言长度
-* 标记：文件 >200 行（繁重），描述 >30 词（臃肿的前言）
+These commands are documented in the [Codex command reference](https://developers.openai.com/codex/cli/slash-commands) and [Claude Code command reference](https://code.claude.com/docs/en/commands).
 
-**技能** (`skills/*/SKILL.md`)
+A skill cannot invoke a TUI slash command on the user's behalf. Never replace
+the native command with an estimated scan and never infer an audit request from
+phrases such as “context is heavy” or “how much is left.”
 
-* 统计 SKILL.md 的令牌数
-* 标记：文件 >400 行
-* 检查 `.agents/skills/` 中的重复副本 — 跳过相同副本以避免重复计数
+## Explicit Static Audit
 
-**规则** (`rules/**/*.md`)
+Run an installation/configuration audit only when the user explicitly says
+`--audit`, “audit installed components,” or equivalent unambiguous wording.
+`--verbose` changes report detail; it does not opt into an audit by itself.
 
-* 统计每个文件的令牌数
-* 标记：文件 >100 行
-* 检测同一语言模块中规则文件之间的内容重叠
+If the audit scope is ambiguous, ask for the harness and installation root
+before reading anything. Keep every audit bounded and read-only:
 
-**MCP 服务器** (`.mcp.json` 或活动的 MCP 配置)
+1. Inspect only the named plugin/install root and the named harness's known
+   configuration files.
+2. Never recursively enumerate the workspace root, home directory, provider
+   cache, transcripts, debug logs, or unrelated worktrees.
+3. Never launch a provider CLI, MCP server, or debug session to count tools.
+4. Cap inventory output at 50 entries per component class. Summarize the rest.
+5. Do not write temporary logs or copy configuration content into the report.
 
-* 统计配置的服务器数量和工具总数
-* 估算模式开销约为每个工具 500 令牌
-* 标记：工具数 >20 的服务器，包装简单 CLI 命令的服务器 (`gh`, `git`, `npm`, `supabase`, `vercel`)
+Audit only the component metadata relevant to eager discovery:
 
-**CLAUDE.md**（项目级 + 用户级）
+- agent and skill descriptions;
+- command descriptions when the harness discovers them eagerly;
+- always-loaded instruction files in the explicitly named scope;
+- configured MCP tool schemas when an existing bounded manifest exposes them.
 
-* 统计 CLAUDE.md 链中每个文件的令牌数
-* 标记：合并总数 >300 行
+Full skill, agent, command, and rule bodies are generally on-demand content.
+Report their disk size separately from estimated eager overhead instead of
+adding every body to the session baseline.
 
-### 阶段 2：分类
+## Audit Output
 
-将每个组件归入一个类别：
+Return a compact report containing:
 
-| 类别 | 标准 | 操作 |
-|--------|----------|--------|
-| **始终需要** | 在 CLAUDE.md 中被引用，支持活动命令，或匹配当前项目类型 | 保留 |
-| **有时需要** | 特定领域（例如语言模式），未在 CLAUDE.md 中引用 | 考虑按需激活 |
-| **很少需要** | 无命令引用，内容重叠，或无明显的项目匹配 | 移除或延迟加载 |
+- harness and exact paths inspected;
+- estimated eager/discovery overhead by component class;
+- installed counts and the heaviest metadata entries;
+- assumptions, unavailable measurements, and up to three optimizations.
 
-### 阶段 3：检测问题
+Every calculated token number is an estimate of static configuration overhead,
+not live session context. Do not claim that an estimate is provider-reported,
+current, exact, or evidence of realized savings. Direct the user back to the
+native live-context command for current usage.
 
-识别以下问题模式：
+## Optional Selected-Record Diagnostic
 
-* **臃肿的代理描述** — 前言中描述 >30 词，会在每次任务工具调用时加载
-* **繁重的代理** — 文件 >200 行，每次生成时都会增加任务工具的上下文
-* **冗余组件** — 重复代理逻辑的技能，重复 CLAUDE.md 的规则
-* **MCP 超额订阅** — >10 个服务器，或包装了可免费使用的 CLI 工具的服务器
-* **CLAUDE.md 臃肿** — 冗长的解释、过时的部分、本应成为规则的指令
+Inspect a persisted record only when the user explicitly selects that file for this diagnostic. This is separate from the default live-context request and the installation audit.
 
-### 阶段 4：报告
+For a local file diagnostic, explicitly select a stable, regular JSONL file or a snapshot you
+intend to inspect. Replace the example path below; this does not find or reconnect a session.
+The snippet prints aggregate byte counts only. It reads one line at a time, so memory use depends
+on the largest record; avoid very large records and actively growing files.
 
-生成上下文预算报告：
+```sh
+python3 - "/path/to/selected-session.jsonl" <<'EOF'
+import json
+import sys
 
-```
-上下文预算报告
-═══════════════════════════════════════
+total = attachment = other = unclassified = 0
+try:
+    with open(sys.argv[1], "rb") as source:
+        for raw in source:
+            size = len(raw)
+            total += size
+            try:
+                record = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                unclassified += size
+                continue
+            record_type = record.get("type") if isinstance(record, dict) else None
+            if not isinstance(record_type, str):
+                unclassified += size
+            elif record_type == "attachment":
+                attachment += size
+            else:
+                other += size
+except OSError:
+    print("Cannot read selected JSONL file.", file=sys.stderr)
+    raise SystemExit(1)
 
-总预估开销：约 XX,XXX 个词元
-上下文模型：Claude Sonnet (200K 窗口)
-有效可用上下文：约 XXX,XXX 个词元 (XX%)
-
-组件细分：
-┌─────────────────┬────────┬───────────┐
-│ 组件            │ 数量   │ 词元数    │
-├─────────────────┼────────┼───────────┤
-│ Agents          │ N      │ ~X,XXX    │
-│ Skills          │ N      │ ~X,XXX    │
-│ Rules           │ N      │ ~X,XXX    │
-│ MCP tools       │ N      │ ~XX,XXX   │
-│ CLAUDE.md       │ N      │ ~X,XXX    │
-└─────────────────┴────────┴───────────┘
-
-WARNING: 发现的问题 (N)：
-[按可节省词元数排序]
-
-前 3 项优化建议：
-1. [action] → 节省约 X,XXX 个词元
-2. [action] → 节省约 X,XXX 个词元
-3. [action] → 节省约 X,XXX 个词元
-
-潜在节省空间：约 XX,XXX 个词元 (占当前开销的 XX%)
-```
-
-在详细模式下，额外输出每个文件的令牌计数、最繁重文件的行级细分、重叠组件之间的具体冗余行，以及 MCP 工具列表和每个工具模式大小的估算。
-
-## 示例
-
-**基本审计**
-
-```
-/context-budget
-技能：扫描设置 → 16个代理（12,400个令牌），28个技能（6,200），87个MCP工具（43,500），2个CLAUDE.md（1,200）
-       标记：3个重型代理，14个MCP服务器（3个可替换为CLI）
-       最高节省：移除3个MCP服务器 → -27,500个令牌（减少47%开销）
-```
-
-**详细模式**
-
-```
-/context-budget --verbose
-技能：完整报告 + 按文件细目显示 planner.md（213 行，1,840 个令牌），
-       MCP 工具列表及每个工具的大小，重复规则行并排显示
+pct = attachment * 100.0 / total if total else 0.0
+print(f"persisted {total}B | attachment records {attachment}B ({pct:.1f}%) | "
+      f"other records {other}B | unclassified {unclassified}B")
+EOF
 ```
 
-**扩容前检查**
+The three categories add up to the original file bytes, including line endings and blank lines.
+`attachment` is an exact record-type filter, not a guarantee about a harness's current internal
+schema. Other records have a different string `type`; malformed JSON, invalid UTF-8, nonobject
+values, missing or non-string types, and blank lines are unclassified. Neither category means
+"conversation," and the percentage is only a share of persisted bytes.
 
-```
-User: 我想再添加5个MCP服务器，有空间吗？
-Skill: 当前开销33% → 添加5个服务器（约50个工具）会增加约25,000个tokens → 开销将升至45%
-       建议：先移除2个可用CLI替代的服务器以保持在40%以下
-```
-
-## 最佳实践
-
-* **令牌估算**：对散文使用 `words × 1.3`，对代码密集型文件使用 `chars / 4`
-* **MCP 是最大的杠杆**：每个工具模式约消耗 500 令牌；一个 30 个工具的服务器开销超过你所有技能的总和
-* **代理描述始终加载**：即使代理从未被调用，其描述字段也存在于每个任务工具上下文中
-* **详细模式用于调试**：需要精确定位导致开销的确切文件时使用，而非用于常规审计
-* **变更后审计**：添加任何代理、技能或 MCP 服务器后运行，以便及早发现增量
+These counts do not establish active context, remaining room, token usage, billing, or what a
+reconnect loads. For current harness-reported context and usage, use the version-appropriate
+[`/context` and `/usage` commands (`/cost` is an alias)](https://code.claude.com/docs/en/commands).

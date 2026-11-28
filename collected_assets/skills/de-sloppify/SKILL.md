@@ -1,13 +1,12 @@
 ---
 name: de-sloppify
 description: >
-  Systematic code cleanup pipeline for .NET projects. Runs 7 ordered steps:
-  formatting, unused usings, analyzer warnings, dead code removal, TODO resolution,
-  sealed class audit, and CancellationToken propagation. Each step is verified
-  independently with tests between phases. Load this skill when: "clean up",
-  "de-sloppify", "tidy up", "remove dead code", "code cleanup", "housekeeping",
-  "tech debt", "fix warnings", "seal classes", "add CancellationToken",
-  "unused usings", "format code".
+  Cleanup pipeline for working .NET code in 7 steps (format, unused usings,
+  analyzer warnings, dead code, TODOs, sealed classes, CancellationToken) with
+  tests between steps. Use for "clean up", "de-sloppify", "remove dead code",
+  "tech debt", "fix warnings", "seal classes". Do NOT use for a broken build or
+  failing tests (use build-fix), reviewing without editing (use code-review), or
+  C# syntax (use modern-csharp).
 ---
 
 # /de-sloppify — 7-Step Cleanup Pipeline
@@ -112,5 +111,5 @@ Step 7: 8 async chains now propagate ct end-to-end. Committed.
 
 - `references/cleanup-steps.md` — per-step commands, safety checks, examples
 - `/verify` — run the full verification pipeline after cleanup
-- `/health-check` — re-grade the project to quantify the improvement
+- `/verify health` — re-grade the project to quantify the improvement
 - `/code-review` — cleanup handles style; review handles logic and design

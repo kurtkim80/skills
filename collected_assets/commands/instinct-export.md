@@ -1,66 +1,93 @@
 ---
-name: instinct-export
-description: İçgüdüleri proje/global kapsamdan bir dosyaya aktar
-command: /instinct-export
+description: Export instincts for sharing
+agent: build
 ---
 
-# Instinct Export Komutu
+# Instinct Export Command
 
-İçgüdüleri paylaşılabilir bir formata aktarır. Şunlar için mükemmel:
-- Takım arkadaşlarıyla paylaşmak
-- Yeni bir makineye aktarmak
-- Proje konvansiyonlarına katkıda bulunmak
+Export instincts for sharing with others: $ARGUMENTS
 
-## Kullanım
+## Your Task
 
+Export instincts from the continuous-learning-v2 system.
+
+## Export Options
+
+### Export All
 ```
-/instinct-export                           # Tüm kişisel içgüdüleri dışa aktar
-/instinct-export --domain testing          # Sadece testing içgüdülerini dışa aktar
-/instinct-export --min-confidence 0.7      # Sadece yüksek güvenli içgüdüleri dışa aktar
-/instinct-export --output team-instincts.yaml
-/instinct-export --scope project --output project-instincts.yaml
+/instinct-export
 ```
 
-## Yapılacaklar
+### Export High Confidence Only
+```
+/instinct-export --min-confidence 0.8
+```
 
-1. Mevcut proje bağlamını tespit et
-2. Seçilen kapsama göre içgüdüleri yükle:
-   - `project`: sadece mevcut proje
-   - `global`: sadece global
-   - `all`: proje + global birleştirilmiş (varsayılan)
-3. Filtreleri uygula (`--domain`, `--min-confidence`)
-4. YAML formatında dosyaya yaz (veya çıktı yolu verilmediyse stdout'a)
+### Export by Category
+```
+/instinct-export --category coding
+```
 
-## Çıktı Formatı
+### Export to Specific Path
+```
+/instinct-export --output ./my-instincts.json
+```
 
-Bir YAML dosyası oluşturur:
+## Export Format
 
-```yaml
-# Instincts Export
-# Generated: 2025-01-22
-# Source: personal
-# Count: 12 instincts
+```json
+{
+  "instincts": [
+    {
+      "id": "instinct-123",
+      "trigger": "[situation description]",
+      "action": "[recommended action]",
+      "confidence": 0.85,
+      "category": "coding",
+      "applications": 10,
+      "successes": 9,
+      "source": "session-observation"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "exported": "2025-01-15T10:00:00Z",
+    "author": "username",
+    "total": 25,
+    "filter": "confidence >= 0.8"
+  }
+}
+```
+
+## Export Report
+
+```
+Export Summary
+==============
+Output: ./instincts-export.json
+Total instincts: X
+Filtered: Y
+Exported: Z
+
+Categories:
+- coding: N
+- testing: N
+- security: N
+- git: N
+
+Top Instincts (by confidence):
+1. [trigger] (0.XX)
+2. [trigger] (0.XX)
+3. [trigger] (0.XX)
+```
+
+## Sharing
+
+After export:
+- Share JSON file directly
+- Upload to team repository
+- Publish to instinct registry
 
 ---
-id: prefer-functional-style
-trigger: "when writing new functions"
-confidence: 0.8
-domain: code-style
-source: session-observation
-scope: project
-project_id: a1b2c3d4e5f6
-project_name: my-app
----
 
-# Prefer Functional Style
-
-## Action
-Use functional patterns over classes.
-```
-
-## Bayraklar
-
-- `--domain <name>`: Sadece belirtilen domain'i dışa aktar
-- `--min-confidence <n>`: Minimum güven eşiği
-- `--output <file>`: Çıktı dosya yolu (atlandığında stdout'a yazdırır)
-- `--scope <project|global|all>`: Dışa aktarma kapsamı (varsayılan: `all`)
+**TIP**: Export high-confidence instincts (>0.8) for better quality shares.

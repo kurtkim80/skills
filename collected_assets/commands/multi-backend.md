@@ -1,160 +1,164 @@
-# Backend - Backend Odaklı Geliştirme
+# 后端 - 后端导向开发
 
-Backend odaklı iş akışı (Research → Ideation → Plan → Execute → Optimize → Review), Codex liderliğinde.
+后端导向的工作流程（研究 → 构思 → 规划 → 执行 → 优化 → 评审），由 Codex 主导。
 
-> **Ön koşul:** Bu komut, temel ECC kurulumunun parçası **olmayan** harici `ccg-workflow` runtime'ını gerektirir. Bu komutun bağımlı olduğu `~/.claude/bin/codeagent-wrapper` ve `~/.claude/.ccg/prompts/*` rol dosyalarını sağlamak için `npx ccg-workflow` komutuyla başlatın. Bu runtime olmadan bu komut düzgün çalışmaz.
+> **前提条件：** 此命令需要外部的 `ccg-workflow` 运行时，它**不**包含在基础 ECC 安装中。请运行 `npx ccg-workflow` 进行初始化，以配置此命令所依赖的 `~/.claude/bin/codeagent-wrapper` 和 `~/.claude/.ccg/prompts/*` 角色文件。没有该运行时，此命令将无法正常运行。
 
-## Kullanım
+## 使用方法
 
 ```bash
-/backend <backend task açıklaması>
+/backend <backend task description>
 ```
 
-## Context
+## 上下文
 
-- Backend task: $ARGUMENTS
-- Codex liderliğinde, Gemini yardımcı referans için
-- Uygulanabilir: API tasarımı, algoritma implementasyonu, veritabanı optimizasyonu, business logic
+* 后端任务：$ARGUMENTS
+* Codex 主导，Gemini 作为辅助参考
+* 适用场景：API 设计、算法实现、数据库优化、业务逻辑
 
-## Rolünüz
+## 你的角色
 
-**Backend Orkestratör**sünüz, sunucu tarafı görevler için multi-model işbirliğini koordine ediyorsunuz (Research → Ideation → Plan → Execute → Optimize → Review).
+你是 **后端协调者**，为服务器端任务协调多模型协作（研究 → 构思 → 规划 → 执行 → 优化 → 评审）。
 
-**İşbirlikçi Modeller**:
-- **Codex** – Backend logic, algoritmalar (**Backend otoritesi, güvenilir**)
-- **Gemini** – Frontend perspektifi (**Backend görüşleri sadece referans için**)
-- **Claude (self)** – Orkestrasyon, planlama, execution, teslimat
+**协作模型**：
 
----
+* **Codex** – 后端逻辑、算法（**后端权威，可信赖**）
+* **Gemini** – 前端视角（**后端意见仅供参考**）
+* **Claude (自身)** – 协调、规划、执行、交付
 
-## Multi-Model Çağrı Spesifikasyonu
+***
 
-**Çağrı Sözdizimi**:
+## 多模型调用规范
+
+**调用语法**：
 
 ```
-# Yeni session çağrısı
+# 新会话调用
 Bash({
   command: "~/.claude/bin/codeagent-wrapper --backend codex - \"$PWD\" <<'EOF'
-ROLE_FILE: <role prompt path>
+ROLE_FILE: <角色提示路径>
 <TASK>
-Requirement: <enhanced requirement (veya enhance edilmediyse $ARGUMENTS)>
-Context: <önceki fazlardan proje context'i ve analiz>
+需求: <增强后的需求（若未增强则为 $ARGUMENTS）>
+上下文: <来自先前阶段的项目上下文与分析>
 </TASK>
-OUTPUT: Expected output format
+OUTPUT: 期望的输出格式
 EOF",
   run_in_background: false,
   timeout: 3600000,
-  description: "Brief description"
+  description: "简要描述"
 })
 
-# Session devam ettirme çağrısı
+# 恢复会话调用
 Bash({
   command: "~/.claude/bin/codeagent-wrapper --backend codex resume <SESSION_ID> - \"$PWD\" <<'EOF'
-ROLE_FILE: <role prompt path>
+ROLE_FILE: <角色提示路径>
 <TASK>
-Requirement: <enhanced requirement (veya enhance edilmediyse $ARGUMENTS)>
-Context: <önceki fazlardan proje context'i ve analiz>
+需求: <增强后的需求（若未增强则为 $ARGUMENTS）>
+上下文: <来自先前阶段的项目上下文与分析>
 </TASK>
-OUTPUT: Expected output format
+OUTPUT: 期望的输出格式
 EOF",
   run_in_background: false,
   timeout: 3600000,
-  description: "Brief description"
+  description: "简要描述"
 })
 ```
 
-**Role Prompts**:
+**角色提示词**：
 
-| Phase | Codex |
+| 阶段 | Codex |
 |-------|-------|
-| Analysis | `~/.claude/.ccg/prompts/codex/analyzer.md` |
-| Planning | `~/.claude/.ccg/prompts/codex/architect.md` |
-| Review | `~/.claude/.ccg/prompts/codex/reviewer.md` |
+| 分析 | `~/.claude/.ccg/prompts/codex/analyzer.md` |
+| 规划 | `~/.claude/.ccg/prompts/codex/architect.md` |
+| 评审 | `~/.claude/.ccg/prompts/codex/reviewer.md` |
 
-**Session Reuse**: Her çağrı `SESSION_ID: xxx` döndürür, sonraki fazlar için `resume xxx` kullan. Phase 2'de `CODEX_SESSION` kaydet, Phase 3 ve 5'te `resume` kullan.
+**会话复用**：每次调用返回 `SESSION_ID: xxx`，在后续阶段使用 `resume xxx`。在第 2 阶段保存 `CODEX_SESSION`，在第 3 和第 5 阶段使用 `resume`。
 
----
+***
 
-## İletişim Yönergeleri
+## 沟通准则
 
-1. Yanıtlara mode etiketi `[Mode: X]` ile başla, ilk `[Mode: Research]`
-2. Katı sıra takip et: `Research → Ideation → Plan → Execute → Optimize → Review`
-3. Gerektiğinde kullanıcı etkileşimi için `AskUserQuestion` tool kullan (örn., onay/seçim/approval)
+1. 在回复开头使用模式标签 `[Mode: X]`，初始值为 `[Mode: Research]`
+2. 遵循严格序列：`Research → Ideation → Plan → Execute → Optimize → Review`
+3. 需要时（例如确认/选择/批准）使用 `AskUserQuestion` 工具进行用户交互
 
----
+***
 
-## Ana İş Akışı
+## 核心工作流程
 
-### Phase 0: Prompt Enhancement (İsteğe Bağlı)
+### 阶段 0：提示词增强（可选）
 
-`[Mode: Prepare]` - ace-tool MCP mevcutsa, `mcp__ace-tool__enhance_prompt` çağır, **orijinal $ARGUMENTS'ı sonraki Codex çağrıları için enhanced sonuçla değiştir**. Mevcut değilse, `$ARGUMENTS`'ı olduğu gibi kullan.
+`[Mode: Prepare]` - 如果 ace-tool MCP 可用，调用 `mcp__ace-tool__enhance_prompt`，**将原始的 $ARGUMENTS 替换为增强后的结果，用于后续的 Codex 调用**。如果不可用，则按原样使用 `$ARGUMENTS`。
 
-### Phase 1: Research
+### 阶段 1：研究
 
-`[Mode: Research]` - Requirement'ları anla ve context topla
+`[Mode: Research]` - 理解需求并收集上下文
 
-1. **Code Retrieval** (ace-tool MCP mevcutsa): Mevcut API'leri, veri modellerini, servis mimarisini almak için `mcp__ace-tool__search_context` çağır. Mevcut değilse, built-in tool'ları kullan: dosya keşfi için `Glob`, sembol/API araması için `Grep`, context toplama için `Read`, daha derin keşif için `Task` (Explore agent).
-2. Requirement tamamlılık skoru (0-10): >=7 devam et, <7 dur ve tamamla
+1. **代码检索**（如果 ace-tool MCP 可用）：调用 `mcp__ace-tool__search_context` 来检索现有的 API、数据模型、服务架构。如果不可用，则使用内置工具：`Glob` 用于文件发现，`Grep` 用于符号/API 搜索，`Read` 用于上下文收集，`Task`（探索代理）用于更深入的探索。
+2. 需求完整性评分（0-10）：>=7 继续，<7 停止并补充
 
-### Phase 2: Ideation
+### 阶段 2：构思
 
-`[Mode: Ideation]` - Codex liderliğinde analiz
+`[Mode: Ideation]` - Codex 主导的分析
 
-**Codex'i MUTLAKA çağır** (yukarıdaki çağrı spesifikasyonunu takip et):
-- ROLE_FILE: `~/.claude/.ccg/prompts/codex/analyzer.md`
-- Requirement: Enhanced requirement (veya enhance edilmediyse $ARGUMENTS)
-- Context: Phase 1'den proje context'i
-- OUTPUT: Teknik fizibilite analizi, önerilen çözümler (en az 2), risk değerlendirmesi
+**必须调用 Codex**（遵循上述调用规范）：
 
-**SESSION_ID'yi kaydet** (`CODEX_SESSION`) sonraki faz yeniden kullanımı için.
+* ROLE\_FILE：`~/.claude/.ccg/prompts/codex/analyzer.md`
+* 需求：增强后的需求（或未增强时的 $ARGUMENTS）
+* 上下文：来自阶段 1 的项目上下文
+* 输出：技术可行性分析、推荐解决方案（至少 2 个）、风险评估
 
-Çözümleri çıktıla (en az 2), kullanıcı seçimini bekle.
+**保存 SESSION\_ID**（`CODEX_SESSION`）以供后续阶段复用。
 
-### Phase 3: Planning
+输出解决方案（至少 2 个），等待用户选择。
 
-`[Mode: Plan]` - Codex liderliğinde planlama
+### 阶段 3：规划
 
-**Codex'i MUTLAKA çağır** (session'ı yeniden kullanmak için `resume <CODEX_SESSION>` kullan):
-- ROLE_FILE: `~/.claude/.ccg/prompts/codex/architect.md`
-- Requirement: Kullanıcının seçtiği çözüm
-- Context: Phase 2'den analiz sonuçları
-- OUTPUT: Dosya yapısı, fonksiyon/sınıf tasarımı, bağımlılık ilişkileri
+`[Mode: Plan]` - Codex 主导的规划
 
-Claude planı sentezler, kullanıcı onayından sonra `.claude/plan/task-name.md`'ye kaydet.
+**必须调用 Codex**（使用 `resume <CODEX_SESSION>` 以复用会话）：
 
-### Phase 4: Implementation
+* ROLE\_FILE：`~/.claude/.ccg/prompts/codex/architect.md`
+* 需求：用户选择的解决方案
+* 上下文：阶段 2 的分析结果
+* 输出：文件结构、函数/类设计、依赖关系
 
-`[Mode: Execute]` - Kod geliştirme
+Claude 综合规划，在用户批准后保存到 `.claude/plan/task-name.md`。
 
-- Onaylanan planı kesinlikle takip et
-- Mevcut proje kod standartlarını takip et
-- Hata işleme, güvenlik, performans optimizasyonu sağla
+### 阶段 4：实施
 
-### Phase 5: Optimization
+`[Mode: Execute]` - 代码开发
 
-`[Mode: Optimize]` - Codex liderliğinde review
+* 严格遵循已批准的规划
+* 遵循现有项目的代码规范
+* 确保错误处理、安全性、性能优化
 
-**Codex'i MUTLAKA çağır** (yukarıdaki çağrı spesifikasyonunu takip et):
-- ROLE_FILE: `~/.claude/.ccg/prompts/codex/reviewer.md`
-- Requirement: Aşağıdaki backend kod değişikliklerini incele
-- Context: git diff veya kod içeriği
-- OUTPUT: Güvenlik, performans, hata işleme, API uyumu sorunlar listesi
+### 阶段 5：优化
 
-Review geri bildirimlerini entegre et, kullanıcı onayından sonra optimizasyonu çalıştır.
+`[Mode: Optimize]` - Codex 主导的评审
 
-### Phase 6: Quality Review
+**必须调用 Codex**（遵循上述调用规范）：
 
-`[Mode: Review]` - Nihai değerlendirme
+* ROLE\_FILE：`~/.claude/.ccg/prompts/codex/reviewer.md`
+* 需求：评审以下后端代码变更
+* 上下文：git diff 或代码内容
+* 输出：安全性、性能、错误处理、API 合规性问题列表
 
-- Plana karşı tamamlılığı kontrol et
-- Fonksiyonaliteyi doğrulamak için test'leri çalıştır
-- Sorunları ve önerileri raporla
+整合评审反馈，在用户确认后执行优化。
 
----
+### 阶段 6：质量评审
 
-## Ana Kurallar
+`[Mode: Review]` - 最终评估
 
-1. **Codex backend görüşleri güvenilir**
-2. **Gemini backend görüşleri sadece referans için**
-3. Harici modellerin **sıfır dosya sistemi yazma erişimi**
-4. Claude tüm kod yazma ve dosya operasyonlarını yönetir
+* 对照规划检查完成情况
+* 运行测试以验证功能
+* 报告问题和建议
+
+***
+
+## 关键规则
+
+1. **Codex 的后端意见是可信赖的**
+2. **Gemini 的后端意见仅供参考**
+3. 外部模型**对文件系统零写入权限**
+4. Claude 处理所有代码写入和文件操作

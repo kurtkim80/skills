@@ -1,36 +1,37 @@
 ---
 name: ui-demo
-description: 使用 Playwright 录制精美的 UI 演示视频。当用户要求创建 Web 应用的演示、导览、屏幕录制或教程视频时使用。生成带有可见光标、自然节奏和专业感的 WebM 视频。
-origin: ECC
+description: Record polished UI demo videos using Playwright. Use when the user asks to create a demo, walkthrough, screen recording, or tutorial video of a web application. Produces WebM videos with visible cursor, natural pacing, and professional feel.
+metadata:
+  origin: ECC
 ---
 
-# UI 演示视频录制器
+# UI Demo Video Recorder
 
-使用 Playwright 的视频录制功能，配合注入的光标覆盖层、自然的节奏和叙事流程，录制精美的 Web 应用演示视频。
+Record polished demo videos of web applications using Playwright's video recording with an injected cursor overlay, natural pacing, and storytelling flow.
 
-## 使用场景
+## When to Use
 
-* 用户要求制作"演示视频"、"屏幕录制"、"操作演示"或"教程"
-* 用户希望以视觉方式展示某个功能或工作流程
-* 用户需要为文档、入职培训或利益相关者演示制作视频
+- User asks for a "demo video", "screen recording", "walkthrough", or "tutorial"
+- User wants to showcase a feature or workflow visually
+- User needs a video for documentation, onboarding, or stakeholder presentation
 
-## 三阶段流程
+## Three-Phase Process
 
-每个演示都需经历三个阶段：**探索 -> 排练 -> 录制**。切勿直接跳至录制阶段。
+Every demo goes through three phases: **Discover -> Rehearse -> Record**. Never skip straight to recording.
 
-***
+---
 
-## 阶段 1：探索
+## Phase 1: Discover
 
-在编写任何脚本之前，先探索目标页面，了解实际内容。
+Before writing any script, explore the target pages to understand what is actually there.
 
-### 原因
+### Why
 
-你无法为未见过的内容编写脚本。字段可能是 `<input>` 而非 `<textarea>`，下拉菜单可能是自定义组件而非 `<select>`，评论框可能支持 `@mentions` 或 `#tags`。假设会无声地破坏录制。
+You cannot script what you have not seen. Fields may be `<input>` not `<textarea>`, dropdowns may be custom components not `<select>`, and comment boxes may support `@mentions` or `#tags`. Assumptions break recordings silently.
 
-### 方法
+### How
 
-导航至流程中的每个页面，并转储其交互元素：
+Navigate to each page in the flow and dump its interactive elements:
 
 ```javascript
 // Run this for each page in the flow BEFORE writing the demo script
@@ -54,46 +55,46 @@ const fields = await page.evaluate(() => {
 console.log(JSON.stringify(fields, null, 2));
 ```
 
-### 需要关注的内容
+### What to look for
 
-* **表单字段**：它们是 `<select>`、`<input>`、自定义下拉菜单还是组合框？
-* **选择选项**：转储选项的值和文本。占位符通常包含 `value="0"` 或 `value=""`，看起来非空。使用 `Array.from(el.options).map(o => ({ value: o.value, text: o.text }))`。跳过文本包含"选择"或值为 `"0"` 的选项。
-* **富文本**：评论框是否支持 `@mentions`、`#tags`、Markdown 或表情符号？检查占位符文本。
-* **必填字段**：哪些字段会阻止表单提交？检查标签中的 `required`、`*`，并尝试提交空表单以查看验证错误。
-* **动态内容**：字段是否在填写其他字段后出现？
-* **按钮标签**：确切的文本，如 `"Submit"`、`"Submit Request"` 或 `"Send"`。
-* **表格列标题**：对于表格驱动的模态框，将每个 `input[type="number"]` 映射到其列标题，而不是假设所有数字输入都表示相同含义。
+- **Form fields**: Are they `<select>`, `<input>`, custom dropdowns, or comboboxes?
+- **Select options**: Dump option values AND text. Placeholders often have `value="0"` or `value=""` which looks non-empty. Use `Array.from(el.options).map(o => ({ value: o.value, text: o.text }))`. Skip options where text includes "Select" or value is `"0"`.
+- **Rich text**: Does the comment box support `@mentions`, `#tags`, markdown, or emoji? Check placeholder text.
+- **Required fields**: Which fields block form submission? Check `required`, `*` in labels, and try submitting empty to see validation errors.
+- **Dynamic content**: Do fields appear after other fields are filled?
+- **Button labels**: Exact text such as `"Submit"`, `"Submit Request"`, or `"Send"`.
+- **Table column headers**: For table-driven modals, map each `input[type="number"]` to its column header instead of assuming all numeric inputs mean the same thing.
 
-### 输出
+### Output
 
-每个页面的字段映射，用于在脚本中编写正确的选择器。示例：
+A field map for each page, used to write correct selectors in the script. Example:
 
 ```text
 /purchase-requests/new:
-  - 预算代码: <select> (页面上的第一个下拉框，4个选项)
-  - 期望交付日期: <input type="date">
-  - 背景说明: <textarea> (非输入框)
-  - BOM表: 可内联编辑的单元格，包含 span.cursor-pointer -> input 模式
-  - 提交: <button> 文本="提交"
+  - Budget Code: <select> (first select on page, 4 options)
+  - Desired Delivery: <input type="date">
+  - Context: <textarea> (not input)
+  - BOM table: inline-editable cells with span.cursor-pointer -> input pattern
+  - Submit: <button> text="Submit"
 
-/purchase-requests/N (详情):
-  - 评论: <input placeholder="输入消息..."> 支持 @用户 和 #PR 标签
-  - 发送: <button> 文本="发送" (在输入内容前处于禁用状态)
+/purchase-requests/N (detail):
+  - Comment: <input placeholder="Type a message..."> supports @user and #PR tags
+  - Send: <button> text="Send" (disabled until input has content)
 ```
 
-***
+---
 
-## 阶段 2：排练
+## Phase 2: Rehearse
 
-在不录制的情况下运行所有步骤。验证每个选择器都能解析。
+Run through all steps without recording. Verify every selector resolves.
 
-### 原因
+### Why
 
-静默的选择器失败是演示录制中断的主要原因。排练可以在浪费录制之前发现它们。
+Silent selector failures are the main reason demo recordings break. Rehearsal catches them before you waste a recording.
 
-### 方法
+### How
 
-使用 `ensureVisible`，一个记录日志并大声报错的包装器：
+Use `ensureVisible`, a wrapper that logs and fails loudly:
 
 ```javascript
 async function ensureVisible(page, locator, label) {
@@ -116,7 +117,7 @@ async function ensureVisible(page, locator, label) {
 }
 ```
 
-### 排练脚本结构
+### Rehearsal script structure
 
 ```javascript
 const steps = [
@@ -143,44 +144,44 @@ if (!allOk) {
 console.log('REHEARSAL PASSED - all selectors verified');
 ```
 
-### 排练失败时
+### When rehearsal fails
 
-1. 读取可见元素转储。
-2. 找到正确的选择器。
-3. 更新脚本。
-4. 重新运行排练。
-5. 仅在所有选择器通过后才继续。
+1. Read the visible-element dump.
+2. Find the correct selector.
+3. Update the script.
+4. Re-run rehearsal.
+5. Only proceed when every selector passes.
 
-***
+---
 
-## 阶段 3：录制
+## Phase 3: Record
 
-仅在探索和排练通过后，才创建录制。
+Only after discovery and rehearsal pass should you create the recording.
 
-### 录制原则
+### Recording Principles
 
-#### 1. 叙事流程
+#### 1. Storytelling Flow
 
-将视频规划为一个故事。遵循用户指定的顺序，或使用此默认顺序：
+Plan the video as a story. Follow user-specified order, or use this default:
 
-* **入口**：登录或导航至起始点
-* **背景**：平移周围环境，让观众定位
-* **操作**：执行主要工作流程步骤
-* **变体**：展示次要功能，如设置、主题或本地化
-* **结果**：展示结果、确认或新状态
+- **Entry**: Login or navigate to the starting point
+- **Context**: Pan the surroundings so viewers orient themselves
+- **Action**: Perform the main workflow steps
+- **Variation**: Show a secondary feature such as settings, theme, or localization
+- **Result**: Show the outcome, confirmation, or new state
 
-#### 2. 节奏
+#### 2. Pacing
 
-* 登录后：`4s`
-* 导航后：`3s`
-* 点击按钮后：`2s`
-* 主要步骤之间：`1.5-2s`
-* 最终操作后：`3s`
-* 输入延迟：每个字符 `25-40ms`
+- After login: `4s`
+- After navigation: `3s`
+- After clicking a button: `2s`
+- Between major steps: `1.5-2s`
+- After the final action: `3s`
+- Typing delay: `25-40ms` per character
 
-#### 3. 光标覆盖层
+#### 3. Cursor Overlay
 
-注入一个跟随鼠标移动的 SVG 箭头光标：
+Inject an SVG arrow cursor that follows mouse movements:
 
 ```javascript
 async function injectCursor(page) {
@@ -208,11 +209,11 @@ async function injectCursor(page) {
 }
 ```
 
-每次页面导航后调用 `injectCursor(page)`，因为覆盖层会在导航时被销毁。
+Call `injectCursor(page)` after every page navigation because the overlay is destroyed on navigate.
 
-#### 4. 鼠标移动
+#### 4. Mouse Movement
 
-切勿瞬移光标。在点击前移动到目标：
+Never teleport the cursor. Move to the target before clicking:
 
 ```javascript
 async function moveAndClick(page, locator, label, opts = {}) {
@@ -241,11 +242,11 @@ async function moveAndClick(page, locator, label, opts = {}) {
 }
 ```
 
-每次调用都应包含描述性的 `label` 以便调试。
+Every call should include a descriptive `label` for debugging.
 
-#### 5. 输入
+#### 5. Typing
 
-可见地输入，而非瞬间填充：
+Type visibly, not instant-fill:
 
 ```javascript
 async function typeSlowly(page, locator, text, label, charDelay = 35) {
@@ -263,18 +264,18 @@ async function typeSlowly(page, locator, text, label, charDelay = 35) {
 }
 ```
 
-#### 6. 滚动
+#### 6. Scrolling
 
-使用平滑滚动而非跳跃：
+Use smooth scroll instead of jumps:
 
 ```javascript
 await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'smooth' }));
 await page.waitForTimeout(1500);
 ```
 
-#### 7. 仪表盘平移
+#### 7. Dashboard Panning
 
-展示仪表盘或概览页面时，将光标移过关键元素：
+When showing a dashboard or overview page, move the cursor across key elements:
 
 ```javascript
 async function panElements(page, selector, maxCount = 6) {
@@ -293,9 +294,9 @@ async function panElements(page, selector, maxCount = 6) {
 }
 ```
 
-#### 8. 字幕
+#### 8. Subtitles
 
-在视口底部注入一个字幕栏：
+Inject a subtitle bar at the bottom of the viewport:
 
 ```javascript
 async function injectSubtitleBar(page) {
@@ -333,9 +334,9 @@ async function showSubtitle(page, text) {
 }
 ```
 
-每次导航后，将 `injectSubtitleBar(page)` 与 `injectCursor(page)` 一起调用。
+Call `injectSubtitleBar(page)` alongside `injectCursor(page)` after every navigation.
 
-使用模式：
+Usage pattern:
 
 ```javascript
 await showSubtitle(page, 'Step 1 - Logging in');
@@ -343,13 +344,13 @@ await showSubtitle(page, 'Step 2 - Dashboard overview');
 await showSubtitle(page, '');
 ```
 
-指南：
+Guidelines:
 
-* 保持字幕文本简短，最好在 60 个字符以内。
-* 使用 `Step N - Action` 格式以保持一致性。
-* 在长时间暂停且界面可以自我说明时清除字幕。
+- Keep subtitle text short, ideally under 60 characters.
+- Use `Step N - Action` format for consistency.
+- Clear the subtitle during long pauses where the UI can speak for itself.
 
-## 脚本模板
+## Script Template
 
 ```javascript
 'use strict';
@@ -423,7 +424,7 @@ const REHEARSAL = process.argv.includes('--rehearse');
 })();
 ```
 
-使用方式：
+Usage:
 
 ```bash
 # Phase 2: Rehearse
@@ -433,33 +434,33 @@ node demo-script.cjs --rehearse
 node demo-script.cjs
 ```
 
-## 录制前检查清单
+## Checklist Before Recording
 
-* \[ ] 探索阶段已完成
-* \[ ] 排练通过，所有选择器正常
-* \[ ] 已启用无头模式
-* \[ ] 分辨率设置为 `1280x720`
-* \[ ] 每次导航后重新注入光标和字幕覆盖层
-* \[ ] 在主要过渡时使用 `showSubtitle(page, 'Step N - ...')`
-* \[ ] 所有点击均使用 `moveAndClick` 并带有描述性标签
-* \[ ] 可见输入使用 `typeSlowly`
-* \[ ] 无静默捕获；辅助函数记录警告
-* \[ ] 内容展示使用平滑滚动
-* \[ ] 关键暂停对观看者可见
-* \[ ] 流程符合请求的故事顺序
-* \[ ] 脚本反映阶段 1 中发现的实际 UI
+- [ ] Discovery phase completed
+- [ ] Rehearsal passes with all selectors OK
+- [ ] Headless mode enabled
+- [ ] Resolution set to `1280x720`
+- [ ] Cursor and subtitle overlays re-injected after every navigation
+- [ ] `showSubtitle(page, 'Step N - ...')` used at major transitions
+- [ ] `moveAndClick` used for all clicks with descriptive labels
+- [ ] `typeSlowly` used for visible input
+- [ ] No silent catches; helpers log warnings
+- [ ] Smooth scrolling used for content reveal
+- [ ] Key pauses are visible to a human viewer
+- [ ] Flow matches the requested story order
+- [ ] Script reflects the actual UI discovered in phase 1
 
-## 常见陷阱
+## Common Pitfalls
 
-1. 导航后光标消失 - 重新注入。
-2. 视频太快 - 添加暂停。
-3. 光标是点而非箭头 - 使用 SVG 覆盖层。
-4. 光标瞬移 - 在点击前移动。
-5. 选择下拉菜单显示异常 - 展示移动过程，然后选择选项。
-6. 模态框显得突兀 - 在确认前添加阅读暂停。
-7. 视频文件路径随机 - 将其复制到稳定的输出名称。
-8. 选择器失败被吞没 - 切勿使用静默捕获块。
-9. 字段类型被假设 - 先探索它们。
-10. 功能被假设 - 在编写脚本前检查实际 UI。
-11. 占位符选择值看起来真实 - 注意 `"0"` 和 `"Select..."`。
-12. 弹出窗口创建单独的视频 - 显式捕获弹出页面，必要时稍后合并。
+1. Cursor disappears after navigation - re-inject it.
+2. Video is too fast - add pauses.
+3. Cursor is a dot instead of an arrow - use the SVG overlay.
+4. Cursor teleports - move before clicking.
+5. Select dropdowns look wrong - show the move, then pick the option.
+6. Modals feel abrupt - add a read pause before confirming.
+7. Video file path is random - copy it to a stable output name.
+8. Selector failures are swallowed - never use silent catch blocks.
+9. Field types were assumed - discover them first.
+10. Features were assumed - inspect the actual UI before scripting.
+11. Placeholder select values look real - watch for `"0"` and `"Select..."`.
+12. Popups create separate videos - capture popup pages explicitly and merge later if needed.

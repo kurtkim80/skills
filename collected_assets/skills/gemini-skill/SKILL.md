@@ -1,46 +1,27 @@
 ---
 name: gemini-skill
-description: Integrate or use Google Gemini models through an official Google SDK or an explicitly selected compatible provider. Use when the user requests Gemini for text, code, image, audio, video, structured output, tool use, or large-context workflows; verify current models and SDK APIs before implementation.
+description: Integrate or use Google Gemini models through the official @google/genai SDK or an explicitly selected compatible provider (such as OpenRouter). Use when implementing Gemini text, vision, structured output, tool calling, or large-context workflows; verify current model IDs and SDK APIs before coding.
 ---
 
-# Gemini
+# Gemini Skill
 
-Use Gemini through the provider and SDK already chosen by the project. Model names, capabilities, pricing, limits, and API shapes change, so consult current official documentation for implementation-critical facts.
+Implement Google Gemini integrations safely behind server-side boundaries using current official SDKs.
 
-## Establish the Integration
+## 1. Establish the Integration
 
-Determine:
+- Check `package.json` first: prefer the official `@google/genai` SDK for new integrations (note: `@google/generative-ai` is the legacy SDK; migrate or match existing codebase conventions intentionally).
+- If the project routes Gemini through a multi-provider gateway (e.g. OpenRouter), follow that project's adapter instead of adding a competing SDK.
+- Keep `GEMINI_API_KEY` strictly on the server; never expose it via `NEXT_PUBLIC_*`.
 
-- runtime and language;
-- official Google API, Vertex AI, or an explicitly selected third-party gateway;
-- required modalities and output format;
-- latency, quality, region, privacy, and cost constraints;
-- existing provider abstraction, retry policy, observability, and secret handling.
+## 2. Model Selection & Structured Outputs
 
-Do not route traffic through a third party or replace an existing provider solely because Gemini is available.
+- Verify current non-deprecated model IDs via official docs or the project's model-discovery endpoint before hardcoding model names.
+- Match model tier to task: fast/flash models for extraction, classification, and low-latency UI flows; pro/reasoning models for complex synthesis.
+- Use `responseSchema` / JSON schema mode + server-side Zod validation for structured outputs rather than regex-parsing free text.
 
-## Model Selection
+## 3. Implementation & Reliability Checklist
 
-Choose from the models currently available to the user's account and provider. Match the model to modality, context, quality, latency, tool-use, structured-output, and budget needs. Avoid hard-coding a model based on a remembered alias; centralize configuration and record why the choice fits.
-
-## Implementation Principles
-
-- Keep credentials in the server or trusted runtime.
-- Validate input size, type, and provenance before upload.
-- Use provider-supported structured output when downstream code requires a schema, and validate the result locally.
-- Bound retries and timeouts; handle throttling and safety refusals explicitly.
-- Stream only when the product can render partial output safely.
-- Preserve provider request identifiers and useful latency or token metrics without logging sensitive prompts.
-- Treat model output as untrusted data before execution, persistence, or display.
-
-## Multimodal Work
-
-Optimize media before transmission when quality permits. Preserve MIME type, ordering, and user intent. For large files, follow the current provider's upload and lifecycle mechanism. When analyzing images, audio, or video, distinguish observable content from inference.
-
-## Evaluation
-
-Create representative examples and edge cases for the actual task. Measure task success, schema validity, groundedness where relevant, latency, cost, and safety behavior. Compare candidate models using the same evaluation set rather than anecdotal prompts.
-
-## Verification
-
-Run the integration with the installed SDK and configured provider. Test invalid credentials, unsupported media, large input, timeout, rate limit, malformed structured output, refusal, and provider outage behavior. Cite the official model or SDK documentation used for drift-prone choices.
+- [ ] Provider calls live inside a server service/adapter with explicit timeouts
+- [ ] Multimodal inputs (images/PDFs) validate MIME type and file size before encoding
+- [ ] Rate limits (`429`), safety blocks, and malformed JSON map to typed application errors
+- [ ] Usage metadata (tokens, latency, model ID) logged without leaking sensitive user content

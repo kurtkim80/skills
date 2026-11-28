@@ -1,16 +1,17 @@
 ---
 name: testing
 description: >
-  Testing strategy for .NET 10 applications. Covers xUnit v3, WebApplicationFactory
-  for integration tests, Testcontainers for real database testing, Verify for
-  snapshot testing, and the AAA pattern.
-  Load this skill when writing tests, setting up test infrastructure, reviewing
-  test coverage, or when the user mentions "test", "xUnit", "WebApplicationFactory",
-  "Testcontainers", "integration test", "unit test", "bUnit", "snapshot test",
-  "Verify", "test coverage", "AAA pattern", "WireMock", or "FakeTimeProvider".
+  Testing for .NET 10: xUnit v3, WebApplicationFactory, Testcontainers, Verify
+  snapshots, bUnit, FakeTimeProvider, property-based (CsCheck), Aspire test
+  (DistributedApplicationTestingBuilder), BenchmarkDotNet. Use for "xUnit",
+  "integration test", "Testcontainers", "snapshot test", "bUnit". Do NOT use for
+  test-first red-green-refactor (use tdd), looping until tests pass (use
+  build-fix), or the pre-PR gate (use verify).
 ---
 
 # Testing (.NET 10)
+
+Property-based testing (CsCheck, FsCheck), Aspire end-to-end tests with `DistributedApplicationTestingBuilder`, and BenchmarkDotNet live in `references/advanced-testing.md`.
 
 ## Core Principles
 
@@ -69,9 +70,7 @@ The highest-value test pattern. Tests the full HTTP pipeline.
 // Fixtures/ApiFixture.cs
 public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder()
-        .WithImage("postgres:18")
-        .Build();
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18").Build();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -148,19 +147,13 @@ public class CreateOrderTests(ApiFixture fixture) : IClassFixture<ApiFixture>
 
 ```csharp
 // For SQL Server
-private readonly MsSqlContainer _mssql = new MsSqlBuilder()
-    .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
-    .Build();
+private readonly MsSqlContainer _mssql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
 
 // For PostgreSQL
-private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder()
-    .WithImage("postgres:18")
-    .Build();
+private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18").Build();
 
 // For Redis
-private readonly RedisContainer _redis = new RedisBuilder()
-    .WithImage("redis:7")
-    .Build();
+private readonly RedisContainer _redis = new RedisBuilder("redis:7").Build();
 ```
 
 ### Verify Snapshot Testing
@@ -224,7 +217,7 @@ var order = new OrderBuilder()
 
 ### Testing Time-Dependent Code
 
-Use `TimeProvider` (built into .NET 8+) and `FakeTimeProvider` from `Microsoft.Extensions.TimeProvider.Testing`.
+Use `TimeProvider` (built in) and `FakeTimeProvider` from `Microsoft.Extensions.TimeProvider.Testing`.
 
 ```csharp
 [Fact]
@@ -335,3 +328,6 @@ public async Task CreateOrder_PersistsOrderToDatabase()
 | Parameterized test cases | `[Theory]` with `[InlineData]` or `[MemberData]` |
 | Test data setup | Builder pattern |
 | Shared expensive fixture | `IClassFixture<T>` with `IAsyncLifetime` |
+| Parsers, serializers, money or date math, invariants | Property-based test with CsCheck (`references/advanced-testing.md`) |
+| Smoke test across services in an Aspire AppHost | `DistributedApplicationTestingBuilder` (`references/advanced-testing.md`) |
+| "Is this faster?" | BenchmarkDotNet in its own project, Release build, never in the test run |

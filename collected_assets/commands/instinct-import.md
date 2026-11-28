@@ -1,114 +1,88 @@
 ---
-name: instinct-import
-description: İçgüdüleri dosya veya URL'den proje/global kapsama aktar
-command: true
+description: Import instincts from external sources
+agent: build
 ---
 
-# Instinct Import Komutu
+# Instinct Import Command
 
-## Uygulama
+Import instincts from a file or URL: $ARGUMENTS
 
-Plugin root path kullanarak instinct CLI'ı çalıştır:
+## Your Task
 
-```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7] [--scope project|global]
+Import instincts into the continuous-learning-v2 system.
+
+## Import Sources
+
+### File Import
+```
+/instinct-import path/to/instincts.json
 ```
 
-Veya `CLAUDE_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
-
-```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py import <file-or-url>
+### URL Import
+```
+/instinct-import https://example.com/instincts.json
 ```
 
-Yerel dosya yollarından veya HTTP(S) URL'lerinden içgüdüleri içe aktar.
-
-## Kullanım
-
+### Team Share Import
 ```
-/instinct-import team-instincts.yaml
-/instinct-import https://raw.githubusercontent.com/org/repo/main/instincts.yaml
-/instinct-import team-instincts.yaml --dry-run
-/instinct-import team-instincts.yaml --scope global --force
+/instinct-import @teammate/instincts
 ```
 
-## Yapılacaklar
+## Import Format
 
-1. İçgüdü dosyasını al (yerel yol veya URL)
-2. Formatı doğrula ve ayrıştır
-3. Mevcut içgüdülerle duplikasyon kontrolü yap
-4. Yeni içgüdüleri birleştir veya ekle
-5. İçgüdüleri inherited dizinine kaydet:
-   - Proje kapsamı: `~/.claude/homunculus/projects/<project-id>/instincts/inherited/`
-   - Global kapsam: `~/.claude/homunculus/instincts/inherited/`
+Expected JSON structure:
 
-## İçe Aktarma İşlemi
-
-```
- Importing instincts from: team-instincts.yaml
-================================================
-
-Found 12 instincts to import.
-
-Analyzing conflicts...
-
-## New Instincts (8)
-These will be added:
-  ✓ use-zod-validation (confidence: 0.7)
-  ✓ prefer-named-exports (confidence: 0.65)
-  ✓ test-async-functions (confidence: 0.8)
-  ...
-
-## Duplicate Instincts (3)
-Already have similar instincts:
-  WARNING: prefer-functional-style
-     Local: 0.8 confidence, 12 observations
-     Import: 0.7 confidence
-     → Keep local (higher confidence)
-
-  WARNING: test-first-workflow
-     Local: 0.75 confidence
-     Import: 0.9 confidence
-     → Update to import (higher confidence)
-
-Import 8 new, update 1?
+```json
+{
+  "instincts": [
+    {
+      "trigger": "[situation description]",
+      "action": "[recommended action]",
+      "confidence": 0.7,
+      "category": "coding",
+      "source": "imported"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "exported": "2025-01-15T10:00:00Z",
+    "author": "username"
+  }
+}
 ```
 
-## Birleştirme Davranışı
+## Import Process
 
-Mevcut ID'ye sahip bir içgüdü içe aktarılırken:
-- Daha yüksek güvenli içe aktarma güncelleme adayı olur
-- Eşit/düşük güvenli içe aktarma atlanır
-- `--force` kullanılmadıkça kullanıcı onaylar
+1. **Validate format** - Check JSON structure
+2. **Deduplicate** - Skip existing instincts
+3. **Adjust confidence** - Reduce confidence for imports (×0.8)
+4. **Merge** - Add to local instinct store
+5. **Report** - Show import summary
 
-## Kaynak İzleme
+## Import Report
 
-İçe aktarılan içgüdüler şu şekilde işaretlenir:
-```yaml
-source: inherited
-scope: project
-imported_from: "team-instincts.yaml"
-project_id: "a1b2c3d4e5f6"
-project_name: "my-project"
+```
+Import Summary
+==============
+Source: [path or URL]
+Total in file: X
+Imported: Y
+Skipped (duplicates): Z
+Errors: W
+
+Imported Instincts:
+- [trigger] (confidence: 0.XX)
+- [trigger] (confidence: 0.XX)
+...
 ```
 
-## Bayraklar
+## Conflict Resolution
 
-- `--dry-run`: İçe aktarmadan önizle
-- `--force`: Onay istemini atla
-- `--min-confidence <n>`: Sadece eşiğin üzerindeki içgüdüleri içe aktar
-- `--scope <project|global>`: Hedef kapsamı seç (varsayılan: `project`)
+When importing duplicates:
+- Keep higher confidence version
+- Merge application counts
+- Update timestamp
 
-## Çıktı
+---
 
-İçe aktarma sonrası:
-```
-PASS: Import complete!
-
-Added: 8 instincts
-Updated: 1 instinct
-Skipped: 3 instincts (equal/higher confidence already exists)
-
-New instincts saved to: ~/.claude/homunculus/instincts/inherited/
-
-Run /instinct-status to see all instincts.
-```
+**TIP**: Review imported instincts with `/instinct-status` after import.

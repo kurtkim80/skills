@@ -1,142 +1,143 @@
 ---
 name: automation-audit-ops
-description: 面向ECC的以证据为先的自动化清单与重叠审计工作流。当用户希望在修复任何内容之前了解哪些作业、钩子、连接器、MCP服务器或包装器是活跃的、损坏的、冗余的或缺失时使用。
-origin: ECC
+description: Evidence-first automation inventory and overlap audit workflow for ECC. Use when the user wants to know which jobs, hooks, connectors, MCP servers, or wrappers are live, broken, redundant, or missing before fixing anything.
+metadata:
+  origin: ECC
 ---
 
-# 自动化审计运维
+# Automation Audit Ops
 
-当用户询问哪些自动化正在运行、哪些任务出现故障、哪里存在重叠，或者哪些工具和连接器当前正在实际发挥作用时，请使用此技能。
+Use this when the user asks what automations are live, which jobs are broken, where overlap exists, or what tooling and connectors are actually doing useful work right now.
 
-这是一项以审计为先的操作技能。其任务是在重写任何内容之前，生成一份有证据支持的清单以及一套保留/合并/删除/下一步修复的建议集。
+This is an audit-first operator skill. The job is to produce an evidence-backed inventory and a keep / merge / cut / fix-next recommendation set before rewriting anything.
 
-## 技能栈
+## Skill Stack
 
-在相关时，将这些 ECC 原生技能引入工作流程：
+Pull these ECC-native skills into the workflow when relevant:
 
-* `workspace-surface-audit` 用于连接器、MCP、钩子和应用清单
-* `knowledge-ops` 当审计需要将实时仓库的真实情况与持久上下文进行核对时
-* `github-ops` 当答案依赖于 CI、计划工作流、议题或 PR 自动化时
-* `ecc-tools-cost-audit` 当真正的问题是兄弟应用仓库中的 webhook 扇出、队列任务或计费消耗时
-* `research-ops` 当需要将本地清单与当前平台支持或公开文档进行比较时
-* `verification-loop` 用于证明修复后的状态，而不是依赖假设的恢复
+- `workspace-surface-audit` for connector, MCP, hook, and app inventory
+- `knowledge-ops` when the audit needs to reconcile live repo truth with durable context
+- `github-ops` when the answer depends on CI, scheduled workflows, issues, or PR automation
+- `ecc-tools-cost-audit` when the real problem is webhook fanout, queued jobs, or billing burn in the sibling app repo
+- `research-ops` when local inventory must be compared against current platform support or public docs
+- `verification-loop` for proving post-fix state instead of relying on assumed recovery
 
-## 使用时机
+## When to Use
 
-* 用户询问"我有哪些自动化"、"什么在运行"、"什么出故障了"或"什么重叠了"
-* 任务涉及 cron 任务、GitHub Actions、本地钩子、MCP 服务器、连接器、包装器或应用集成
-* 用户想知道从其他代理系统移植了什么，以及哪些还需要在 ECC 内部重建
-* 工作区积累了多种执行同一任务的方式，用户希望有一条规范的路径
+- user asks "what automations do I have", "what is live", "what is broken", or "what overlaps"
+- the task spans cron jobs, GitHub Actions, local hooks, MCP servers, connectors, wrappers, or app integrations
+- the user wants to know what was ported from another agent system and what still needs to be rebuilt inside ECC
+- the workspace has accumulated multiple ways to do the same thing and the user wants one canonical lane
 
-## 防护栏
+## Guardrails
 
-* 除非用户明确要求修复，否则以只读方式开始
-* 区分：
-  * 已配置
-  * 已验证身份
-  * 最近已验证
-  * 过时或损坏
-  * 完全缺失
-* 不要仅仅因为某个技能或配置引用了某个工具，就声称该工具正在运行
-* 在证据表存在之前，不要合并或删除重叠的表面
+- start read-only unless the user explicitly asked for fixes
+- separate:
+  - configured
+  - authenticated
+  - recently verified
+  - stale or broken
+  - missing entirely
+- do not claim a tool is live just because a skill or config references it
+- do not merge or delete overlapping surfaces until the evidence table exists
 
-## 工作流程
+## Workflow
 
-### 1. 盘点真实表面
+### 1. Inventory the real surface
 
-在理论化之前，先读取当前的实时表面：
+Read the current live surface before theorizing:
 
-* 仓库钩子和本地钩子脚本
-* GitHub Actions 和计划工作流
-* MCP 配置和已启用的服务器
-* 基于连接器或应用的集成
-* 包装器脚本和特定仓库的自动化入口点
+- repo hooks and local hook scripts
+- GitHub Actions and scheduled workflows
+- MCP configs and enabled servers
+- connector- or app-backed integrations
+- wrapper scripts and repo-specific automation entrypoints
 
-按表面分组：
+Group them by surface:
 
-* 本地运行时
-* 仓库 CI / 自动化
-* 连接的外部系统
-* 消息传递 / 通知
-* 计费 / 客户运营
-* 研究 / 监控
+- local runtime
+- repo CI / automation
+- connected external systems
+- messaging / notifications
+- billing / customer operations
+- research / monitoring
 
-### 2. 按实时状态对每个项目进行分类
+### 2. Classify each item by live state
 
-对于每个发现的自动化，标记：
+For every surfaced automation, mark:
 
-* 已配置
-* 已验证身份
-* 最近已验证
-* 过时或损坏
-* 缺失
+- configured
+- authenticated
+- recently verified
+- stale or broken
+- missing
 
-然后对问题类型进行分类：
+Then classify the problem type:
 
-* 活动故障
-* 身份验证中断
-* 状态过时
-* 重叠或冗余
-* 功能缺失
+- active breakage
+- auth outage
+- stale status
+- overlap or redundancy
+- missing capability
 
-### 3. 追溯证据路径
+### 3. Trace the proof path
 
-为每个重要声明提供具体来源：
+Back every important claim with a concrete source:
 
-* 文件路径
-* 工作流运行
-* 钩子日志
-* 配置条目
-* 最近的命令输出
-* 确切的故障特征
+- file path
+- workflow run
+- hook log
+- config entry
+- recent command output
+- exact failure signature
 
-如果当前状态不明确，请直接说明，而不是假装审计已完成。
+If the current state is ambiguous, say so directly instead of pretending the audit is complete.
 
-### 4. 以保留 / 合并 / 删除 / 下一步修复结束
+### 4. End with keep / merge / cut / fix-next
 
-对于每个重叠或可疑的表面，返回一个决策：
+For each overlapping or suspect surface, return one call:
 
-* 保留
-* 合并
-* 删除
-* 下一步修复
+- keep
+- merge
+- cut
+- fix next
 
-其价值在于将杂乱的自动化整合到一条规范的 ECC 路径中，而不是保留每一条历史路径。
+The value is in collapsing noisy automation into one canonical ECC lane, not in preserving every historical path.
 
-## 输出格式
+## Output Format
 
 ```text
-当前表面
-- 自动化
-- 来源
-- 实时状态
-- 证据
+CURRENT SURFACE
+- automation
+- source
+- live state
+- proof
 
-发现
-- 活跃故障
-- 重叠
-- 过时状态
-- 缺失能力
+FINDINGS
+- active breakage
+- overlap
+- stale status
+- missing capability
 
-建议
-- 保留
-- 合并
-- 删除
-- 下次修复
+RECOMMENDATION
+- keep
+- merge
+- cut
+- fix next
 
-下一步ECC行动
-- 需加强的具体技能/钩子/工作流/应用通道
+NEXT ECC MOVE
+- exact skill / hook / workflow / app lane to strengthen
 ```
 
-## 常见陷阱
+## Pitfalls
 
-* 当可以读取实时清单时，不要凭记忆回答
-* 不要将"配置中存在"视为"正在工作"
-* 在指出故障的高信号路径之前，不要修复低价值的冗余
-* 如果用户首先要求的是清单，不要将任务扩大为仓库重写
+- do not answer from memory when the live inventory can be read
+- do not treat "present in config" as "working"
+- do not fix lower-value redundancy before naming the broken high-signal path
+- do not widen the task into a repo rewrite if the user asked for inventory first
 
-## 验证
+## Verification
 
-* 重要声明需引用实时证据路径
-* 每个发现的自动化都需标有清晰的实时状态类别
-* 最终建议需区分保留 / 合并 / 删除 / 下一步修复
+- important claims cite a live proof path
+- each surfaced automation is labeled with a clear live-state category
+- the final recommendation distinguishes keep / merge / cut / fix-next

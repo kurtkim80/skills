@@ -1,27 +1,27 @@
 ---
 name: dotnet-init
 description: >
-  Interactive project initialization. Detects project type (web API, Blazor,
-  worker, console, CLI tool, desktop, library), asks the right questions, and
-  generates a customized CLAUDE.md — no manual template copying.
-  Use when: "init project", "setup project", "initialize", "new project setup",
-  "generate CLAUDE.md", "configure for dotnet-claude-kit", or starting Claude
-  Code on a fresh or existing .NET codebase.
+  Interactive project initialization (/dotnet-init): detects project type, asks
+  architecture questions, generates a customized CLAUDE.md and copies the kit
+  rules into .claude/rules/. Use for "init project", "setup project", "generate
+  CLAUDE.md", "install rules", or starting Claude Code on a .NET codebase. Do
+  NOT use for choosing an architecture (use architecture-advisor), generating
+  features (use scaffold), or specs (use spec).
 ---
 
 # /dotnet-init
 
 ## What
 
-Interactively initializes a .NET project for use with dotnet-claude-kit. Detects the project type, asks targeted questions about architecture and tech stack, then generates a fully customized `CLAUDE.md` in the project root.
+Interactively initializes a .NET project for use with dotnet-agent-kit. Detects the project type, asks targeted questions about architecture and tech stack, then generates a fully customized `CLAUDE.md` in the project root.
 
 **No manual template copying required.**
 
 ## When
 
 - Starting a new .NET project with Claude Code
-- Adding dotnet-claude-kit to an existing project
-- "init project", "setup project", "generate CLAUDE.md", "configure for dotnet-claude-kit"
+- Adding dotnet-agent-kit to an existing project
+- "init project", "setup project", "generate CLAUDE.md", "configure for dotnet-agent-kit"
 
 ## How
 
@@ -58,16 +58,16 @@ Analyze the current directory to determine if this is an existing or greenfield 
 1. **Domain complexity** — CRUD-heavy, moderate business rules, or rich domain?
 2. **Team size** — Solo, small team, or large team?
 3. **Module boundaries** — Single deployable or multiple bounded contexts?
-4. **Existing patterns** — (existing projects only) Detect conventions via `convention-learner` skill
+4. **Existing patterns** — (existing projects only) Detect conventions via `instinct-system` skill
 
-→ Recommend: VSA, Clean Architecture, DDD, or Modular Monolith with rationale.
+→ Recommend modular slices (the default for business apps) unless the answers point to single-project VSA, Clean Architecture, or DDD; give the rationale.
 
 **Console / CLI tool** — skip web architecture questions; load `console-cli`:
 - Run-to-completion tool or long-running daemon? (daemon → worker-service instead)
 - Distribution: dotnet tool (`PackAsTool`), Native AOT binary per OS (`native-aot`), or file-based script?
 - Needs DI/config/HTTP? → Generic Host inside the command action
 
-**Desktop** — skip web architecture questions; load `desktop-mvvm` (+ `avalonia` for Avalonia):
+**Desktop** — skip web architecture questions; load `desktop-mvvm` (its `references/avalonia.md` for Avalonia):
 - Target OSes? (Windows-only → WPF is fine; macOS/Linux → Avalonia)
 - Native AOT / trimming wanted? (Avalonia only — WPF/WinForms don't support trimming)
 
@@ -76,12 +76,12 @@ Analyze the current directory to determine if this is an existing or greenfield 
 ### Step 3: Tech Stack Selection
 
 - **Database**: PostgreSQL, SQL Server, SQLite, or none yet
-- **Auth / Caching / Messaging** (web + worker only): JWT/OIDC, HybridCache, Wolverine/MassTransit, or none yet
+- **Auth / Caching / Messaging** (web + worker only): JWT/OIDC, HybridCache, built-in outbox (broker client or MassTransit only if events leave the app), or none yet
 - **Testing**: Confirm xUnit defaults (+ Testcontainers when a database is involved)
 
 ### Step 4: Generate CLAUDE.md
 
-Load the appropriate template from `templates/` as a base, then customize:
+Load the matching template as a base (`templates/<name>/CLAUDE.md` in the plugin, two levels up from this skill's base directory), then customize:
 
 - Replace `[ProjectName]`, set the chosen architecture (or app type), configure the tech stack
 - Existing projects: add conventions detected in Step 2; greenfield: recommended conventions
@@ -105,22 +105,34 @@ Load the appropriate template from `templates/` as a base, then customize:
     Never discard user content without a .bak backup.
 ```
 
-### Step 5: Verify Setup
+### Step 5: Install the Rules
+
+Plugins cannot ship always-loaded rules. The kit's session hook adds a short digest in .NET repos, but the full rules (with examples) load only from the project. Ask: "Copy the kit's 8 rules into .claude/rules/? (recommended)"
 
 ```
-→ Confirm .mcp.json exists or create it (for Roslyn MCP server)
+→ Source: .claude/rules/*.md in the plugin (two levels up from this skill's base directory)
+→ Target: ./.claude/rules/ (create it if missing)
+→ A file that already exists and differs: never overwrite silently; show the diff and ask
+→ Report which rules were copied, skipped or left as they were
+```
+
+### Step 6: Verify Setup
+
+```
+→ The plugin already registers the Roslyn MCP server (dotnet dnx, no install).
+  Don't add a project .mcp.json for it; just check `dotnet --version` is 10 or later
 → For existing projects:
   - Verify the solution file is discoverable
   - Run a quick health check to establish baseline
-  - Report: "Project initialized. Run /health-check to see your baseline."
+  - Report: "Project initialized. Run /verify health to see your baseline."
 → For greenfield projects:
   - Verify dotnet build succeeds on the scaffolded solution
   - Report: "Project created. Run /scaffold to add your first feature."
     (console/desktop: "Add your first command / view model.")
 ```
 
-**Skills invoked:** `project-setup`, `architecture-advisor`, `convention-learner`; console/desktop: `console-cli`, `desktop-mvvm`, `avalonia`, `native-aot`
-**Agent:** `dotnet-architect` (web, worker, library) · `app-engineer` (console, CLI, desktop)
+**Skills invoked:** `architecture-advisor`, `instinct-system`; console/desktop: `console-cli`, `desktop-mvvm`, `native-aot`
+**Agents:** none (the skills above carry the guidance)
 
 ## Example — Existing Project
 
@@ -139,9 +151,10 @@ Claude: Detected:
   2. Team size? [Solo / Small / Large]
   > Small
 
-  Recommendation: Vertical Slice Architecture
-  Generated: ./CLAUDE.md (MyApp + VSA + PostgreSQL + JWT)
-  Run /health-check to see your baseline.
+  Recommendation: modular slices (one module per business area)
+  Generated: ./CLAUDE.md (MyApp + modular slices + PostgreSQL + JWT)
+  Copy the kit's 8 rules into .claude/rules/? > Yes → 8 copied
+  Run /verify health to see your baseline.
 ```
 
 ## Example — Greenfield Project
@@ -172,28 +185,8 @@ Claude: No .sln or .csproj found. Let's set up a new project.
   Run /scaffold to add your first feature.
 ```
 
-## Example — Existing Project With a CLAUDE.md
-
-```
-User: /dotnet-init
-
-Claude: Detected:
-  - Solution: MyApp.slnx (3 projects) → Web API
-  - Found an existing CLAUDE.md (custom "Deployment" and "Team conventions" sections)
-
-  You already have a CLAUDE.md. How should I proceed?
-  [Merge (recommended) / Overwrite / Keep]
-  > Merge
-
-  → Backed up original to ./CLAUDE.md.bak
-  → Kept your Deployment + Team conventions sections
-  → Refreshed architecture (VSA), tech-stack (PostgreSQL + JWT), and convention sections
-  Generated: ./CLAUDE.md
-  Run /health-check to see your baseline.
-```
-
 ## Related
 
-- `/plan` — Plan before building features
-- `/health-check` — Assess project health after init
+- `/spec` — Spec and plan before building features
+- `/verify health` — Assess project health after init
 - `/scaffold` — Scaffold features using the chosen architecture

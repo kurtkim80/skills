@@ -1,89 +1,90 @@
 ---
 name: manim-video
-description: 构建可复用的Manim解释器，用于技术概念、图表、系统图和产品演示，并在需要时移交给更广泛的ECC视频栈。当用户希望获得清晰的动画解释而非通用的人物讲解脚本时使用。
-origin: ECC
+description: Build reusable Manim explainers for technical concepts, graphs, system diagrams, and product walkthroughs, then hand off to the wider ECC video stack if needed. Use when the user wants a clean animated explainer rather than a generic talking-head script.
+metadata:
+  origin: ECC
 ---
 
-# Manim 视频
+# Manim Video
 
-在运动、结构和清晰度比逼真度更重要的技术讲解中，使用 Manim。
+Use Manim for technical explainers where motion, structure, and clarity matter more than photorealism.
 
-## 何时激活
+## When to Activate
 
-* 用户需要技术讲解动画
-* 概念涉及图表、工作流、架构、指标演进或系统图
-* 用户需要为 X 或落地页制作简短的产品或发布讲解
-* 视觉效果应追求精确，而非泛泛的电影感
+- the user wants a technical explainer animation
+- the concept is a graph, workflow, architecture, metric progression, or system diagram
+- the user wants a short product or launch explainer for X or a landing page
+- the visual should feel precise instead of generically cinematic
 
-## 工具要求
+## Tool Requirements
 
-* `manim` 命令行用于场景渲染
-* `ffmpeg` 用于后期处理（如需）
-* `video-editing` 用于最终合成或润色
-* `remotion-video-creation` 当最终成品需要合成 UI、字幕或额外运动层时
+- `manim` CLI for scene rendering
+- `ffmpeg` for post-processing if needed
+- `video-editing` for final assembly or polish
+- `remotion-video-creation` when the final package needs composited UI, captions, or additional motion layers
 
-## 默认输出
+## Default Output
 
-* 16:9 短 MP4 视频
-* 一张缩略图或海报帧
-* 故事板及场景计划
+- short 16:9 MP4
+- one thumbnail or poster frame
+- storyboard plus scene plan
 
-## 工作流程
+## Workflow
 
-1. 用一句话定义核心视觉论点。
-2. 将概念分解为 3 到 6 个场景。
-3. 确定每个场景要证明的内容。
-4. 在编写 Manim 代码前，先写出场景大纲。
-5. 首先渲染最小可用版本。
-6. 渲染成功后，再调整排版、间距、颜色和节奏。
-7. 仅在能增加价值时，才移交至更广泛的视频处理流程。
+1. Define the core visual thesis in one sentence.
+2. Break the concept into 3 to 6 scenes.
+3. Decide what each scene proves.
+4. Write the scene outline before writing Manim code.
+5. Render the smallest working version first.
+6. Tighten typography, spacing, color, and pacing after the render works.
+7. Hand off to the wider video stack only if it adds value.
 
-## 场景规划规则
+## Scene Planning Rules
 
-* 每个场景应证明一件事
-* 避免过度拥挤的图表
-* 优先采用渐进式揭示，而非全屏杂乱
-* 使用运动来解释状态变化，而不仅仅是为了让屏幕保持忙碌
-* 标题卡片应简短且富有意义
+- each scene should prove one thing
+- avoid overstuffed diagrams
+- prefer progressive reveal over full-screen clutter
+- use motion to explain state change, not just to keep the screen busy
+- title cards should be short and loaded with meaning
 
-## 网络图默认设置
+## Network Graph Default
 
-对于社交图谱和网络优化讲解：
+For social-graph and network-optimization explainers:
 
-* 在展示优化后的图谱前，先展示当前图谱
-* 区分低信号关注杂波与高信号桥梁
-* 高亮暖路径节点和目标集群
-* 如有必要，添加最终场景，展示形成该技能的自我改进谱系
+- show the current graph before showing the optimized graph
+- distinguish low-signal follow clutter from high-signal bridges
+- highlight warm-path nodes and target clusters
+- if useful, add a final scene showing the self-improvement lineage that informed the skill
 
-## 渲染约定
+## Render Conventions
 
-* 默认使用 16:9 横屏，除非用户要求竖屏
-* 从低质量的烟雾测试渲染开始
-* 仅在构图和时间线稳定后，才提升至高质量
-* 导出一张在社交媒体尺寸下清晰可读的干净缩略图帧
+- default to 16:9 landscape unless the user asks for vertical
+- start with a low-quality smoke test render
+- only push to higher quality after composition and timing are stable
+- export one clean thumbnail frame that reads at social size
 
-## 可复用起点
+## Reusable Starter
 
-使用 [assets/network\_graph\_scene.py](../../../../skills/manim-video/assets/network_graph_scene.py) 作为网络图讲解的起点。
+Use [assets/network_graph_scene.py](assets/network_graph_scene.py) as a starting point for network-graph explainers.
 
-烟雾测试示例：
+Example smoke test:
 
 ```bash
 manim -ql assets/network_graph_scene.py NetworkGraphExplainer
 ```
 
-## 输出格式
+## Output Format
 
-返回：
+Return:
 
-* 核心视觉论点
-* 故事板
-* 场景大纲
-* 渲染计划
-* 任何后续的润色建议
+- core visual thesis
+- storyboard
+- scene outline
+- render plan
+- any follow-on polish recommendations
 
-## 相关技能
+## Related Skills
 
-* `video-editing` 用于最终润色
-* `remotion-video-creation` 用于运动密集型后期处理或合成
-* `content-engine` 当动画是更广泛发布的一部分时
+- `video-editing` for final polish
+- `remotion-video-creation` for motion-heavy post-processing or compositing
+- `content-engine` when the animation is part of a broader launch

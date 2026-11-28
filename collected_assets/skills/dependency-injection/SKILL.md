@@ -1,12 +1,12 @@
 ---
 name: dependency-injection
 description: >
-  Dependency injection patterns for .NET 10. Covers service lifetimes, keyed
-  services, the decorator pattern, factory pattern, and common DI pitfalls.
-  Load this skill when registering services, resolving lifetime issues, designing
-  service composition, or when the user mentions "DI", "dependency injection",
-  "service registration", "AddScoped", "AddTransient", "AddSingleton", "keyed
-  services", "decorator", "Scrutor", "IServiceCollection", or "captive dependency".
+  Dependency injection for .NET 10: service lifetimes, keyed services,
+  decorators, factories, common pitfalls. Use for "dependency injection",
+  "AddScoped", "AddSingleton", "keyed services", "decorator", "Scrutor",
+  "captive dependency". Do NOT use for binding settings to options (use
+  configuration), HttpClient and retry setup (use resilience), or module
+  auto-registration (use modular-slices).
 ---
 
 # Dependency Injection
@@ -16,11 +16,11 @@ description: >
 1. **Constructor injection is the default** — Inject dependencies through the constructor (primary constructors make this clean). No service locator, no property injection.
 2. **Match lifetimes carefully** — A singleton must never depend on a scoped or transient service. This is the most common DI bug.
 3. **Register interfaces, resolve interfaces** — Register `services.AddScoped<IOrderService, OrderService>()`, not the concrete type.
-4. **Keyed services for strategy pattern** — .NET 8+ keyed services replace manual factory patterns for selecting between implementations.
+4. **Keyed services for strategy pattern** — Keyed services replace manual factory patterns for selecting between implementations.
 
 ## Patterns
 
-### Keyed Services (.NET 8+)
+### Keyed Services
 
 Use keyed services to register and resolve multiple implementations of the same interface.
 

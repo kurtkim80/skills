@@ -1,29 +1,30 @@
 ---
 name: evm-token-decimals
-description: 防止跨EVM链的静默小数不匹配错误。涵盖运行时小数查找、链感知缓存、桥接代币精度漂移以及面向机器人、仪表盘和DeFi工具的安全归一化。
-origin: ECC direct-port adaptation
-version: "1.0.0"
+description: Prevent silent decimal mismatch bugs across EVM chains. Covers runtime decimal lookup, chain-aware caching, bridged-token precision drift, and safe normalization for bots, dashboards, and DeFi tools. Use when handling token amounts across EVM chains, or when a balance, price, or transfer amount is off by orders of magnitude.
+metadata:
+  version: "1.0.0"
+  origin: ECC direct-port adaptation
 ---
 
-# EVM 代币精度
+# EVM Token Decimals
 
-静默的精度不匹配是导致余额或美元价值出现数量级偏差且不抛出错误的最常见原因之一。
+Silent decimal mismatches are one of the easiest ways to ship balances or USD values that are off by orders of magnitude without throwing an error.
 
-## 适用场景
+## When to Use
 
-* 在 Python、TypeScript 或 Solidity 中读取 ERC-20 余额
-* 根据链上余额计算法币价值
-* 跨多条 EVM 链比较代币数量
-* 处理跨链桥接资产
-* 构建投资组合追踪器、机器人或聚合器
+- Reading ERC-20 balances in Python, TypeScript, or Solidity
+- Calculating fiat values from on-chain balances
+- Comparing token amounts across multiple EVM chains
+- Handling bridged assets
+- Building portfolio trackers, bots, or aggregators
 
-## 工作原理
+## How It Works
 
-切勿假设稳定币在所有链上使用相同的精度。在运行时查询 `decimals()`，按 `(chain_id, token_address)` 进行缓存，并使用精度安全的数学运算进行价值计算。
+Never assume stablecoins use the same decimals everywhere. Query `decimals()` at runtime, cache by `(chain_id, token_address)`, and use decimal-safe math for value calculations.
 
-## 示例
+## Examples
 
-### 运行时查询精度
+### Query decimals at runtime
 
 ```python
 from decimal import Decimal
@@ -47,9 +48,9 @@ def get_token_balance(w3: Web3, token_address: str, wallet: str) -> Decimal:
     return Decimal(raw) / Decimal(10 ** decimals)
 ```
 
-不要硬编码 `1_000_000`，因为同名代币在其他链上通常有 6 位小数。
+Do not hardcode `1_000_000` because a symbol usually has 6 decimals somewhere else.
 
-### 按链和代币缓存
+### Cache by chain and token
 
 ```python
 from functools import lru_cache
@@ -64,7 +65,7 @@ def get_decimals(chain_id: int, token_address: str) -> int:
     return contract.functions.decimals().call()
 ```
 
-### 防御性处理异常代币
+### Handle odd tokens defensively
 
 ```python
 try:
@@ -78,9 +79,9 @@ except Exception:
     decimals = 18
 ```
 
-记录回退值并保持可见。旧版或非标准代币仍然存在。
+Log the fallback and keep it visible. Old or non-standard tokens still exist.
 
-### 在 Solidity 中归一化为 18 位 WAD 精度
+### Normalize to 18-decimal WAD in Solidity
 
 ```solidity
 interface IERC20Metadata {
@@ -95,7 +96,7 @@ function normalizeToWad(address token, uint256 amount) internal view returns (ui
 }
 ```
 
-### 使用 ethers 的 TypeScript 示例
+### TypeScript with ethers
 
 ```typescript
 import { Contract, formatUnits } from 'ethers';
@@ -115,16 +116,16 @@ async function getBalance(provider: any, tokenAddress: string, wallet: string): 
 }
 ```
 
-### 快速链上检查
+### Quick on-chain check
 
 ```bash
 cast call <token_address> "decimals()(uint8)" --rpc-url <rpc>
 ```
 
-## 规则
+## Rules
 
-* 始终在运行时查询 `decimals()`
-* 按链加代币地址进行缓存，而非按代币符号
-* 使用 `Decimal`、`BigInt` 或等效的精确数学运算，避免使用浮点数
-* 在跨链桥接或代币包装变更后重新查询精度
-* 在比较或定价前，始终将内部记账归一化为一致精度
+- Always query `decimals()` at runtime
+- Cache by chain plus token address, not symbol
+- Use `Decimal`, `BigInt`, or equivalent exact math, not float
+- Re-query decimals after bridging or wrapper changes
+- Normalize internal accounting consistently before comparison or pricing

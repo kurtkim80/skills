@@ -1,120 +1,88 @@
-# Eval Komutu
+---
+description: Run evaluation against acceptance criteria
+agent: build
+---
 
-Eval-odaklı geliştirme iş akışını yönet.
+# Eval Command
 
-## Kullanım
+Evaluate implementation against acceptance criteria: $ARGUMENTS
 
-`/eval [define|check|report|list] [feature-name]`
+## Your Task
 
-## Eval Tanımla
+Run structured evaluation to verify the implementation meets requirements.
 
-`/eval define feature-name`
+## Evaluation Framework
 
-Yeni bir eval tanımı oluştur:
+### Grader Types
 
-1. Şablonla `.claude/evals/feature-name.md` oluştur:
+1. **Binary Grader** - Pass/Fail
+   - Does it work? Yes/No
+   - Good for: feature completion, bug fixes
 
-```markdown
-## EVAL: feature-name
-Created: $(date)
+2. **Scalar Grader** - Score 0-100
+   - How well does it work?
+   - Good for: performance, quality metrics
 
-### Capability Evals
-- [ ] [Capability 1 açıklaması]
-- [ ] [Capability 2 açıklaması]
+3. **Rubric Grader** - Category scores
+   - Multiple dimensions evaluated
+   - Good for: comprehensive review
 
-### Regression Evals
-- [ ] [Mevcut davranış 1 hala çalışıyor]
-- [ ] [Mevcut davranış 2 hala çalışıyor]
+## Evaluation Process
 
-### Success Criteria
-- pass@3 > 90% for capability evals
-- pass^3 = 100% for regression evals
-```
-
-2. Kullanıcıdan belirli kriterleri doldurmasını iste
-
-## Eval Kontrol Et
-
-`/eval check feature-name`
-
-Bir özellik için eval'ları çalıştır:
-
-1. `.claude/evals/feature-name.md` dosyasından eval tanımını oku
-2. Her capability eval için:
-   - Kriteri doğrulamayı dene
-   - PASS/FAIL kaydet
-   - Denemeyi `.claude/evals/feature-name.log` dosyasına kaydet
-3. Her regression eval için:
-   - İlgili test'leri çalıştır
-   - Baseline ile karşılaştır
-   - PASS/FAIL kaydet
-4. Mevcut durumu raporla:
+### Step 1: Define Criteria
 
 ```
-EVAL CHECK: feature-name
-========================
-Capability: X/Y passing
-Regression: X/Y passing
-Status: IN PROGRESS / READY
+Acceptance Criteria:
+1. [Criterion 1] - [weight]
+2. [Criterion 2] - [weight]
+3. [Criterion 3] - [weight]
 ```
 
-## Eval Raporu
+### Step 2: Run Tests
 
-`/eval report feature-name`
+For each criterion:
+- Execute relevant test
+- Collect evidence
+- Score result
 
-Kapsamlı eval raporu oluştur:
-
-```
-EVAL REPORT: feature-name
-=========================
-Generated: $(date)
-
-CAPABILITY EVALS
-----------------
-[eval-1]: PASS (pass@1)
-[eval-2]: PASS (pass@2) - required retry
-[eval-3]: FAIL - see notes
-
-REGRESSION EVALS
-----------------
-[test-1]: PASS
-[test-2]: PASS
-[test-3]: PASS
-
-METRICS
--------
-Capability pass@1: 67%
-Capability pass@3: 100%
-Regression pass^3: 100%
-
-NOTES
------
-[Herhangi bir sorun, edge case veya gözlem]
-
-RECOMMENDATION
---------------
-[SHIP / NEEDS WORK / BLOCKED]
-```
-
-## Eval'ları Listele
-
-`/eval list`
-
-Tüm eval tanımlarını göster:
+### Step 3: Calculate Score
 
 ```
-EVAL DEFINITIONS
-================
-feature-auth      [3/5 passing] IN PROGRESS
-feature-search    [5/5 passing] READY
-feature-export    [0/4 passing] NOT STARTED
+Final Score = Σ (criterion_score × weight) / total_weight
 ```
 
-## Argümanlar
+### Step 4: Report
 
-$ARGUMENTS:
-- `define <name>` - Yeni eval tanımı oluştur
-- `check <name>` - Eval'ları çalıştır ve kontrol et
-- `report <name>` - Tam rapor oluştur
-- `list` - Tüm eval'ları göster
-- `clean` - Eski eval loglarını kaldır (son 10 çalıştırmayı tutar)
+## Evaluation Report
+
+### Overall: [PASS/FAIL] (Score: X/100)
+
+### Criterion Breakdown
+
+| Criterion | Score | Weight | Weighted |
+|-----------|-------|--------|----------|
+| [Criterion 1] | X/10 | 30% | X |
+| [Criterion 2] | X/10 | 40% | X |
+| [Criterion 3] | X/10 | 30% | X |
+
+### Evidence
+
+**Criterion 1: [Name]**
+- Test: [what was tested]
+- Result: [outcome]
+- Evidence: [screenshot, log, output]
+
+### Recommendations
+
+[If not passing, what needs to change]
+
+## Pass@K Metrics
+
+For non-deterministic evaluations:
+- Run K times
+- Calculate pass rate
+- Report: "Pass@K = X/K"
+
+---
+
+**TIP**: Use eval for acceptance testing before marking features complete.

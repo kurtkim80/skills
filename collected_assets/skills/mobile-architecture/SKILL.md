@@ -8,7 +8,6 @@ description: >
   implementing repository pattern, choosing dependency injection, defining domain
   entities, structuring use cases, writing Either/Failure error handling, or
   establishing a test strategy.
-allowed-tools: Read, Glob, Grep
 ---
 
 # Mobile Architecture — Clean Architecture for Flutter

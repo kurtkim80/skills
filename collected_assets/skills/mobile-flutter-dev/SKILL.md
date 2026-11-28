@@ -1,7 +1,6 @@
 ---
 name: mobile-flutter-dev
 description: Build, debug, refactor, or test Flutter and Dart applications for iOS and Android. Use for widgets, state, navigation, networking, persistence, animation, performance, platform behavior, or Flutter-specific tooling; inspect the project's current architecture and package versions before choosing patterns.
-allowed-tools: Read, Glob, Grep
 ---
 
 # Flutter Mobile Development

@@ -263,6 +263,10 @@ fig = px.scatter(df, x='metric_a', y='metric_b', color='category',
 fig.show()
 ```
 
+### Standalone Interactive HTML Dashboards (Chart.js)
+
+When a deliverable needs shareable, zero-server browser interactivity (KPI cards, dropdown/date filters, responsive grid) rather than a static image or Plotly export, see [interactive-html-dashboards.md](references/interactive-html-dashboards.md).
+
 ## Design Principles
 
 ### Color

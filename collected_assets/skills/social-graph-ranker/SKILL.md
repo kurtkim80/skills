@@ -1,154 +1,155 @@
 ---
 name: social-graph-ranker
-description: 加权社交图谱排名，用于在X和LinkedIn上发现温暖介绍、桥梁评分和网络差距分析。当用户想要可重用的图谱排名引擎本身，而不是其上层更广泛的推广或网络维护工作流时使用。
-origin: ECC
+description: Weighted social-graph ranking for warm intro discovery, bridge scoring, and network gap analysis across X and LinkedIn. Use when the user wants the reusable graph-ranking engine itself, not the broader outreach or network-maintenance workflow layered on top of it.
+metadata:
+  origin: ECC
 ---
 
-# 社交图谱排名器
+# Social Graph Ranker
 
-面向网络感知外联的规范化加权图排名层。
+Canonical weighted graph-ranking layer for network-aware outreach.
 
-当用户需要以下功能时使用此工具：
+Use this when the user needs to:
 
-* 根据内在价值对现有互关或联系人进行排名
-* 为目标列表绘制温暖路径
-* 衡量跨一度和二度连接的桥梁价值
-* 决定哪些目标适合温暖引荐而非直接冷启动外联
-* 独立于 `lead-intelligence` 或 `connections-optimizer` 理解图谱数学原理
+- rank existing mutuals or connections by intro value
+- map warm paths to a target list
+- measure bridge value across first- and second-order connections
+- decide which targets deserve warm intros versus direct cold outreach
+- understand the graph math independently from `lead-intelligence` or `connections-optimizer`
 
-## 何时独立使用
+## When To Use This Standalone
 
-当用户主要需要排名引擎时选择此技能：
+Choose this skill when the user primarily wants the ranking engine:
 
-* "我的网络中谁最适合引荐我？"
-* "对我的互关进行排名，看谁能帮我联系到这些人"
-* "针对此ICP映射我的图谱"
-* "展示桥梁数学计算"
+- "who in my network is best positioned to introduce me?"
+- "rank my mutuals by who can get me to these people"
+- "map my graph against this ICP"
+- "show me the bridge math"
 
-当用户真正需要以下功能时，请勿单独使用此技能：
+Do not use this by itself when the user really wants:
 
-* 完整的潜在客户生成和外联序列 -> 使用 `lead-intelligence`
-* 修剪、重新平衡和扩展网络 -> 使用 `connections-optimizer`
+- full lead generation and outbound sequencing -> use `lead-intelligence`
+- pruning, rebalancing, and growing the network -> use `connections-optimizer`
 
-## 输入
+## Inputs
 
-收集或推断：
+Collect or infer:
 
-* 目标人物、公司或ICP定义
-* 用户在X、LinkedIn或两者上的当前图谱
-* 权重优先级，如角色、行业、地理位置和响应性
-* 遍历深度和衰减容忍度
+- target people, companies, or ICP definition
+- the user's current graph on X, LinkedIn, or both
+- weighting priorities such as role, industry, geography, and responsiveness
+- traversal depth and decay tolerance
 
-## 核心模型
+## Core Model
 
-给定：
+Given:
 
-* `T` = 加权目标集
-* `M` = 你当前的互关/直接联系人
-* `d(m, t)` = 从互关 `m` 到目标 `t` 的最短跳数距离
-* `w(t)` = 来自信号评分的目标权重
+- `T` = weighted target set
+- `M` = your current mutuals / direct connections
+- `d(m, t)` = shortest hop distance from mutual `m` to target `t`
+- `w(t)` = target weight from signal scoring
 
-基础桥梁分数：
+Base bridge score:
 
 ```text
 B(m) = Σ_{t ∈ T} w(t) · λ^(d(m,t) - 1)
 ```
 
-其中：
+Where:
 
-* `λ` 是衰减因子，通常为 `0.5`
-* 直接路径贡献全部价值
-* 每增加一跳，贡献减半
+- `λ` is the decay factor, usually `0.5`
+- a direct path contributes full value
+- each extra hop halves the contribution
 
-二度扩展：
+Second-order expansion:
 
 ```text
 B_ext(m) = B(m) + α · Σ_{m' ∈ N(m) \\ M} Σ_{t ∈ T} w(t) · λ^(d(m',t))
 ```
 
-其中：
+Where:
 
-* `N(m) \\ M` 是互关认识但你认识的人集合
-* `α` 对二度可达性进行折扣，通常为 `0.3`
+- `N(m) \\ M` is the set of people the mutual knows that you do not
+- `α` discounts second-order reach, usually `0.3`
 
-响应调整后的最终排名：
+Response-adjusted final ranking:
 
 ```text
 R(m) = B_ext(m) · (1 + β · engagement(m))
 ```
 
-其中：
+Where:
 
-* `engagement(m)` 是归一化的响应性或关系强度
-* `β` 是参与度加成，通常为 `0.2`
+- `engagement(m)` is normalized responsiveness or relationship strength
+- `β` is the engagement bonus, usually `0.2`
 
-解读：
+Interpretation:
 
-* 第一梯队：高 `R(m)` 和直接桥梁路径 -> 温暖引荐请求
-* 第二梯队：中等 `R(m)` 和一跳桥梁路径 -> 条件性引荐请求
-* 第三梯队：低 `R(m)` 或无可行桥梁 -> 直接外联或关注缺口填补
+- Tier 1: high `R(m)` and direct bridge paths -> warm intro asks
+- Tier 2: medium `R(m)` and one-hop bridge paths -> conditional intro asks
+- Tier 3: low `R(m)` or no viable bridge -> direct outreach or follow-gap fill
 
-## 评分信号
+## Scoring Signals
 
-在图遍历前根据当前优先级集对目标进行加权：
+Weight targets before graph traversal with whatever matters for the current priority set:
 
-* 角色或职位匹配度
-* 公司或行业契合度
-* 当前活跃度和时效性
-* 地理相关性
-* 影响力或覆盖范围
-* 响应可能性
+- role or title alignment
+- company or industry fit
+- current activity and recency
+- geographic relevance
+- influence or reach
+- likelihood of response
 
-在遍历后对互关进行加权：
+Weight mutuals after traversal with:
 
-* 进入目标集的加权路径数量
-* 这些路径的直接性
-* 响应性或过往互动历史
-* 进行引荐的上下文契合度
+- number of weighted paths into the target set
+- directness of those paths
+- responsiveness or prior interaction history
+- contextual fit for making the intro
 
-## 工作流程
+## Workflow
 
-1. 构建加权目标集。
-2. 从X、LinkedIn或两者拉取用户的图谱。
-3. 计算直接桥梁分数。
-4. 为最高价值的互关扩展二度候选者。
-5. 按 `R(m)` 排名。
-6. 返回：
-   * 最佳温暖引荐请求
-   * 条件性桥梁路径
-   * 不存在温暖路径的图谱缺口
+1. Build the weighted target set.
+2. Pull the user's graph from X, LinkedIn, or both.
+3. Compute direct bridge scores.
+4. Expand second-order candidates for the highest-value mutuals.
+5. Rank by `R(m)`.
+6. Return:
+   - best warm intro asks
+   - conditional bridge paths
+   - graph gaps where no warm path exists
 
-## 输出格式
+## Output Shape
 
 ```text
-社交图谱排名
+SOCIAL GRAPH RANKING
 ====================
 
-优先级集合：
-平台：
-衰减模型：
+Priority Set:
+Platforms:
+Decay Model:
 
-顶级桥梁
-- 共同好友 / 连接
-  基础分数：
-  扩展分数：
-  最佳目标：
-  路径摘要：
-  推荐操作：
+Top Bridges
+- mutual / connection
+  base_score:
+  extended_score:
+  best_targets:
+  path_summary:
+  recommended_action:
 
-条件路径
-- 共同好友 / 连接
-  原因：
-  额外跳数成本：
+Conditional Paths
+- mutual / connection
+  reason:
+  extra hop cost:
 
-无温暖路径
-- 目标
-  推荐：直接联系 / 填补图谱空白
+No Warm Path
+- target
+  recommendation: direct outreach / fill graph gap
 ```
 
-## 相关技能
+## Related Skills
 
-* `lead-intelligence` 在更广泛的目标发现和外联管道中使用此排名模型
-* `connections-optimizer` 在决定保留、修剪或添加谁时使用相同的桥梁逻辑
-* `brand-voice` 应在起草任何引荐请求或直接外联之前运行
-* `x-api` 提供X图谱访问和可选执行路径
+- `lead-intelligence` uses this ranking model inside the broader target-discovery and outreach pipeline
+- `connections-optimizer` uses the same bridge logic when deciding who to keep, prune, or add
+- `brand-voice` should run before drafting any intro request or direct outreach
+- `x-api` provides X graph access and optional execution paths

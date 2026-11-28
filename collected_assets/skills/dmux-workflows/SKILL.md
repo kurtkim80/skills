@@ -1,31 +1,31 @@
 ---
 name: dmux-workflows
-description: 使用dmux（AI代理的tmux窗格管理器）进行多代理编排。跨Claude Code、Codex、OpenCode及其他工具的并行代理工作流模式。适用于并行运行多个代理会话或协调多代理开发工作流时。
-origin: ECC
+description: Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Claude Code, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows.
+metadata:
+  origin: ECC
 ---
 
-# dmux 工作流
+# dmux Workflows
 
-使用 dmux（一个用于代理套件的 tmux 窗格管理器）来编排并行的 AI 代理会话。
+Orchestrate parallel AI agent sessions using dmux, a tmux pane manager for agent harnesses.
 
-## 何时激活
+## When to Activate
 
-* 并行运行多个代理会话时
-* 跨 Claude Code、Codex 和其他套件协调工作时
-* 需要分而治之并行处理的复杂任务
-* 用户提到“并行运行”、“拆分此工作”、“使用 dmux”或“多代理”时
+- Running multiple agent sessions in parallel
+- Coordinating work across Claude Code, Codex, and other harnesses
+- Complex tasks that benefit from divide-and-conquer parallelism
+- User says "run in parallel", "split this work", "use dmux", or "multi-agent"
 
-## 什么是 dmux
+## What is dmux
 
-dmux 是一个基于 tmux 的编排工具，用于管理 AI 代理窗格：
+dmux is a tmux-based orchestration tool that manages AI agent panes:
+- Press `n` to create a new pane with a prompt
+- Press `m` to merge pane output back to the main session
+- Supports: Claude Code, Codex, OpenCode, Cline, Gemini, Qwen
 
-* 按 `n` 创建一个带有提示的新窗格
-* 按 `m` 将窗格输出合并回主会话
-* 支持：Claude Code、Codex、OpenCode、Cline、Gemini、Qwen
+**Install:** Install dmux from its repository after reviewing the package. See [github.com/standardagents/dmux](https://github.com/standardagents/dmux)
 
-**安装：** `npm install -g dmux` 或参见 [github.com/standardagents/dmux](https://github.com/standardagents/dmux)
-
-## 快速开始
+## Quick Start
 
 ```bash
 # Start dmux session
@@ -40,49 +40,49 @@ dmux
 # Press 'm' to merge results back
 ```
 
-## 工作流模式
+## Workflow Patterns
 
-### 模式 1：研究 + 实现
+### Pattern 1: Research + Implement
 
-将研究和实现拆分为并行轨道：
+Split research and implementation into parallel tracks:
 
 ```
-Pane 1 (Research): "研究 Node.js 中速率限制的最佳实践。
-  检查当前可用的库，比较不同方法，并将研究结果写入
+Pane 1 (Research): "Research best practices for rate limiting in Node.js.
+  Check current libraries, compare approaches, and write findings to
   /tmp/rate-limit-research.md"
 
-Pane 2 (Implement): "为我们的 Express API 实现速率限制中间件。
-  先从基本的令牌桶算法开始，研究完成后我们将进一步优化。"
+Pane 2 (Implement): "Implement rate limiting middleware for our Express API.
+  Start with a basic token bucket, we'll refine after research completes."
 
-# Pane 1 完成后，将研究结果合并到 Pane 2 的上下文中
+# After Pane 1 completes, merge findings into Pane 2's context
 ```
 
-### 模式 2：多文件功能
+### Pattern 2: Multi-File Feature
 
-在独立文件间并行工作：
-
-```
-Pane 1: "创建计费功能的数据库模式和迁移"
-Pane 2: "在 src/api/billing/ 中构建计费 API 端点"
-Pane 3: "创建计费仪表板 UI 组件"
-
-# 合并所有内容，然后在主面板中进行集成
-```
-
-### 模式 3：测试 + 修复循环
-
-在一个窗格中运行测试，在另一个窗格中修复：
+Parallelize work across independent files:
 
 ```
-窗格 1（观察者）：“在监视模式下运行测试套件。当测试失败时，
-  总结失败原因。”
+Pane 1: "Create the database schema and migrations for the billing feature"
+Pane 2: "Build the billing API endpoints in src/api/billing/"
+Pane 3: "Create the billing dashboard UI components"
 
-窗格 2（修复者）：“根据窗格 1 的错误输出修复失败的测试”
+# Merge all, then do integration in main pane
 ```
 
-### 模式 4：跨套件
+### Pattern 3: Test + Fix Loop
 
-为不同任务使用不同的 AI 工具：
+Run tests in one pane, fix in another:
+
+```
+Pane 1 (Watcher): "Run the test suite in watch mode. When tests fail,
+  summarize the failures."
+
+Pane 2 (Fixer): "Fix failing tests based on the error output from pane 1"
+```
+
+### Pattern 4: Cross-Harness
+
+Use different AI tools for different tasks:
 
 ```
 Pane 1 (Claude Code): "Review the security of the auth module"
@@ -90,29 +90,29 @@ Pane 2 (Codex): "Refactor the utility functions for performance"
 Pane 3 (Claude Code): "Write E2E tests for the checkout flow"
 ```
 
-### 模式 5：代码审查流水线
+### Pattern 5: Code Review Pipeline
 
-并行审查视角：
+Parallel review perspectives:
 
 ```
-Pane 1: "审查 src/api/ 中的安全漏洞"
-Pane 2: "审查 src/api/ 中的性能问题"
-Pane 3: "审查 src/api/ 中的测试覆盖缺口"
+Pane 1: "Review src/api/ for security vulnerabilities"
+Pane 2: "Review src/api/ for performance issues"
+Pane 3: "Review src/api/ for test coverage gaps"
 
-# 将所有审查合并为一份报告
+# Merge all reviews into a single report
 ```
 
-## 最佳实践
+## Best Practices
 
-1. **仅限独立任务。** 不要并行化相互依赖输出的任务。
-2. **明确边界。** 每个窗格应处理不同的文件或关注点。
-3. **策略性合并。** 合并前审查窗格输出以避免冲突。
-4. **使用 git worktree。** 对于容易产生文件冲突的工作，为每个窗格使用单独的工作树。
-5. **资源意识。** 每个窗格都消耗 API 令牌 —— 将总窗格数控制在 5-6 个以下。
+1. **Independent tasks only.** Don't parallelize tasks that depend on each other's output.
+2. **Clear boundaries.** Each pane should work on distinct files or concerns.
+3. **Merge strategically.** Review pane output before merging to avoid conflicts.
+4. **Use git worktrees.** For file-conflict-prone work, use separate worktrees per pane.
+5. **Resource awareness.** Each pane uses API tokens — keep total panes under 5-6.
 
-## Git Worktree 集成
+## Git Worktree Integration
 
-对于涉及重叠文件的任务：
+For tasks that touch overlapping files:
 
 ```bash
 # Create worktrees for isolation
@@ -128,24 +128,29 @@ git merge feat/auth
 git merge feat/billing
 ```
 
-## 互补工具
+## Complementary Tools
 
-| 工具 | 功能 | 使用时机 |
+| Tool | What It Does | When to Use |
 |------|-------------|-------------|
-| **dmux** | 用于代理的 tmux 窗格管理 | 并行代理会话 |
-| **Superset** | 用于 10+ 并行代理的终端 IDE | 大规模编排 |
-| **Claude Code Task 工具** | 进程内子代理生成 | 会话内的程序化并行 |
-| **Codex 多代理** | 内置代理角色 | Codex 特定的并行工作 |
+| **dmux** | tmux pane management for agents | Parallel agent sessions |
+| **Superset** | Terminal IDE for 10+ parallel agents | Large-scale orchestration |
+| **Claude Code Task tool** | In-process subagent spawning | Programmatic parallelism within a session |
+| **Codex multi-agent** | Built-in agent roles | Codex-specific parallel work |
 
-## ECC 助手
+## ECC Helper
 
-ECC 现在包含一个助手，用于使用独立的 git worktree 进行外部 tmux 窗格编排：
+ECC now includes a helper for external tmux-pane orchestration with separate git worktrees:
 
 ```bash
-node scripts/orchestrate-worktrees.js plan.json --execute
+# Use the configured plugin root or standalone install (~/.claude or
+# $CLAUDE_CONFIG_DIR). For a reviewed and explicitly authorized ECC checkout:
+# export CLAUDE_PLUGIN_ROOT="/absolute/path/to/reviewed/ECC"
+ECC_ROOT="${CLAUDE_PLUGIN_ROOT:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"
+[ -f "$ECC_ROOT/scripts/orchestrate-worktrees.js" ] || { echo "ECC scripts not found in the selected root (set CLAUDE_PLUGIN_ROOT to an authorized ECC checkout)" >&2; exit 1; }
+node "$ECC_ROOT/scripts/orchestrate-worktrees.js" plan.json --execute
 ```
 
-示例 `plan.json`：
+Example `plan.json`:
 
 ```json
 {
@@ -159,16 +164,15 @@ node scripts/orchestrate-worktrees.js plan.json --execute
 }
 ```
 
-该助手：
+The helper:
+- Creates one branch-backed git worktree per worker
+- Optionally overlays selected `seedPaths` from the main checkout into each worker worktree
+- Writes per-worker `task.md`, `handoff.md`, and `status.md` files under `.orchestration/<session>/`
+- Starts a tmux session with one pane per worker
+- Launches each worker command in its own pane
+- Leaves the main pane free for the orchestrator
 
-* 为每个工作器创建一个基于分支的 git worktree
-* 可选择将主检出中的选定 `seedPaths` 覆盖到每个工作器的工作树中
-* 在 `.orchestration/<session>/` 下写入每个工作器的 `task.md`、`handoff.md` 和 `status.md` 文件
-* 启动一个 tmux 会话，每个工作器一个窗格
-* 在每个窗格中启动相应的工作器命令
-* 为主协调器保留主窗格空闲
-
-当工作器需要访问尚未纳入 `HEAD` 的脏文件或未跟踪的本地文件（例如本地编排脚本、草案计划或文档）时，使用 `seedPaths`：
+Use `seedPaths` when workers need access to dirty or untracked local files that are not yet part of `HEAD`, such as local orchestration scripts, draft plans, or docs:
 
 ```json
 {
@@ -185,9 +189,9 @@ node scripts/orchestrate-worktrees.js plan.json --execute
 }
 ```
 
-## 故障排除
+## Troubleshooting
 
-* **窗格无响应：** 直接切换到该窗格或使用 `tmux capture-pane -pt <session>:0.<pane-index>` 检查它。
-* **合并冲突：** 使用 git worktree 隔离每个窗格的文件更改。
-* **令牌使用量高：** 减少并行窗格数量。每个窗格都是一个完整的代理会话。
-* **未找到 tmux：** 使用 `brew install tmux` (macOS) 或 `apt install tmux` (Linux) 安装。
+- **Pane not responding:** Switch to the pane directly or inspect it with `tmux capture-pane -pt <session>:0.<pane-index>`.
+- **Merge conflicts:** Use git worktrees to isolate file changes per pane.
+- **High token usage:** Reduce number of parallel panes. Each pane is a full agent session.
+- **tmux not found:** Install with `brew install tmux` (macOS) or `apt install tmux` (Linux).

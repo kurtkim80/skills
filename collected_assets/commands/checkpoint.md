@@ -1,74 +1,67 @@
-# Checkpoint Komutu
+---
+description: Save verification state and progress checkpoint
+agent: build
+---
 
-İş akışınızda bir checkpoint oluşturun veya doğrulayın.
+# Checkpoint Command
 
-## Kullanım
+Save current verification state and create progress checkpoint: $ARGUMENTS
 
-`/checkpoint [create|verify|list|clear] [isim]`
+## Your Task
 
-## Checkpoint Oluştur
+Create a snapshot of current progress including:
 
-Checkpoint oluştururken:
+1. **Tests status** - Which tests pass/fail
+2. **Coverage** - Current coverage metrics
+3. **Build status** - Build succeeds or errors
+4. **Code changes** - Summary of modifications
+5. **Next steps** - What remains to be done
 
-1. Mevcut durumun temiz olduğundan emin olmak için `/verify quick` çalıştır
-2. Checkpoint adıyla bir git stash veya commit oluştur
-3. Checkpoint'i `.claude/checkpoints.log`'a kaydet:
+## Checkpoint Format
 
-```bash
-echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
+### Checkpoint: [Timestamp]
+
+**Tests**
+- Total: X
+- Passing: Y
+- Failing: Z
+- Coverage: XX%
+
+**Build**
+- Status: PASS: Passing / FAIL: Failing
+- Errors: [if any]
+
+**Changes Since Last Checkpoint**
+```
+git diff --stat [last-checkpoint-commit]
 ```
 
-4. Checkpoint oluşturulduğunu raporla
+**Completed Tasks**
+- [x] Task 1
+- [x] Task 2
+- [ ] Task 3 (in progress)
 
-## Checkpoint'i Doğrula
+**Blocking Issues**
+- [Issue description]
 
-Bir checkpoint'e karşı doğrularken:
+**Next Steps**
+1. Step 1
+2. Step 2
 
-1. Log'dan checkpoint'i oku
-2. Mevcut durumu checkpoint ile karşılaştır:
-   - Checkpoint'ten sonra eklenen dosyalar
-   - Checkpoint'ten sonra değiştirilen dosyalar
-   - Şimdiki vs o zamanki test başarı oranı
-   - Şimdiki vs o zamanki kapsama oranı
+## Usage with Verification Loop
 
-3. Raporla:
-```
-CHECKPOINT KARŞILAŞTIRMASI: $NAME
-============================
-Değişen dosyalar: X
-Testler: +Y geçti / -Z başarısız
-Kapsama: +X% / -Y%
-Build: [GEÇTİ/BAŞARISIZ]
-```
-
-## Checkpoint'leri Listele
-
-Tüm checkpoint'leri şunlarla göster:
-- Ad
-- Zaman damgası
-- Git SHA
-- Durum (mevcut, geride, ileride)
-
-## İş Akışı
-
-Tipik checkpoint akışı:
+Checkpoints integrate with the verification loop:
 
 ```
-[Başlangıç] --> /checkpoint create "feature-start"
-   |
-[Uygula] --> /checkpoint create "core-done"
-   |
-[Test] --> /checkpoint verify "core-done"
-   |
-[Refactor] --> /checkpoint create "refactor-done"
-   |
-[PR] --> /checkpoint verify "feature-start"
+/plan → implement → /checkpoint → /verify → /checkpoint → implement → ...
 ```
 
-## Argümanlar
+Use checkpoints to:
+- Save state before risky changes
+- Track progress through phases
+- Enable rollback if needed
+- Document verification points
 
-$ARGUMENTS:
-- `create <isim>` - İsimlendirilmiş checkpoint oluştur
-- `verify <isim>` - İsimlendirilmiş checkpoint'e karşı doğrula
-- `list` - Tüm checkpoint'leri göster
-- `clear` - Eski checkpoint'leri kaldır (son 5'i tutar)
+---
+
+**TIP**: Create checkpoints at natural breakpoints: after each phase, before major refactoring, after fixing critical bugs.

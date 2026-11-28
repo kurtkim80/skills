@@ -1,21 +1,22 @@
 ---
 name: repo-scan
-description: 用于从固定且可审查的提交安装外部 repo-scan 技能的引导指针。在运行跨栈源代码资产审计前需要安装 repo-scan 时使用；此 ECC 指针本身不执行审计。
-origin: community
+description: Bootstrap pointer that installs the external repo-scan skill from a pinned, reviewable commit. Use when repo-scan must be installed before running its cross-stack source-code asset audit; this ECC pointer does not perform the audit itself.
+metadata:
+  origin: community
 ---
 
 # repo-scan
 
-> 每个生态系统都有自己的依赖管理器，但没有工具能跨 C++、Android、iOS 和 Web 告诉你：有多少代码真正属于你，哪些是第三方代码，哪些是冗余负担。
+> Every ecosystem has its own dependency manager, but no tool looks across C++, Android, iOS, and Web to tell you: how much code is actually yours, what's third-party, and what's dead weight.
 
-## 适用场景
+## When to Use
 
-* 接手大型遗留代码库，需要了解整体结构
-* 重大重构前——识别核心代码、重复代码和废弃代码
-* 审计直接嵌入源码（而非通过包管理器声明）的第三方依赖
-* 为单体仓库重组准备架构决策记录
+- Taking over a large legacy codebase and need a structural overview
+- Before major refactoring — identify what's core, what's duplicate, what's dead
+- Auditing third-party dependencies embedded directly in source (not declared in package managers)
+- Preparing architecture decision records for monorepo reorganization
 
-## 安装
+## Installation
 
 ```bash
 # Clone first so the pinned commit can be reviewed before installation
@@ -117,54 +118,53 @@ if ! move_repo_scan_dir "$REPO_SCAN_STAGE" "$REPO_SCAN_INSTALL_DIR"; then
 fi
 ```
 
-> 安装任何代理技能前，请先审查源码。
+> Review the source before installing any agent skill.
 
-安装后，请重新加载智能体运行环境，然后再次调用 `repo-scan`。此 ECC 指针仅安装外部技能，本身不会执行扫描。
+Installation completes only the bootstrap. Reload your agent harness, then invoke `repo-scan` again. This ECC pointer installs the external skill but does not run a scan itself.
 
-## 核心能力
+## Core Capabilities
 
-| 能力 | 描述 |
+| Capability | Description |
 |---|---|
-| **跨技术栈扫描** | 一次扫描 C/C++、Java/Android、iOS（OC/Swift）、Web（TS/JS/Vue） |
-| **文件分类** | 每个文件标记为项目代码、第三方代码或构建产物 |
-| **库检测** | 识别 50+ 已知库（FFmpeg、Boost、OpenSSL…）并提取版本号 |
-| **四级判定** | 核心资产 / 提取合并 / 重建 / 废弃 |
-| **HTML 报告** | 交互式深色主题页面，支持逐层下钻导航 |
-| **单体仓库支持** | 分层扫描，提供摘要 + 子项目报告 |
+| **Cross-stack scanning** | C/C++, Java/Android, iOS (OC/Swift), Web (TS/JS/Vue) in one pass |
+| **File classification** | Every file tagged as project code, third-party, or build artifact |
+| **Library detection** | 50+ known libraries (FFmpeg, Boost, OpenSSL…) with version extraction |
+| **Four-level verdicts** | Core Asset / Extract & Merge / Rebuild / Deprecate |
+| **HTML reports** | Interactive dark-theme pages with drill-down navigation |
+| **Monorepo support** | Hierarchical scanning with summary + sub-project reports |
 
-## 分析深度级别
+## Analysis Depth Levels
 
-| 级别 | 读取文件数 | 适用场景 |
+| Level | Files Read | Use Case |
 |---|---|---|
-| `fast` | 每模块 1-2 个 | 快速盘点大型目录 |
-| `standard` | 每模块 2-5 个 | 默认审计，含完整依赖 + 架构检查 |
-| `deep` | 每模块 5-10 个 | 增加线程安全、内存管理、API 一致性检查 |
-| `full` | 所有文件 | 合并前全面审查 |
+| `fast` | 1-2 per module | Quick inventory of huge directories |
+| `standard` | 2-5 per module | Default audit with full dependency + architecture checks |
+| `deep` | 5-10 per module | Adds thread safety, memory management, API consistency |
+| `full` | All files | Pre-merge comprehensive review |
 
-## 工作原理
+## How It Works
 
-1. **分类仓库表面**：枚举文件，将每个文件标记为项目代码、嵌入的第三方代码或构建产物。
-2. **检测嵌入的库**：检查目录名、头文件、许可证文件和版本标记，识别捆绑的依赖及其可能版本。
-3. **为每个模块评分**：按模块或子系统分组文件，根据所有权、重复度和维护成本分配四种判定之一。
-4. **突出结构风险**：指出冗余产物、重复的封装器、过时的供应商代码，以及应提取、重建或废弃的模块。
-5. **生成报告**：返回简洁摘要及交互式 HTML 输出，支持按模块下钻，便于异步审查审计结果。
+1. **Classify the repo surface**: enumerate files, then tag each as project code, embedded third-party code, or build artifact.
+2. **Detect embedded libraries**: inspect directory names, headers, license files, and version markers to identify bundled dependencies and likely versions.
+3. **Score each module**: group files by module or subsystem, then assign one of the four verdicts based on ownership, duplication, and maintenance cost.
+4. **Highlight structural risks**: call out dead-weight artifacts, duplicated wrappers, outdated vendored code, and modules that should be extracted, rebuilt, or deprecated.
+5. **Produce the report**: return a concise summary plus the interactive HTML output with per-module drill-down so the audit can be reviewed asynchronously.
 
-## 示例
+## Examples
 
-在一个 50,000 文件的 C++ 单体仓库中：
+On a 50,000-file C++ monorepo:
+- Found FFmpeg 2.x (2015 vintage) still in production
+- Discovered the same SDK wrapper duplicated 3 times
+- Identified 636 MB of committed Debug/ipch/obj build artifacts
+- Classified: 3 MB project code vs 596 MB third-party
 
-* 发现仍在使用 FFmpeg 2.x（2015 年版本）
-* 发现同一 SDK 封装器重复了 3 次
-* 识别出 636 MB 已提交的 Debug/ipch/obj 构建产物
-* 分类结果：3 MB 项目代码 vs 596 MB 第三方代码
+## Best Practices
 
-## 最佳实践
+- Start with `standard` depth for first-time audits
+- Use `fast` for monorepos with 100+ modules to get a quick inventory
+- Run `deep` incrementally on modules flagged for refactoring
+- Review the cross-module analysis for duplicate detection across sub-projects
 
-* 首次审计时从 `standard` 深度开始
-* 对包含 100+ 模块的单体仓库使用 `fast` 快速盘点
-* 对标记为需重构的模块增量运行 `deep`
-* 审查跨模块分析结果，检测子项目间的重复代码
+## Links
 
-## 链接
-
-* [GitHub 仓库](https://github.com/haibindev/repo-scan)
+- [GitHub Repository](https://github.com/haibindev/repo-scan)

@@ -1,101 +1,38 @@
 ---
 name: mobile-android-design
-description: Master Material Design 3 and Jetpack Compose patterns for building native Android apps. Use when designing Android interfaces, implementing Compose UI, or following Google's Material Design guidelines.
+description: Design and implement Material Design 3 (Material You) interfaces, theming, navigation, and adaptive Jetpack Compose layouts for native Android phones, tablets, and foldables. Use for Android UI design, dynamic color, WindowSizeClass responsive layouts, and Material 3 components; use android-kotlin-development for ViewModel/networking/persistence, mobile-ui-ux for iOS-first or Flutter UI, and mobile-design for cross-platform engineering constraints.
 ---
 
-# Android Mobile Design
+# Mobile Android Design
 
-Master Material Design 3 (Material You) and Jetpack Compose to build modern, adaptive Android applications that integrate seamlessly with the Android ecosystem.
+Craft accessible, adaptive native Android user interfaces grounded in Material Design 3 (Material You) and Jetpack Compose layout conventions.
 
-## When to Use This Skill
+## Inspect First
 
-- Designing Android app interfaces following Material Design 3
-- Building Jetpack Compose UI and layouts
-- Implementing Android navigation patterns (Navigation Compose)
-- Creating adaptive layouts for phones, tablets, and foldables
-- Using Material 3 theming with dynamic colors
-- Building accessible Android interfaces
-- Implementing Android-specific gestures and interactions
-- Designing for different screen configurations
+Before designing or modifying Android UI, inspect:
 
-## Detailed section: Core Concepts
+- Compose Material 3 (`androidx.compose.material3`) and Adaptive (`material3-adaptive`) versions in `gradle/libs.versions.toml`
+- Existing `Theme.kt`, `Color.kt`, `Type.kt`, `Shape.kt`, and `strings.xml` / localization setup
+- Supported form factors (phone portrait/landscape, tablet, foldable) and edge-to-edge configuration (`enableEdgeToEdge()`)
+- Verify current Material 3 Compose component APIs and adaptive navigation libraries for the project's BOM version.
 
-Originally a 9201-byte section in this SKILL.md. Moved to `references/details.md` to fit Codex's 8 KB skill body cap.
+## Core Principles & Design Workflow
 
-## Quick Start Component
+1. **Semantic Material 3 Tokens:** Never hardcode hex colors or raw font sizes inside screens. Use `MaterialTheme.colorScheme` (`primary`, `surface`, `surfaceContainer*`, `onSurfaceVariant`, `error`) and `MaterialTheme.typography`. Support Dynamic Color on Android 12+ with a branded fallback palette.
+2. **Adaptive Form-Factor Layouts:** Use `WindowSizeClass` (Compact, Medium, Expanded) to switch cleanly between `NavigationBar` (Compact), `NavigationRail` (Medium), and `PermanentNavigationDrawer` or two-pane list-detail layouts (Expanded).
+3. **Edge-to-Edge & Window Insets:** Draw behind system bars with `enableEdgeToEdge()`, apply `Scaffold` `innerPadding` or `windowInsetsPadding` (`safeDrawing` / `ime`), and avoid clipped bottom bars or overlapping status bars.
+4. **Touch Ergonomics & Accessibility:** Enforce minimum `48.dp x 48.dp` touch targets, provide `contentDescription` on meaningful icons (`null` only for decorative icons), support system font scaling without text clipping, and test both Light and Dark themes.
+5. **Type-Safe Navigation & Motion:** Prefer type-safe Navigation Compose routes (`@Serializable` route objects) and predictable Material motion transitions without blocking user input.
 
-```kotlin
-@Composable
-fun ItemListCard(
-    item: Item,
-    onItemClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Card(
-        onClick = onItemClick,
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .padding(16.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Star,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
+See [material3-adaptive-patterns.md](references/material3-adaptive-patterns.md) for Dynamic Color theming, adaptive navigation, and Material 3 component examples.
 
-            Spacer(modifier = Modifier.width(16.dp))
+## Verification Checklist
 
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = item.title,
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = item.subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+- [ ] Light mode, Dark mode, and Dynamic Color checked for contrast and readable surface hierarchy
+- [ ] Tested across Compact, Medium, and Expanded widths (and font scale >= 1.3x) without overlapping or truncated labels
+- [ ] `Scaffold` `innerPadding` and `imePadding()` respected on scrollable and form screens
+- [ ] All interactive controls meet `48.dp` target size and include TalkBack semantics
 
-            Icon(
-                imageVector = Icons.Default.ChevronRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-```
+## Reference
 
-## Best Practices
-
-1. **Use Material Theme**: Access colors via `MaterialTheme.colorScheme` for automatic dark mode support
-2. **Support Dynamic Color**: Enable dynamic color on Android 12+ for personalization
-3. **Adaptive Layouts**: Use `WindowSizeClass` for responsive designs
-4. **Content Descriptions**: Add `contentDescription` to all interactive elements
-5. **Touch Targets**: Minimum 48dp touch targets for accessibility
-6. **State Hoisting**: Hoist state to make components reusable and testable
-7. **Remember Properly**: Use `remember` and `rememberSaveable` appropriately
-8. **Preview Annotations**: Add `@Preview` with different configurations
-
-## Common Issues
-
-- **Recomposition Issues**: Avoid passing unstable lambdas; use `remember`
-- **State Loss**: Use `rememberSaveable` for configuration changes
-- **Performance**: Use `LazyColumn` instead of `Column` for long lists
-- **Theme Leaks**: Ensure `MaterialTheme` wraps all composables
-- **Navigation Crashes**: Handle back press and deep links properly
-- **Memory Leaks**: Cancel coroutines in `DisposableEffect`
+Adapted for this repository's standards with reference to Material Design 3 Jetpack Compose guidance (`wshobson/mobile-android-design`).

@@ -1,107 +1,97 @@
 ---
 name: technical-diagram-expert
-description: Create professional architecture diagrams and visual documentation for complex software systems. Covers C4 model diagrams (Context, Container, Component, Deployment, Dynamic), Mermaid flowcharts, sequence diagrams, ERDs, state diagrams, and Gantt charts. Use when documenting system architecture, visualizing data flows, creating technical documentation, or explaining platform components visually.
+description: Create software architecture diagrams and visual documentation using C4 model diagrams (Context, Container, Component, Deployment, Dynamic) and Mermaid (flowcharts, sequence, ERD, state, Gantt), including mobile and Flutter backend templates. Use when documenting architecture, defining service boundaries, or visualizing data flows.
 ---
 
-# Technical Diagram Expert Skill
+# Technical Diagram Expert
 
-Modern yazılım platformlarının mimari dokümantasyonu ve teknik görselleştirme için tek kaynak skill. C4 model diyagramları ve tüm Mermaid diagram tipleri dahil.
+Generate clear, accurate architecture diagrams and technical visualizations using C4 model and Mermaid syntax. Keep every diagram at a single level of abstraction and verify all depicted components and relationships against actual codebase evidence.
 
-## When to use this skill
+## 1. Choosing the Right Diagram
 
-- Sistem mimarisi veya component yapısı dokümante edilirken
-- Feature flow'ları veya API sequence'ları görselleştirilirken
-- ERD veya data model diyagramı oluştururken
-- Proje planı veya sprint timeline'ı için Gantt chart'a ihtiyaç duyulurken
-- PR veya teknik dokümana diagram eklenirken
-- Yeni geliştirici onboarding'i için mimari açıklanırken
+### C4 Model (Architecture Documentation)
 
-## How to use it
+| Level | Diagram        | Audience     | Shows                           | When to Create           |
+| :---: | :------------- | :----------- | :------------------------------ | :----------------------- |
+|   1   | `C4Context`    | Everyone     | System, users, external systems | Always for system docs   |
+|   2   | `C4Container`  | Technical    | Apps, APIs, DBs, queues         | Always for architecture  |
+|   3   | `C4Component`  | Developers   | Internal modules/services       | Only when adding clarity |
+|   4   | `C4Deployment` | DevOps/Infra | Runtime nodes, hosting, CDNs    | Production/infra docs    |
+|   —   | `C4Dynamic`    | Technical    | Numbered request/event flows    | Complex runtime flows    |
 
-- Her zaman içsel olarak İngilizce düşün
-- Her zaman kullanıcıya Türkçe yanıt ver
-- Kod veya konfigürasyon dosyalarına comment satırı yazma
+> Rule of thumb: `C4Context` + `C4Container` are sufficient for most teams. Only draw `C4Component` for genuinely complex internal modules.
 
----
+### General Mermaid Diagrams
 
-## 1. Diagram Tipi Seçimi
+| Use Case                              | Mermaid Type                    |
+| :------------------------------------ | :------------------------------ |
+| User/process flows, decision trees    | `flowchart TD` / `flowchart LR` |
+| API & service-to-service interactions | `sequenceDiagram`               |
+| Database / domain data models         | `erDiagram`                     |
+| Lifecycle / state transitions         | `stateDiagram-v2`               |
+| Project timelines / milestones        | `gantt`                         |
 
-### C4 Model — Mimari Dokümantasyon
+## 2. Core C4 & Sequence Templates
 
-| Level | Tip              | Kitle          | Gösterir                   |
-| ----- | ---------------- | -------------- | -------------------------- |
-| 1     | **C4Context**    | Herkes         | Sistem + dış aktörler      |
-| 2     | **C4Container**  | Teknik ekip    | App'lar, DB'ler, servisler |
-| 3     | **C4Component**  | Geliştiriciler | İç component'ler           |
-| 4     | **C4Deployment** | DevOps         | Altyapı node'ları          |
-| —     | **C4Dynamic**    | Teknik ekip    | Numaralı istek akışları    |
-
-**Kural**: Context + Container diyagramları çoğu ekip için yeterli. Component/Code diyagramlarını yalnızca gerçek değer kattığında oluştur.
-
-### Mermaid — Genel Görselleştirme
-
-| Durum                              | Diagram Tipi        |
-| ---------------------------------- | ------------------- |
-| Adım adım süreç, karar ağacı       | `graph` (flowchart) |
-| API etkileşimleri, servisler arası | `sequenceDiagram`   |
-| Veri modeli, ilişkiler             | `erDiagram`         |
-| Nesne hiyerarşisi                  | `classDiagram`      |
-| State machine, lifecycle           | `stateDiagram-v2`   |
-| Sprint/release planı               | `gantt`             |
-| Oranlar                            | `pie`               |
-| Kullanıcı yolculuğu                | `journey`           |
-| Git branch stratejisi              | `gitGraph`          |
-
----
-
-## 2. C4 Diyagram Örnekleri
-
-### Örnek Platform — System Context (Level 1)
+### System Context (Level 1)
 
 ```mermaid
 C4Context
-  title System Context — Modern Web Platform
-  
-  Person(user, "Kullanıcı", "Sistemi kullanan son kullanıcı")
-  Person(admin, "Admin", "Kullanıcıları ve sistemi yönetir")
+  title System Context - Application Platform
+  Person(user, "User", "Primary end user")
+  System(app, "Web Application", "Next.js App Router platform")
+  System_Ext(auth, "Auth Provider", "Authentication & identity")
+  System_Ext(ai, "LLM Provider", "Inference API")
 
-  System(system, "Software System", "Ana uygulama platformu")
-
-  System_Ext(auth, "Auth Provider", "Kimlik doğrulama servisi")
-  System_Ext(db, "Database", "Veri saklama servisi")
-  System_Ext(ai, "AI Provider", "Yapay zeka modelleri")
-  System_Ext(email, "Email Service", "Bildirim gönderimi")
-
-  Rel(user, system, "Kullanır", "HTTPS")
-  Rel(admin, system, "Yönetir", "HTTPS")
-  Rel(system, auth, "Auth kontrolü", "OAuth/SDK")
-  Rel(system, db, "Veri okuma/yazma", "SDK/SQL")
-  Rel(system, ai, "AI tamamlama", "REST API")
-  Rel(system, email, "Email gönderir", "REST API")
+  Rel(user, app, "Uses", "HTTPS")
+  Rel(app, auth, "Authenticates", "HTTPS / OAuth")
+  Rel(app, ai, "Generates structured output", "HTTPS / JSON")
 ```
 
-[... internal examples simplified for brevity but maintaining structure ...]
----
-## 8. Best Practices
+### Container Diagram (Level 2)
 
-### C4 İçin
+```mermaid
+C4Container
+  title Container Diagram - Application Platform
+  Person(user, "User", "Web & mobile browser")
 
-- Her element için: Ad + Tip + Teknoloji + Açıklama (kısa, ≤50 karakter)
-- Tek yönlü oklar — çift yönlü oklar belirsizlik yaratır
-- Ok etiketi eylem fiiliyle başlamalı: "Okur", "Yazar", "Gönderir"
-- Teknoloji etiketi ekle: "JSON/HTTPS", "SDK"
-- Diyagram başına ≤20 element
-- Her diyagram tek bir dosya
+  Container_Boundary(platform, "Platform") {
+    Container(web, "Next.js App", "React, App Router", "SSR pages & Route Handlers")
+    ContainerDb(db, "Database", "Firestore / SQL", "Primary persistence")
+    Container(cache, "Cache / Queue", "Redis / Worker", "Async jobs & rate limiting")
+  }
 
-### Output Locations
-
-Mimari dokümantasyonu şuraya yaz:
-
+  Rel(user, web, "Interacts with", "HTTPS")
+  Rel(web, db, "Reads/Writes", "SDK / TLS")
+  Rel(web, cache, "Enqueues jobs", "TCP")
 ```
-docs/architecture/
-  c4-context.md        — System context diyagramı
-  c4-containers.md     — Container diyagramı
-  c4-deployment.md     — Deployment diyagramı
-  c4-dynamic-{flow}.md — Özel akış diyagramları
-  c4-components-{feature}.md — Feature bazlı component diyagramları
+
+### Dynamic Flow (Sequence Alternative)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as Client
+  participant A as API Handler
+  participant S as Service Layer
+  participant D as Database
+  U->>A: POST /api/resource (JSON)
+  A->>A: Verify session & input schema
+  A->>S: Execute domain command
+  S->>D: Persist record
+  D-->>S: Created entity
+  S-->>A: Result<Entity, DomainError>
+  A-->>U: 201 Created
 ```
+
+## 3. Mobile & Flutter C4 Reference
+
+For ready-to-use C4 Mermaid templates tailored to mobile/Flutter applications (mobile Context, Container with local DB + API gateway + push notifications, Flutter Component diagram, Production Deployment, and `docs/architecture/` file organization), see [references/c4-mobile.md](references/c4-mobile.md).
+
+## 4. Quality Rules
+
+- **Ground in reality:** Every container, route, and store must match actual files or approved design specs.
+- **Keep abstraction consistent:** Never mix Component-level detail into a Container diagram; denote external systems with `_Ext`.
+- **Label every arrow:** Specify verb + protocol (`Reads/Writes — SQL`, `HTTPS / JSON`, `Server Action`).
+- **Quote special characters:** Wrap labels containing parentheses or brackets in quotes (`id["Label (Detail)"]`).
+- **Keep readable:** Split diagrams exceeding ~12–15 nodes by bounded context or flow.

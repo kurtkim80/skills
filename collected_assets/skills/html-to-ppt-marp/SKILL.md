@@ -1,6 +1,6 @@
 ---
 name: html-to-ppt-marp
-description: Convert Markdown to PowerPoint, PDF, or HTML presentations using Marp. Use when creating slide decks from Markdown, building tech talks or product presentations, generating PPTX from structured content, or automating presentation creation. Supports themes, animations, speaker notes, two-column layouts, and Python/Node.js integration.
+description: Convert Markdown to PowerPoint (PPTX), PDF, or HTML presentations using Marp. Use when generating PPTX/PDF decks from Markdown or automating slide builds; use html-slides-skill for standalone interactive reveal.js HTML decks.
 ---
 
 # Markdown → Presentation (Marp)
@@ -161,7 +161,9 @@ Elements with the same `data-id` value are animated automatically between slides
 <div data-id="box" style="background: blue; padding: 20px;">Small</div>
 
 <!-- Slide 2 -->
-<div data-id="box" style="background: green; padding: 60px; width: 400px;">Large</div>
+<div data-id="box" style="background: green; padding: 60px; width: 400px;"
+  >Large</div
+>
 ```
 
 ---
@@ -257,7 +259,7 @@ Engineering Team — 2024
 # Endpoint Design
 
 | Method | URL     | Description |
-| ------ | ------- | -------- |
+| ------ | ------- | ----------- |
 | GET    | /cv     | List        |
 | POST   | /cv     | Create      |
 | GET    | /cv/:id | Details     |

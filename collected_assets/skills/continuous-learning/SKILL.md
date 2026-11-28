@@ -1,32 +1,45 @@
 ---
 name: continuous-learning
-description: Claude Code oturumlarından yeniden kullanılabilir kalıpları otomatik olarak çıkarın ve gelecekte kullanmak üzere öğrenilmiş skill'ler olarak kaydedin.
-origin: ECC
+description: "[DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor. v2 is a strict superset with instinct-based, project-scoped, hook-reliable learning. Do not invoke v1: when continuous learning, session learning, or pattern extraction is requested, route to continuous-learning-v2 instead."
+metadata:
+  origin: ECC
 ---
 
-# Sürekli Öğrenme Skill'i
+# Continuous Learning Skill - DEPRECATED
 
-Claude Code oturumlarını sonunda otomatik olarak değerlendirir ve öğrenilmiş skill'ler olarak kaydedilebilecek yeniden kullanılabilir kalıpları çıkarır.
+> **DEPRECATED 2026-04-28.** Use `continuous-learning-v2` instead. v2 is a strict superset: stop-hook observation becomes PreToolUse/PostToolUse observation, full skills become atomic instincts with confidence scoring, and global-only storage becomes project-scoped plus global promotion.
+>
+> This file is kept for archival reference and backward compatibility with existing installs.
 
-## Ne Zaman Aktifleştirmelisiniz
+---
 
-- Claude Code oturumlarından otomatik kalıp çıkarma ayarlarken
-- Oturum değerlendirmesi için Stop hook'u yapılandırırken
-- `~/.claude/skills/learned/` içindeki öğrenilmiş skill'leri incelerken veya düzenlerken
-- Çıkarma eşiklerini veya kalıp kategorilerini ayarlarken
-- v1 (bu) ile v2 (instinct tabanlı) yaklaşımlarını karşılaştırırken
+## Original v1 Documentation (archival)
 
-## Nasıl Çalışır
+Automatically evaluates Claude Code sessions on end to extract reusable patterns that can be saved as learned skills.
 
-Bu skill her oturumun sonunda **Stop hook** olarak çalışır:
+## When to Activate
 
-1. **Oturum Değerlendirmesi**: Oturumun yeterli mesaja sahip olup olmadığını kontrol eder (varsayılan: 10+)
-2. **Kalıp Tespiti**: Oturumdan çıkarılabilir kalıpları tanımlar
-3. **Skill Çıkarma**: Yararlı kalıpları `~/.claude/skills/learned/` dizinine kaydeder
+- Setting up automatic pattern extraction from Claude Code sessions
+- Configuring the Stop hook for session evaluation
+- Reviewing or curating learned skills in `~/.claude/skills/learned/`
+- Adjusting extraction thresholds or pattern categories
+- Comparing v1 (this) vs v2 (instinct-based) approaches
 
-## Konfigürasyon
+## Status
 
-Özelleştirmek için `config.json` dosyasını düzenleyin:
+This v1 skill is still supported, but `continuous-learning-v2` is the preferred path for new installs. Keep v1 when you explicitly want the simpler Stop-hook extraction flow or need compatibility with older learned-skill workflows.
+
+## How It Works
+
+This skill runs as a **Stop hook** at the end of each session:
+
+1. **Session Evaluation**: Checks if session has enough messages (default: 10+)
+2. **Pattern Detection**: Identifies extractable patterns from the session
+3. **Skill Extraction**: Saves useful patterns to `~/.claude/skills/learned/`
+
+## Configuration
+
+Edit `config.json` to customize:
 
 ```json
 {
@@ -49,19 +62,19 @@ Bu skill her oturumun sonunda **Stop hook** olarak çalışır:
 }
 ```
 
-## Kalıp Tipleri
+## Pattern Types
 
-| Kalıp | Açıklama |
+| Pattern | Description |
 |---------|-------------|
-| `error_resolution` | Belirli hataların nasıl çözüldüğü |
-| `user_corrections` | Kullanıcı düzeltmelerinden kalıplar |
-| `workarounds` | Framework/kütüphane tuhaflıklarına çözümler |
-| `debugging_techniques` | Etkili hata ayıklama yaklaşımları |
-| `project_specific` | Projeye özgü kurallar |
+| `error_resolution` | How specific errors were resolved |
+| `user_corrections` | Patterns from user corrections |
+| `workarounds` | Solutions to framework/library quirks |
+| `debugging_techniques` | Effective debugging approaches |
+| `project_specific` | Project-specific conventions |
 
-## Hook Kurulumu
+## Hook Setup
 
-`~/.claude/settings.json` dosyanıza ekleyin:
+Add to your `~/.claude/settings.json`:
 
 ```json
 {
@@ -77,43 +90,75 @@ Bu skill her oturumun sonunda **Stop hook** olarak çalışır:
 }
 ```
 
-## Neden Stop Hook?
+The shell entry above only counts messages and logs to stderr; it never
+delivers a nudge to the model and does not read `stop_nudge_opt_in`.
+Delivery requires the JavaScript evaluator
+(`scripts/hooks/evaluate-session.js`) registered through the plugin
+hooks, which also registers the SessionStart hook that writes the lease
+delivery depends on.
 
-- **Hafif**: Oturum sonunda bir kez çalışır
-- **Bloke Etmeyen**: Her mesaja gecikme eklemez
-- **Tam Bağlam**: Tam oturum kaydına erişimi vardır
+## Stop Delivery (opt-in)
 
-## İlgili
+By default the Stop hook only logs to stderr (the debug log); the model
+never sees the signal. To actually deliver it, set
+`"stop_nudge_opt_in": true` in `config.json`. Delivery then works through
+the native Stop contract (`decision: "block"` + `reason`) and only when
+every gate passes:
 
-- [The Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352) - Sürekli öğrenme bölümü
-- `/learn` komutu - Oturum ortasında manuel kalıp çıkarma
+- the session reached the message threshold;
+- the session holds a lease written by SessionStart (the registered
+  native lifecycle check: unregistered sessions never deliver);
+- this is a first Stop, not a re-fired one (`stop_hook_active` passes
+  through untouched, so the hook cannot loop);
+- no nudge was already delivered for this session (once per session);
+- the delivery marker was recorded: if the marker cannot be written,
+  delivery is skipped rather than sent without once-per-session
+  protection;
+- the hook is registered synchronously: an async Stop registration cannot
+  block, so the delivery entry must not carry `"async": true`.
+
+Stop fires whenever Claude finishes responding, not only when the session
+closes. Blocking the first eligible Stop gives the model one extra turn
+to extract patterns and save them; later Stops in the same session pass
+through without ending the session by themselves.
+
+## Why Stop Hook?
+
+- **Lightweight**: Runs when Claude finishes responding
+- **Non-blocking**: Doesn't add latency to every message
+- **Complete context**: Has access to full session transcript
+
+## Related
+
+- [The Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352) - Section on continuous learning
+- `/learn` command - Manual pattern extraction mid-session
 
 ---
 
-## Karşılaştırma Notları (Araştırma: Ocak 2025)
+## Comparison Notes (Research: Jan 2025)
 
 ### vs Homunculus
 
-Homunculus v2 daha sofistike bir yaklaşım benimsiyor:
+Homunculus v2 takes a more sophisticated approach:
 
-| Özellik | Bizim Yaklaşım | Homunculus v2 |
+| Feature | Our Approach | Homunculus v2 |
 |---------|--------------|---------------|
-| Gözlem | Stop hook (oturum sonu) | PreToolUse/PostToolUse hooks (%100 güvenilir) |
-| Analiz | Ana bağlam | Arka plan agent'ı (Haiku) |
-| Granülerlik | Tam skill'ler | Atomik "instinct'ler" |
-| Güven | Yok | 0.3-0.9 ağırlıklı |
-| Evrim | Doğrudan skill'e | Instinct'ler → kümeleme → skill/command/agent |
-| Paylaşım | Yok | Instinct'leri dışa/içe aktar |
+| Observation | Stop hook (end of session) | PreToolUse/PostToolUse hooks (100% reliable) |
+| Analysis | Main context | Background agent (Haiku) |
+| Granularity | Full skills | Atomic "instincts" |
+| Confidence | None | 0.3-0.9 weighted |
+| Evolution | Direct to skill | Instincts → cluster → skill/command/agent |
+| Sharing | None | Export/import instincts |
 
-**Homunculus'tan temel içgörü:**
-> "v1 gözlem için skill'lere güveniyordu. Skill'ler olasılıksaldır—zamanın ~%50-80'inde tetiklenirler. v2 gözlem için hook'ları kullanır (%100 güvenilir) ve öğrenilmiş davranışın atomik birimi olarak instinct'leri kullanır."
+**Key insight from homunculus:**
+> "v1 relied on skills to observe. Skills are probabilistic—they fire ~50-80% of the time. v2 uses hooks for observation (100% reliable) and instincts as the atomic unit of learned behavior."
 
-### Potansiyel v2 İyileştirmeleri
+### Potential v2 Enhancements
 
-1. **Instinct tabanlı öğrenme** - Güven skorlaması ile daha küçük, atomik davranışlar
-2. **Arka plan gözlemcisi** - Paralel analiz yapan Haiku agent'ı
-3. **Güven azalması** - Çelişkiye uğrarsa instinct'ler güven kaybeder
-4. **Alan etiketleme** - code-style, testing, git, debugging, vb.
-5. **Evrim yolu** - İlgili instinct'leri skill/command'lara kümeleme
+1. **Instinct-based learning** - Smaller, atomic behaviors with confidence scoring
+2. **Background observer** - Haiku agent analyzing in parallel
+3. **Confidence decay** - Instincts lose confidence if contradicted
+4. **Domain tagging** - code-style, testing, git, debugging, etc.
+5. **Evolution path** - Cluster related instincts into skills/commands
 
-Bkz: Tam spec için `docs/continuous-learning-v2-spec.md`.
+See: `docs/continuous-learning-v2-spec.md` for full spec.

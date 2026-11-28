@@ -1,36 +1,37 @@
 ---
 name: defi-amm-security
-description: Solidity AMM 合约、流动性池和交换流程的安全检查清单。涵盖重入、CEI 排序、捐赠或通胀攻击、预言机操纵、滑点、管理员控制和整数数学。
-origin: ECC direct-port adaptation
-version: "1.0.0"
+description: Security checklist for Solidity AMM contracts, liquidity pools, and swap flows. Covers reentrancy, CEI ordering, donation or inflation attacks, oracle manipulation, slippage, admin controls, and integer math. Use when auditing or writing Solidity AMM, liquidity pool, or swap code.
+metadata:
+  version: "1.0.0"
+  origin: ECC direct-port adaptation
 ---
 
-# DeFi AMM 安全
+# DeFi AMM Security
 
-Solidity AMM 合约、LP 金库和交换函数的关键漏洞模式及强化实现。
+Critical vulnerability patterns and hardened implementations for Solidity AMM contracts, LP vaults, and swap functions.
 
-## 适用场景
+## When to Use
 
-* 编写或审计 Solidity AMM 或流动性池合约
-* 实现持有代币余额的交换、存款、提款、铸造或销毁流程
-* 审查任何在份额或储备金计算中使用 `token.balanceOf(address(this))` 的合约
-* 向 DeFi 协议添加费用设置器、暂停器、预言机更新或其他管理功能
+- Writing or auditing a Solidity AMM or liquidity-pool contract
+- Implementing swap, deposit, withdraw, mint, or burn flows that hold token balances
+- Reviewing any contract that uses `token.balanceOf(address(this))` in share or reserve math
+- Adding fee setters, pausers, oracle updates, or other admin functions to a DeFi protocol
 
-## 工作原理
+## How It Works
 
-将其作为检查清单加模式库使用。对照以下类别审查每个用户入口点，并优先使用强化示例而非自行编写的变体。
+Use this as a checklist-plus-pattern library. Review every user entrypoint against the categories below and prefer the hardened examples over hand-rolled variants.
 
-## 执行安全
+## Execution Safety
 
-本技能中的 shell 命令是本地审计示例。仅在受信任的代码检出或一次性沙箱中运行，不要将不受信任的合约名称、路径、RPC URL、私钥或用户提供的标志拼接到 shell 命令中。在安装工具或运行可能消耗大量本地或付费资源的长时间模糊测试/静态分析任务前，请先询问。
+The shell commands in this skill are local audit examples. Run them only in a trusted checkout or disposable sandbox, and do not splice untrusted contract names, paths, RPC URLs, private keys, or user-supplied flags into shell commands. Ask before installing tools or running long fuzzing/static-analysis jobs that may consume significant local or paid resources.
 
-切勿在命令示例、日志或报告中包含机密信息、私钥、助记词、API 令牌或主网签名凭证。
+Never include secrets, private keys, seed phrases, API tokens, or mainnet signing credentials in command examples, logs, or reports.
 
-## 示例
+## Examples
 
-### 重入攻击：强制遵循 CEI 顺序
+### Reentrancy: enforce CEI order
 
-存在漏洞：
+Vulnerable:
 
 ```solidity
 function withdraw(uint256 amount) external {
@@ -40,7 +41,7 @@ function withdraw(uint256 amount) external {
 }
 ```
 
-安全：
+Safe:
 
 ```solidity
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
@@ -55,11 +56,11 @@ function withdraw(uint256 amount) external nonReentrant {
 }
 ```
 
-当存在经过验证的库时，不要自行编写防护措施。
+Do not write your own guard when a hardened library exists.
 
-### 捐赠或通胀攻击
+### Donation or inflation attacks
 
-直接使用 `token.balanceOf(address(this))` 进行份额计算，会让攻击者通过向合约发送代币（绕过预期路径）来操纵分母。
+Using `token.balanceOf(address(this))` directly for share math lets attackers manipulate the denominator by sending tokens to the contract outside the intended path.
 
 ```solidity
 // Vulnerable
@@ -83,11 +84,11 @@ function deposit(uint256 assets) external nonReentrant returns (uint256 shares) 
 }
 ```
 
-跟踪内部会计并衡量实际收到的代币。
+Track internal accounting and measure actual tokens received.
 
-### 预言机操纵
+### Oracle manipulation
 
-现货价格可通过闪电贷操纵。优先使用 TWAP。
+Spot prices are flash-loan manipulable. Prefer TWAP.
 
 ```solidity
 uint32[] memory secondsAgos = new uint32[](2);
@@ -100,9 +101,9 @@ int24 twapTick = int24(
 uint160 sqrtPriceX96 = TickMath.getSqrtRatioAtTick(twapTick);
 ```
 
-### 滑点保护
+### Slippage protection
 
-每个交换路径都需要调用者提供的滑点和截止时间。
+Every swap path needs caller-provided slippage and a deadline.
 
 ```solidity
 function swap(
@@ -117,7 +118,7 @@ function swap(
 }
 ```
 
-### 安全的储备金计算
+### Safe reserve math
 
 ```solidity
 import {FullMath} from "@uniswap/v3-core/contracts/libraries/FullMath.sol";
@@ -125,9 +126,9 @@ import {FullMath} from "@uniswap/v3-core/contracts/libraries/FullMath.sol";
 uint256 result = FullMath.mulDiv(a, b, c);
 ```
 
-对于大型储备金计算，当存在溢出风险时，避免使用简单的 `a * b / c`。
+For large reserve math, avoid naive `a * b / c` when overflow risk exists.
 
-### 管理控制
+### Admin controls
 
 ```solidity
 import {Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
@@ -138,23 +139,23 @@ contract MyAMM is Ownable2Step {
 }
 ```
 
-所有权转移应优先使用显式接受，并对每个特权路径设置门控。
+Prefer explicit acceptance for ownership transfer and gate every privileged path.
 
-## 安全检查清单
+## Security Checklist
 
-* 暴露于重入攻击的入口点使用 `nonReentrant`
-* 遵循 CEI 顺序
-* 份额计算不依赖原始的 `balanceOf(address(this))`
-* ERC-20 转账使用 `SafeERC20`
-* 存款衡量实际收到的代币
-* 预言机读取使用 TWAP 或其他抗操纵源
-* 交换需要 `amountOutMin` 和 `deadline`
-* 对溢出敏感的储备金计算使用安全原语，如 `mulDiv`
-* 管理函数受访问控制
-* 存在紧急暂停功能并经过测试
-* 在生产前运行静态分析和模糊测试
+- Reentrancy-exposed entrypoints use `nonReentrant`
+- CEI ordering is respected
+- Share math does not depend on raw `balanceOf(address(this))`
+- ERC-20 transfers use `SafeERC20`
+- Deposits measure actual tokens received
+- Oracle reads use TWAP or another manipulation-resistant source
+- Swaps require `amountOutMin` and `deadline`
+- Overflow-sensitive reserve math uses safe primitives like `mulDiv`
+- Admin functions are access-controlled
+- Emergency pause exists and is tested
+- Static analysis and fuzzing are run before production
 
-## 审计工具
+## Audit Tools
 
 ```bash
 pip install slither-analyzer

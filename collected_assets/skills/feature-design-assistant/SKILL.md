@@ -1,6 +1,6 @@
 ---
 name: feature-design-assistant
-description: Turn a product feature idea into a decision-ready specification through focused discovery, alternatives, user flows, requirements, edge cases, and validation criteria. Use before implementation when the problem or solution still needs shaping; use implementation-plan-generator after the feature is sufficiently defined.
+description: Turn a product feature idea into a decision-ready specification through focused discovery, alternatives, user flows, requirements, edge cases, and validation criteria. Use before implementation when the problem or solution still needs shaping; use project-planner-skill after the feature is sufficiently defined.
 ---
 
 # Feature Design Assistant

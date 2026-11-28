@@ -1,39 +1,29 @@
 ---
 name: threejs-skill
-description: Build, debug, optimize, or review interactive 3D web experiences with Three.js. Use for scenes, cameras, lighting, animation, asset loading, shaders, PBR materials, XR, games, data visualization, or configurators; verify current Three.js and browser APIs before version-sensitive implementation.
+description: Build, debug, optimize, or review interactive 3D web experiences with Three.js (or React Three Fiber / react-globe.gl). Use for scenes, cameras, lighting, shaders, asset loading, WebGL performance, disposal, and accessible fallbacks.
 ---
 
-# Three.js
+# Three.js Skill
 
-Create a 3D experience that meets the product goal and target-device performance budget rather than maximizing scene complexity.
+Build smooth, memory-safe, accessible 3D web experiences.
 
-## Establish Constraints
+## 1. Establish Constraints
 
-Identify target browsers and devices, input methods, frame-rate goal, loading budget, accessibility alternative, asset pipeline, visual requirements, and whether WebGL, WebGPU, or XR behavior is actually required. Inspect the installed Three.js version and existing renderer architecture.
+- Inspect whether the project uses raw `three`, `@react-three/fiber`, or a specialized wrapper (`react-globe.gl`).
+- Define target FPS, mobile GPU budget, SSR boundary (`"use client"` + dynamic import with `ssr: false`), and fallback UI when WebGL is unavailable.
 
-## Scene Architecture
+## 2. Resource Lifecycle & Memory Safety
 
-- Keep scene setup, asset loading, interaction, animation, and application state separable.
-- Reuse geometries, materials, textures, and GPU resources where possible.
-- Dispose resources when objects or routes are removed.
-- Centralize the render loop and update only systems that need a frame.
-- Handle resize, device pixel ratio, visibility changes, context loss, and reduced motion.
-- Use stable object identity and explicit coordinate conventions.
+WebGL objects are **not** garbage-collected automatically:
 
-## Assets and Rendering
+- Always `dispose()` geometries, materials, textures, and render targets on unmount or scene teardown.
+- Cancel `requestAnimationFrame` loops and detach resize/pointer listeners on cleanup.
+- Reuse shared geometries/materials across repeated meshes (`InstancedMesh` for large counts).
 
-Choose asset formats, compression, texture sizes, color spaces, tone mapping, lights, shadows, and post-processing based on measured quality and performance. Avoid shipping editor-scale assets directly. Provide progress, error, cancellation, and fallback behavior for asset loading.
+## 3. Performance & Rendering Checklist
 
-For custom shaders, document uniforms, spaces, precision, fallback behavior, and the visual reason the shader is necessary. Treat shader source and generated values as untrusted when user-controlled.
-
-## Interaction and Accessibility
-
-Define pointer, touch, keyboard, controller, and XR input as required. Make selection and focus states visible. Provide a meaningful non-3D representation or equivalent controls when the experience communicates essential information.
-
-## Performance
-
-Measure before optimizing. Inspect frame time, draw calls, triangles, texture memory, shader compilation, asset transfer, CPU work, and garbage collection. Apply level of detail, instancing, culling, batching, simplified materials, or lower render resolution only where evidence supports them.
-
-## Verification
-
-Test representative devices and browsers, slow loading, failed assets, resize, background and foreground transitions, navigation cleanup, reduced motion, input modes, and context recovery. Report observed metrics rather than generic performance claims.
+- [ ] Cap pixel ratio (`Math.min(window.devicePixelRatio, 2)`) to avoid 4K mobile GPU stalls
+- [ ] Lazy-load heavy 3D bundles (`next/dynamic` with `ssr: false`) with a meaningful skeleton/preview
+- [ ] Compress assets (Draco/Meshopt meshes, KTX2/WebP textures) and minimize draw calls
+- [ ] Respect `prefers-reduced-motion`: pause or dampen auto-rotation and heavy camera transitions
+- [ ] Provide keyboard controls, ARIA labels, and non-3D fallback navigation for critical content

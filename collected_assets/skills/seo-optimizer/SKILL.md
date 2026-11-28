@@ -15,16 +15,24 @@ A comprehensive SEO guide for Next.js and general web projects, covering content
 
 Every keyword serves one of four intents. Write the content accordingly.
 
-| Intent         | Example                      | Content Type            |
-| -------------- | ---------------------------- | ----------------------- |
-| Informational  | "what are React hooks"       | Guide, article          |
-| Navigational   | "Next.js docs"               | Landing page            |
-| Transactional  | "download CV builder"        | Product page            |
-| Commercial     | "best ATS analysis tools"    | Comparison, review      |
+| Intent        | Example                   | Content Type       |
+| ------------- | ------------------------- | ------------------ |
+| Informational | "what are React hooks"    | Guide, article     |
+| Navigational  | "Next.js docs"            | Landing page       |
+| Transactional | "download CV builder"     | Product page       |
+| Commercial    | "best ATS analysis tools" | Comparison, review |
 
 ### Keyword Optimization Formula
 
 The primary keyword should appear in the title tag, H1, first 100 words of the opening paragraph, URL, and meta description. Target a density of 1–2%, with natural usage taking priority.
+
+### Topic Clusters & Opportunity Prioritization
+
+Group keywords into **pillar pages** (broad core topics) linked bidirectionally with **cluster pages** (long-tail subtopics matching specific intents). Prioritize targets by combining:
+
+- **Business relevance** (product/solution alignment)
+- **Search intent clarity** (avoid targeting informational terms with transactional landing pages)
+- **Difficulty vs. authority fit** (target long-tail and comparison terms before high-difficulty head terms on newer domains)
 
 ---
 
@@ -44,13 +52,13 @@ Next.js App Router'da:
 
 ```typescript
 // app/cv-guide/page.tsx
-import type { Metadata } from 'next'
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Product Usage Guide — Example Product',
   description:
     'How do you create an ATS-friendly professional CV? A step-by-step guide, templates, and expert tips. Prepare an impressive CV in 10 minutes.',
-}
+};
 ```
 
 ### Meta Description
@@ -66,7 +74,7 @@ export const metadata: Metadata = {
     description: '...',
     images: [{ url: '/og/cv-guide.jpg', width: 1200, height: 630 }],
   },
-}
+};
 ```
 
 ### Heading Hierarchy
@@ -95,16 +103,16 @@ Use only one H1 per page. H2/H3 headings must be meaningful, not decorative.
 ### Image Optimization
 
 ```tsx
-import Image from 'next/image'
+import Image from 'next/image';
 
 // ✅ next/image — automatic optimization + CLS prevention
-;<Image
-  src='/images/cv-example.webp'
-  alt='ATS-friendly CV example with section headings and keywords highlighted'
+<Image
+  src="/images/cv-example.webp"
+  alt="ATS-friendly CV example with section headings and keywords highlighted"
   width={800}
   height={600}
   priority // For above-the-fold images
-/>
+/>;
 ```
 
 Alt text: descriptive for informative images; use `alt=""` for decorative images.
@@ -158,7 +166,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://example.com/original-page ',
   },
-}
+};
 ```
 
 Especially important for pages with URL parameters, such as filtering and sorting.
@@ -167,7 +175,7 @@ Especially important for pages with URL parameters, such as filtering and sortin
 
 ```typescript
 // app/robots.ts
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -176,12 +184,12 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', disallow: ['/admin/', '/api/', '/private/'] },
     ],
     sitemap: 'https://example.com/sitemap.xml ',
-  }
+  };
 }
 
 // app/sitemap.ts
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await fetchAllPosts()
+  const posts = await fetchAllPosts();
 
   return [
     { url: 'https://example.com ', lastModified: new Date(), priority: 1.0 },
@@ -191,7 +199,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
-  ]
+  ];
 }
 ```
 
@@ -201,17 +209,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 ### Target Values
 
-| Metric                          | Target  | Measurement             |
-| ------------------------------- | ------- | ----------------------- |
-| LCP (Largest Contentful Paint)  | < 2.5s  | Largest content load    |
+| Metric                          | Target  | Measurement               |
+| ------------------------------- | ------- | ------------------------- |
+| LCP (Largest Contentful Paint)  | < 2.5s  | Largest content load      |
 | INP (Interaction to Next Paint) | < 200ms | Interaction response time |
-| CLS (Cumulative Layout Shift)   | < 0.1   | Layout shift            |
+| CLS (Cumulative Layout Shift)   | < 0.1   | Layout shift              |
 
 ### LCP Improvement
 
 ```tsx
 // Add priority to the hero image — triggers preload
-;<Image src='/hero.webp' alt='...' width={1200} height={600} priority />
+<Image src="/hero.webp" alt="..." width={1200} height={600} priority />;
 
 // Preload critical resources
 // app/layout.tsx
@@ -219,10 +227,10 @@ export default function RootLayout() {
   return (
     <html>
       <head>
-        <link rel='preload' href='/fonts/main.woff2' as='font' crossOrigin='' />
+        <link rel="preload" href="/fonts/main.woff2" as="font" crossOrigin="" />
       </head>
     </html>
-  )
+  );
 }
 ```
 
@@ -230,11 +238,11 @@ export default function RootLayout() {
 
 ```tsx
 // ✅ Always specify width/height — space is reserved
-;<Image width={800} height={600} src='...' alt='...' />
+<Image width={800} height={600} src="..." alt="..." />;
 
 // ✅ Reserve layout space with a skeleton
 {
-  isLoading ? <Skeleton className='h-48 w-full' /> : <Content />
+  isLoading ? <Skeleton className="h-48 w-full" /> : <Content />;
 }
 
 // ❌ Do not insert dynamic content above existing content
@@ -245,14 +253,14 @@ export default function RootLayout() {
 
 ```typescript
 // Defer heavy computation
-const [isPending, startTransition] = useTransition()
+const [isPending, startTransition] = useTransition();
 
 startTransition(() => {
-  setFilteredResults(heavyFilter(data))
-})
+  setFilteredResults(heavyFilter(data));
+});
 
 // Lazy-load large modules
-const HeavyChart = dynamic(() => import('./HeavyChart'), { ssr: false })
+const HeavyChart = dynamic(() => import('./HeavyChart'), { ssr: false });
 ```
 
 ---
@@ -261,12 +269,12 @@ const HeavyChart = dynamic(() => import('./HeavyChart'), { ssr: false })
 
 ### Content Length Guide
 
-| Page Type            | Minimum      | Optimal     |
-| -------------------- | ------------ | ----------- |
-| Blog post            | 1,000 words  | 1,500–2,500 |
-| Product/feature page | 300 words    | 500–800     |
-| Category page        | 500 words    | 800–1,200   |
-| Home page            | 400 words    | 600+        |
+| Page Type            | Minimum     | Optimal     |
+| -------------------- | ----------- | ----------- |
+| Blog post            | 1,000 words | 1,500–2,500 |
+| Product/feature page | 300 words   | 500–800     |
+| Category page        | 500 words   | 800–1,200   |
+| Home page            | 400 words   | 600+        |
 
 ### Optimization for Featured Snippets
 
@@ -307,6 +315,8 @@ Pre-publication checks:
 - [ ] Page load time is under 3 seconds
 - [ ] No broken links
 - [ ] Open Graph and Twitter Card meta tags are present
+
+_(For deep LCP, INP, and CLS performance diagnostics beyond metadata/SEO basics, use `core-web-vitals`.)_
 
 ---
 

@@ -1,24 +1,24 @@
-# RTStream 参考
+# RTStream Reference
 
-RTStream 操作的代码级详情。工作流程指南请参阅 [rtstream.md](rtstream.md)。
-有关使用指导和流程选择，请从 [../SKILL.md](../SKILL.md) 开始。
+Code-level details for RTStream operations. For workflow guide, see [rtstream.md](rtstream.md).
+For usage guidance and workflow selection, start with [../SKILL.md](../SKILL.md).
 
-基于 [docs.videodb.io](https://docs.videodb.io/pages/ingest/live-streams/realtime-apis.md)。
+Based on [docs.videodb.io](https://docs.videodb.io/pages/ingest/live-streams/realtime-apis.md).
 
-***
+---
 
-## Collection RTStream 方法
+## Collection RTStream Methods
 
-`Collection` 上用于管理 RTStream 的方法：
+Methods on `Collection` for managing RTStreams:
 
-| 方法 | 返回 | 描述 |
+| Method | Returns | Description |
 |--------|---------|-------------|
-| `coll.connect_rtstream(url, name, ...)` | `RTStream` | 从 RTSP/RTMP URL 创建新的 RTStream |
-| `coll.get_rtstream(id)` | `RTStream` | 通过 ID 获取现有的 RTStream |
-| `coll.list_rtstreams(limit, offset, status, name, ordering)` | `List[RTStream]` | 列出集合中的所有 RTStream |
-| `coll.search(query, namespace="rtstream")` | `RTStreamSearchResult` | 在所有 RTStream 中搜索 |
+| `coll.connect_rtstream(url, name, ...)` | `RTStream` | Create new RTStream from RTSP/RTMP URL |
+| `coll.get_rtstream(id)` | `RTStream` | Get existing RTStream by ID |
+| `coll.list_rtstreams(limit, offset, status, name, ordering)` | `List[RTStream]` | List all RTStreams in collection |
+| `coll.search(query, namespace="rtstream")` | `RTStreamSearchResult` | Search across all RTStreams |
 
-### 连接 RTStream
+### Connect RTStream
 
 ```python
 import videodb
@@ -37,13 +37,13 @@ rtstream = coll.connect_rtstream(
 )
 ```
 
-### 获取现有 RTStream
+### Get Existing RTStream
 
 ```python
 rtstream = coll.get_rtstream("rts-xxx")
 ```
 
-### 列出 RTStream
+### List RTStreams
 
 ```python
 rtstreams = coll.list_rtstreams(
@@ -58,9 +58,9 @@ for rts in rtstreams:
     print(f"{rts.id}: {rts.name} - {rts.status}")
 ```
 
-### 从捕获会话获取
+### From Capture Session
 
-捕获会话激活后，检索 RTStream 对象：
+After a capture session is active, retrieve RTStream objects:
 
 ```python
 session = conn.get_capture_session(session_id)
@@ -70,35 +70,35 @@ displays = session.get_rtstream("screen")
 system_audios = session.get_rtstream("system_audio")
 ```
 
-或使用 `capture_session.active` WebSocket 事件中的 `rtstreams` 数据：
+Or use the `rtstreams` data from the `capture_session.active` WebSocket event:
 
 ```python
 for rts in rtstreams:
     rtstream = coll.get_rtstream(rts["rtstream_id"])
 ```
 
-***
+---
 
-## RTStream 方法
+## RTStream Methods
 
-| 方法 | 返回 | 描述 |
+| Method | Returns | Description |
 |--------|---------|-------------|
-| `rtstream.start()` | `None` | 开始摄取 |
-| `rtstream.stop()` | `None` | 停止摄取 |
-| `rtstream.generate_stream(start, end)` | `str` | 流式传输录制的片段（Unix 时间戳） |
-| `rtstream.export(name=None)` | `RTStreamExportResult` | 导出为永久视频 |
-| `rtstream.index_visuals(prompt, ...)` | `RTStreamSceneIndex` | 创建带 AI 分析的视觉索引 |
-| `rtstream.index_audio(prompt, ...)` | `RTStreamSceneIndex` | 创建带 LLM 摘要的音频索引 |
-| `rtstream.list_scene_indexes()` | `List[RTStreamSceneIndex]` | 列出流上的所有场景索引 |
-| `rtstream.get_scene_index(index_id)` | `RTStreamSceneIndex` | 获取特定场景索引 |
-| `rtstream.search(query, ...)` | `RTStreamSearchResult` | 搜索索引内容 |
-| `rtstream.start_transcript(ws_connection_id, engine)` | `dict` | 开始实时转录 |
-| `rtstream.get_transcript(page, page_size, start, end, since)` | `dict` | 获取转录页面 |
-| `rtstream.stop_transcript(engine)` | `dict` | 停止转录 |
+| `rtstream.start()` | `None` | Begin ingestion |
+| `rtstream.stop()` | `None` | Stop ingestion |
+| `rtstream.generate_stream(start, end)` | `str` | Stream recorded segment (Unix timestamps) |
+| `rtstream.export(name=None)` | `RTStreamExportResult` | Export to permanent video |
+| `rtstream.index_visuals(prompt, ...)` | `RTStreamSceneIndex` | Create visual index with AI analysis |
+| `rtstream.index_audio(prompt, ...)` | `RTStreamSceneIndex` | Create audio index with LLM summarization |
+| `rtstream.list_scene_indexes()` | `List[RTStreamSceneIndex]` | List all scene indexes on the stream |
+| `rtstream.get_scene_index(index_id)` | `RTStreamSceneIndex` | Get a specific scene index |
+| `rtstream.search(query, ...)` | `RTStreamSearchResult` | Search indexed content |
+| `rtstream.start_transcript(ws_connection_id, engine)` | `dict` | Start live transcription |
+| `rtstream.get_transcript(page, page_size, start, end, since)` | `dict` | Get transcript pages |
+| `rtstream.stop_transcript(engine)` | `dict` | Stop transcription |
 
-***
+---
 
-## 启动和停止
+## Starting and Stopping
 
 ```python
 # Begin ingestion
@@ -110,11 +110,11 @@ rtstream.start()
 rtstream.stop()
 ```
 
-***
+---
 
-## 生成流
+## Generating Streams
 
-使用 Unix 时间戳（而非秒数偏移）从录制内容生成播放流：
+Use Unix timestamps (not seconds offsets) to generate a playback stream from recorded content:
 
 ```python
 import time
@@ -133,11 +133,11 @@ stream_url = rtstream.generate_stream(start=start_ts, end=end_ts)
 print(f"Recorded stream: {stream_url}")
 ```
 
-***
+---
 
-## 导出为视频
+## Exporting to Video
 
-将录制的流导出为集合中的永久视频：
+Export the recorded stream to a permanent video in the collection:
 
 ```python
 export_result = rtstream.export(name="Meeting Recording 2024-01-15")
@@ -148,32 +148,32 @@ print(f"Player URL: {export_result.player_url}")
 print(f"Duration: {export_result.duration}s")
 ```
 
-### RTStreamExportResult 属性
+### RTStreamExportResult Properties
 
-| 属性 | 类型 | 描述 |
+| Property | Type | Description |
 |----------|------|-------------|
-| `video_id` | `str` | 导出视频的 ID |
-| `stream_url` | `str` | HLS 流 URL |
-| `player_url` | `str` | Web 播放器 URL |
-| `name` | `str` | 视频名称 |
-| `duration` | `float` | 时长（秒） |
+| `video_id` | `str` | ID of the exported video |
+| `stream_url` | `str` | HLS stream URL |
+| `player_url` | `str` | Web player URL |
+| `name` | `str` | Video name |
+| `duration` | `float` | Duration in seconds |
 
-***
+---
 
-## AI 管道
+## AI Pipelines
 
-AI 管道处理实时流并通过 WebSocket 发送结果。
+AI pipelines process live streams and send results via WebSocket.
 
-### RTStream AI 管道方法
+### RTStream AI Pipeline Methods
 
-| 方法 | 返回 | 描述 |
+| Method | Returns | Description |
 |--------|---------|-------------|
-| `rtstream.index_audio(prompt, batch_config, ...)` | `RTStreamSceneIndex` | 开始带 LLM 摘要的音频索引 |
-| `rtstream.index_visuals(prompt, batch_config, ...)` | `RTStreamSceneIndex` | 开始屏幕内容的视觉索引 |
+| `rtstream.index_audio(prompt, batch_config, ...)` | `RTStreamSceneIndex` | Start audio indexing with LLM summarization |
+| `rtstream.index_visuals(prompt, batch_config, ...)` | `RTStreamSceneIndex` | Start visual indexing of screen content |
 
-### 音频索引
+### Audio Indexing
 
-以一定间隔生成音频内容的 LLM 摘要：
+Generate LLM summaries of audio content at intervals:
 
 ```python
 audio_index = rtstream.index_audio(
@@ -185,27 +185,26 @@ audio_index = rtstream.index_audio(
 )
 ```
 
-**音频 batch\_config 选项：**
+**Audio batch_config options:**
 
-| 类型 | 值 | 描述 |
+| Type | Value | Description |
 |------|-------|-------------|
-| `"word"` | count | 每 N 个词分段 |
-| `"sentence"` | count | 每 N 个句子分段 |
-| `"time"` | seconds | 每 N 秒分段 |
+| `"word"` | count | Segment every N words |
+| `"sentence"` | count | Segment every N sentences |
+| `"time"` | seconds | Segment every N seconds |
 
-示例：
-
+Examples:
 ```python
 {"type": "word", "value": 50}      # every 50 words
 {"type": "sentence", "value": 5}   # every 5 sentences
 {"type": "time", "value": 30}      # every 30 seconds
 ```
 
-结果通过 `audio_index` WebSocket 通道送达。
+Results arrive on the `audio_index` WebSocket channel.
 
-### 视觉索引
+### Visual Indexing
 
-生成视觉内容的 AI 描述：
+Generate AI descriptions of visual content:
 
 ```python
 scene_index = rtstream.index_visuals(
@@ -217,29 +216,29 @@ scene_index = rtstream.index_visuals(
 )
 ```
 
-**参数：**
+**Parameters:**
 
-| 参数 | 类型 | 描述 |
+| Parameter | Type | Description |
 |-----------|------|-------------|
-| `prompt` | `str` | AI 模型的指令（支持结构化 JSON 输出） |
-| `batch_config` | `dict` | 控制帧采样（见下文） |
-| `model_name` | `str` | 模型层级：`"mini"`、`"basic"`、`"pro"`、`"ultra"` |
-| `name` | `str` | 索引名称（可选） |
-| `ws_connection_id` | `str` | 用于接收结果的 WebSocket 连接 ID |
+| `prompt` | `str` | Instructions for the AI model (supports structured JSON output) |
+| `batch_config` | `dict` | Controls frame sampling (see below) |
+| `model_name` | `str` | Model tier: `"mini"`, `"basic"`, `"pro"`, `"ultra"` |
+| `name` | `str` | Name for the index (optional) |
+| `ws_connection_id` | `str` | WebSocket connection ID for receiving results |
 
-**视觉 batch\_config：**
+**Visual batch_config:**
 
-| 键 | 类型 | 描述 |
+| Key | Type | Description |
 |-----|------|-------------|
-| `type` | `str` | 仅 `"time"` 支持视觉索引 |
-| `value` | `int` | 窗口大小（秒） |
-| `frame_count` | `int` | 每个窗口提取的帧数 |
+| `type` | `str` | Only `"time"` is supported for visuals |
+| `value` | `int` | Window size in seconds |
+| `frame_count` | `int` | Number of frames to extract per window |
 
-示例：`{"type": "time", "value": 2, "frame_count": 5}` 每 2 秒采样 5 帧并将其发送到模型。
+Example: `{"type": "time", "value": 2, "frame_count": 5}` samples 5 frames every 2 seconds and sends them to the model.
 
-**结构化 JSON 输出：**
+**Structured JSON output:**
 
-使用请求 JSON 格式的提示语以获得结构化响应：
+Use a prompt that requests JSON format for structured responses:
 
 ```python
 scene_index = rtstream.index_visuals(
@@ -258,19 +257,18 @@ Return only valid JSON.""",
 )
 ```
 
-结果通过 `scene_index` WebSocket 通道送达。
+Results arrive on the `scene_index` WebSocket channel.
 
-***
+---
 
-## 批处理配置摘要
+## Batch Config Summary
 
-| 索引类型 | `type` 选项 | `value` | 额外键 |
+| Indexing Type | `type` Options | `value` | Extra Keys |
 |---------------|----------------|---------|------------|
-| **音频** | `"word"`、`"sentence"`、`"time"` | words/sentences/seconds | - |
-| **视觉** | 仅 `"time"` | seconds | `frame_count` |
+| **Audio** | `"word"`, `"sentence"`, `"time"` | words/sentences/seconds | - |
+| **Visual** | `"time"` only | seconds | `frame_count` |
 
-示例：
-
+Examples:
 ```python
 # Audio: every 50 words
 {"type": "word", "value": 50}
@@ -282,11 +280,11 @@ Return only valid JSON.""",
 {"type": "time", "value": 2, "frame_count": 5}
 ```
 
-***
+---
 
-## 转录
+## Transcription
 
-通过 WebSocket 进行实时转录：
+Real-time transcription via WebSocket:
 
 ```python
 # Start live transcription
@@ -309,13 +307,13 @@ transcript = rtstream.get_transcript(
 rtstream.stop_transcript(engine=None)
 ```
 
-转录结果通过 `transcript` WebSocket 通道送达。
+Transcript results arrive on the `transcript` WebSocket channel.
 
-***
+---
 
 ## RTStreamSceneIndex
 
-当您调用 `index_audio()` 或 `index_visuals()` 时，该方法返回一个 `RTStreamSceneIndex` 对象。此对象表示正在运行的索引，并提供用于管理场景和警报的方法。
+When you call `index_audio()` or `index_visuals()`, the method returns an `RTStreamSceneIndex` object. This object represents the running index and provides methods for managing scenes and alerts.
 
 ```python
 # index_visuals returns an RTStreamSceneIndex
@@ -331,33 +329,33 @@ audio_index = rtstream.index_audio(
 )
 ```
 
-### RTStreamSceneIndex 属性
+### RTStreamSceneIndex Properties
 
-| 属性 | 类型 | 描述 |
+| Property | Type | Description |
 |----------|------|-------------|
-| `rtstream_index_id` | `str` | 索引的唯一 ID |
-| `rtstream_id` | `str` | 父 RTStream 的 ID |
-| `extraction_type` | `str` | 提取类型（`time` 或 `transcript`） |
-| `extraction_config` | `dict` | 提取配置 |
-| `prompt` | `str` | 用于分析的提示语 |
-| `name` | `str` | 索引名称 |
-| `status` | `str` | 状态（`connected`、`stopped`） |
+| `rtstream_index_id` | `str` | Unique ID of the index |
+| `rtstream_id` | `str` | ID of the parent RTStream |
+| `extraction_type` | `str` | Type of extraction (`time` or `transcript`) |
+| `extraction_config` | `dict` | Extraction configuration |
+| `prompt` | `str` | The prompt used for analysis |
+| `name` | `str` | Name of the index |
+| `status` | `str` | Status (`connected`, `stopped`) |
 
-### RTStreamSceneIndex 方法
+### RTStreamSceneIndex Methods
 
-| 方法 | 返回 | 描述 |
+| Method | Returns | Description |
 |--------|---------|-------------|
-| `index.get_scenes(start, end, page, page_size)` | `dict` | 获取已索引的场景 |
-| `index.start()` | `None` | 启动/恢复索引 |
-| `index.stop()` | `None` | 停止索引 |
-| `index.create_alert(event_id, callback_url, ws_connection_id)` | `str` | 创建事件检测警报 |
-| `index.list_alerts()` | `list` | 列出此索引上的所有警报 |
-| `index.enable_alert(alert_id)` | `None` | 启用警报 |
-| `index.disable_alert(alert_id)` | `None` | 禁用警报 |
+| `index.get_scenes(start, end, page, page_size)` | `dict` | Get indexed scenes |
+| `index.start()` | `None` | Start/resume the index |
+| `index.stop()` | `None` | Stop the index |
+| `index.create_alert(event_id, callback_url, ws_connection_id)` | `str` | Create alert for event detection |
+| `index.list_alerts()` | `list` | List all alerts on this index |
+| `index.enable_alert(alert_id)` | `None` | Enable an alert |
+| `index.disable_alert(alert_id)` | `None` | Disable an alert |
 
-### 获取场景
+### Getting Scenes
 
-从索引轮询已索引的场景：
+Poll indexed scenes from the index:
 
 ```python
 result = scene_index.get_scenes(
@@ -375,7 +373,7 @@ if result["next_page"]:
     pass
 ```
 
-### 管理场景索引
+### Managing Scene Indexes
 
 ```python
 # List all indexes on the stream
@@ -391,20 +389,20 @@ scene_index.stop()
 scene_index.start()
 ```
 
-***
+---
 
-## 事件
+## Events
 
-事件是可重用的检测规则。创建一次，即可通过警报附加到任何索引。
+Events are reusable detection rules. Create them once, attach to any index via alerts.
 
-### 连接事件方法
+### Connection Event Methods
 
-| 方法 | 返回 | 描述 |
+| Method | Returns | Description |
 |--------|---------|-------------|
-| `conn.create_event(event_prompt, label)` | `str` (event\_id) | 创建检测事件 |
-| `conn.list_events()` | `list` | 列出所有事件 |
+| `conn.create_event(event_prompt, label)` | `str` (event_id) | Create detection event |
+| `conn.list_events()` | `list` | List all events |
 
-### 创建事件
+### Creating an Event
 
 ```python
 event_id = conn.create_event(
@@ -413,7 +411,7 @@ event_id = conn.create_event(
 )
 ```
 
-### 列出事件
+### Listing Events
 
 ```python
 events = conn.list_events()
@@ -421,13 +419,13 @@ for event in events:
     print(f"{event['event_id']}: {event['label']}")
 ```
 
-***
+---
 
-## 警报
+## Alerts
 
-警报将事件连接到索引以实现实时通知。当 AI 检测到与事件描述匹配的内容时，会发送警报。
+Alerts wire events to indexes for real-time notifications. When the AI detects content matching the event description, an alert is sent.
 
-### 创建警报
+### Creating an Alert
 
 ```python
 # Get the RTStreamSceneIndex from index_visuals
@@ -444,9 +442,9 @@ alert_id = scene_index.create_alert(
 )
 ```
 
-**注意：** `callback_url` 是必需的。如果仅使用 WebSocket 交付，请传递空字符串 `""`。
+**Note:** `callback_url` is required. Pass an empty string `""` if only using WebSocket delivery.
 
-### 管理警报
+### Managing Alerts
 
 ```python
 # List all alerts on an index
@@ -457,14 +455,14 @@ scene_index.disable_alert(alert_id)
 scene_index.enable_alert(alert_id)
 ```
 
-### 警报交付
+### Alert Delivery
 
-| 方法 | 延迟 | 使用场景 |
+| Method | Latency | Use Case |
 |--------|---------|----------|
-| WebSocket | 实时 | 仪表板、实时 UI |
-| Webhook | < 1 秒 | 服务器到服务器、自动化 |
+| WebSocket | Real-time | Dashboards, live UI |
+| Webhook | < 1 second | Server-to-server, automation |
 
-### WebSocket 警报事件
+### WebSocket Alert Event
 
 ```json
 {
@@ -478,7 +476,7 @@ scene_index.enable_alert(alert_id)
 }
 ```
 
-### Webhook 负载
+### Webhook Payload
 
 ```json
 {
@@ -494,31 +492,30 @@ scene_index.enable_alert(alert_id)
 }
 ```
 
-***
+---
 
-## WebSocket 集成
+## WebSocket Integration
 
-所有实时 AI 结果均通过 WebSocket 交付。将 `ws_connection_id` 传递给：
+All real-time AI results are delivered via WebSocket. Pass `ws_connection_id` to:
+- `rtstream.start_transcript()`
+- `rtstream.index_audio()`
+- `rtstream.index_visuals()`
+- `scene_index.create_alert()`
 
-* `rtstream.start_transcript()`
-* `rtstream.index_audio()`
-* `rtstream.index_visuals()`
-* `scene_index.create_alert()`
+### WebSocket Channels
 
-### WebSocket 通道
-
-| 通道 | 来源 | 内容 |
+| Channel | Source | Content |
 |---------|--------|---------|
-| `transcript` | `start_transcript()` | 实时语音转文本 |
-| `scene_index` | `index_visuals()` | 视觉分析结果 |
-| `audio_index` | `index_audio()` | 音频分析结果 |
-| `alert` | `create_alert()` | 警报通知 |
+| `transcript` | `start_transcript()` | Real-time speech-to-text |
+| `scene_index` | `index_visuals()` | Visual analysis results |
+| `audio_index` | `index_audio()` | Audio analysis results |
+| `alert` | `create_alert()` | Alert notifications |
 
-有关 WebSocket 事件结构和 ws\_listener 用法，请参阅 [capture-reference.md](capture-reference.md)。
+For WebSocket event structures and ws_listener usage, see [capture-reference.md](capture-reference.md).
 
-***
+---
 
-## 完整工作流程
+## Complete Workflow
 
 ```python
 import time

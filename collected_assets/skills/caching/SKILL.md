@@ -1,19 +1,18 @@
 ---
 name: caching
 description: >
-  Caching strategies for .NET 10 applications. Covers HybridCache (the default),
-  output caching, response caching, and distributed cache patterns.
-  Load this skill when implementing caching, optimizing read performance, reducing
-  database load, or when the user mentions "cache", "HybridCache", "Redis",
-  "output cache", "response cache", "distributed cache", "IMemoryCache",
-  "cache invalidation", "stampede protection", or "cache-aside".
+  Caching for .NET 10: HybridCache (the default), output caching, response
+  caching, distributed cache. Use for "cache", "HybridCache", "Redis", "output
+  cache", "IMemoryCache", "cache invalidation", "stampede protection". Do NOT
+  use for EF Core query tuning or N+1 (use ef-core), retry and timeout policies
+  (use resilience), or Redis as a message broker (use messaging).
 ---
 
 # Caching
 
 ## Core Principles
 
-1. **HybridCache is the default** — .NET 9+ introduced `HybridCache` as the unified caching abstraction. It combines in-memory (L1) and distributed (L2) caching with stampede protection. See ADR-004.
+1. **HybridCache is the default** — `HybridCache` (`Microsoft.Extensions.Caching.Hybrid`) is the unified caching abstraction. It combines in-memory (L1) and distributed (L2) caching with stampede protection. See ADR-004.
 2. **Cache reads, not writes** — Cache GET operations. Invalidate on mutations. Never cache POST/PUT/DELETE responses.
 3. **Output caching for entire responses** — When the full HTTP response can be cached (public APIs, static data), use output caching middleware.
 4. **Set explicit TTLs** — Every cached item needs an expiration. No unbounded caches.

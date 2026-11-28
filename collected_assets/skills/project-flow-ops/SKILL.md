@@ -1,111 +1,112 @@
 ---
 name: project-flow-ops
-description: 通过分类问题和拉取请求、关联活跃工作、保持GitHub对外可见而Linear作为内部执行层，来协调GitHub和Linear之间的执行流程。当用户需要待办事项控制、PR分类或GitHub与Linear协调时使用。
-origin: ECC
+description: Operate execution flow across GitHub and Linear by triaging issues and pull requests, linking active work, and keeping GitHub public-facing while Linear remains the internal execution layer. Use when the user wants backlog control, PR triage, or GitHub-to-Linear coordination.
+metadata:
+  origin: ECC
 ---
 
-# 项目流程运营
+# Project Flow Ops
 
-此技能将分散的 GitHub Issue、PR 和 Linear 任务整合为一条执行流程。
+This skill turns disconnected GitHub issues, PRs, and Linear tasks into one execution flow.
 
-当问题在于协调而非编码时使用。
+Use it when the problem is coordination, not coding.
 
-## 使用时机
+## When to Use
 
-* 梳理开放的 PR 或 Issue 积压
-* 决定哪些应放入 Linear，哪些应保留在 GitHub 中
-* 将活跃的 GitHub 工作与内部执行通道关联
-* 将 PR 分类为：合并、移植/重建、关闭或搁置
-* 审查评论、CI 失败或过时 Issue 是否阻碍执行
+- Triage open PR or issue backlogs
+- Decide what belongs in Linear vs what should remain GitHub-only
+- Link active GitHub work to internal execution lanes
+- Classify PRs into merge, port/rebuild, close, or park
+- Audit whether review comments, CI failures, or stale issues are blocking execution
 
-## 运营模式
+## Operating Model
 
-* **GitHub** 是公开和社区的真实来源
-* **Linear** 是内部执行的真实来源，用于活跃的已排期工作
-* 并非每个 GitHub Issue 都需要创建 Linear Issue
-* 仅当工作满足以下条件时，才创建或更新 Linear：
-  * 活跃
-  * 已委派
-  * 已排期
-  * 跨职能
-  * 重要到需要内部跟踪
+- **GitHub** is the public and community truth
+- **Linear** is the internal execution truth for active scheduled work
+- Not every GitHub issue needs a Linear issue
+- Create or update Linear only when the work is:
+  - active
+  - delegated
+  - scheduled
+  - cross-functional
+  - important enough to track internally
 
-## 核心工作流
+## Core Workflow
 
-### 1. 首先阅读公开信息
+### 1. Read the public surface first
 
-收集：
+Gather:
 
-* GitHub Issue 或 PR 状态
-* 作者和分支状态
-* 审查评论
-* CI 状态
-* 关联的 Issue
+- GitHub issue or PR state
+- author and branch status
+- review comments
+- CI status
+- linked issues
 
-### 2. 对工作进行分类
+### 2. Classify the work
 
-每个项目应归入以下状态之一：
+Every item should end up in one of these states:
 
-| 状态 | 含义 |
+| State | Meaning |
 |-------|---------|
-| 合并 | 独立完整、符合策略、准备就绪 |
-| 移植/重建 | 有用的想法，但应在 ECC 内部手动重新落地 |
-| 关闭 | 方向错误、过时、不安全或重复 |
-| 搁置 | 可能有用，但当前未排期 |
+| Merge | self-contained, policy-compliant, ready |
+| Port/Rebuild | useful idea, but should be manually re-landed inside ECC |
+| Close | wrong direction, stale, unsafe, or duplicated |
+| Park | potentially useful, but not scheduled now |
 
-### 3. 判断是否需要 Linear
+### 3. Decide whether Linear is warranted
 
-仅在以下情况下创建或更新 Linear：
+Create or update Linear only if:
 
-* 执行正在积极规划中
-* 涉及多个仓库或工作流
-* 工作需要内部所有权或排序
-* 该 Issue 是更大项目通道的一部分
+- execution is actively planned
+- multiple repos or workstreams are involved
+- the work needs internal ownership or sequencing
+- the issue is part of a larger program lane
 
-不要机械地镜像所有内容。
+Do not mirror everything mechanically.
 
-### 4. 保持两个系统一致
+### 4. Keep the two systems consistent
 
-当工作活跃时：
+When work is active:
 
-* GitHub Issue/PR 应说明公开进展
-* Linear 应在内部跟踪负责人、优先级和执行通道
+- GitHub issue/PR should say what is happening publicly
+- Linear should track owner, priority, and execution lane internally
 
-当工作完成或被拒绝时：
+When work ships or is rejected:
 
-* 将公开解决方案发布回 GitHub
-* 相应地标记 Linear 任务
+- post the public resolution back to GitHub
+- mark the Linear task accordingly
 
-## 审查规则
+## Review Rules
 
-* 切勿仅凭标题、摘要或信任进行合并；需使用完整差异
-* 当外部来源的功能有价值但不独立完整时，应在 ECC 内部重建
-* CI 红色表示需分类并修复或阻止；不要假装其已可合并
-* 如果真正的阻碍是产品方向，请直接说明，而非隐藏在工具背后
+- Never merge from title, summary, or trust alone; use the full diff
+- External-source features should be rebuilt inside ECC when they are valuable but not self-contained
+- CI red means classify and fix or block; do not pretend it is merge-ready
+- If the real blocker is product direction, say so instead of hiding behind tooling
 
-## 输出格式
+## Output Format
 
-返回：
+Return:
 
 ```text
-公开状态
-- 议题 / 拉取请求状态
-- 持续集成 / 审查状态
+PUBLIC STATUS
+- issue / PR state
+- CI / review state
 
-分类
-- 合并 / 移植重建 / 关闭 / 搁置
-- 一段理由说明
+CLASSIFICATION
+- merge / port-rebuild / close / park
+- one-paragraph rationale
 
-线性操作
-- 创建 / 更新 / 无需线性项
-- 项目 / 泳道（如适用）
+LINEAR ACTION
+- create / update / no Linear item needed
+- project / lane if applicable
 
-下一步操作者行动
-- 确切的下一个步骤
+NEXT OPERATOR ACTION
+- exact next move
 ```
 
-## 良好用例
+## Good Use Cases
 
-* "审查开放的 PR 积压，告诉我哪些应合并，哪些应重建"
-* "将 GitHub Issue 映射到我们的 ECC 1.x 和 ECC 2.0 项目通道"
-* "检查这是否需要创建 Linear Issue，还是应保留在 GitHub 中"
+- "Audit the open PR backlog and tell me what to merge vs rebuild"
+- "Map GitHub issues into our ECC 1.x and ECC 2.0 program lanes"
+- "Check whether this needs a Linear issue or should stay GitHub-only"

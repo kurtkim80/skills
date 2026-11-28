@@ -1,15 +1,12 @@
 ---
 name: build-fix
 description: >
-  Autonomous iteration loops for .NET: drive a broken build or failing test
-  suite to green with bounded iterations, progress detection, and fail-safe
-  guards that prevent infinite retries and wasted tokens. The build-fix loop
-  (dotnet build, parse, categorize, fix, rebuild) is the primary flow; the
-  test-fix loop is a first-class variant. Invoke when the build is broken,
-  after a major refactor or dependency update, or when the user says "fix the
-  build", "build is broken", "make it compile", "make the tests pass", "fix
-  failing tests", "keep going until it works", "autonomous", "loop",
-  "auto-fix", or "keep fixing".
+  Autonomous loop that drives a broken .NET build or failing tests to green,
+  with bounded iterations and retry guards (build, parse, fix, rebuild; test-fix
+  variant). Use for "fix the build", "make it compile", "fix failing tests",
+  "keep going until it works", "auto-fix". Do NOT use for cleanup of code that
+  already builds (use de-sloppify), writing new tests (use testing or tdd), or a
+  pre-PR check (use verify).
 ---
 
 # /build-fix
@@ -118,7 +115,7 @@ run nested build-fix and test-fix loops). Nested loops get a smaller budget
 | Type  | Name                   | Purpose                                    |
 |-------|------------------------|--------------------------------------------|
 | Skill | `instinct-system` | Capture fix patterns in MEMORY.md          |
-| Agent | `dotnet-architect`     | Consulted for architectural error patterns |
+| Skill | `architecture-advisor` | Consulted for architectural error patterns |
 
 ### MCP Tools Used
 

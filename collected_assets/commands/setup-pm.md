@@ -1,80 +1,67 @@
 ---
-description: Tercih ettiğiniz paket yöneticisini yapılandırın (npm/pnpm/yarn/bun)
-disable-model-invocation: true
+description: Configure package manager preference
+agent: build
 ---
 
-# Paket Yöneticisi Kurulumu
+# Setup Package Manager Command
 
-Bu proje veya global olarak tercih ettiğiniz paket yöneticisini yapılandırın.
+Configure your preferred package manager: $ARGUMENTS
 
-## Kullanım
+## Your Task
 
-```bash
-# Mevcut paket yöneticisini tespit et
-node scripts/setup-package-manager.js --detect
+Set up package manager preference for the project or globally.
 
-# Global tercihi ayarla
-node scripts/setup-package-manager.js --global pnpm
-
-# Proje tercihini ayarla
-node scripts/setup-package-manager.js --project bun
-
-# Mevcut paket yöneticilerini listele
-node scripts/setup-package-manager.js --list
-```
-
-## Tespit Önceliği
-
-Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol edilir:
+## Detection Order
 
 1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Proje config**: `.claude/package-manager.json`
-3. **package.json**: `packageManager` alanı
-4. **Lock dosyası**: package-lock.json, yarn.lock, pnpm-lock.yaml veya bun.lockb varlığı
+2. **Project config**: `.claude/package-manager.json`
+3. **package.json**: `packageManager` field
+4. **Lock file**: Auto-detect from lock files
 5. **Global config**: `~/.claude/package-manager.json`
-6. **Fallback**: İlk mevcut paket yöneticisi (pnpm > bun > yarn > npm)
+6. **Fallback**: First available
 
-## Yapılandırma Dosyaları
+## Configuration Options
 
-### Global Yapılandırma
-```json
-// ~/.claude/package-manager.json
-{
-  "packageManager": "pnpm"
-}
-```
-
-### Proje Yapılandırması
-```json
-// .claude/package-manager.json
-{
-  "packageManager": "bun"
-}
-```
-
-### package.json
-```json
-{
-  "packageManager": "pnpm@8.6.0"
-}
-```
-
-## Environment Variable
-
-Tüm diğer tespit yöntemlerini geçersiz kılmak için `CLAUDE_PACKAGE_MANAGER` ayarlayın:
-
+### Option 1: Environment Variable
 ```bash
-# Windows (PowerShell)
-$env:CLAUDE_PACKAGE_MANAGER = "pnpm"
-
-# macOS/Linux
 export CLAUDE_PACKAGE_MANAGER=pnpm
 ```
 
-## Tespiti Çalıştır
+### Option 2: Project Config
+```bash
+# Create .claude/package-manager.json
+echo '{"packageManager": "pnpm"}' > .claude/package-manager.json
+```
 
-Mevcut paket yöneticisi tespit sonuçlarını görmek için şunu çalıştırın:
+### Option 3: package.json
+```json
+{
+  "packageManager": "pnpm@8.0.0"
+}
+```
 
+### Option 4: Global Config
+```bash
+# Create ~/.claude/package-manager.json
+echo '{"packageManager": "yarn"}' > ~/.claude/package-manager.json
+```
+
+## Supported Package Managers
+
+| Manager | Lock File | Commands |
+|---------|-----------|----------|
+| npm | package-lock.json | `npm install`, `npm run` |
+| pnpm | pnpm-lock.yaml | `pnpm install`, `pnpm run` |
+| yarn | yarn.lock | `yarn install`, `yarn run` |
+| bun | bun.lockb | `bun install`, `bun run` |
+
+## Verification
+
+Check current setting:
 ```bash
 node scripts/setup-package-manager.js --detect
 ```
+
+---
+
+**TIP**: For consistency across team, add `packageManager` field to package.json.

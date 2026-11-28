@@ -1,6 +1,6 @@
 ---
 name: html-slides-skill
-description: Create interactive HTML presentations using reveal.js. Use when building slide decks, tech talks, product launch presentations, or any interactive HTML presentation. Generates self-contained HTML files with animations, code highlighting, speaker notes, and responsive layouts.
+description: Create interactive HTML presentations using reveal.js. Use when building self-contained web slide decks with animations, code highlighting, and speaker notes; use html-to-ppt-marp when converting Markdown to PPTX, PDF, or HTML via Marp.
 ---
 
 # HTML Slides Skill (reveal.js)
@@ -22,9 +22,18 @@ A guide to creating interactive, web-based presentations with reveal.js.
 <!doctype html>
 <html>
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css " />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/black.css " />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/monokai.css " />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css "
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/black.css "
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/monokai.css "
+    />
   </head>
   <body>
     <div class="reveal">
@@ -40,7 +49,7 @@ A guide to creating interactive, web-based presentations with reveal.js.
       Reveal.initialize({
         hash: true,
         plugins: [RevealHighlight, RevealNotes],
-      })
+      });
     </script>
   </body>
 </html>
@@ -132,7 +141,9 @@ console.log(user.name);
 <!-- Color background -->
 <section data-background-color="#4d7e65">
   <!-- Gradient background -->
-  <section data-background-gradient="linear-gradient(to bottom, #283b95, #17b2c3)">
+  <section
+    data-background-gradient="linear-gradient(to bottom, #283b95, #17b2c3)"
+  >
     <!-- Image background -->
     <section data-background-image="image.jpg" data-background-size="cover">
       <!-- Video background -->
@@ -164,7 +175,7 @@ Reveal.initialize({
   height: 700,
   margin: 0.04,
   plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
-})
+});
 ```
 
 ---
@@ -177,14 +188,25 @@ Reveal.initialize({
   <head>
     <meta charset="utf-8" />
     <title>API Design</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css " />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/night.css " />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/monokai.css " />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/reveal.css "
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/dist/theme/night.css "
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/monokai.css "
+    />
   </head>
   <body>
     <div class="reveal">
       <div class="slides">
-        <section data-background-gradient="linear-gradient(to bottom right, #1a1a2e, #16213e)">
+        <section
+          data-background-gradient="linear-gradient(to bottom right, #1a1a2e, #16213e)"
+        >
           <h1>API Design</h1>
           <h3>2025 Best Practices</h3>
           <p><small>Development Team</small></p>
@@ -228,7 +250,10 @@ DELETE /users/123       # Delete
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/highlight/highlight.js "></script>
     <script src="https://cdn.jsdelivr.net/npm/reveal.js@4/plugin/notes/notes.js "></script>
     <script>
-      Reveal.initialize({ hash: true, plugins: [RevealHighlight, RevealNotes] })
+      Reveal.initialize({
+        hash: true,
+        plugins: [RevealHighlight, RevealNotes],
+      });
     </script>
   </body>
 </html>
@@ -241,7 +266,9 @@ DELETE /users/123       # Delete
 ```html
 <section data-auto-animate>
   <h2>Our Solution</h2>
-  <div data-id="box" style="background: #3182ce; padding: 20px;">AI-Powered Automation</div>
+  <div data-id="box" style="background: #3182ce; padding: 20px;"
+    >AI-Powered Automation</div
+  >
 </section>
 
 <section data-auto-animate>

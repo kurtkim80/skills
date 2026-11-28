@@ -1,23 +1,24 @@
 ---
 name: nodejs-keccak256
-description: 防止 JavaScript 和 TypeScript 中的以太坊哈希错误。Node 的 sha3-256 是 NIST SHA3，而非以太坊 Keccak-256，会静默破坏选择器、签名、存储槽和地址推导。
-origin: ECC direct-port adaptation
-version: "1.0.0"
+description: Prevent Ethereum hashing bugs in JavaScript and TypeScript. Node's sha3-256 is NIST SHA3, not Ethereum Keccak-256, and silently breaks selectors, signatures, storage slots, and address derivation. Use when hashing for Ethereum in JavaScript or TypeScript, or when a selector, signature, storage slot, or derived address is wrong.
+metadata:
+  version: "1.0.0"
+  origin: ECC direct-port adaptation
 ---
 
 # Node.js Keccak-256
 
-以太坊使用 Keccak-256，而非 Node 的 `crypto.createHash('sha3-256')` 所暴露的 NIST 标准化 SHA3 变体。
+Ethereum uses Keccak-256, not the NIST-standardized SHA3 variant exposed by Node's `crypto.createHash('sha3-256')`.
 
-## 何时使用
+## When to Use
 
-* 计算以太坊函数选择器或事件主题
-* 在 JS/TS 中构建 EIP-712、签名、Merkle 或存储槽辅助函数
-* 审查任何直接使用 Node crypto 对以太坊数据进行哈希的代码
+- Computing Ethereum function selectors or event topics
+- Building EIP-712, signature, Merkle, or storage-slot helpers in JS/TS
+- Reviewing any code that hashes Ethereum data with Node crypto directly
 
-## 工作原理
+## How It Works
 
-两种算法对相同输入会产生不同输出，且 Node 不会发出警告。
+The two algorithms produce different outputs for the same input, and Node will not warn you.
 
 ```javascript
 import crypto from 'crypto';
@@ -30,7 +31,7 @@ const keccak = keccak256(toUtf8Bytes(data)).slice(2);
 console.log(nistSha3 === keccak); // false
 ```
 
-## 示例
+## Examples
 
 ### ethers v6
 
@@ -64,7 +65,7 @@ const packed = web3.utils.soliditySha3(
 );
 ```
 
-### 常见模式
+### Common patterns
 
 ```typescript
 import { id, keccak256, AbiCoder } from 'ethers';
@@ -79,7 +80,7 @@ function getMappingSlot(key: string, mappingSlot: number): string {
 }
 ```
 
-### 从公钥生成地址
+### Address from public key
 
 ```typescript
 import { keccak256 } from 'ethers';
@@ -90,13 +91,13 @@ function pubkeyToAddress(pubkeyBytes: Uint8Array): string {
 }
 ```
 
-### 审计你的代码库
+### Audit your codebase
 
 ```bash
 grep -rn "createHash.*sha3" --include="*.ts" --include="*.js" --exclude-dir=node_modules .
 grep -rn "keccak256" --include="*.ts" --include="*.js" . | grep -v node_modules
 ```
 
-## 规则
+## Rule
 
-在以太坊上下文中，切勿使用 `crypto.createHash('sha3-256')`。应使用来自 `ethers`、`viem`、`web3` 或其他明确 Keccak 实现的 Keccak 感知辅助函数。
+For Ethereum contexts, never use `crypto.createHash('sha3-256')`. Use Keccak-aware helpers from `ethers`, `viem`, `web3`, or another explicit Keccak implementation.

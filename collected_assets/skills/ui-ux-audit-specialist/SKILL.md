@@ -20,7 +20,7 @@ Audit UI components and pages in modern web applications against professional st
 
 - Always reason internally in English
 - Always respond to the user in Turkish
-- Do not add comment lines to code or configuration files
+- Enforce repository-specific `AGENTS.md` / design-system rules (file size limits, approved UI/form primitives, path aliases, and validation patterns)
 - Report findings in `file:line` format
 
 ---

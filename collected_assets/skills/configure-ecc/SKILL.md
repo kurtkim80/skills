@@ -1,181 +1,206 @@
 ---
 name: configure-ecc
-description: 在 Claude Code、Codex 或 Kimi 内引导 ECC 安装、更新或重新配置，同时严格遵守各家工具真实的插件、范围和 Hook 能力。
+description: "Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in Claude Code, use Codex's native plugin lifecycle, or install the project surface under ./.kimi-code, then preview, apply, and verify. Use when installing, updating, reconfiguring, or repairing an ECC installation, changing hook profiles, or moving ECC between install scopes."
 metadata:
   origin: ECC
 ---
 
-# 配置 ECC
+# Configure ECC
 
-在当前工具内运行对话式向导：先检查，只收集受支持的选项，预览，只确认
-一次，以非交互方式执行，验证，最后才显示欢迎信息。不要把 ECC 克隆到
-临时目录，也不要手动复制插件组件。
+Run a conversational wizard inside the current harness. Inventory first, collect
+only supported choices, preview, confirm once, apply non-interactively, verify,
+and show the welcome only after success. Never clone ECC into a temporary
+directory or copy plugin components by hand.
 
-在用户自己操作的终端中，规范入口是 `ecc setup` 和 `npx ecc-universal setup`。
-在工具内请改用下方参数完整的非交互命令。
+For a human-operated terminal, the canonical entry points are `ecc setup` and
+`npx ecc-universal setup`. Inside a harness, use the explicit non-interactive
+commands below instead.
 
-## 按当前工具分流
+## Route by the current harness
 
-- Claude Code：使用下面完整的范围与 Hook 向导。
-- Codex：使用 Codex 原生插件生命周期；不要提供 Claude 范围，也不要映射
-  Claude 的四种 ECC Hook 配置。
-- Kimi：把项目表面安装到 `./.kimi-code`；Kimi 不支持 ECC 的 Claude 生命周期
-  Hook 配置。
-- 无法确定工具时，先说明检测依据，再询问要配置哪一个，不要直接修改。
+- In Claude Code, use the full scope-and-hook wizard below.
+- In Codex, use Codex's native plugin lifecycle. Do not offer Claude scopes or
+  map ECC's four Claude hook profiles onto Codex.
+- In Kimi, install the project surface under `./.kimi-code`. Kimi does not
+  provide ECC's Claude lifecycle-hook profiles.
+- If the harness is uncertain, state the detected evidence and ask which
+  harness to configure before running a mutating command.
 
-此技能是安装后的重新配置路径，无法拦截或取代提供商内置的首次安装界面。
+This skill is a post-install reconfiguration path. It cannot intercept or
+replace a provider's built-in first-install UI.
 
-## Claude Code：运行完整对话式向导
+## Claude Code: run the full conversational wizard
 
-### 1. 只读检查
+### 1. Inventory without changing anything
 
-运行以下两条命令，总结 ECC 的安装范围、启用状态和 marketplace 来源：
+Run both commands and summarize the installed ECC scope, enabled state, and
+marketplace source:
 
 ```bash
 claude plugin list --json
 claude plugin marketplace list --json
 ```
 
-只有一个现有 `ecc@ecc` 时，将本次视为重新配置。不要把 Claude 提供商所有的
-“Open home page”控件当作安装证据。若 setup 报告多个 ECC 范围、旧版或手动
-安装、配置损坏或 marketplace 冲突，请停止并原样报告恢复建议，不要猜测要删除哪个。
+Treat a single existing `ecc@ecc` installation as a reconfiguration. Do not
+interpret Claude's provider-owned "Open home page" control as installation
+evidence. Stop and report the recovery returned by setup for multiple ECC
+scopes, a legacy/manual install, malformed settings, or a marketplace collision;
+never guess which state to delete.
 
-### 2. 只收集两个选择
+### 2. Collect exactly two choices
 
-只询问一次安装范围，并要求且仅要求一个值：
+Ask exactly one scope question and require one value:
 
 - `user | project | local`
-- `user` 对当前用户全局可用。
-- `project` 通过仓库设置共享。
-- `local` 仅当前项目私有。
+- `user` is global for this user.
+- `project` is shared through repository settings.
+- `local` is private to the current project.
 
-界面中只能把选中的一个范围显示为已选或正在安装。如果用户从唯一现有范围
-切换到另一范围，说明这是范围迁移，并在下方命令中加入 `--move-scope`。
+Visually mark only the selected scope as selected or installing. If the user
+chooses a different scope from a single existing install, describe it as a
+scope migration and include `--move-scope` in the commands below.
 
-只询问一次 Hook 模式，并要求且仅要求一个值：
+Ask exactly one hook-mode question and require one value:
 
 - `off | minimal | standard | strict`
-- `off` 保留技能和命令，但关闭 ECC Hook 自动化。
-- `minimal` 只启用最轻量的生命周期和安全自动化。
-- `standard` 平衡质量和安全自动化。
-- `strict` 启用最严格的检查和提醒。
+- `off` keeps skills and commands but disables ECC hook automation.
+- `minimal` enables the lightest lifecycle and safety automation.
+- `standard` balances quality and safety automation.
+- `strict` enables the strongest checks and reminders.
 
-Hook 偏好是个人 Claude 插件配置，不会跟随所选安装范围。
+Hook preference is personal Claude plugin configuration; it does not follow
+the selected install scope.
 
-### 3. 预览并只确认一次
+### 3. Preview and confirm once
 
-优先使用插件自带的 setup 脚本。替换两个已选值，只在范围迁移时加入
-`--move-scope`：
+Prefer the plugin-bundled setup script. Substitute the two selected values and
+include `--move-scope` only for a scope migration:
 
 ```bash
 node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --dry-run --json
 ```
 
-如果 `$CLAUDE_PLUGIN_ROOT` 不可用，使用已发布的 npm 包：
+If `$CLAUDE_PLUGIN_ROOT` is unavailable, use the published npm package:
 
 ```bash
 npx --yes --package ecc-universal ecc setup --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --dry-run --json
 ```
 
-只显示一次确认摘要，内容包含计划操作、唯一范围、唯一 Hook 模式、marketplace 操作和
-任何从来源到目标的迁移。只问一个是/否问题。不要通过工具的 Shell 调用不带参数的
-交互式 `ecc setup`，因为该 Shell 通常不是 TTY。
+Show exactly one confirmation summary containing the planned action, one scope,
+one hook mode, marketplace action, and any source-to-destination migration.
+Ask one yes/no question. Do not run a bare interactive `ecc setup` through a
+harness shell tool because that shell is commonly non-TTY.
 
-### 4. 应用明确选择
+### 4. Apply the explicit choices
 
-确认后，使用同一路径但去掉 `--dry-run`。保留每个明确选择，并请求 JSON：
+After confirmation, rerun the same route without `--dry-run`. Keep every choice
+explicit and request JSON so success can be checked deterministically:
 
 ```bash
 node "$CLAUDE_PLUGIN_ROOT/scripts/setup.js" --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --yes --json
 ```
 
-备用命令：
+Fallback:
 
 ```bash
 npx --yes --package ecc-universal ecc setup --mode claude-plugin \
   --scope <scope> --hooks <hooks> [--move-scope] --yes --json
 ```
 
-### 5. 先验证，再显示欢迎信息
+### 5. Verify, then render the welcome
 
-必须得到零退出状态，且 setup 结果中的 `scope` 和 `hooks` 必须等于所选值。然后独立运行：
+Require a zero exit status and a setup result whose `scope` and `hooks` equal
+the selected values. Then independently run:
 
 ```bash
 claude plugin list --json
 ```
 
-只有在所选范围中恰好存在一个已启用的 `ecc@ecc` 条目时才继续。如果
-`$CLAUDE_PLUGIN_ROOT` 可用，把成功 setup 的 `action`（`installed`、`updated`、
-`migrated`、`resumed` 或 `already-migrated`）传给内置渲染器：
+Continue only when exactly one enabled `ecc@ecc` entry exists at the selected
+scope. When `$CLAUDE_PLUGIN_ROOT` is available, pass the successful setup
+`action` (`installed`, `updated`, `migrated`, `resumed`, or
+`already-migrated`) to the bundled renderer:
 
-调用前必须确认提供方报告的版本匹配 `scripts/lib/terminal-welcome.js` 中的
-`ECC_VERSION_PATTERN`。异常版本文本应被拒绝，不得插入 shell 命令。
+Before invoking it, require the provider-reported version to match
+`ECC_VERSION_PATTERN` from `scripts/lib/terminal-welcome.js`. Reject unexpected
+version text instead of interpolating it into a shell command.
 
 ```bash
 node -e 'const { renderTerminalWelcome } = require(process.env.CLAUDE_PLUGIN_ROOT + "/scripts/lib/terminal-welcome"); process.stdout.write(renderTerminalWelcome({ action: process.argv[1], version: process.argv[2], color: process.stdout.isTTY }));' "<action>" "<installed-version>"
 ```
 
-欢迎信息只渲染一次。失败、预览、取消、范围或 Hook 不匹配、无法验证时都不显示；
-改为报告错误和恢复方法。验证完成后，提醒用户运行 `/reload-plugins` 或重启 Claude Code。
+Render the welcome exactly once. On failure, dry-run, cancellation, a scope or
+hook mismatch, or unverifiable state, do not render it; report the error and
+recovery instead. After verified changes, tell the user to run
+`/reload-plugins` or restart Claude Code.
 
-## Codex：使用原生插件生命周期
+## Codex: use the native plugin lifecycle
 
-使用 `codex plugin marketplace list --json` 和 `codex plugin list --available --json` 检查。
-Codex 的原生插件命令没有 Claude 式 `user | project | local` 选择器。不要询问 Claude 范围或
-Hook 四档模式。Codex 原生插件支持提供商专用 Hook，但 Codex 会要求用户明确信任。让 Codex
-显示该信任决定；不要声称 Claude 的四种配置可以映射到 Codex。
+Inventory with `codex plugin marketplace list --json` and
+`codex plugin list --available --json`. Codex's native plugin command has no
+Claude-style `user | project | local` selector. Codex native plugins do support
+provider-specific hooks, but Codex requires explicit trust for them. Let Codex
+show that trust decision; do not ask the Claude four-profile hook question or
+claim those profiles map to Codex.
 
-如果缺少 ECC marketplace，请添加；否则刷新快照：
+If the ECC marketplace is missing, add it. Otherwise refresh its snapshot:
 
 ```bash
 codex plugin marketplace add affaan-m/ECC
 codex plugin marketplace upgrade ecc --json
 ```
 
-只确认一次，然后安装或幂等刷新已安装缓存，并验证：
+Ask for one confirmation, then install or idempotently refresh the installed
+cache and verify it:
 
 ```bash
 codex plugin add ecc@ecc --json
 codex plugin list --json
 ```
 
-只有 JSON 报告 ECC 已安装并提供 `installedPath` 时才继续，然后渲染已验证组合包的欢迎信息：
+Continue only when the JSON reports ECC installed and provides its
+`installedPath`. Then render the verified bundle's welcome:
 
-`installedPath` 只能使用 Codex JSON 返回的原始绝对路径，并拒绝控制字符。版本必须通过
-`ECC_VERSION_PATTERN` 验证。请使用下面的 argument array 直接调用 `node`；这是工具 API
-调用，不是 shell 命令：
+Use only the exact absolute `installedPath` returned by Codex JSON. Reject
+control characters and require the installed version to match
+`ECC_VERSION_PATTERN`. Invoke `node` directly with this argument array; this is
+a tool API invocation, not a shell command:
 
 ```text
 ["<installedPath>/scripts/welcome.js", "--action", "configured", "--version", "<installed-version>"]
 ```
 
-如果当前工具无法把可执行文件与 argument array 分开传递，请跳过欢迎信息。不得使用 Codex
-JSON 中的值构造 shell 命令。
+If the current harness cannot invoke an executable with a separate argument
+array, skip the welcome. Never construct a shell command from Codex JSON values.
 
-绝不要声称 Claude 的 `off | minimal | standard | strict` 配置已应用到 Codex。
+Never claim that Claude's `off | minimal | standard | strict` profiles were
+applied to Codex.
 
-## Kimi：安装项目表面
+## Kimi: install the project surface
 
-确认前说明能力摘要：目标为 `./.kimi-code`；ECC 生命周期 Hook 为 `hooks=unsupported`。
-不要询问 Claude 范围或 Hook 模式。先预览：
+State the capability summary before confirmation: destination
+`./.kimi-code`; `hooks=unsupported` for ECC lifecycle hooks. Do not ask the
+Claude scope or hook-mode questions. Preview first:
 
 ```bash
 npx --yes --package ecc-universal ecc install --profile core --target kimi --dry-run
 ```
 
-只针对该项目目标确认一次，然后执行去掉 `--dry-run` 的同一命令。使用以下命令验证：
+Show one confirmation for that project destination, then apply the identical
+command without `--dry-run`. Verify with:
 
 ```bash
 npx --yes --package ecc-universal ecc doctor --target kimi
 ```
 
-只有 doctor 成功，且已安装的指令和技能仍位于 `./.kimi-code` 内时才运行：
+Only after doctor succeeds and the installed instructions and skills remain
+inside `./.kimi-code`, render:
 
 ```bash
 npx --yes --package ecc-universal ecc welcome --action configured
 ```
 
-不要声称 Kimi 已安装或配置 ECC 生命周期 Hook。
+Do not claim that Kimi installed or configured ECC lifecycle hooks.

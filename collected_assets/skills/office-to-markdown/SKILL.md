@@ -20,15 +20,15 @@ pip install markitdown[all]     # Includes image OCR and audio transcription
 
 ## 2. Supported Formats
 
-| Format     | Extension  | Notes                             |
-| ---------- | ---------- | --------------------------------- |
-| Word       | .docx      | Text, tables, basic formatting    |
-| Excel      | .xlsx      | Sheets → Markdown tables          |
-| PowerPoint | .pptx      | Slides → Sections                 |
-| PDF        | .pdf       | Text extraction                   |
-| HTML       | .html      | Clean Markdown                    |
-| Image      | .jpg, .png | OCR with an LLM (optional)        |
-| ZIP        | .zip       | Processes contained files         |
+| Format     | Extension  | Notes                          |
+| ---------- | ---------- | ------------------------------ |
+| Word       | .docx      | Text, tables, basic formatting |
+| Excel      | .xlsx      | Sheets → Markdown tables       |
+| PowerPoint | .pptx      | Slides → Sections              |
+| PDF        | .pdf       | Text extraction                |
+| HTML       | .html      | Clean Markdown                 |
+| Image      | .jpg, .png | OCR with an LLM (optional)     |
+| ZIP        | .zip       | Processes contained files      |
 
 ---
 
@@ -206,12 +206,26 @@ create_ai_corpus('./company-documents', './corpus.json')
 
 ---
 
-## 9. Limitations
+## 9. PDF Extraction Modes (Fast vs. Layout-Accurate)
+
+For PDF-heavy workflows (especially multi-column papers or complex tables), choose the extractor based on speed vs. structural fidelity:
+
+| Mode                | Tooling                   | Best For                                                        | Tradeoff                                          |
+| ------------------- | ------------------------- | --------------------------------------------------------------- | ------------------------------------------------- |
+| **Standard**        | `markitdown`              | Mixed Office + simple PDFs in one pipeline                      | May flatten complex multi-column or nested tables |
+| **Fast PDF-first**  | `pymupdf` / `pymupdf4llm` | High-speed full-PDF text + heading extraction into LLM context  | Heuristic table detection on complex layouts      |
+| **Layout-accurate** | `docling`                 | Multi-column academic PDFs and dense financial/technical tables | Slower; heavier ML/model dependencies             |
+
+For long PDFs where full context matters, convert the full document to Markdown first rather than relying only on partial grep snippets, and strip/normalize broken line wraps before chunking for RAG.
+
+---
+
+## 10. Limitations
 
 Complex formatting may be simplified. Images are not embedded in Markdown (descriptions can be obtained with an LLM). Some table structures may not convert perfectly. Tracked changes and comments in Word are not preserved.
 
 ---
 
-## 10. Best Practices
+## 11. Best Practices
 
 Perform quality control by comparing the converted Markdown with the source document. Enable LLM integration for important images. Add error tolerance with try-except for large batch operations. Add source and date metadata to archived documents. Put converted content under Git version control.

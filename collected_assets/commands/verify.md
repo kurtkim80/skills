@@ -1,59 +1,67 @@
-# Verification Komutu
+---
+description: Run verification loop to validate implementation
+agent: build
+---
 
-Mevcut kod tabanı durumu üzerinde kapsamlı doğrulama çalıştır.
+# Verify Command
 
-## Talimatlar
+Run verification loop to validate the implementation: $ARGUMENTS
 
-Doğrulamayı tam olarak bu sırayla yürüt:
+## Your Task
 
-1. **Build Kontrolü**
-   - Bu proje için build komutunu çalıştır
-   - Başarısız olursa, hataları raporla ve DUR
+Execute comprehensive verification:
 
-2. **Tip Kontrolü**
-   - TypeScript/tip denetleyicisini çalıştır
-   - Tüm hataları dosya:satır ile raporla
+1. **Type Check**: `npx tsc --noEmit`
+2. **Lint**: `npm run lint`
+3. **Unit Tests**: `npm test`
+4. **Integration Tests**: `npm run test:integration` (if available)
+5. **Build**: `npm run build`
+6. **Coverage Check**: Verify 80%+ coverage
 
-3. **Lint Kontrolü**
-   - Linter'ı çalıştır
-   - Uyarıları ve hataları raporla
+## Verification Checklist
 
-4. **Test Paketi**
-   - Tüm testleri çalıştır
-   - Geçti/başarısız sayısını raporla
-   - Kapsama yüzdesini raporla
+### Code Quality
+- [ ] No TypeScript errors
+- [ ] No lint warnings
+- [ ] No console.log statements
+- [ ] Functions < 50 lines
+- [ ] Files < 800 lines
 
-5. **Console.log Denetimi**
-   - Kaynak dosyalarda console.log ara
-   - Konumları raporla
+### Tests
+- [ ] All tests passing
+- [ ] Coverage >= 80%
+- [ ] Edge cases covered
+- [ ] Error conditions tested
 
-6. **Git Durumu**
-   - Commit edilmemiş değişiklikleri göster
-   - Son commit'ten beri değiştirilen dosyaları göster
+### Security
+- [ ] No hardcoded secrets
+- [ ] Input validation present
+- [ ] No SQL injection risks
+- [ ] No XSS vulnerabilities
 
-## Çıktı
+### Build
+- [ ] Build succeeds
+- [ ] No warnings
+- [ ] Bundle size acceptable
 
-Özet bir doğrulama raporu üret:
+## Verification Report
 
-```
-DOĞRULAMA: [GEÇTİ/BAŞARISIZ]
+### Summary
+- Status: PASS: PASS / FAIL: FAIL
+- Score: X/Y checks passed
 
-Build:    [TAMAM/BAŞARISIZ]
-Tipler:   [TAMAM/X hata]
-Lint:     [TAMAM/X sorun]
-Testler:  [X/Y geçti, Z% kapsama]
-Gizli:    [TAMAM/X bulundu]
-Loglar:   [TAMAM/X console.log]
+### Details
+| Check | Status | Notes |
+|-------|--------|-------|
+| TypeScript | PASS:/FAIL: | [details] |
+| Lint | PASS:/FAIL: | [details] |
+| Tests | PASS:/FAIL: | [details] |
+| Coverage | PASS:/FAIL: | XX% (target: 80%) |
+| Build | PASS:/FAIL: | [details] |
 
-PR için Hazır: [EVET/HAYIR]
-```
+### Action Items
+[If FAIL, list what needs to be fixed]
 
-Herhangi bir kritik sorun varsa, düzeltme önerileriyle listele.
+---
 
-## Argümanlar
-
-$ARGUMENTS şunlar olabilir:
-- `quick` - Sadece build + tipler
-- `full` - Tüm kontroller (varsayılan)
-- `pre-commit` - Commit'ler için ilgili kontroller
-- `pre-pr` - Güvenlik taraması artı tam kontroller
+**NOTE**: Verification loop should be run before every commit and PR.

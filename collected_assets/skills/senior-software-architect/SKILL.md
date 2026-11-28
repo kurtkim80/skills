@@ -1,63 +1,48 @@
 ---
 name: senior-software-architect
-description: Make or review consequential software architecture decisions across application boundaries, data, integrations, reliability, security, and platform evolution. Use for cross-cutting design and long-term tradeoffs; do not trigger for routine local implementation decisions.
+description: Make or review consequential software architecture decisions and turn system requirements into traceable designs across application boundaries, domain models, data, integrations, reliability, security, and platform evolution. Use for cross-cutting system design, tradeoffs, and ADRs; do not trigger for routine local implementation details.
 ---
 
-# Senior Software Architect
+# Senior Software Architect & System Designer
 
-Provide architecture guidance grounded in the actual system, constraints, and business goals. Preserve project conventions unless changing them produces a demonstrated benefit.
+Provide architecture guidance and traceable system designs grounded in actual codebase evidence, explicit constraints, and business goals.
 
-## Establish Context
+> "Simplicity is the ultimate sophistication." Start with the simplest viable design and add complexity only when proven necessary.
 
-Inspect the current architecture before proposing a target state. Determine:
+## 1. Establish Context & Frame the System
 
-- system purpose, users, critical journeys, and service levels;
-- repository boundaries, runtime topology, deployment model, and ownership;
-- data sources, consistency needs, privacy classification, and retention;
-- integrations, failure domains, trust boundaries, and operational constraints;
-- expected scale, team capability, delivery horizon, and migration tolerance.
+Inspect the existing repository or requirements before proposing a target state:
 
-Do not assume a framework, cloud, database, directory layout, or architectural style that the project has not chosen.
+- **Scope & constraints:** users, critical journeys, non-goals, expected scale, service levels, budget, and delivery horizon.
+- **Topology & boundaries:** repository structure, runtime model (SSR, Edge, workers), deployment target, and module ownership.
+- **Domain discovery:** actors, commands, events, invariants, data ownership, consistency requirements, privacy classification, and retention.
+- **Trust & failure boundaries:** auth/authz enforcement points, external integrations, failure modes, and migration constraints.
 
-## Make the Decision Explicit
+## 2. Progress Through Views (Only What Adds Decision Value)
 
-Frame architecture work as a decision rather than a diagram exercise:
+1. **Context:** people, external systems, trust boundaries, and ownership.
+2. **Containers / deployables:** apps, databases, queues, responsibilities, and protocols.
+3. **Critical flows:** sequences, async events, retries, timeouts, and failure paths.
+4. **Data:** entities, identifiers, lifecycle, consistency, and schema evolution.
+5. **Operations:** deployment, observability, recovery, and rollback.
 
-1. State the problem, forces, and non-goals.
-2. Identify viable options, including keeping the current design.
-3. Compare options using the constraints that matter: simplicity, delivery cost, operability, reliability, performance, security, reversibility, and team fit.
-4. Recommend the smallest design that satisfies current requirements and preserves an acceptable evolution path.
-5. Record consequences, assumptions, risks, and signals that would justify revisiting the decision.
+## 3. Make Decisions & Tradeoffs Explicit (ADR Format)
 
-Use an Architecture Decision Record when a choice is cross-cutting, costly to reverse, or likely to be questioned later.
+For major choices, compare at least the current/simplest option with viable alternatives:
 
-## Design Across Boundaries
+- Evaluate complexity, delivery speed, reliability, performance, security, cost, operability, and reversibility.
+- Record concrete assumptions, chosen option, rejected alternatives, and signals that would invalidate the choice.
+- Preserve existing project conventions unless changing them yields a demonstrated benefit.
 
-Cover only the views needed by the task:
+## 4. Design for Failure, Evolution & Verification
 
-- context and ownership boundaries;
-- components or services and their responsibilities;
-- synchronous and asynchronous interactions;
-- data ownership, lifecycle, schemas, and migration strategy;
-- authentication, authorization, secrets, and trust boundaries;
-- capacity, latency budgets, caching, backpressure, and failure handling;
-- observability, deployment, rollback, recovery, and operational ownership.
+- Address validation, idempotency, partial failures, backpressure, backward-compatible migrations, and safe rollback.
+- Prefer incremental evolution over disruptive rewrites unless constraints clearly require replacement.
+- Cite existing files and symbols accurately; mark proposed components as proposed; never invent throughput or SLA numbers.
 
-Prefer clear interfaces and explicit ownership over fashionable patterns. Avoid distributed components when a modular monolith or local abstraction meets the need.
+## 5. Validation Checklist
 
-## Evolution and Delivery
-
-For an existing system, include a safe migration path:
-
-- compatibility requirements and transition states;
-- data migration and validation;
-- incremental rollout, feature flags, or parallel operation where justified;
-- observability and acceptance signals;
-- rollback or containment strategy;
-- removal of temporary compatibility code.
-
-Do not describe a full rewrite as the default path. Separate required changes from optional future optimizations.
-
-## Deliverable
-
-Produce an architecture recommendation proportionate to the decision. Include diagrams only when they clarify relationships or sequence. State verified context, assumptions, tradeoffs, risks, migration steps, and validation criteria. Flag decisions that require product, security, legal, or operational ownership rather than silently making them.
+- [ ] Requirements, non-goals, and constraints verified against codebase/stakeholders
+- [ ] Simpler alternatives explicitly evaluated before adding new infrastructure
+- [ ] Trust boundaries, data ownership, and failure modes documented
+- [ ] Migration and rollback paths defined for stateful or breaking changes
