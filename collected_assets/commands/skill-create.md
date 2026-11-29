@@ -1,117 +1,174 @@
 ---
-description: Generate skills from git history analysis
-agent: build
+name: skill-create
+description: Kodlama desenlerini çıkarmak ve SKILL.md dosyaları oluşturmak için yerel git geçmişini analiz et. Skill Creator GitHub App'ın yerel versiyonu.
+allowed-tools: ["Bash", "Read", "Write", "Grep", "Glob"]
 ---
 
-# Skill Create Command
+# /skill-create - Yerel Skill Oluşturma
 
-Analyze git history to generate Claude Code skills: $ARGUMENTS
+Repository'nizin git geçmişini analiz ederek kodlama desenlerini çıkarın ve Claude'a ekibinizin uygulamalarını öğreten SKILL.md dosyaları oluşturun.
 
-## Your Task
+## Kullanım
 
-1. **Analyze commits** - Pattern recognition from history
-2. **Extract patterns** - Common practices and conventions
-3. **Generate SKILL.md** - Structured skill documentation
-4. **Create instincts** - For continuous-learning-v2
-
-## Analysis Process
-
-### Step 1: Gather Commit Data
 ```bash
-# Recent commits
-git log --oneline -100
-
-# Commits by file type
-git log --name-only --pretty=format: | sort | uniq -c | sort -rn
-
-# Most changed files
-git log --pretty=format: --name-only | sort | uniq -c | sort -rn | head -20
+/skill-create                    # Mevcut repo'yu analiz et
+/skill-create --commits 100      # Son 100 commit'i analiz et
+/skill-create --output ./skills  # Özel çıktı dizini
+/skill-create --instincts        # continuous-learning-v2 için instinct'ler de oluştur
 ```
 
-### Step 2: Identify Patterns
+## Ne Yapar
 
-**Commit Message Patterns**:
-- Common prefixes (feat, fix, refactor)
-- Naming conventions
-- Co-author patterns
+1. **Git Geçmişini Parse Eder** - Commit'leri, dosya değişikliklerini ve desenleri analiz eder
+2. **Desenleri Tespit Eder** - Tekrarlayan iş akışlarını ve kuralları tanımlar
+3. **SKILL.md Oluşturur** - Geçerli Claude Code skill dosyaları oluşturur
+4. **İsteğe Bağlı Instinct'ler Oluşturur** - continuous-learning-v2 sistemi için
 
-**Code Patterns**:
-- File structure conventions
-- Import organization
-- Error handling approaches
+## Analiz Adımları
 
-**Review Patterns**:
-- Common review feedback
-- Recurring fix types
-- Quality gates
+### Adım 1: Git Verilerini Topla
 
-### Step 3: Generate SKILL.md
+```bash
+# Dosya değişiklikleriyle son commit'leri al
+git log --oneline -n ${COMMITS:-200} --name-only --pretty=format:"%H|%s|%ad" --date=short
+
+# Dosyaya göre commit sıklığını al
+git log --oneline -n 200 --name-only | grep -v "^$" | grep -v "^[a-f0-9]" | sort | uniq -c | sort -rn | head -20
+
+# Commit mesaj desenlerini al
+git log --oneline -n 200 | cut -d' ' -f2- | head -50
+```
+
+### Adım 2: Desenleri Tespit Et
+
+Bu desen türlerini ara:
+
+| Desen | Tespit Yöntemi |
+|---------|-----------------|
+| **Commit kuralları** | Commit mesajlarında regex (feat:, fix:, chore:) |
+| **Dosya birlikte değişimleri** | Her zaman birlikte değişen dosyalar |
+| **İş akışı dizileri** | Tekrarlanan dosya değişim desenleri |
+| **Mimari** | Klasör yapısı ve isimlendirme kuralları |
+| **Test desenleri** | Test dosya konumları, isimlendirme, kapsama |
+
+### Adım 3: SKILL.md Oluştur
+
+Çıktı formatı:
 
 ```markdown
-# [Skill Name]
+---
+name: {repo-name}-patterns
+description: {repo-name}'den çıkarılan kodlama desenleri
+version: 1.0.0
+source: local-git-analysis
+analyzed_commits: {count}
+---
 
-## Overview
-[What this skill teaches]
+# {Repo Name} Desenleri
 
-## Patterns
+## Commit Kuralları
+{tespit edilen commit mesaj desenleri}
 
-### Pattern 1: [Name]
-- When to use
-- Implementation
-- Example
+## Kod Mimarisi
+{tespit edilen klasör yapısı ve organizasyon}
 
-### Pattern 2: [Name]
-- When to use
-- Implementation
-- Example
+## İş Akışları
+{tespit edilen tekrarlayan dosya değişim desenleri}
 
-## Best Practices
-
-1. [Practice 1]
-2. [Practice 2]
-3. [Practice 3]
-
-## Common Mistakes
-
-1. [Mistake 1] - How to avoid
-2. [Mistake 2] - How to avoid
-
-## Examples
-
-### Good Example
-```[language]
-// Code example
+## Test Desenleri
+{tespit edilen test kuralları}
 ```
 
-### Anti-pattern
-```[language]
-// What not to do
+### Adım 4: Instinct'ler Oluştur (--instincts varsa)
+
+continuous-learning-v2 entegrasyonu için:
+
+```yaml
+---
+id: {repo}-commit-convention
+trigger: "bir commit mesajı yazarken"
+confidence: 0.8
+domain: git
+source: local-repo-analysis
+---
+
+# Conventional Commits Kullan
+
+## Aksiyon
+Commit'leri şu öneklerle başlat: feat:, fix:, chore:, docs:, test:, refactor:
+
+## Kanıt
+- {n} commit analiz edildi
+- {percentage}% conventional commit formatını takip ediyor
 ```
+
+## Örnek Çıktı
+
+Bir TypeScript projesinde `/skill-create` çalıştırmak şunları üretebilir:
+
+```markdown
+---
+name: my-app-patterns
+description: my-app repository'sinden kodlama desenleri
+version: 1.0.0
+source: local-git-analysis
+analyzed_commits: 150
+---
+
+# My App Desenleri
+
+## Commit Kuralları
+
+Bu proje **conventional commits** kullanıyor:
+- `feat:` - Yeni özellikler
+- `fix:` - Hata düzeltmeleri
+- `chore:` - Bakım görevleri
+- `docs:` - Dokümantasyon güncellemeleri
+
+## Kod Mimarisi
+
+```
+src/
+├── components/     # React componentleri (PascalCase.tsx)
+├── hooks/          # Özel hook'lar (use*.ts)
+├── utils/          # Yardımcı fonksiyonlar
+├── types/          # TypeScript tip tanımları
+└── services/       # API ve harici servisler
 ```
 
-### Step 4: Generate Instincts
+## İş Akışları
 
-For continuous-learning-v2:
+### Yeni Bir Component Ekleme
+1. `src/components/ComponentName.tsx` oluştur
+2. `src/components/__tests__/ComponentName.test.tsx`'de testler ekle
+3. `src/components/index.ts`'den export et
 
-```json
-{
-  "instincts": [
-    {
-      "trigger": "[situation]",
-      "action": "[response]",
-      "confidence": 0.8,
-      "source": "git-history-analysis"
-    }
-  ]
-}
+### Database Migration
+1. `src/db/schema.ts`'yi değiştir
+2. `pnpm db:generate` çalıştır
+3. `pnpm db:migrate` çalıştır
+
+## Test Desenleri
+
+- Test dosyaları: `__tests__/` dizinleri veya `.test.ts` eki
+- Kapsama hedefi: 80%+
+- Framework: Vitest
 ```
 
-## Output
+## GitHub App Entegrasyonu
 
-Creates:
-- `skills/[name]/SKILL.md` - Skill documentation
-- `skills/[name]/instincts.json` - Instinct collection
+Gelişmiş özellikler için (10k+ commit, ekip paylaşımı, otomatik PR'lar), [Skill Creator GitHub App](https://github.com/apps/skill-creator) kullanın:
+
+- Yükle: [github.com/apps/skill-creator](https://github.com/apps/skill-creator)
+- Herhangi bir issue'da `/skill-creator analyze` yorumu yap
+- Oluşturulan skill'lerle PR alın
+
+## İlgili Komutlar
+
+- `/instinct-import` - Oluşturulan instinct'leri import et
+- `/instinct-status` - Öğrenilen instinct'leri görüntüle
+- `/evolve` - Instinct'leri skill'ler/agent'lara kümelendir
 
 ---
 
-**TIP**: Run `/skill-create --instincts` to also generate instincts for continuous learning.
+*[ECC](https://github.com/affaan-m/ECC)'un bir parçası*

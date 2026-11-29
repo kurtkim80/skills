@@ -1,71 +1,148 @@
 ---
-description: Go code review for idiomatic patterns
-agent: go-reviewer
-subtask: true
+description: İdiomatic desenler, eşzamanlılık güvenliği, hata yönetimi ve güvenlik için kapsamlı Go kod incelemesi. go-reviewer agent'ını çağırır.
 ---
 
-# Go Review Command
+# Go Code Review
 
-Review Go code for idiomatic patterns and best practices: $ARGUMENTS
+Bu komut, Go'ya özel kapsamlı kod incelemesi için **go-reviewer** agent'ını çağırır.
 
-## Your Task
+## Bu Komut Ne Yapar
 
-1. **Analyze Go code** for idioms and patterns
-2. **Check concurrency** - goroutines, channels, mutexes
-3. **Review error handling** - proper error wrapping
-4. **Verify performance** - allocations, bottlenecks
+1. **Go Değişikliklerini Tanımla**: `git diff` ile değiştirilmiş `.go` dosyalarını bul
+2. **Static Analiz Çalıştır**: `go vet`, `staticcheck` ve `golangci-lint` yürüt
+3. **Güvenlik Taraması**: SQL injection, command injection, race condition'ları kontrol et
+4. **Eşzamanlılık İncelemesi**: Goroutine güvenliğini, channel kullanımını, mutex desenlerini analiz et
+5. **İdiomatic Go Kontrolü**: Kodun Go kurallarına ve en iyi uygulamalara uyduğunu doğrula
+6. **Rapor Oluştur**: Sorunları önem derecesine göre kategorize et
 
-## Review Checklist
+## Ne Zaman Kullanılır
 
-### Idiomatic Go
-- [ ] Package naming (lowercase, no underscores)
-- [ ] Variable naming (camelCase, short)
-- [ ] Interface naming (ends with -er)
-- [ ] Error naming (starts with Err)
+`/go-review` komutunu şu durumlarda kullanın:
+- Go kodu yazdıktan veya değiştirdikten sonra
+- Go değişikliklerini commit etmeden önce
+- Go kodu içeren pull request'leri incelerken
+- Yeni bir Go kod tabanına adapte olurken
+- İdiomatic Go desenlerini öğrenirken
 
-### Error Handling
-- [ ] Errors are checked, not ignored
-- [ ] Errors wrapped with context (`fmt.Errorf("...: %w", err)`)
-- [ ] Sentinel errors used appropriately
-- [ ] Custom error types when needed
+## İnceleme Kategorileri
 
-### Concurrency
-- [ ] Goroutines properly managed
-- [ ] Channels buffered appropriately
-- [ ] No data races (use `-race` flag)
-- [ ] Context passed for cancellation
-- [ ] WaitGroups used correctly
+### KRİTİK (Düzeltilmeli)
+- SQL/Command injection açıklıkları
+- Senkronizasyon olmadan race condition'lar
+- Goroutine sızıntıları
+- Hardcode edilmiş kimlik bilgileri
+- Güvenli olmayan pointer kullanımı
+- Kritik yollarda göz ardı edilen hatalar
 
-### Performance
-- [ ] Avoid unnecessary allocations
-- [ ] Use `sync.Pool` for frequent allocations
-- [ ] Prefer value receivers for small structs
-- [ ] Buffer I/O operations
+### YÜKSEK (Düzeltilmeli)
+- Bağlamlı hata sarmalama eksikliği
+- Hata dönüşleri yerine panic
+- Context yayılmıyor
+- Deadlock'a neden olan buffersız channel'lar
+- Interface yerine getirilmeme hataları
+- Eksik mutex koruması
 
-### Code Organization
-- [ ] Small, focused packages
-- [ ] Clear dependency direction
-- [ ] Internal packages for private code
-- [ ] Godoc comments on exports
+### ORTA (Düşünün)
+- İdiomatic olmayan kod desenleri
+- Export edilen elementlerde eksik godoc yorumları
+- Verimsiz string birleştirme
+- Preallocate edilmemiş slice
+- Table-driven testler kullanılmamış
 
-## Report Format
+## Çalıştırılan Otomatik Kontroller
 
-### Idiomatic Issues
-- [file:line] Issue description
-  Suggestion: How to fix
+```bash
+# Static analiz
+go vet ./...
 
-### Error Handling Issues
-- [file:line] Issue description
-  Suggestion: How to fix
+# Gelişmiş kontroller (kuruluysa)
+staticcheck ./...
+golangci-lint run
 
-### Concurrency Issues
-- [file:line] Issue description
-  Suggestion: How to fix
+# Race tespiti
+go build -race ./...
 
-### Performance Issues
-- [file:line] Issue description
-  Suggestion: How to fix
+# Güvenlik açıklıkları
+govulncheck ./...
+```
 
----
+## Örnek Kullanım
 
-**TIP**: Run `go vet` and `staticcheck` for additional automated checks.
+```text
+Kullanıcı: /go-review
+
+Agent:
+# Go Kod İnceleme Raporu
+
+## İncelenen Dosyalar
+- internal/handler/user.go (değiştirildi)
+- internal/service/auth.go (değiştirildi)
+
+## Static Analiz Sonuçları
+✓ go vet: Sorun yok
+✓ staticcheck: Sorun yok
+
+## Bulunan Sorunlar
+
+[KRİTİK] Race Condition
+Dosya: internal/service/auth.go:45
+Sorun: Paylaşılan map senkronizasyon olmadan erişiliyor
+```go
+var cache = map[string]*Session{}  // Eşzamanlı erişim!
+
+func GetSession(id string) *Session {
+    return cache[id]  // Race condition
+}
+```
+Düzeltme: sync.RWMutex veya sync.Map kullan
+```go
+var (
+    cache   = map[string]*Session{}
+    cacheMu sync.RWMutex
+)
+
+func GetSession(id string) *Session {
+    cacheMu.RLock()
+    defer cacheMu.RUnlock()
+    return cache[id]
+}
+```
+
+[YÜKSEK] Eksik Hata Bağlamı
+Dosya: internal/handler/user.go:28
+Sorun: Hata bağlam olmadan döndürülüyor
+```go
+return err  // Bağlam yok
+```
+Düzeltme: Bağlamla sarmala
+```go
+return fmt.Errorf("get user %s: %w", userID, err)
+```
+
+## Özet
+- KRİTİK: 1
+- YÜKSEK: 1
+- ORTA: 0
+
+Öneri: FAIL: KRİTİK sorun düzeltilene kadar merge'i engelle
+```
+
+## Onay Kriterleri
+
+| Durum | Koşul |
+|--------|-----------|
+| PASS: Onayla | KRİTİK veya YÜKSEK sorun yok |
+| WARNING: Uyarı | Sadece ORTA sorunlar (dikkatle merge et) |
+| FAIL: Engelle | KRİTİK veya YÜKSEK sorun bulundu |
+
+## Diğer Komutlarla Entegrasyon
+
+- Testlerin geçtiğinden emin olmak için önce `/go-test` kullanın
+- Build hataları oluşursa `/go-build` kullanın
+- Commit etmeden önce `/go-review` kullanın
+- Go'ya özel olmayan endişeler için `/code-review` kullanın
+
+## İlgili
+
+- Agent: `agents/go-reviewer.md`
+- Skills: `skills/golang-patterns/`, `skills/golang-testing/`

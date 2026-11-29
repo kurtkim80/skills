@@ -1,88 +1,120 @@
----
-description: Run evaluation against acceptance criteria
-agent: build
----
+# Eval Komutu
 
-# Eval Command
+Eval-odaklı geliştirme iş akışını yönet.
 
-Evaluate implementation against acceptance criteria: $ARGUMENTS
+## Kullanım
 
-## Your Task
+`/eval [define|check|report|list] [feature-name]`
 
-Run structured evaluation to verify the implementation meets requirements.
+## Eval Tanımla
 
-## Evaluation Framework
+`/eval define feature-name`
 
-### Grader Types
+Yeni bir eval tanımı oluştur:
 
-1. **Binary Grader** - Pass/Fail
-   - Does it work? Yes/No
-   - Good for: feature completion, bug fixes
+1. Şablonla `.claude/evals/feature-name.md` oluştur:
 
-2. **Scalar Grader** - Score 0-100
-   - How well does it work?
-   - Good for: performance, quality metrics
+```markdown
+## EVAL: feature-name
+Created: $(date)
 
-3. **Rubric Grader** - Category scores
-   - Multiple dimensions evaluated
-   - Good for: comprehensive review
+### Capability Evals
+- [ ] [Capability 1 açıklaması]
+- [ ] [Capability 2 açıklaması]
 
-## Evaluation Process
+### Regression Evals
+- [ ] [Mevcut davranış 1 hala çalışıyor]
+- [ ] [Mevcut davranış 2 hala çalışıyor]
 
-### Step 1: Define Criteria
-
-```
-Acceptance Criteria:
-1. [Criterion 1] - [weight]
-2. [Criterion 2] - [weight]
-3. [Criterion 3] - [weight]
+### Success Criteria
+- pass@3 > 90% for capability evals
+- pass^3 = 100% for regression evals
 ```
 
-### Step 2: Run Tests
+2. Kullanıcıdan belirli kriterleri doldurmasını iste
 
-For each criterion:
-- Execute relevant test
-- Collect evidence
-- Score result
+## Eval Kontrol Et
 
-### Step 3: Calculate Score
+`/eval check feature-name`
+
+Bir özellik için eval'ları çalıştır:
+
+1. `.claude/evals/feature-name.md` dosyasından eval tanımını oku
+2. Her capability eval için:
+   - Kriteri doğrulamayı dene
+   - PASS/FAIL kaydet
+   - Denemeyi `.claude/evals/feature-name.log` dosyasına kaydet
+3. Her regression eval için:
+   - İlgili test'leri çalıştır
+   - Baseline ile karşılaştır
+   - PASS/FAIL kaydet
+4. Mevcut durumu raporla:
 
 ```
-Final Score = Σ (criterion_score × weight) / total_weight
+EVAL CHECK: feature-name
+========================
+Capability: X/Y passing
+Regression: X/Y passing
+Status: IN PROGRESS / READY
 ```
 
-### Step 4: Report
+## Eval Raporu
 
-## Evaluation Report
+`/eval report feature-name`
 
-### Overall: [PASS/FAIL] (Score: X/100)
+Kapsamlı eval raporu oluştur:
 
-### Criterion Breakdown
+```
+EVAL REPORT: feature-name
+=========================
+Generated: $(date)
 
-| Criterion | Score | Weight | Weighted |
-|-----------|-------|--------|----------|
-| [Criterion 1] | X/10 | 30% | X |
-| [Criterion 2] | X/10 | 40% | X |
-| [Criterion 3] | X/10 | 30% | X |
+CAPABILITY EVALS
+----------------
+[eval-1]: PASS (pass@1)
+[eval-2]: PASS (pass@2) - required retry
+[eval-3]: FAIL - see notes
 
-### Evidence
+REGRESSION EVALS
+----------------
+[test-1]: PASS
+[test-2]: PASS
+[test-3]: PASS
 
-**Criterion 1: [Name]**
-- Test: [what was tested]
-- Result: [outcome]
-- Evidence: [screenshot, log, output]
+METRICS
+-------
+Capability pass@1: 67%
+Capability pass@3: 100%
+Regression pass^3: 100%
 
-### Recommendations
+NOTES
+-----
+[Herhangi bir sorun, edge case veya gözlem]
 
-[If not passing, what needs to change]
+RECOMMENDATION
+--------------
+[SHIP / NEEDS WORK / BLOCKED]
+```
 
-## Pass@K Metrics
+## Eval'ları Listele
 
-For non-deterministic evaluations:
-- Run K times
-- Calculate pass rate
-- Report: "Pass@K = X/K"
+`/eval list`
 
----
+Tüm eval tanımlarını göster:
 
-**TIP**: Use eval for acceptance testing before marking features complete.
+```
+EVAL DEFINITIONS
+================
+feature-auth      [3/5 passing] IN PROGRESS
+feature-search    [5/5 passing] READY
+feature-export    [0/4 passing] NOT STARTED
+```
+
+## Argümanlar
+
+$ARGUMENTS:
+- `define <name>` - Yeni eval tanımı oluştur
+- `check <name>` - Eval'ları çalıştır ve kontrol et
+- `report <name>` - Tam rapor oluştur
+- `list` - Tüm eval'ları göster
+- `clean` - Eski eval loglarını kaldır (son 10 çalıştırmayı tutar)

@@ -273,6 +273,33 @@ that drops both cannot pass. Include a spring-forward date such as 2025-03-09
 in that zone, whose local day is 23 hours; a UTC-only fixture cannot expose
 subtracting a fixed 24 hours to find the previous local midnight.
 
+## Schedule projections need every tick, including the repeated hour
+
+A schedule test that checks only count, first, and last can miss an altered
+interior tick. Assert the complete ordered epoch-millisecond array returned by
+the production projector, with independently written expected instants. Reuse
+the explicit-timezone child-process pattern above and freeze its current time.
+
+For a cadence intended to include both occurrences of the fall-back hour, a
+fixture in `America/New_York` can span these instants:
+
+```js
+const expectedTicks = [
+  '2025-11-02T00:00:00-04:00',
+  '2025-11-02T01:00:00-04:00',
+  '2025-11-02T01:00:00-05:00', // same wall-clock label, a distinct instant
+  '2025-11-02T02:00:00-05:00',
+].map((iso) => Date.parse(iso));
+expect(actualTicks).toEqual(expectedTicks); // actualTicks comes from production
+```
+
+Choose the expected ticks according to the scheduler's intended cadence; this
+fixture encodes an elapsed-hour cadence, not a universal rule for wall-clock
+recurrences. Comparing formatted `01:00` labels would hide which occurrence was
+scheduled. Assert exact local-midnight ownership in daily projections too: a
+tick at midnight belongs to the new local day, even when its UTC date differs.
+A spring-forward-only fixture does not exercise the repeated-hour case.
+
 ## A throw during `DOMContentLoaded` kills the whole popup
 
 Popup init typically loads state *and* binds listeners in one handler. If the
@@ -429,6 +456,29 @@ unpacked extension in a persistent-context browser driver and open
   noise. Never read a harness exit status as release sign-off until each step's
   assertion is known to fail when its fix is reverted.
 
+## Shortcut dispatch is not installed key-binding verification
+
+Calling a registered command listener proves dispatch and worker behavior, not
+that Chrome delivers the advertised key combination. Keep that integration test:
+
+```js
+const onCommand = chrome.commands.onCommand.addListener.mock.calls[0][0];
+await onCommand('pause-reminders');
+expect((await chrome.storage.local.get('paused')).paused).toBe(true);
+```
+
+This checks the illustrative command's state change without relying on a physical
+keystroke. It cannot establish the installed shortcut. For that, load the extension
+in Chrome, inspect its assigned binding at `chrome://extensions/shortcuts`, remap
+it there if needed, and press the assigned combination to verify the user-visible
+effect. Record the tested binding and environment with the result; do not infer
+an installed binding from the manifest's suggested key alone.
+
+Report the two results separately: "command dispatch and state verified" versus
+"installed shortcut verified in Chrome". If a browser check was unavailable,
+say that the installed binding remains unverified. A green dispatch test must not
+be cited as end-to-end keyboard coverage.
+
 ## PR-comment CI steps need two permissions
 
 A workflow step that comments on a pull request via the issues API needs **both**
@@ -461,5 +511,6 @@ MV3 extension health:
 - [ ] fake timers never swapped for real timers mid-test
 - [ ] notification buttons are optional shortcuts; the body click reaches every action
 - [ ] popup smoke test uses locator waits (no string predicates) and settled animations
+- [ ] command dispatch tests distinguished from installed bindings checked at chrome://extensions/shortcuts
 - [ ] PR-comment workflow step has issues: write AND pull-requests: write
 ```

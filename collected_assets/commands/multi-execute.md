@@ -1,29 +1,29 @@
-# 执行 - 多模型协同执行
+# Execute - Multi-Model İşbirlikçi Execution
 
-多模型协同执行 - 从计划获取原型 → Claude 重构并实施 → 多模型审计与交付。
+Multi-model işbirlikçi execution - Plandan prototype al → Claude refactor edip implement eder → Multi-model audit ve teslimat.
 
-> **前提条件：** 此命令需要外部的 `ccg-workflow` 运行时，它**不**包含在基础 ECC 安装中。请运行 `npx ccg-workflow` 进行初始化，以配置此命令所依赖的 `~/.claude/bin/codeagent-wrapper` 和 `~/.claude/.ccg/prompts/*` 角色文件。没有该运行时，此命令将无法正常运行。
+> **Ön koşul:** Bu komut, temel ECC kurulumunun parçası **olmayan** harici `ccg-workflow` runtime'ını gerektirir. Bu komutun bağımlı olduğu `~/.claude/bin/codeagent-wrapper` ve `~/.claude/.ccg/prompts/*` rol dosyalarını sağlamak için `npx ccg-workflow` komutuyla başlatın. Bu runtime olmadan bu komut düzgün çalışmaz.
 
 $ARGUMENTS
 
-***
+---
 
-## 核心协议
+## Ana Protokoller
 
-* **语言协议**：与工具/模型交互时使用**英语**，与用户沟通时使用用户的语言
-* **代码主权**：外部模型**零文件系统写入权限**，所有修改由 Claude 执行
-* **脏原型重构**：将 Codex/Gemini 统一差异视为“脏原型”，必须重构为生产级代码
-* **止损机制**：当前阶段输出未经验证前，不得进入下一阶段
-* **前提条件**：仅在用户明确回复“Y”到 `/ccg:plan` 输出后执行（如果缺失，必须先确认）
+- **Dil Protokolü**: Tool/model'lerle etkileşimde **İngilizce** kullan, kullanıcıyla kendi dilinde iletişim kur
+- **Kod Egemenliği**: Harici modellerin **sıfır dosya sistemi yazma erişimi**, tüm değişiklikler Claude tarafından
+- **Dirty Prototype Refactoring**: Codex/Gemini Unified Diff'i "dirty prototype" olarak değerlendir, production-grade koda refactor edilmeli
+- **Stop-Loss Mekanizması**: Mevcut faz çıktısı doğrulanana kadar bir sonraki faza geçme
+- **Ön Koşul**: Sadece kullanıcı `/ccg:plan` çıktısına açıkça "Y" cevabı verdikten sonra çalıştır (eksikse, önce onay al)
 
-***
+---
 
-## 多模型调用规范
+## Multi-Model Çağrı Spesifikasyonu
 
-**调用语法**（并行：使用 `run_in_background: true`）：
+**Çağrı Sözdizimi** (parallel: `run_in_background: true` kullan):
 
 ```
-# 恢复会话调用（推荐）- 实现原型
+# Session devam ettirme çağrısı (önerilen) - Implementation Prototype
 Bash({
   command: "~/.claude/bin/codeagent-wrapper --backend <codex|gemini> resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
@@ -35,10 +35,10 @@ OUTPUT: Unified Diff Patch ONLY. Strictly prohibit any actual modifications.
 EOF",
   run_in_background: true,
   timeout: 3600000,
-  description: "简要描述"
+  description: "Brief description"
 })
 
-# 新建会话调用 - 实现原型
+# Yeni session çağrısı - Implementation Prototype
 Bash({
   command: "~/.claude/bin/codeagent-wrapper --backend <codex|gemini> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
@@ -50,274 +50,268 @@ OUTPUT: Unified Diff Patch ONLY. Strictly prohibit any actual modifications.
 EOF",
   run_in_background: true,
   timeout: 3600000,
-  description: "简要描述"
+  description: "Brief description"
 })
 ```
 
-**审计调用语法**（代码审查 / 审计）：
+**Audit Çağrı Sözdizimi** (Code Review / Audit):
 
 ```
 Bash({
   command: "~/.claude/bin/codeagent-wrapper --backend <codex|gemini> resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
-Scope: 审计最终的代码变更。
+Scope: Audit the final code changes.
 Inputs:
-- 已应用的补丁 (git diff / final unified diff)
-- 涉及的文件 (必要时提供相关摘录)
+- The applied patch (git diff / final unified diff)
+- The touched files (relevant excerpts if needed)
 Constraints:
-- 请勿修改任何文件。
-- 请勿输出假设有文件系统访问权限的工具命令。
+- Do NOT modify any files.
+- Do NOT output tool commands that assume filesystem access.
 </TASK>
 OUTPUT:
-1) 一个按优先级排序的问题列表 (严重程度, 文件, 理由)
-2) 具体的修复方案；如果需要更改代码，请包含在一个用围栏代码块包裹的 Unified Diff Patch 中。
+1) A prioritized list of issues (severity, file, rationale)
+2) Concrete fixes; if code changes are needed, include a Unified Diff Patch in a fenced code block.
 EOF",
   run_in_background: true,
   timeout: 3600000,
-  description: "简要描述"
+  description: "Brief description"
 })
 ```
 
-**模型参数说明**：
+**Model Parametre Notları**:
+- ``: `--backend gemini` kullanırken, `--gemini-model gemini-3-pro-preview` ile değiştir (trailing space not edin); codex için boş string kullan
 
-* ``：当使用 `--backend gemini` 时，替换为 `--gemini-model gemini-3-pro-preview`（注意尾随空格）；对于 codex 使用空字符串
+**Role Prompts**:
 
-**角色提示**：
-
-| 阶段 | Codex | Gemini |
+| Phase | Codex | Gemini |
 |-------|-------|--------|
-| 实施 | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/gemini/frontend.md` |
-| 审查 | `~/.claude/.ccg/prompts/codex/reviewer.md` | `~/.claude/.ccg/prompts/gemini/reviewer.md` |
+| Implementation | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/gemini/frontend.md` |
+| Review | `~/.claude/.ccg/prompts/codex/reviewer.md` | `~/.claude/.ccg/prompts/gemini/reviewer.md` |
 
-**会话重用**：如果 `/ccg:plan` 提供了 SESSION\_ID，使用 `resume <SESSION_ID>` 来重用上下文。
+**Session Reuse**: `/ccg:plan` SESSION_ID sağladıysa, context'i yeniden kullanmak için `resume <SESSION_ID>` kullan.
 
-**等待后台任务**（最大超时 600000ms = 10 分钟）：
+**Background Task'leri Bekle** (max timeout 600000ms = 10 dakika):
 
 ```
 TaskOutput({ task_id: "<task_id>", block: true, timeout: 600000 })
 ```
 
-**重要**：
+**ÖNEMLİ**:
+- `timeout: 600000` belirtilmeli, aksi takdirde varsayılan 30 saniye erken timeout'a neden olur
+- 10 dakika sonra hala tamamlanmamışsa, `TaskOutput` ile polling'e devam et, **ASLA process'i öldürme**
+- Bekleme timeout nedeniyle atlanırsa, **MUTLAKA `AskUserQuestion` çağırarak kullanıcıya beklemeye devam etmek veya task'i öldürmek isteyip istemediğini sor**
 
-* 必须指定 `timeout: 600000`，否则默认 30 秒会导致过早超时
-* 如果 10 分钟后仍未完成，继续使用 `TaskOutput` 轮询，**切勿终止进程**
-* 如果因超时而跳过等待，**必须调用 `AskUserQuestion` 询问用户是继续等待还是终止任务**
+---
 
-***
+## Execution Workflow
 
-## 执行工作流
+**Execute Task**: $ARGUMENTS
 
-**执行任务**：$ARGUMENTS
-
-### 阶段 0：读取计划
+### Phase 0: Planı Oku
 
 `[Mode: Prepare]`
 
-1. **识别输入类型**：
-   * 计划文件路径（例如 `.claude/plan/xxx.md`）
-   * 直接任务描述
+1. **Input Tipini Tanımla**:
+   - Plan dosya yolu (örn., `.claude/plan/xxx.md`)
+   - Doğrudan task açıklaması
 
-2. **读取计划内容**：
-   * 如果提供了计划文件路径，读取并解析
-   * 提取：任务类型、实施步骤、关键文件、SESSION\_ID
+2. **Plan İçeriğini Oku**:
+   - Plan dosya yolu sağlandıysa, oku ve ayrıştır
+   - Çıkar: task tipi, implementation adımları, anahtar dosyalar, SESSION_ID
 
-3. **执行前确认**：
-   * 如果输入是“直接任务描述”或计划缺少 `SESSION_ID` / 关键文件：先与用户确认
-   * 如果无法确认用户已回复“Y”到计划：在继续前必须再次确认
+3. **Pre-Execution Onayı**:
+   - Input "doğrudan task açıklaması" veya plan `SESSION_ID` / anahtar dosyalar eksikse: önce kullanıcıyla onay al
+   - Kullanıcının plana "Y" cevabı verdiğini onaylayamazsan: devam etmeden önce tekrar onay al
 
-4. **任务类型路由**：
+4. **Task Tipi Routing**:
 
-   | 任务类型 | 检测 | 路由 |
+   | Task Type | Detection | Route |
    |-----------|-----------|-------|
-   | **前端** | 页面、组件、UI、样式、布局 | Gemini |
-   | **后端** | API、接口、数据库、逻辑、算法 | Codex |
-   | **全栈** | 包含前端和后端 | Codex ∥ Gemini 并行 |
+   | **Frontend** | Pages, components, UI, styles, layout | Gemini |
+   | **Backend** | API, interfaces, database, logic, algorithms | Codex |
+   | **Fullstack** | Hem frontend hem de backend içerir | Codex ∥ Gemini parallel |
 
-***
+---
 
-### 阶段 1：快速上下文检索
+### Phase 1: Hızlı Context Retrieval
 
 `[Mode: Retrieval]`
 
-**如果 ace-tool MCP 可用**，使用它进行快速上下文检索：
+**ace-tool MCP mevcutsa**, hızlı context retrieval için kullan:
 
-基于计划中的“关键文件”列表，调用 `mcp__ace-tool__search_context`：
+Plandaki "Key Files" listesine göre, `mcp__ace-tool__search_context` çağır:
 
 ```
 mcp__ace-tool__search_context({
-  query: "<基于计划内容的语义查询，包括关键文件、模块、函数名>",
+  query: "<plan içeriğine dayalı semantik sorgu, anahtar dosyalar, modüller, fonksiyon adları dahil>",
   project_root_path: "$PWD"
 })
 ```
 
-**检索策略**：
+**Retrieval Stratejisi**:
+- Planın "Key Files" tablosundan hedef yolları çıkar
+- Semantik sorgu oluştur: giriş dosyaları, bağımlılık modülleri, ilgili tip tanımları
+- Sonuçlar yetersizse, 1-2 recursive retrieval ekle
 
-* 从计划的“关键文件”表中提取目标路径
-* 构建语义查询，涵盖：入口文件、依赖模块、相关类型定义
-* 如果结果不足，添加 1-2 次递归检索
+**ace-tool MCP mevcut DEĞİLSE**, fallback olarak Claude Code built-in tool'ları kullan:
+1. **Glob**: Planın "Key Files" tablosundan hedef dosyaları bul (örn., `Glob("src/components/**/*.tsx")`)
+2. **Grep**: Codebase genelinde anahtar semboller, fonksiyon adları, tip tanımlarını ara
+3. **Read**: Tam context toplamak için keşfedilen dosyaları oku
+4. **Task (Explore agent)**: Daha geniş keşif için, `Task`'ı `subagent_type: "Explore"` ile kullan
 
-**如果 ace-tool MCP 不可用**，使用 Claude Code 内置工具作为后备方案：
+**Retrieval Sonrası**:
+- Alınan kod snippet'lerini organize et
+- Implementation için tam context'i onayla
+- Phase 3'e geç
 
-1. **Glob**：从计划的“关键文件”表中查找目标文件（例如，`Glob("src/components/**/*.tsx")`）
-2. **Grep**：在代码库中搜索关键符号、函数名、类型定义
-3. **Read**：读取发现的文件以收集完整的上下文
-4. **Task (探索代理)**：对于更广泛的探索，使用 `Task` 和 `subagent_type: "Explore"`
+---
 
-**检索后**：
-
-* 组织检索到的代码片段
-* 确认实施所需的完整上下文
-* 进入阶段 3
-
-***
-
-### 阶段 3：原型获取
+### Phase 3: Prototype Edinimi
 
 `[Mode: Prototype]`
 
-**基于任务类型路由**：
+**Task Tipine Göre Route Et**:
 
-#### 路由 A：前端/UI/样式 → Gemini
+#### Route A: Frontend/UI/Styles → Gemini
 
-**限制**：上下文 < 32k 令牌
+**Limit**: Context < 32k token
 
-1. 调用 Gemini（使用 `~/.claude/.ccg/prompts/gemini/frontend.md`）
-2. 输入：计划内容 + 检索到的上下文 + 目标文件
-3. 输出：`Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
-4. **Gemini 是前端设计权威，其 CSS/React/Vue 原型是最终的视觉基线**
-5. **警告**：忽略 Gemini 的后端逻辑建议
-6. 如果计划包含 `GEMINI_SESSION`：优先使用 `resume <GEMINI_SESSION>`
+1. Gemini'yi çağır (`~/.claude/.ccg/prompts/gemini/frontend.md` kullan)
+2. Input: Plan içeriği + alınan context + hedef dosyalar
+3. OUTPUT: `Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
+4. **Gemini frontend tasarım otoritesidir, CSS/React/Vue prototype'ı nihai görsel temeldir**
+5. **UYARI**: Gemini'nin backend logic önerilerini yoksay
+6. Plan `GEMINI_SESSION` içeriyorsa: `resume <GEMINI_SESSION>` tercih et
 
-#### 路由 B：后端/逻辑/算法 → Codex
+#### Route B: Backend/Logic/Algorithms → Codex
 
-1. 调用 Codex（使用 `~/.claude/.ccg/prompts/codex/architect.md`）
-2. 输入：计划内容 + 检索到的上下文 + 目标文件
-3. 输出：`Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
-4. **Codex 是后端逻辑权威，利用其逻辑推理和调试能力**
-5. 如果计划包含 `CODEX_SESSION`：优先使用 `resume <CODEX_SESSION>`
+1. Codex'i çağır (`~/.claude/.ccg/prompts/codex/architect.md` kullan)
+2. Input: Plan içeriği + alınan context + hedef dosyalar
+3. OUTPUT: `Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
+4. **Codex backend logic otoritesidir, mantıksal akıl yürütme ve debug yeteneklerinden faydalan**
+5. Plan `CODEX_SESSION` içeriyorsa: `resume <CODEX_SESSION>` tercih et
 
-#### 路由 C：全栈 → 并行调用
+#### Route C: Fullstack → Parallel Çağrılar
 
-1. **并行调用**（`run_in_background: true`）：
-   * Gemini：处理前端部分
-   * Codex：处理后端部分
-2. 使用 `TaskOutput` 等待两个模型的完整结果
-3. 每个模型使用计划中相应的 `SESSION_ID` 作为 `resume`（如果缺失则创建新会话）
+1. **Parallel Çağrılar** (`run_in_background: true`):
+   - Gemini: Frontend kısmını ele al
+   - Codex: Backend kısmını ele al
+2. `TaskOutput` ile her iki modelin tam sonuçlarını bekle
+3. Her biri `resume` için plandan ilgili `SESSION_ID`'yi kullanır (eksikse yeni session oluştur)
 
-**遵循上面 `IMPORTANT` 中的 `Multi-Model Call Specification` 指令**
+**Yukarıdaki `Multi-Model Çağrı Spesifikasyonu`'ndaki `ÖNEMLİ` talimatları takip et**
 
-***
+---
 
-### 阶段 4：代码实施
+### Phase 4: Code Implementation
 
 `[Mode: Implement]`
 
-**Claude 作为代码主权执行以下步骤**：
+**Kod Egemenliği olarak Claude şu adımları çalıştırır**:
 
-1. **读取差异**：解析 Codex/Gemini 返回的统一差异补丁
+1. **Diff Oku**: Codex/Gemini'nin döndürdüğü Unified Diff Patch'i ayrıştır
 
-2. **心智沙盒**：
-   * 模拟将差异应用到目标文件
-   * 检查逻辑一致性
-   * 识别潜在冲突或副作用
+2. **Mental Sandbox**:
+   - Diff'in hedef dosyalara uygulanmasını simüle et
+   - Mantıksal tutarlılığı kontrol et
+   - Potansiyel çakışmaları veya yan etkileri tanımla
 
-3. **重构与清理**：
-   * 将“脏原型”重构为**高度可读、可维护、企业级代码**
-   * 移除冗余代码
-   * 确保符合项目现有代码标准
-   * **除非必要，不要生成注释/文档**，代码应具有自解释性
+3. **Refactor ve Temizle**:
+   - "Dirty prototype"'ı **yüksek okunabilir, sürdürülebilir, enterprise-grade koda** refactor et
+   - Gereksiz kodu kaldır
+   - Projenin mevcut kod standartlarına uygunluğu sağla
+   - **Gerekli olmadıkça yorum/doküman oluşturma**, kod kendi kendini açıklamalı
 
-4. **最小范围**：
-   * 更改仅限于需求范围
-   * **强制审查**副作用
-   * 进行针对性修正
+4. **Minimal Kapsam**:
+   - Değişiklikler sadece requirement kapsamıyla sınırlı
+   - Yan etkiler için **zorunlu gözden geçirme**
+   - Hedefli düzeltmeler yap
 
-5. **应用更改**：
-   * 使用编辑/写入工具执行实际修改
-   * **仅修改必要代码**，绝不影响用户的其他现有功能
+5. **Değişiklikleri Uygula**:
+   - Gerçek değişiklikleri çalıştırmak için Edit/Write tool'larını kullan
+   - **Sadece gerekli kodu değiştir**, kullanıcının diğer mevcut fonksiyonlarını asla etkileme
 
-6. **自验证**（强烈推荐）：
-   * 运行项目现有的 lint / 类型检查 / 测试（优先考虑最小相关范围）
-   * 如果失败：先修复回归问题，然后进入阶段 5
+6. **Self-Verification** (şiddetle önerilir):
+   - Projenin mevcut lint / typecheck / test'lerini çalıştır (minimal ilgili kapsama öncelik ver)
+   - Başarısız olursa: önce regresyonları düzelt, sonra Phase 5'e geç
 
-***
+---
 
-### 阶段 5：审计与交付
+### Phase 5: Audit ve Teslimat
 
 `[Mode: Audit]`
 
-#### 5.1 自动审计
+#### 5.1 Otomatik Audit
 
-**更改生效后，必须立即并行调用** Codex 和 Gemini 进行代码审查：
+**Değişiklikler yürürlüğe girdikten sonra, MUTLAKA hemen parallel call** Codex ve Gemini'yi Code Review için:
 
-1. **Codex 审查**（`run_in_background: true`）：
-   * ROLE\_FILE：`~/.claude/.ccg/prompts/codex/reviewer.md`
-   * 输入：更改的差异 + 目标文件
-   * 重点：安全性、性能、错误处理、逻辑正确性
+1. **Codex Review** (`run_in_background: true`):
+   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/reviewer.md`
+   - Input: Değiştirilen Diff + hedef dosyalar
+   - Odak: Güvenlik, performans, hata işleme, logic doğruluğu
 
-2. **Gemini 审查**（`run_in_background: true`）：
-   * ROLE\_FILE：`~/.claude/.ccg/prompts/gemini/reviewer.md`
-   * 输入：更改的差异 + 目标文件
-   * 重点：可访问性、设计一致性、用户体验
+2. **Gemini Review** (`run_in_background: true`):
+   - ROLE_FILE: `~/.claude/.ccg/prompts/gemini/reviewer.md`
+   - Input: Değiştirilen Diff + hedef dosyalar
+   - Odak: Erişilebilirlik, tasarım tutarlılığı, kullanıcı deneyimi
 
-使用 `TaskOutput` 等待两个模型的完整审查结果。优先重用阶段 3 的会话（`resume <SESSION_ID>`）以确保上下文一致性。
+`TaskOutput` ile her iki modelin tam review sonuçlarını bekle. Context tutarlılığı için Phase 3 session'larını yeniden kullanmayı tercih et (`resume <SESSION_ID>`).
 
-#### 5.2 整合与修复
+#### 5.2 Entegre Et ve Düzelt
 
-1. 综合 Codex + Gemini 的审查反馈
-2. 按信任规则权衡：后端遵循 Codex，前端遵循 Gemini
-3. 执行必要的修复
-4. 根据需要重复阶段 5.1（直到风险可接受）
+1. Codex + Gemini review geri bildirimlerini sentezle
+2. Güven kurallarına göre değerlendir: Backend Codex'i takip eder, Frontend Gemini'yi takip eder
+3. Gerekli düzeltmeleri çalıştır
+4. Gerektiğinde Phase 5.1'i tekrarla (risk kabul edilebilir olana kadar)
 
-#### 5.3 交付确认
+#### 5.3 Teslimat Onayı
 
-审计通过后，向用户报告：
+Audit geçtikten sonra, kullanıcıya rapor et:
 
 ```markdown
-## 执行完成
+## Execution Complete
 
-### 变更摘要
-| 文件 | 操作 | 描述 |
+### Change Summary
+| File | Operation | Description |
 |------|-----------|-------------|
-| path/to/file.ts | 已修改 | 描述 |
+| path/to/file.ts | Modified | Description |
 
-### 审计结果
-- Codex: <通过/发现 N 个问题>
-- Gemini: <通过/发现 N 个问题>
+### Audit Results
+- Codex: <Passed/Found N issues>
+- Gemini: <Passed/Found N issues>
 
-### 建议
-1. [ ] <建议的测试步骤>
-2. [ ] <建议的验证步骤>
-
+### Recommendations
+1. [ ] <Önerilen test adımları>
+2. [ ] <Önerilen doğrulama adımları>
 ```
 
-***
+---
 
-## 关键规则
+## Ana Kurallar
 
-1. **代码主权** – 所有文件修改由 Claude 执行，外部模型零写入权限
-2. **脏原型重构** – Codex/Gemini 输出视为草稿，必须重构
-3. **信任规则** – 后端遵循 Codex，前端遵循 Gemini
-4. **最小更改** – 仅修改必要代码，无副作用
-5. **强制审计** – 更改后必须执行多模型代码审查
+1. **Kod Egemenliği** – Tüm dosya değişiklikleri Claude tarafından, harici modellerin sıfır yazma erişimi
+2. **Dirty Prototype Refactoring** – Codex/Gemini çıktısı taslak olarak değerlendirilir, refactor edilmeli
+3. **Güven Kuralları** – Backend Codex'i takip eder, Frontend Gemini'yi takip eder
+4. **Minimal Değişiklikler** – Sadece gerekli kodu değiştir, yan etki yok
+5. **Zorunlu Audit** – Değişikliklerden sonra multi-model Code Review yapılmalı
 
-***
+---
 
-## 使用方法
+## Kullanım
 
 ```bash
-# Execute plan file
+# Plan dosyasını çalıştır
 /ccg:execute .claude/plan/feature-name.md
 
-# Execute task directly (for plans already discussed in context)
+# Task'i doğrudan çalıştır (context'te zaten tartışılmış planlar için)
 /ccg:execute implement user authentication based on previous plan
 ```
 
-***
+---
 
-## 与 /ccg:plan 的关系
+## /ccg:plan ile İlişki
 
-1. `/ccg:plan` 生成计划 + SESSION\_ID
-2. 用户用“Y”确认
-3. `/ccg:execute` 读取计划，重用 SESSION\_ID，执行实施
+1. `/ccg:plan` plan + SESSION_ID oluşturur
+2. Kullanıcı "Y" ile onaylar
+3. `/ccg:execute` planı okur, SESSION_ID'yi yeniden kullanır, implementation'ı çalıştırır

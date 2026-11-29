@@ -1,61 +1,70 @@
----
-description: Extract patterns and learnings from current session
-agent: build
----
+# /learn - Yeniden Kullanılabilir Desenleri Çıkar
 
-# Learn Command
+Mevcut oturumu analiz et ve skill olarak kaydetmeye değer desenleri çıkar.
 
-Extract patterns, learnings, and reusable insights from the current session: $ARGUMENTS
+## Tetikleyici
 
-## Your Task
+Önemsiz olmayan bir sorunu çözdüğünüzde, oturum sırasında herhangi bir noktada `/learn` komutunu çalıştırın.
 
-Analyze the conversation and code changes to extract:
+## Ne Çıkarılmalı
 
-1. **Patterns discovered** - Recurring solutions or approaches
-2. **Best practices applied** - Techniques that worked well
-3. **Mistakes to avoid** - Issues encountered and solutions
-4. **Reusable snippets** - Code patterns worth saving
+Şunları arayın:
 
-## Output Format
+1. **Hata Çözüm Desenleri**
+   - Hangi hata oluştu?
+   - Kök neden neydi?
+   - Onu ne düzeltti?
+   - Bu benzer hatalar için yeniden kullanılabilir mi?
 
-### Patterns Discovered
+2. **Hata Ayıklama Teknikleri**
+   - Bariz olmayan hata ayıklama adımları
+   - İşe yarayan araç kombinasyonları
+   - Tanılama desenleri
 
-**Pattern: [Name]**
-- Context: When to use this pattern
-- Implementation: How to apply it
-- Example: Code snippet
+3. **Geçici Çözümler**
+   - Kütüphane gariplikleri
+   - API sınırlamaları
+   - Versiyona özel düzeltmeler
 
-### Best Practices Applied
+4. **Projeye Özgü Desenler**
+   - Keşfedilen kod tabanı kuralları
+   - Verilen mimari kararlar
+   - Entegrasyon desenleri
 
-1. [Practice name]
-   - Why it works
-   - When to apply
+## Çıktı Formatı
 
-### Mistakes to Avoid
+`~/.claude/skills/learned/[desen-adi].md` konumunda bir skill dosyası oluştur:
 
-1. [Mistake description]
-   - What went wrong
-   - How to prevent it
+```markdown
+# [Açıklayıcı Desen Adı]
 
-### Suggested Skill Updates
+**Çıkarıldı:** [Tarih]
+**Bağlam:** [Bunun ne zaman geçerli olduğunun kısa açıklaması]
 
-If patterns are significant, suggest updates to:
-- `skills/coding-standards/SKILL.md`
-- `skills/[domain]/SKILL.md`
-- `rules/[category].md`
+## Sorun
+[Bunun çözdüğü sorun - spesifik olun]
 
-## Instinct Format (for continuous-learning-v2)
+## Çözüm
+[Desen/teknik/geçici çözüm]
 
-```json
-{
-  "trigger": "[situation that triggers this learning]",
-  "action": "[what to do]",
-  "confidence": 0.7,
-  "source": "session-extraction",
-  "timestamp": "[ISO timestamp]"
-}
+## Örnek
+[Uygulanabilirse kod örneği]
+
+## Ne Zaman Kullanılır
+[Tetikleyici koşullar - bu skill'i neyin etkinleştirmesi gerektiği]
 ```
 
----
+## Süreç
 
-**TIP**: Run `/learn` periodically during long sessions to capture insights before context compaction.
+1. Çıkarılabilir desenler için oturumu incele
+2. En değerli/yeniden kullanılabilir içgörüyü tanımla
+3. Skill dosyasını taslak olarak hazırla
+4. Kaydetmeden önce kullanıcıdan onay iste
+5. `~/.claude/skills/learned/` konumuna kaydet
+
+## Notlar
+
+- Önemsiz düzeltmeleri çıkarmayın (yazım hataları, basit sözdizimi hataları)
+- Tek seferlik sorunları çıkarmayın (belirli API kesintileri, vb.)
+- Gelecekteki oturumlarda zaman kazandıracak desenlere odaklanın
+- Skill'leri odaklı tutun - skill başına bir desen

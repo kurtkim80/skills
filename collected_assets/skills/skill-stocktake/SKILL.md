@@ -1,223 +1,171 @@
 ---
 name: skill-stocktake
-description: "Use when auditing Claude skills and commands for quality. Supports Quick Scan (changed skills only) and Full Stocktake modes with sequential subagent batch evaluation."
-metadata:
-  origin: ECC
+description: "用于审计Claude技能和命令的质量。支持快速扫描（仅变更技能）和全面盘点模式，采用顺序子代理批量评估。"
+origin: ECC
 ---
 
 # skill-stocktake
 
-Slash command (`/skill-stocktake`) that audits all Claude skills and commands using a quality checklist + AI holistic judgment. Supports two modes: Quick Scan for recently changed skills, and Full Stocktake for a complete review.
+斜杠命令 (`/skill-stocktake`)，用于使用质量检查清单 + AI 整体判断来审核所有 Claude 技能和命令。支持两种模式：用于最近更改技能的快速扫描，以及用于完整审查的全面盘点。
 
-## Scope
+## 范围
 
-The command targets the following paths **relative to the directory where it is invoked**:
+该命令针对以下**相对于调用命令所在目录**的路径：
 
-| Path | Description |
+| 路径 | 描述 |
 |------|-------------|
-| `~/.claude/skills/` | Global skills (all projects) |
-| `{cwd}/.claude/skills/` | Project-level skills (if the directory exists) |
+| `~/.claude/skills/` | 全局技能（所有项目） |
+| `{cwd}/.claude/skills/` | 项目级技能（如果目录存在） |
 
-**At the start of Phase 1, the command explicitly lists which paths were found and scanned.**
+**在第 1 阶段开始时，该命令会明确列出找到并扫描了哪些路径。**
 
-Directories named `.trash` are excluded from both scan modes: archived skills are not part of the live inventory. If an older `results.json` contains `.trash` entries, start a new Full Stocktake using the cache initialization below before resuming Quick Scan. An ordinary save merges entries and does not remove archived records.
+### 针对特定项目
 
-### Targeting a specific project
-
-To include project-level skills, run from that project's root directory:
+要包含项目级技能，请从该项目根目录运行：
 
 ```bash
 cd ~/path/to/my-project
 /skill-stocktake
 ```
 
-If the project has no `.claude/skills/` directory, only global skills and commands are evaluated.
+如果项目没有 `.claude/skills/` 目录，则只评估全局技能和命令。
 
-## Modes
+## 模式
 
-| Mode | Trigger | Duration |
+| 模式 | 触发条件 | 持续时间 |
 |------|---------|---------|
-| Quick Scan | `results.json` exists (default) | 5–10 min |
-| Full Stocktake | `results.json` absent, or `/skill-stocktake full` | 20–30 min |
+| 快速扫描 | `results.json` 存在（默认） | 5–10 分钟 |
+| 全面盘点 | `results.json` 不存在，或 `/skill-stocktake full` | 20–30 分钟 |
 
-The shell scripts require Bash, Node.js, and `jq` on `PATH`.
+**结果缓存：** `~/.claude/skills/skill-stocktake/results.json`
 
-**Results cache:** `~/.claude/skills/skill-stocktake/results.json`
+## 快速扫描流程
 
-## Quick Scan Flow
+仅重新评估自上次运行以来发生更改的技能（5–10 分钟）。
 
-Re-evaluate only skills that have changed since the last run (5–10 min).
+1. 读取 `~/.claude/skills/skill-stocktake/results.json`
+2. 运行：`bash ~/.claude/skills/skill-stocktake/scripts/quick-diff.sh \   ~/.claude/skills/skill-stocktake/results.json`
+   （项目目录从 `$PWD/.claude/skills` 自动检测；仅在需要时显式传递）
+3. 如果输出是 `[]`：报告“自上次运行以来无更改。”并停止
+4. 使用相同的第 2 阶段标准仅重新评估那些已更改的文件
+5. 沿用先前结果中未更改的技能
+6. 仅输出差异
+7. 运行：`bash ~/.claude/skills/skill-stocktake/scripts/save-results.sh \   ~/.claude/skills/skill-stocktake/results.json <<< "$EVAL_RESULTS"`
 
-1. Read `~/.claude/skills/skill-stocktake/results.json`
-2. Run: `bash ~/.claude/skills/skill-stocktake/scripts/quick-diff.sh \
-         ~/.claude/skills/skill-stocktake/results.json`
-   (Project dir is auto-detected from `$PWD/.claude/skills`; pass it explicitly only if needed)
-3. If output is `[]`: report "No changes since last run." and stop
-4. Re-evaluate only those changed files using the same Phase 2 criteria
-5. Carry forward unchanged skills from previous results
-6. Output only the diff
-7. Run: `bash ~/.claude/skills/skill-stocktake/scripts/save-results.sh \
-         ~/.claude/skills/skill-stocktake/results.json <<< "$EVAL_RESULTS"`
+## 全面盘点流程
 
-## Full Stocktake Flow
+### 第 1 阶段 — 清单
 
-### Phase 1 — Inventory
+运行：`bash ~/.claude/skills/skill-stocktake/scripts/scan.sh`
 
-Run this entire block in **one Bash invocation**. It prints the inventory for the agent and initializes a new full run only when there is no unfinished run to resume:
-
-```bash
-(
-  set -euo pipefail
-  SCAN_JSON=$(bash ~/.claude/skills/skill-stocktake/scripts/scan.sh)
-  printf '%s\n' "$SCAN_JSON"
-  RESULTS_JSON=~/.claude/skills/skill-stocktake/results.json
-
-  CACHE_STATUS=""
-  if [[ -f "$RESULTS_JSON" ]]; then
-    CACHE_STATUS=$(jq -r '.batch_progress.status // ""' "$RESULTS_JSON")
-  fi
-  if [[ "$CACHE_STATUS" == "in_progress" ]]; then
-    RESUMED_RESULTS=$(jq --slurpfile saved "$RESULTS_JSON" '
-      . as $inventory | $saved[0]
-      | .skills = (.skills | to_entries
-        | map(.key = (.value.path // .key))
-        | map(select(. as $entry
-          | $entry.value.mtime != null
-            and any($inventory.skills[];
-              .path == $entry.key and .mtime == $entry.value.mtime)))
-        | from_entries)
-      | .mode = "full"
-      | .batch_progress = {
-          total: ($inventory.skills | length),
-          evaluated: (.skills | length), status: "in_progress"
-        }
-    ' <<< "$SCAN_JSON")
-    bash ~/.claude/skills/skill-stocktake/scripts/save-results.sh \
-      "$RESULTS_JSON" --replace <<< "$RESUMED_RESULTS"
-  else
-    INITIAL_RESULTS=$(printf '%s\n' "$SCAN_JSON" | jq '{
-      mode: "full", skills: {},
-      batch_progress: {total: (.skills | length), evaluated: 0, status: "in_progress"}
-    }')
-    bash ~/.claude/skills/skill-stocktake/scripts/save-results.sh \
-      "$RESULTS_JSON" --replace <<< "$INITIAL_RESULTS"
-  fi
-)
-```
-
-The script enumerates skill files, extracts frontmatter, and collects UTC mtimes.
-Project dir is auto-detected from `$PWD/.claude/skills`; pass it explicitly only if needed.
-Present the scan summary and inventory table from the script output:
+脚本枚举技能文件，提取 frontmatter，并收集 UTC 修改时间。
+项目目录从 `$PWD/.claude/skills` 自动检测；仅在需要时显式传递。
+从脚本输出中呈现扫描摘要和清单表：
 
 ```
-Scanning:
-  ✓ ~/.claude/skills/         (17 files)
-  ✗ {cwd}/.claude/skills/    (not found — global skills only)
+扫描中：
+  ✓ ~/.claude/skills/         (17 个文件)
+  ✗ {cwd}/.claude/skills/    (未找到 — 仅限全局技能)
 ```
 
-| Skill | 7d use | 30d use | Description |
+| 技能 | 7天使用 | 30天使用 | 描述 |
 |-------|--------|---------|-------------|
 
-Usage counts come from the optional `~/.claude/observations.jsonl` file (overridable with `SKILL_STOCKTAKE_OBSERVATIONS`), which Claude Code does not create by default. When the file is absent, `use_7d` and `use_30d` are JSON `null`; display them as **unmeasured** in inventory and summary tables. A numeric `0` means the file exists but contains no matching Read observations in that window. Missing usage data is never evidence for retiring a skill.
+### 第 2 阶段 — 质量评估
 
-`--replace` writes a complete cache snapshot. A new run starts with an empty evaluation; a resumed run instead keeps a saved evaluation only when its path is still live and its saved, non-null mtime matches the fresh inventory. Changed skills and entries without an mtime require re-evaluation. It removes archived/deleted entries and refreshes the progress counts even when no new batch remains. Existing name-keyed entries are normalized using their saved `path`. Never use the empty initialization payload for a resume. Later chunks, completion updates, and Quick Scans must omit `--replace` so they merge into the current run instead of losing earlier results.
+启动一个 **通用代理** 工具子代理，并使用完整的清单和检查项：
 
-### Phase 2 — Quality Evaluation
+```text
+Agent(
+  subagent_type="general-purpose",
+  prompt="
+根据检查清单评估以下技能清单。
 
-Launch an Agent tool subagent (**general-purpose agent**) with the actual JSON emitted by Phase 1 and the checklist below. Copy the inventory values into the prompt itself; shell variables do not carry over into Agent calls. Include the full inventory for overlap checks and explicitly identify the paths in the current batch to evaluate. Do not send literal inventory or checklist placeholders.
+[INVENTORY]
 
-The subagent reads each assigned skill, applies the checklist, and returns a JSON object with a `skills` map keyed by the inventory path. Each entry includes its `path`, scanned `mtime`, `verdict`, and self-contained `reason`. Use the same path keys across all batches so merging results cannot overwrite a different skill with the same name.
+[CHECKLIST]
 
-**Chunk guidance:** Process ~20 skills per subagent invocation to keep context manageable. After each chunk, wrap its returned `skills` map with `mode: "full"` and `batch_progress: {total, evaluated, status: "in_progress"}`. Set `total` to the inventory size and `evaluated` to the cumulative number of distinct evaluated paths, including saved batches. Assign this JSON to `CHUNK_RESULTS` and run the following command in the **same Bash invocation as that assignment**:
-
-```bash
-bash ~/.claude/skills/skill-stocktake/scripts/save-results.sh \
-  ~/.claude/skills/skill-stocktake/results.json <<< "$CHUNK_RESULTS"
-```
-
-After all skills are evaluated, persist completion before proceeding to Phase 3:
-
-```bash
-(
-  set -euo pipefail
-  RESULTS_JSON=~/.claude/skills/skill-stocktake/results.json
-  COMPLETED_RESULTS=$(jq -e '
-    if (.skills | length) == .batch_progress.total then
-      {skills: {}, mode: "full", batch_progress: (.batch_progress + {
-        evaluated: (.skills | length), status: "completed"
-      })}
-    else error("Inventory still has unevaluated skills") end
-  ' "$RESULTS_JSON")
-  bash ~/.claude/skills/skill-stocktake/scripts/save-results.sh \
-    "$RESULTS_JSON" <<< "$COMPLETED_RESULTS"
+为每项技能返回 JSON：
+{ \"verdict\": \"Keep\"|\"Improve\"|\"Update\"|\"Retire\"|\"Merge into [X]\", \"reason\": \"...\" }
+"
 )
 ```
 
-**Resume detection:** If `status: "in_progress"` is found on startup, run Phase 1 to reconcile the saved results with the fresh inventory, then evaluate only paths absent from the reconciled `skills` map. If none remain, persist completion immediately. Completed evaluations are preserved only for surviving paths with matching, non-null mtimes; new or changed skills and entries without an mtime require evaluation.
+子代理读取每项技能，应用检查项，并返回每项技能的 JSON 结果：
 
-Each skill is evaluated against this checklist:
+`{ "verdict": "Keep"|"Improve"|"Update"|"Retire"|"Merge into [X]", "reason": "..." }`
+
+**分块指导：** 每个子代理调用处理约 20 个技能，以保持上下文可管理。在每个块之后将中间结果保存到 `results.json` (`status: "in_progress"`)。
+
+所有技能评估完成后：设置 `status: "completed"`，进入第 3 阶段。
+
+**恢复检测：** 如果在启动时找到 `status: "in_progress"`，则从第一个未评估的技能处恢复。
+
+每个技能都根据此检查清单进行评估：
 
 ```
-- [ ] Content overlap with other skills checked
-- [ ] Overlap with MEMORY.md / CLAUDE.md checked
-- [ ] Freshness of technical references verified (use WebSearch if tool names / CLI flags / APIs are present)
-- [ ] Usage frequency considered when measured; missing observations marked unmeasured, not treated as zero
+- [ ] 已检查与其他技能的内容重叠情况
+- [ ] 已检查与 MEMORY.md / CLAUDE.md 的重叠情况
+- [ ] 已验证技术引用的时效性（如果存在工具名称 / CLI 参数 / API，请使用 WebSearch 进行验证）
+- [ ] 已考虑使用频率
 ```
 
-Verdict criteria:
+判定标准：
 
-| Verdict | Meaning |
+| 判定 | 含义 |
 |---------|---------|
-| Keep | Useful and current |
-| Improve | Worth keeping, but specific improvements needed |
-| Update | Referenced technology is outdated (verify with WebSearch) |
-| Retire | Low quality, stale, or cost-asymmetric |
-| Merge into [X] | Substantial overlap with another skill; name the merge target |
+| Keep | 有用且最新 |
+| Improve | 值得保留，但需要特定改进 |
+| Update | 引用的技术已过时（通过 WebSearch 验证） |
+| Retire | 质量低、陈旧或成本不对称 |
+| Merge into \[X] | 与另一技能有大量重叠；命名合并目标 |
 
-Evaluation is **holistic AI judgment** — not a numeric rubric. Guiding dimensions:
-- **Actionability**: code examples, commands, or steps that let you act immediately
-- **Scope fit**: name, trigger, and content are aligned; not too broad or narrow
-- **Uniqueness**: value not replaceable by MEMORY.md / CLAUDE.md / another skill
-- **Currency**: technical references work in the current environment
+评估是**整体 AI 判断** — 不是数字评分标准。指导维度：
 
-**Reason quality requirements** — the `reason` field must be self-contained and decision-enabling:
-- Do NOT write "unchanged" alone — always restate the core evidence
-- For **Retire**: state (1) what specific defect was found, (2) what covers the same need instead
-  - Bad: `"Superseded"`
-  - Good: `"disable-model-invocation: true already set; superseded by continuous-learning-v2 which covers all the same patterns plus confidence scoring. No unique content remains."`
-- For **Merge**: name the target and describe what content to integrate
-  - Bad: `"Overlaps with X"`
-  - Good: `"42-line thin content; Step 4 of chatlog-to-article already covers the same workflow. Integrate the 'article angle' tip as a note in that skill."`
-- For **Improve**: describe the specific change needed (what section, what action, target size if relevant)
-  - Bad: `"Too long"`
-  - Good: `"276 lines; Section 'Framework Comparison' (L80–140) duplicates ai-era-architecture-principles; delete it to reach ~150 lines."`
-- For **Keep** (mtime-only change in Quick Scan): restate the original verdict rationale, do not write "unchanged"
-  - Bad: `"Unchanged"`
-  - Good: `"mtime updated but content unchanged. Unique Python reference explicitly imported by rules/python/; no overlap found."`
+* **可操作性**：代码示例、命令或步骤，让你可以立即行动
+* **范围契合度**：名称、触发器和内容保持一致；不过于宽泛或狭窄
+* **独特性**：价值不能被 MEMORY.md / CLAUDE.md / 其他技能取代
+* **时效性**：技术引用在当前环境中有效
 
-### Phase 3 — Summary Table
+**原因质量要求** — `reason` 字段必须是自包含且能支持决策的：
 
-| Skill | 7d use | Verdict | Reason |
+* 不要只写“未更改” — 始终重述核心证据
+* 对于 **Retire**：说明 (1) 发现了什么具体缺陷，(2) 有什么替代方案覆盖了相同需求
+  * 差：`"Superseded"`
+  * 好：`"disable-model-invocation: true already set; superseded by continuous-learning-v2 which covers all the same patterns plus confidence scoring. No unique content remains."`
+* 对于 **Merge**：命名目标并描述要集成什么内容
+  * 差：`"Overlaps with X"`
+  * 好：`"42-line thin content; Step 4 of chatlog-to-article already covers the same workflow. Integrate the 'article angle' tip as a note in that skill."`
+* 对于 **Improve**：描述所需的具体更改（哪个部分，什么操作，如果相关则说明目标大小）
+  * 差：`"Too long"`
+  * 好：`"276 lines; Section 'Framework Comparison' (L80–140) duplicates ai-era-architecture-principles; delete it to reach ~150 lines."`
+* 对于 **Keep**（快速扫描中仅 mtime 更改）：重述原始判定理由，不要写“未更改”
+  * 差：`"Unchanged"`
+  * 好：`"mtime updated but content unchanged. Unique Python reference explicitly imported by rules/python/; no overlap found."`
+
+### 第 3 阶段 — 摘要表
+
+| 技能 | 7天使用 | 判定 | 原因 |
 |-------|--------|---------|--------|
 
-### Phase 4 — Consolidation
+### 第 4 阶段 — 整合
 
-1. **Retire / Merge**: present detailed justification per file before confirming with user:
-   - What specific problem was found (overlap, staleness, broken references, etc.)
-   - What alternative covers the same functionality (for Retire: which existing skill/rule; for Merge: the target file and what content to integrate)
-   - Impact of removal (any dependent skills, MEMORY.md references, or workflows affected)
-2. **Improve**: present specific improvement suggestions with rationale:
-   - What to change and why (e.g., "trim 430→200 lines because sections X/Y duplicate python-patterns")
-   - User decides whether to act
-3. **Update**: present updated content with sources checked
-4. Check MEMORY.md line count; propose compression if >100 lines
+1. **Retire / Merge**：在用户确认之前，按文件呈现详细理由：
+   * 发现了什么具体问题（重叠、陈旧、引用损坏等）
+   * 什么替代方案覆盖了相同功能（对于 Retire：哪个现有技能/规则；对于 Merge：目标文件以及要集成什么内容）
+   * 移除的影响（是否有依赖技能、MEMORY.md 引用或受影响的工作流）
+2. **Improve**：呈现具体的改进建议及理由：
+   * 更改什么以及为什么（例如，“将 430 行压缩至 200 行，因为 X/Y 部分与 python-patterns 重复”）
+   * 用户决定是否采取行动
+3. **Update**：呈现已检查来源的更新后内容
+4. 检查 MEMORY.md 行数；如果超过 100 行，则建议压缩
 
-## Results File Schema
+## 结果文件模式
 
-`~/.claude/skills/skill-stocktake/results.json`:
+`~/.claude/skills/skill-stocktake/results.json`：
 
-**`evaluated_at`**: Must be set to the actual UTC time of evaluation completion.
-Obtain via Bash: `date -u +%Y-%m-%dT%H:%M:%SZ`. Never use a date-only approximation like `T00:00:00Z`.
+**`evaluated_at`**：必须设置为评估完成时的实际 UTC 时间。
+通过 Bash 获取：`date -u +%Y-%m-%dT%H:%M:%SZ`。切勿使用仅日期的近似值，如 `T00:00:00Z`。
 
 ```json
 {
@@ -229,7 +177,7 @@ Obtain via Bash: `date -u +%Y-%m-%dT%H:%M:%SZ`. Never use a date-only approximat
     "status": "completed"
   },
   "skills": {
-    "~/.claude/skills/skill-name/SKILL.md": {
+    "skill-name": {
       "path": "~/.claude/skills/skill-name/SKILL.md",
       "verdict": "Keep",
       "reason": "Concrete, actionable, unique value for X workflow",
@@ -239,8 +187,8 @@ Obtain via Bash: `date -u +%Y-%m-%dT%H:%M:%SZ`. Never use a date-only approximat
 }
 ```
 
-## Notes
+## 注意事项
 
-- Evaluation is blind: the same checklist applies to all skills regardless of origin (ECC, self-authored, auto-extracted)
-- Archive / delete operations always require explicit user confirmation
-- No verdict branching by skill origin
+* 评估是盲目的：无论来源如何（ECC、自创、自动提取），所有技能都应用相同的检查清单
+* 归档 / 删除操作始终需要明确的用户确认
+* 不按技能来源进行判定分支

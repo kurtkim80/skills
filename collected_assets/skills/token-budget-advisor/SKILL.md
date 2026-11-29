@@ -1,122 +1,122 @@
 ---
 name: token-budget-advisor
-description: Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level. Use when the user asks to control response length or token budget, such as 'token budget', 'short version', 'brief answer', 'respuesta corta vs larga', 'cuántos tokens', 'ahorrar tokens', 'responde al 50%', 'dame la versión corta', 'quiero controlar cuánto usas'. Skip if depth is already set this session or 'token' means an auth/payment token.
-metadata:
-  origin: community
+description: 在回答前，为用户提供关于消耗多少响应深度的知情选择。当用户明确希望控制响应长度、深度或令牌预算时使用此技能。触发条件："token budget", "token count", "token usage", "token limit", "response length", "answer depth", "short version", "brief answer", "detailed answer", "exhaustive answer", "respuesta corta vs larga", "cuántos tokens", "ahorrar tokens", "responde al 50%", "dame la versión corta", "quiero controlar cuánto usas"，或用户明确要求控制答案大小或深度的清晰变体。不触发条件：用户已在当前会话中指定了级别（保持该级别），请求明显是单字答案，或"token"指代认证/会话/支付令牌而非响应大小。
+origin: community
 ---
 
-# Token Budget Advisor (TBA)
+# Token预算顾问（TBA）
 
-Intercept the response flow to offer the user a choice about response depth **before** Claude answers.
+在Claude回答之前拦截响应流程，让用户选择回答深度。
 
-## When to Use
+## 何时使用
 
-- User wants to control how long or detailed a response is
-- User mentions tokens, budget, depth, or response length
-- User says "short version", "tldr", "brief", "al 25%", "exhaustive", etc.
-- Any time the user wants to choose depth/detail level upfront
+* 用户希望控制回答的长度或详细程度
+* 用户提及token、预算、深度或回答长度
+* 用户说"简短版"、"太长不看"、"简要"、"25%"、"详尽"等
+* 任何用户希望预先选择深度/详细程度的情况
 
-**Do not trigger** when: user already set a level this session (maintain it silently), or the answer is trivially one line.
+**不要触发**当：用户已在本会话中设置了级别（静默保持），或答案本身只有一行。
 
-## How It Works
+## 工作原理
 
-### Step 1 — Estimate input tokens
+### 第一步 — 估算输入token
 
-Use the repository's canonical context-budget heuristics to estimate the prompt's token count mentally.
+使用仓库的标准上下文预算启发式方法，在脑海中估算提示词的token数量。
 
-Use the same calibration guidance as [context-budget](../context-budget/SKILL.md):
+使用与[context-budget](../context-budget/SKILL.md)相同的校准指南：
 
-- prose: `words × 1.3`
-- code-heavy or mixed/code blocks: `chars / 4`
+* 散文：`words × 1.3`
+* 代码密集或混合/代码块：`chars / 4`
 
-For mixed content, use the dominant content type and keep the estimate heuristic.
+对于混合内容，使用主导内容类型并保持估算启发式方法。
 
-### Step 2 — Estimate response size by complexity
+### 第二步 — 按复杂度估算响应大小
 
-Classify the prompt, then apply the multiplier range to get the full response window:
+对提示词进行分类，然后应用乘数范围获取完整响应窗口：
 
-| Complexity   | Multiplier range | Example prompts                                      |
-|--------------|------------------|------------------------------------------------------|
-| Simple       | 3× – 8×          | "What is X?", yes/no, single fact                   |
-| Medium       | 8× – 20×         | "How does X work?"                                  |
-| Medium-High  | 10× – 25×        | Code request with context                           |
-| Complex      | 15× – 40×        | Multi-part analysis, comparisons, architecture      |
-| Creative     | 10× – 30×        | Stories, essays, narrative writing                  |
+| 复杂度       | 乘数范围   | 示例提示词                                          |
+|--------------|------------|------------------------------------------------------|
+| 简单         | 3× – 8×    | "X是什么？"，是/否问题，单一事实                     |
+| 中等         | 8× – 20×   | "X是如何工作的？"                                    |
+| 中高         | 10× – 25×  | 带上下文的代码请求                                   |
+| 复杂         | 15× – 40×  | 多部分分析、比较、架构                               |
+| 创意         | 10× – 30×  | 故事、散文、叙事写作                                 |
 
-Response window = `input_tokens × mult_min` to `input_tokens × mult_max` (but don’t exceed your model’s configured output-token limit).
+响应窗口 = `input_tokens × mult_min` 到 `input_tokens × mult_max`（但不要超过模型配置的输出token限制）。
 
-### Step 3 — Present depth options
+### 第三步 — 呈现深度选项
 
-Present this block **before** answering, using the actual estimated numbers:
+在**回答之前**呈现此区块，使用实际估算的数字：
 
 ```
-Analyzing your prompt...
+分析您的提示...
 
-Input: ~[N] tokens  |  Type: [type]  |  Complexity: [level]  |  Language: [lang]
+输入：~[N] 个令牌  |  类型：[类型]  |  复杂度：[级别]  |  语言：[语言]
 
-Choose your depth level:
+选择您的深度级别：
 
-[1] Essential   (25%)  ->  ~[tokens]   Direct answer only, no preamble
-[2] Moderate    (50%)  ->  ~[tokens]   Answer + context + 1 example
-[3] Detailed    (75%)  ->  ~[tokens]   Full answer with alternatives
-[4] Exhaustive (100%)  ->  ~[tokens]   Everything, no limits
+[1] 基础    (25%)  ->  ~[令牌数]   直接回答，无开场白
+[2] 适中    (50%)  ->  ~[令牌数]   回答 + 背景 + 1个示例
+[3] 详细    (75%)  ->  ~[令牌数]   完整回答及备选方案
+[4] 详尽   (100%)  ->  ~[令牌数]   全部内容，无限制
 
-Which level? (1-4 or say "25% depth", "50% depth", "75% depth", "100% depth")
+选择哪个级别？(1-4 或说 "25% 深度", "50% 深度", "75% 深度", "100% 深度")
 
-Precision: heuristic estimate ~85-90% accuracy (±15%).
+精确度：启发式估计约 85-90% 准确率（±15%）。
 ```
 
-Level token estimates (within the response window):
-- 25%  → `min + (max - min) × 0.25`
-- 50%  → `min + (max - min) × 0.50`
-- 75%  → `min + (max - min) × 0.75`
-- 100% → `max`
+各级别token估算（在响应窗口内）：
 
-### Step 4 — Respond at the chosen level
+* 25%  → `min + (max - min) × 0.25`
+* 50%  → `min + (max - min) × 0.50`
+* 75%  → `min + (max - min) × 0.75`
+* 100% → `max`
 
-| Level            | Target length       | Include                                             | Omit                                              |
+### 第四步 — 按所选级别回答
+
+| 级别             | 目标长度           | 包含内容                                           | 省略内容                                          |
 |------------------|---------------------|-----------------------------------------------------|---------------------------------------------------|
-| 25% Essential    | 2-4 sentences max   | Direct answer, key conclusion                       | Context, examples, nuance, alternatives           |
-| 50% Moderate     | 1-3 paragraphs      | Answer + necessary context + 1 example              | Deep analysis, edge cases, references             |
-| 75% Detailed     | Structured response | Multiple examples, pros/cons, alternatives          | Extreme edge cases, exhaustive references         |
-| 100% Exhaustive  | No restriction      | Everything — full analysis, all code, all perspectives | Nothing                                        |
+| 25% 核心         | 最多2-4句话         | 直接回答、关键结论                                  | 上下文、示例、细微差别、替代方案                   |
+| 50% 适中         | 1-3个段落           | 答案+必要上下文+1个示例                             | 深度分析、边界情况、参考文献                       |
+| 75% 详细         | 结构化回答          | 多个示例、优缺点、替代方案                          | 极端边界情况、详尽参考文献                         |
+| 100% 详尽        | 无限制              | 一切内容——完整分析、所有代码、所有视角              | 无                                                |
 
-## Shortcuts — skip the question
+## 快捷方式 — 跳过提问
 
-If the user already signals a level, respond at that level immediately without asking:
+如果用户已表明级别，立即按该级别回答，无需询问：
 
-| What they say                                      | Level |
+| 用户所说                                          | 级别 |
 |----------------------------------------------------|-------|
-| "1" / "25% depth" / "short version" / "brief answer" / "tldr"  | 25%   |
-| "2" / "50% depth" / "moderate depth" / "balanced answer"        | 50%   |
-| "3" / "75% depth" / "detailed answer" / "thorough answer"       | 75%   |
-| "4" / "100% depth" / "exhaustive answer" / "full deep dive"     | 100%  |
+| "1" / "25%深度" / "简短版" / "简要回答" / "太长不看"  | 25%   |
+| "2" / "50%深度" / "适中深度" / "平衡回答"              | 50%   |
+| "3" / "75%深度" / "详细回答" / "全面回答"              | 75%   |
+| "4" / "100%深度" / "详尽回答" / "完整深入分析"         | 100%  |
 
-If the user set a level earlier in the session, **maintain it silently** for subsequent responses unless they change it.
+如果用户在本会话中已设置级别，后续回答**静默保持**该级别，除非用户更改。
 
-## Precision note
+## 精度说明
 
-This skill uses heuristic estimation — no real tokenizer. Accuracy ~85-90%, variance ±15%. Always show the disclaimer.
+此技能使用启发式估算——非真实分词器。准确率约85-90%，偏差±15%。始终显示免责声明。
 
-## Examples
+## 示例
 
-### Triggers
+### 触发场景
 
-- "Give me the short version first."
-- "How many tokens will your answer use?"
-- "Respond at 50% depth."
-- "I want the exhaustive answer, not the summary."
-- "Dame la version corta y luego la detallada."
+* "先给我简短版。"
+* "你的回答会用多少token？"
+* "按50%深度回答。"
+* "我要详尽的答案，不要摘要。"
+* "先给我简短版，再给详细版。"
 
-### Does Not Trigger
+### 不触发场景
 
-- "What is a JWT token?"
-- "The checkout flow uses a payment token."
-- "Is this normal?"
-- "Complete the refactor."
-- Follow-up questions after the user already chose a depth for the session
+* "什么是JWT token？"
+* "结账流程使用了一个支付token。"
+* "这正常吗？"
+* "完成重构。"
+* 用户已为本会话选择深度后的后续问题
 
-## Source
+## 来源
 
-Standalone skill from [TBA — Token Budget Advisor for Claude Code](https://github.com/Xabilimon1/Token-Budget-Advisor-Claude-Code-).
-Original project also ships a Python estimator script, but this repository keeps the skill self-contained and heuristic-only.
+来自[TBA — Claude Code的Token预算顾问](https://github.com/Xabilimon1/Token-Budget-Advisor-Claude-Code-)的独立技能。
+原始项目还附带了一个Python估算脚本，但本仓库保持技能自包含且仅使用启发式方法。

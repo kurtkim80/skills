@@ -1,33 +1,32 @@
 ---
-description: 管理Claude Code会话历史、别名和会话元数据。
+description: Claude Code session geçmişini, aliasları ve session metadata'sını yönet.
 ---
 
-# Sessions 命令
+# Sessions Komutu
 
-管理 Claude Code 会话历史 - 列出、加载、设置别名和编辑存储在 `~/.claude/session-data/` 中的会话，同时兼容读取旧的 `~/.claude/sessions/` 文件。
+Claude Code session geçmişini yönet - `~/.claude/session-data/` dizininde saklanan session'ları listele, yükle, alias ata ve düzenle; eski `~/.claude/sessions/` dosyalarını da geriye dönük uyumluluk için okuyun.
 
-## 用法
+## Kullanım
 
 `/sessions [list|load|alias|info|help] [options]`
 
-## 操作
+## Aksiyonlar
 
-### 列出会话
+### List Sessions
 
-显示所有会话及其元数据，支持筛选和分页。
+Tüm session'ları metadata, filtreleme ve sayfalama ile göster.
 
-当您需要群组的操作员表层上下文时，使用 `/sessions info`：分支、工作树路径和会话最近性。
+Bir swarm için operatör-yüzey context'e ihtiyacınız olduğunda `/sessions info` kullanın: branch, worktree yolu ve session güncelliği.
 
 ```bash
-/sessions                              # List all sessions (default)
-/sessions list                         # Same as above
-/sessions list --limit 10              # Show 10 sessions
-/sessions list --date 2026-02-01       # Filter by date
-/sessions list --search abc            # Search by session ID
+/sessions                              # Tüm session'ları listele (varsayılan)
+/sessions list                         # Yukarıdakiyle aynı
+/sessions list --limit 10              # 10 session göster
+/sessions list --date 2026-02-01       # Tarihe göre filtrele
+/sessions list --search abc            # Session ID'ye göre ara
 ```
 
-**脚本：**
-
+**Script:**
 ```bash
 node -e "
 const sm = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-manager');
@@ -57,26 +56,25 @@ for (const s of result.sessions) {
 "
 ```
 
-### 加载会话
+### Load Session
 
-加载并显示会话内容（通过 ID 或别名）。
+Session içeriğini yükle ve göster (ID veya alias ile).
 
 ```bash
-/sessions load <id|alias>             # Load session
-/sessions load 2026-02-01             # By date (for no-id sessions)
-/sessions load a1b2c3d4               # By short ID
-/sessions load my-alias               # By alias name
+/sessions load <id|alias>             # Session yükle
+/sessions load 2026-02-01             # Tarihe göre (no-id session'lar için)
+/sessions load a1b2c3d4               # Short ID ile
+/sessions load my-alias               # Alias adıyla
 ```
 
-**脚本：**
-
+**Script:**
 ```bash
 node -e "
 const sm = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-manager');
 const aa = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-aliases');
 const id = process.argv[1];
 
-// First try to resolve as alias
+// Önce alias olarak çözümlemeyi dene
 const resolved = aa.resolveAlias(id);
 const sessionId = resolved ? resolved.sessionPath : id;
 
@@ -133,17 +131,16 @@ if (session.metadata.worktree) {
 " "$ARGUMENTS"
 ```
 
-### 创建别名
+### Create Alias
 
-为会话创建一个易记的别名。
+Session için akılda kalıcı bir alias oluştur.
 
 ```bash
-/sessions alias <id> <name>           # Create alias
-/sessions alias 2026-02-01 today-work # Create alias named "today-work"
+/sessions alias <id> <name>           # Alias oluştur
+/sessions alias 2026-02-01 today-work # "today-work" adlı alias oluştur
 ```
 
-**脚本：**
-
+**Script:**
 ```bash
 node -e "
 const sm = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-manager');
@@ -157,7 +154,7 @@ if (!sessionId || !aliasName) {
   process.exit(1);
 }
 
-// Get session filename
+// Session dosya adını al
 const session = sm.getSessionById(sessionId);
 if (!session) {
   console.log('Session not found: ' + sessionId);
@@ -174,17 +171,16 @@ if (result.success) {
 " "$ARGUMENTS"
 ```
 
-### 移除别名
+### Remove Alias
 
-删除现有的别名。
+Mevcut bir alias'ı sil.
 
 ```bash
-/sessions alias --remove <name>        # Remove alias
-/sessions unalias <name>               # Same as above
+/sessions alias --remove <name>        # Alias'ı kaldır
+/sessions unalias <name>               # Yukarıdakiyle aynı
 ```
 
-**脚本：**
-
+**Script:**
 ```bash
 node -e "
 const aa = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-aliases');
@@ -205,67 +201,25 @@ if (result.success) {
 " "$ARGUMENTS"
 ```
 
-### 会话信息
+### Session Info
 
-显示会话的详细信息。
-
-```bash
-/sessions info <id|alias>              # Show session details
-```
-
-**脚本：**
+Session hakkında detaylı bilgi göster.
 
 ```bash
-node -e "
-const sm = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-manager');
-const aa = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-aliases');
-
-const id = process.argv[1];
-const resolved = aa.resolveAlias(id);
-const sessionId = resolved ? resolved.sessionPath : id;
-
-const session = sm.getSessionById(sessionId, true);
-if (!session) {
-  console.log('Session not found: ' + id);
-  process.exit(1);
-}
-
-const stats = sm.getSessionStats(session.sessionPath);
-const size = sm.getSessionSize(session.sessionPath);
-const aliases = aa.getAliasesForSession(session.filename);
-
-console.log('Session Information');
-console.log('════════════════════');
-console.log('ID:          ' + (session.shortId === 'no-id' ? '(none)' : session.shortId));
-console.log('Filename:    ' + session.filename);
-console.log('Date:        ' + session.date);
-console.log('Modified:    ' + session.modifiedTime.toISOString().slice(0, 19).replace('T', ' '));
-console.log('Project:     ' + (session.metadata.project || '-'));
-console.log('Branch:      ' + (session.metadata.branch || '-'));
-console.log('Worktree:    ' + (session.metadata.worktree || '-'));
-console.log('');
-console.log('Content:');
-console.log('  Lines:         ' + stats.lineCount);
-console.log('  Total items:   ' + stats.totalItems);
-console.log('  Completed:     ' + stats.completedItems);
-console.log('  In progress:   ' + stats.inProgressItems);
-console.log('  Size:          ' + size);
-if (aliases.length > 0) {
-  console.log('Aliases:     ' + aliases.map(a => a.name).join(', '));
-}
-" "$ARGUMENTS"
+/sessions info <id|alias>              # Session detaylarını göster
 ```
 
-### 列出别名
+**Script:** (yukarıdaki Load Session script'i ile aynı yapı)
 
-显示所有会话别名。
+### List Aliases
+
+Tüm session aliaslarını göster.
 
 ```bash
-/sessions aliases                      # List all aliases
+/sessions aliases                      # Tüm aliasları listele
 ```
 
-**脚本：**
-
+**Script:**
 ```bash
 node -e "
 const aa = require((function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})()+'/scripts/lib/session-aliases');
@@ -289,52 +243,51 @@ if (aliases.length === 0) {
 "
 ```
 
-## 操作员笔记
+## Operatör Notları
 
-* 会话文件在头部持久化 `Project`、`Branch` 和 `Worktree`，以便 `/sessions info` 可以区分并行 tmux/工作树运行。
-* 对于指挥中心式监控，请结合使用 `/sessions info`、`git diff --stat` 以及由 `scripts/hooks/cost-tracker.js` 发出的成本指标。
+- Session dosyaları header'da `Project`, `Branch` ve `Worktree`'yi sürdürür, böylece `/sessions info` parallel tmux/worktree çalıştırmalarını ayırt edebilir.
+- Command-center tarzı izleme için, `/sessions info`, `git diff --stat` ve `scripts/hooks/cost-tracker.js` tarafından yayılan cost metriklerini birleştirin.
 
-## 参数
+## Argümanlar
 
 $ARGUMENTS:
+- `list [options]` - Session'ları listele
+  - `--limit <n>` - Gösterilecek max session (varsayılan: 50)
+  - `--date <YYYY-MM-DD>` - Tarihe göre filtrele
+  - `--search <pattern>` - Session ID'de ara
+- `load <id|alias>` - Session içeriğini yükle
+- `alias <id> <name>` - Session için alias oluştur
+- `alias --remove <name>` - Alias'ı kaldır
+- `unalias <name>` - `--remove` ile aynı
+- `info <id|alias>` - Session istatistiklerini göster
+- `aliases` - Tüm aliasları listele
+- `help` - Bu yardımı göster
 
-* `list [options]` - 列出会话
-  * `--limit <n>` - 最大显示会话数（默认：50）
-  * `--date <YYYY-MM-DD>` - 按日期筛选
-  * `--search <pattern>` - 在会话 ID 中搜索
-* `load <id|alias>` - 加载会话内容
-* `alias <id> <name>` - 为会话创建别名
-* `alias --remove <name>` - 移除别名
-* `unalias <name>` - 与 `--remove` 相同
-* `info <id|alias>` - 显示会话统计信息
-* `aliases` - 列出所有别名
-* `help` - 显示此帮助信息
-
-## 示例
+## Örnekler
 
 ```bash
-# List all sessions
+# Tüm session'ları listele
 /sessions list
 
-# Create an alias for today's session
+# Bugünkü session için alias oluştur
 /sessions alias 2026-02-01 today
 
-# Load session by alias
+# Session'ı alias ile yükle
 /sessions load today
 
-# Show session info
+# Session bilgisini göster
 /sessions info today
 
-# Remove alias
+# Alias'ı kaldır
 /sessions alias --remove today
 
-# List all aliases
+# Tüm aliasları listele
 /sessions aliases
 ```
 
-## 备注
+## Notlar
 
-* 会话以 Markdown 文件形式存储在 `~/.claude/session-data/`，并继续兼容读取旧的 `~/.claude/sessions/`
-* 别名存储在 `~/.claude/session-aliases.json`
-* 会话 ID 可以缩短（通常前 4-8 个字符就足够唯一）
-* 为经常引用的会话使用别名
+- Session'lar `~/.claude/session-data/` dizininde markdown dosyaları olarak saklanır; eski `~/.claude/sessions/` dosyaları da okunmaya devam eder
+- Aliaslar `~/.claude/session-aliases.json` dosyasında saklanır
+- Session ID'leri kısaltılabilir (ilk 4-8 karakter genellikle yeterince benzersizdir)
+- Sık referans verilen session'lar için aliasları kullanın

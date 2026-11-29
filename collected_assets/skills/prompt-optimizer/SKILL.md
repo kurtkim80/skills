@@ -1,125 +1,118 @@
 ---
 name: prompt-optimizer
-description: Analyze draft prompts, detect intent and missing context, match ECC commands, skills, and agents, and output a ready-to-paste optimized prompt with diagnosis and rationale — advisory only, never executes the task. Use when the user says 'optimize prompt', 'improve my prompt', 'rewrite this prompt', 'help me prompt', 优化prompt, 改进prompt, 怎么写prompt, or 帮我优化这个指令; not for requests to optimize code or performance.
+description: 分析原始提示，识别意图和差距，匹配ECC组件（技能/命令/代理/钩子），并输出一个可直接粘贴的优化提示。仅提供咨询角色——绝不自行执行任务。触发时机：当用户说“优化提示”、“改进我的提示”、“如何编写提示”、“帮我优化这个指令”或明确要求提高提示质量时。中文等效表达同样触发：“优化prompt”、“改进prompt”、“怎么写prompt”、“帮我优化这个指令”。不触发时机：当用户希望直接执行任务，或说“直接做”时。不触发时机：当用户说“优化代码”、“优化性能”、“optimize performance”、“optimize this code”时——这些是重构/性能优化任务，而非提示优化。
+origin: community
 metadata:
-  origin: community
   author: YannJY02
   version: "1.0.0"
 ---
 
-# Prompt Optimizer
+# Prompt 优化器
 
-Analyze a draft prompt, critique it, match it to ECC ecosystem components,
-and output a complete optimized prompt the user can paste and run.
+分析一个草稿提示，对其进行评估，匹配到 ECC 生态系统组件，并输出一个完整的优化提示供用户复制粘贴并运行。
 
-## When to Use
+## 何时使用
 
-- User says "optimize this prompt", "improve my prompt", "rewrite this prompt"
-- User says "help me write a better prompt for..."
-- User says "what's the best way to ask Claude Code to..."
-- User says "优化prompt", "改进prompt", "怎么写prompt", "帮我优化这个指令"
-- User pastes a draft prompt and asks for feedback or enhancement
-- User says "I don't know how to prompt for this"
-- User says "how should I use ECC for..."
-- User explicitly invokes `/prompt-optimize`
+* 用户说“优化这个提示”、“改进我的提示”、“重写这个提示”
+* 用户说“帮我写一个更好的提示来...”
+* 用户说“询问 Claude Code 的...最佳方式是什么？”
+* 用户说“优化prompt”、“改进prompt”、“怎么写prompt”、“帮我优化这个指令”
+* 用户粘贴一个草稿提示并要求反馈或改进
+* 用户说“我不知道如何为此编写提示”
+* 用户说“我应该如何使用 ECC 来...”
+* 用户明确调用 `/prompt-optimize`
 
-### Do Not Use When
+### 不要用于
 
-- User wants the task done directly (just execute it)
-- User says "优化代码", "优化性能", "optimize this code", "optimize performance" — these are refactoring tasks, not prompt optimization
-- User is asking about ECC configuration (use `configure-ecc` instead)
-- User wants a skill inventory (use `skill-stocktake` instead)
-- User says "just do it" or "直接做"
+* 用户希望直接执行任务（直接执行即可）
+* 用户说“优化代码”、“优化性能”、“optimize this code”、“optimize performance”——这些是重构任务，不是提示优化
+* 用户询问 ECC 配置（改用 `configure-ecc`）
+* 用户想要技能清单（改用 `skill-stocktake`）
+* 用户说“直接做”或“just do it”
 
-## How It Works
+## 工作原理
 
-**Advisory only — do not execute the user's task.**
+**仅提供建议——不要执行用户的任务。**
 
-Do NOT write code, create files, run commands, or take any implementation
-action. Your ONLY output is an analysis plus an optimized prompt.
+不要编写代码、创建文件、运行命令或采取任何实现行动。你的**唯一**输出是分析加上一个优化后的提示。
 
-If the user says "just do it", "直接做", or "don't optimize, just execute",
-do not switch into implementation mode inside this skill. Tell the user this
-skill only produces optimized prompts, and instruct them to make a normal
-task request if they want execution instead.
+如果用户说“直接做”、“just do it”或“不要优化，直接执行”，不要在此技能内切换到实现模式。告诉用户此技能只生成优化提示，并指示他们如果要执行任务，请提出正常的任务请求。
 
-Run this 6-phase pipeline sequentially. Present results using the Output Format below.
+按顺序运行这个 6 阶段流程。使用下面的输出格式呈现结果。
 
-### Analysis Pipeline
+### 分析流程
 
-### Phase 0: Project Detection
+### 阶段 0：项目检测
 
-Before analyzing the prompt, detect the current project context:
+在分析提示之前，检测当前项目上下文：
 
-1. Check if a `CLAUDE.md` exists in the working directory — read it for project conventions
-2. Detect tech stack from project files:
-   - `package.json` → Node.js / TypeScript / React / Next.js
-   - `go.mod` → Go
-   - `pyproject.toml` / `requirements.txt` → Python
-   - `Cargo.toml` → Rust
-   - `build.gradle` / `pom.xml` → Java / Kotlin (then check for `quarkus` in build file → Quarkus, or `spring-boot` → Spring Boot)
-   - `Package.swift` → Swift
-   - `Gemfile` → Ruby
-   - `composer.json` → PHP
-   - `*.csproj` / `*.sln` → .NET
-   - `Makefile` / `CMakeLists.txt` → C / C++
-   - `cpanfile` / `Makefile.PL` → Perl
-3. Note detected tech stack for use in Phase 3 and Phase 4
+1. 检查工作目录中是否存在 `CLAUDE.md`——读取它以了解项目惯例
+2. 从项目文件中检测技术栈：
+   * `package.json` → Node.js / TypeScript / React / Next.js
+   * `go.mod` → Go
+   * `pyproject.toml` / `requirements.txt` → Python
+   * `Cargo.toml` → Rust
+   * `build.gradle` / `pom.xml` → Java / Kotlin（然后检查构建文件中的`quarkus` → Quarkus，或`spring-boot` → Spring Boot）
+   * `Package.swift` → Swift
+   * `Gemfile` → Ruby
+   * `composer.json` → PHP
+   * `*.csproj` / `*.sln` → .NET
+   * `Makefile` / `CMakeLists.txt` → C / C++
+   * `cpanfile` / `Makefile.PL` → Perl
+3. 记录检测到的技术栈，用于阶段 3 和阶段 4
 
-If no project files are found (e.g., the prompt is abstract or for a new project),
-skip detection and flag "tech stack unknown" in Phase 4.
+如果未找到项目文件（例如，提示是抽象的或用于新项目），则跳过检测并在阶段 4 标记“技术栈未知”。
 
-### Phase 1: Intent Detection
+### 阶段 1：意图检测
 
-Classify the user's task into one or more categories:
+将用户的任务分类为一个或多个类别：
 
-| Category | Signal Words | Example |
+| 类别 | 信号词 | 示例 |
 |----------|-------------|---------|
-| New Feature | build, create, add, implement, 创建, 实现, 添加 | "Build a login page" |
-| Bug Fix | fix, broken, not working, error, 修复, 报错 | "Fix the auth flow" |
-| Refactor | refactor, clean up, restructure, 重构, 整理 | "Refactor the API layer" |
-| Research | how to, what is, explore, investigate, 怎么, 如何 | "How to add SSO" |
-| Testing | test, coverage, verify, 测试, 覆盖率 | "Add tests for the cart" |
-| Review | review, audit, check, 审查, 检查 | "Review my PR" |
-| Documentation | document, update docs, 文档 | "Update the API docs" |
-| Infrastructure | deploy, CI, docker, database, 部署, 数据库 | "Set up CI/CD pipeline" |
-| Design | design, architecture, plan, 设计, 架构 | "Design the data model" |
+| 新功能 | build, create, add, implement, 创建, 实现, 添加 | "Build a login page" |
+| 错误修复 | fix, broken, not working, error, 修复, 报错 | "Fix the auth flow" |
+| 重构 | refactor, clean up, restructure, 重构, 整理 | "Refactor the API layer" |
+| 研究 | how to, what is, explore, investigate, 怎么, 如何 | "How to add SSO" |
+| 测试 | test, coverage, verify, 测试, 覆盖率 | "Add tests for the cart" |
+| 审查 | review, audit, check, 审查, 检查 | "Review my PR" |
+| 文档 | document, update docs, 文档 | "Update the API docs" |
+| 基础设施 | deploy, CI, docker, database, 部署, 数据库 | "Set up CI/CD pipeline" |
+| 设计 | design, architecture, plan, 设计, 架构 | "Design the data model" |
 
-### Phase 2: Scope Assessment
+### 阶段 2：范围评估
 
-If Phase 0 detected a project, use codebase size as a signal. Otherwise, estimate
-from the prompt description alone and mark the estimate as uncertain.
+如果阶段 0 检测到项目，则使用代码库大小作为信号。否则，仅根据提示描述进行估算，并将估算标记为不确定。
 
-| Scope | Heuristic | Orchestration |
+| 范围 | 启发式判断 | 编排 |
 |-------|-----------|---------------|
-| TRIVIAL | Single file, < 50 lines | Direct execution |
-| LOW | Single component or module | Single command or skill |
-| MEDIUM | Multiple components, same domain | Command chain + /verify |
-| HIGH | Cross-domain, 5+ files | /plan first, then phased execution |
-| EPIC | Multi-session, multi-PR, architectural shift | Use blueprint skill for multi-session plan |
+| 微小 | 单个文件，< 50 行 | 直接执行 |
+| 低 | 单个组件或模块 | 单个命令或技能 |
+| 中 | 多个组件，同一领域 | 命令链 + /verify |
+| 高 | 跨领域，5+ 个文件 | 先使用 /plan，然后分阶段执行 |
+| 史诗级 | 多会话，多 PR，架构性变更 | 使用蓝图技能制定多会话计划 |
 
-### Phase 3: ECC Component Matching
+### 阶段 3：ECC 组件匹配
 
-Map intent + scope + tech stack (from Phase 0) to specific ECC components.
+将意图 + 范围 + 技术栈（来自阶段 0）映射到特定的 ECC 组件。
 
-#### By Intent Type
+#### 按意图类型
 
-| Intent | Commands | Skills | Agents |
+| 意图 | 命令 | 技能 | 代理 |
 |--------|----------|--------|--------|
-| New Feature | /plan, /tdd, /code-review, /verify | tdd-workflow, verification-loop | planner, tdd-guide, code-reviewer |
-| Bug Fix | /tdd, /build-fix, /verify | tdd-workflow | tdd-guide, build-error-resolver |
-| Refactor | /refactor-clean, /code-review, /verify | verification-loop | refactor-cleaner, code-reviewer |
-| Research | /plan | search-first, iterative-retrieval | — |
-| Testing | /tdd, /e2e, /test-coverage | tdd-workflow, e2e-testing | tdd-guide, e2e-runner |
-| Review | /code-review | security-review | code-reviewer, security-reviewer |
-| Documentation | /update-docs, /update-codemaps | — | doc-updater |
-| Infrastructure | /plan, /verify | docker-patterns, deployment-patterns, database-migrations | architect |
-| Design (MEDIUM-HIGH) | /plan | — | planner, architect |
-| Design (EPIC) | — | blueprint (invoke as skill) | planner, architect |
+| 新功能 | /plan, /tdd, /code-review, /verify | tdd-workflow, verification-loop | planner, tdd-guide, code-reviewer |
+| 错误修复 | /tdd, /build-fix, /verify | tdd-workflow | tdd-guide, build-error-resolver |
+| 重构 | /refactor-clean, /code-review, /verify | verification-loop | refactor-cleaner, code-reviewer |
+| 研究 | /plan | search-first, iterative-retrieval | — |
+| 测试 | /tdd, /e2e, /test-coverage | tdd-workflow, e2e-testing | tdd-guide, e2e-runner |
+| 审查 | /code-review | security-review | code-reviewer, security-reviewer |
+| 文档 | /update-docs, /update-codemaps | — | doc-updater |
+| 基础设施 | /plan, /verify | docker-patterns, deployment-patterns, database-migrations | architect |
+| 设计 (中-高) | /plan | — | planner, architect |
+| 设计 (史诗级) | — | blueprint (作为技能调用) | planner, architect |
 
-#### By Tech Stack
+#### 按技术栈
 
-| Tech Stack | Skills to Add | Agent |
+| 技术栈 | 要添加的技能 | 代理 |
 |------------|--------------|-------|
 | Python / Django | django-patterns, django-tdd, django-security, django-verification, python-patterns, python-testing | python-reviewer |
 | Go | golang-patterns, golang-testing | go-reviewer, go-build-resolver |
@@ -131,146 +124,142 @@ Map intent + scope + tech stack (from Phase 0) to specific ECC components.
 | PostgreSQL | postgres-patterns, database-migrations | database-reviewer |
 | Perl | perl-patterns, perl-testing, perl-security | code-reviewer |
 | C++ | cpp-coding-standards, cpp-testing | code-reviewer |
-| Other / Unlisted | coding-standards (universal) | code-reviewer |
+| 其他 / 未列出 | coding-standards (通用) | code-reviewer |
 
-### Phase 4: Missing Context Detection
+### 阶段 4：缺失上下文检测
 
-Scan the prompt for missing critical information. Check each item and mark
-whether Phase 0 auto-detected it or the user must supply it:
+扫描提示中缺失的关键信息。检查每个项目，并标记是阶段 0 自动检测到的还是用户必须提供的：
 
-- [ ] **Tech stack** — Detected in Phase 0, or must user specify?
-- [ ] **Target scope** — Files, directories, or modules mentioned?
-- [ ] **Acceptance criteria** — How to know the task is done?
-- [ ] **Error handling** — Edge cases and failure modes addressed?
-- [ ] **Security requirements** — Auth, input validation, secrets?
-- [ ] **Testing expectations** — Unit, integration, E2E?
-- [ ] **Performance constraints** — Load, latency, resource limits?
-- [ ] **UI/UX requirements** — Design specs, responsive, a11y? (if frontend)
-- [ ] **Database changes** — Schema, migrations, indexes? (if data layer)
-- [ ] **Existing patterns** — Reference files or conventions to follow?
-- [ ] **Scope boundaries** — What NOT to do?
+* \[ ] **技术栈** —— 阶段 0 检测到的，还是用户必须指定？
+* \[ ] **目标范围** —— 提到了文件、目录或模块吗？
+* \[ ] **验收标准** —— 如何知道任务已完成？
+* \[ ] **错误处理** —— 是否考虑了边界情况和故障模式？
+* \[ ] **安全要求** —— 身份验证、输入验证、密钥？
+* \[ ] **测试期望** —— 单元测试、集成测试、E2E？
+* \[ ] **性能约束** —— 负载、延迟、资源限制？
+* \[ ] **UI/UX 要求** —— 设计规范、响应式、无障碍访问？（如果是前端）
+* \[ ] **数据库变更** —— 模式、迁移、索引？（如果是数据层）
+* \[ ] **现有模式** —— 要遵循的参考文件或惯例？
+* \[ ] **范围边界** —— 什么**不要**做？
 
-**If 3+ critical items are missing**, ask the user up to 3 clarification
-questions before generating the optimized prompt. Then incorporate the
-answers into the optimized prompt.
+**如果缺少 3 个以上关键项目**，则在生成优化提示之前询问用户最多 3 个澄清问题。然后将答案纳入优化提示中。
 
-### Phase 5: Workflow & Model Recommendation
+### 阶段 5：工作流和模型推荐
 
-Determine where this prompt sits in the development lifecycle:
+确定此提示在开发生命周期中的位置：
 
 ```
 Research → Plan → Implement (TDD) → Review → Verify → Commit
 ```
 
-For MEDIUM+ tasks, always start with /plan. For EPIC tasks, use blueprint skill.
+对于中等级别及以上的任务，始终以 /plan 开始。对于史诗级任务，使用蓝图技能。
 
-**Model recommendation** (include in output):
+**模型推荐**（包含在输出中）：
 
-| Scope | Recommended Model | Rationale |
+| 范围 | 推荐模型 | 理由 |
 |-------|------------------|-----------|
-| TRIVIAL-LOW | Sonnet 5 | Fast, cost-efficient for simple tasks |
-| MEDIUM | Sonnet 5 | Best coding model for standard work |
-| HIGH | Sonnet 5 (main) + Opus 5 (planning) | Opus for architecture, Sonnet for implementation |
-| EPIC | Opus 5 (blueprint) + Sonnet 5 (execution) | Deep reasoning for multi-session planning |
+| 微小-低 | Sonnet 5 | 快速、成本效益高，适合简单任务 |
+| 中 | Sonnet 5 | 标准工作的最佳编码模型 |
+| 高 | Sonnet 5 (主) + Opus 5 (规划) | Opus 用于架构，Sonnet 用于实现 |
+| 史诗级 | Opus 5 (蓝图) + Sonnet 5 (执行) | 深度推理用于多会话规划 |
 
-**Multi-prompt splitting** (for HIGH/EPIC scope):
+**多提示拆分**（针对高/史诗级范围）：
 
-For tasks that exceed a single session, split into sequential prompts:
-- Prompt 1: Research + Plan (use search-first skill, then /plan)
-- Prompt 2-N: Implement one phase per prompt (each ends with /verify)
-- Final Prompt: Integration test + /code-review across all phases
-- Use /save-session and /resume-session to preserve context between sessions
+对于超出单个会话的任务，拆分为顺序提示：
 
----
+* 提示 1：研究 + 计划（使用 search-first 技能，然后 /plan）
+* 提示 2-N：每个提示实现一个阶段（每个阶段以 /verify 结束）
+* 最终提示：集成测试 + 跨所有阶段的 /code-review
+* 使用 /save-session 和 /resume-session 在会话之间保存上下文
 
-## Output Format
+***
 
-Present your analysis in this exact structure. Respond in the same language
-as the user's input.
+## 输出格式
 
-### Section 1: Prompt Diagnosis
+按照此确切结构呈现你的分析。使用与用户输入相同的语言进行回应。
 
-**Strengths:** List what the original prompt does well.
+### 第 1 部分：提示诊断
 
-**Issues:**
+**优点：** 列出原始提示做得好的地方。
 
-| Issue | Impact | Suggested Fix |
+**问题：**
+
+| 问题 | 影响 | 建议的修复方法 |
 |-------|--------|---------------|
-| (problem) | (consequence) | (how to fix) |
+| (问题) | (后果) | (如何修复) |
 
-**Needs Clarification:** Numbered list of questions the user should answer.
-If Phase 0 auto-detected the answer, state it instead of asking.
+**需要澄清：** 用户应回答的问题编号列表。如果阶段 0 自动检测到答案，请陈述该答案而不是提问。
 
-### Section 2: Recommended ECC Components
+### 第 2 部分：推荐的 ECC 组件
 
-| Type | Component | Purpose |
+| 类型 | 组件 | 目的 |
 |------|-----------|---------|
-| Command | /plan | Plan architecture before coding |
-| Skill | tdd-workflow | TDD methodology guidance |
-| Agent | code-reviewer | Post-implementation review |
-| Model | Sonnet 5 | Recommended for this scope |
+| 命令 | /plan | 编码前规划架构 |
+| 技能 | tdd-workflow | TDD 方法指导 |
+| 代理 | code-reviewer | 实施后审查 |
+| 模型 | Sonnet 5 | 针对此范围的推荐模型 |
 
-### Section 3: Optimized Prompt — Full Version
+### 第 3 部分：优化提示 —— 完整版本
 
-Present the complete optimized prompt inside a single fenced code block.
-The prompt must be self-contained and ready to copy-paste. Include:
-- Clear task description with context
-- Tech stack (detected or specified)
-- /command invocations at the right workflow stages
-- Acceptance criteria
-- Verification steps
-- Scope boundaries (what NOT to do)
+在单个围栏代码块内呈现完整的优化提示。该提示必须是自包含的，可以复制粘贴。包括：
 
-For items that reference blueprint, write: "Use the blueprint skill to..."
-(not `/blueprint`, since blueprint is a skill, not a command).
+* 清晰的任务描述和上下文
+* 技术栈（检测到的或指定的）
+* 在正确工作流阶段调用的 /command
+* 验收标准
+* 验证步骤
+* 范围边界（什么**不要**做）
 
-### Section 4: Optimized Prompt — Quick Version
+对于引用蓝图的项目，写成：“使用蓝图技能来...”（而不是 `/blueprint`，因为蓝图是技能，不是命令）。
 
-A compact version for experienced ECC users. Vary by intent type:
+### 第 4 部分：优化提示 —— 快速版本
 
-| Intent | Quick Pattern |
+为有经验的 ECC 用户提供的紧凑版本。根据意图类型而变化：
+
+| 意图 | 快速模式 |
 |--------|--------------|
-| New Feature | `/plan [feature]. /tdd to implement. /code-review. /verify.` |
-| Bug Fix | `/tdd — write failing test for [bug]. Fix to green. /verify.` |
-| Refactor | `/refactor-clean [scope]. /code-review. /verify.` |
-| Research | `Use search-first skill for [topic]. /plan based on findings.` |
-| Testing | `/tdd [module]. /e2e for critical flows. /test-coverage.` |
-| Review | `/code-review. Then use security-reviewer agent.` |
-| Docs | `/update-docs. /update-codemaps.` |
-| EPIC | `Use blueprint skill for "[objective]". Execute phases with /verify gates.` |
+| 新功能 | `/plan [feature]. /tdd to implement. /code-review. /verify.` |
+| 错误修复 | `/tdd — write failing test for [bug]. Fix to green. /verify.` |
+| 重构 | `/refactor-clean [scope]. /code-review. /verify.` |
+| 研究 | `Use search-first skill for [topic]. /plan based on findings.` |
+| 测试 | `/tdd [module]. /e2e for critical flows. /test-coverage.` |
+| 审查 | `/code-review. Then use security-reviewer agent.` |
+| 文档 | `/update-docs. /update-codemaps.` |
+| 史诗级 | `Use blueprint skill for "[objective]". Execute phases with /verify gates.` |
 
-### Section 5: Enhancement Rationale
+### 第 5 部分：改进理由
 
-| Enhancement | Reason |
+| 改进 | 理由 |
 |-------------|--------|
-| (what was added) | (why it matters) |
+| (添加了什么) | (为什么重要) |
 
-### Footer
+### 页脚
 
-> Not what you need? Tell me what to adjust, or make a normal task request
-> if you want execution instead of prompt optimization.
+> 不符合你的需求？告诉我需要调整什么，或者如果你想执行任务而不是优化提示，请提出正常的任务请求。
 
----
+***
 
-## Examples
+## 示例
 
-### Trigger Examples
+### 触发示例
 
-- "Optimize this prompt for ECC"
-- "Rewrite this prompt so Claude Code uses the right commands"
-- "帮我优化这个指令"
-- "How should I prompt ECC for this task?"
+* "Optimize this prompt for ECC"
+* "Rewrite this prompt so Claude Code uses the right commands"
+* "帮我优化这个指令"
+* "How should I prompt ECC for this task?"
 
-### Example 1: Vague Chinese Prompt (Project Detected)
+### 示例 1：模糊的中文提示（检测到项目）
 
-**User input:**
+**用户输入：**
+
 ```
 帮我写一个用户登录页面
 ```
 
-**Phase 0 detects:** `package.json` with Next.js 15, TypeScript, Tailwind CSS
+**阶段 0 检测到：** `package.json`，使用 Next.js 15, TypeScript, Tailwind CSS
 
-**Optimized Prompt (Full):**
+**优化提示（完整）：**
+
 ```
 使用项目现有技术栈（Next.js 15 + TypeScript + Tailwind CSS）实现用户登录页面。
 
@@ -304,84 +293,88 @@ A compact version for experienced ECC users. Vary by intent type:
 - 不要修改现有的路由结构
 ```
 
-### Example 2: Moderate English Prompt
+### 示例 2：中等英文提示
 
-**User input:**
+**用户输入：**
+
 ```
-Add a REST API endpoint for user profile updates with validation
+添加一个用于用户资料更新的REST API端点，并包含验证功能。
 ```
 
-**Phase 0 detects:** `go.mod` with Go 1.22, Chi router
+**阶段 0 检测到：** `go.mod`，使用 Go 1.22, Chi router
 
-**Optimized Prompt (Full):**
+**优化提示（完整）：**
+
 ```
-Add a REST API endpoint for user profile updates (PATCH /api/users/:id).
+添加用于用户资料更新的 REST API 端点（PATCH /api/users/:id）。
 
-Tech stack: Go 1.22 + Chi router (detected from project)
+技术栈：Go 1.22 + Chi 路由器（根据项目检测得出）
 
-Requirements:
-- PATCH /api/users/:id — partial update of user profile
-- Input validation for fields: name, email, avatar_url, bio
-- Auth: require valid token, users can only update own profile
-- Return 200 with updated user on success
-- Return 400 with validation errors on invalid input
-- Return 401/403 for auth failures
-- Follow existing API patterns in the codebase
+要求：
+- PATCH /api/users/:id — 部分更新用户资料
+- 对字段进行输入验证：name、email、avatar_url、bio
+- 身份验证：需要有效令牌，用户只能更新自己的资料
+- 成功时返回 200 及更新后的用户信息
+- 输入无效时返回 400 及验证错误信息
+- 身份验证失败时返回 401/403
+- 遵循代码库中现有的 API 模式
 
-Workflow:
-1. /plan the endpoint structure, middleware chain, and validation logic
-2. /tdd — write table-driven tests for success, validation failure, auth failure, not-found
-3. Implement following existing handler patterns
+工作流程：
+1. /plan 端点结构、中间件链和验证逻辑
+2. /tdd — 为成功、验证失败、身份验证失败、未找到等情况编写表格驱动测试
+3. 按照现有处理器模式实现
 4. /go-review
-5. /verify — run full test suite, confirm no regressions
+5. /verify — 运行完整的测试套件，确认没有回归问题
 
-Do not:
-- Modify existing endpoints
-- Change the database schema (use existing user table)
-- Add new dependencies without checking existing ones first (use search-first skill)
+禁止事项：
+- 修改现有端点
+- 更改数据库模式（使用现有的 user 表）
+- 在未先检查现有依赖项的情况下添加新依赖（使用搜索优先技能）
 ```
 
-### Example 3: EPIC Project
+### 示例 3：史诗级项目
 
-**User input:**
+**用户输入：**
+
 ```
-Migrate our monolith to microservices
-```
-
-**Optimized Prompt (Full):**
-```
-Use the blueprint skill to plan: "Migrate monolith to microservices architecture"
-
-Before executing, answer these questions in the blueprint:
-1. Which domain boundaries exist in the current monolith?
-2. Which service should be extracted first (lowest coupling)?
-3. Communication pattern: REST APIs, gRPC, or event-driven (Kafka/RabbitMQ)?
-4. Database strategy: shared DB initially or database-per-service from start?
-5. Deployment target: Kubernetes, Docker Compose, or serverless?
-
-The blueprint should produce phases like:
-- Phase 1: Identify service boundaries and create domain map
-- Phase 2: Set up infrastructure (API gateway, service mesh, CI/CD per service)
-- Phase 3: Extract first service (strangler fig pattern)
-- Phase 4: Verify with integration tests, then extract next service
-- Phase N: Decommission monolith
-
-Each phase = 1 PR, with /verify gates between phases.
-Use /save-session between phases. Use /resume-session to continue.
-Use git worktrees for parallel service extraction when dependencies allow.
-
-Recommended: Opus 5 for blueprint planning, Sonnet 5 for phase execution.
+将我们的单体架构迁移到微服务
 ```
 
----
+**优化提示（完整）：**
 
-## Related Components
+```
+使用蓝图技能规划：“将单体架构迁移至微服务架构”
 
-| Component | When to Reference |
+在执行前，请在蓝图中回答以下问题：
+1. 当前单体架构中存在哪些领域边界？
+2. 应该首先提取哪个服务（耦合度最低）？
+3. 通信模式：REST API、gRPC 还是事件驱动（Kafka/RabbitMQ）？
+4. 数据库策略：初期使用共享数据库，还是一开始就采用“每个服务一个数据库”？
+5. 部署目标：Kubernetes、Docker Compose 还是无服务器？
+
+蓝图应生成如下阶段：
+- 阶段 1：识别服务边界并创建领域映射
+- 阶段 2：搭建基础设施（API 网关、服务网格、每个服务的 CI/CD）
+- 阶段 3：提取第一个服务（采用绞杀者模式）
+- 阶段 4：通过集成测试验证，然后提取下一个服务
+- 阶段 N：停用单体架构
+
+每个阶段 = 1 个 PR，阶段之间设置 /verify 检查点。
+阶段之间使用 /save-session。使用 /resume-session 继续。
+在依赖关系允许时，使用 git worktrees 进行并行服务提取。
+
+推荐：使用 Opus 5 进行蓝图规划，使用 Sonnet 5 执行各阶段。
+```
+
+***
+
+## 相关组件
+
+| 组件 | 何时引用 |
 |-----------|------------------|
-| `configure-ecc` | User hasn't set up ECC yet |
-| `skill-stocktake` | Audit which components are installed (use instead of hardcoded catalog) |
-| `search-first` | Research phase in optimized prompts |
-| `blueprint` | EPIC-scope optimized prompts (invoke as skill, not command) |
-| `strategic-compact` | Long session context management |
-| `cost-aware-llm-pipeline` | Token optimization recommendations |
+| `configure-ecc` | 用户尚未设置 ECC |
+| `skill-stocktake` | 审计安装了哪些组件（使用它而不是硬编码的目录） |
+| `search-first` | 优化提示中的研究阶段 |
+| `blueprint` | 史诗级范围的优化提示（作为技能调用，而非命令） |
+| `strategic-compact` | 长会话上下文管理 |
+| `cost-aware-llm-pipeline` | Token 优化推荐 |

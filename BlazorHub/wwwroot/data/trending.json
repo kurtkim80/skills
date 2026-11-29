@@ -4,7 +4,7 @@
     "title": "🔍 REA 역공학",
     "query": "reverse-engineer-anything",
     "repoFullName": "morluto/rea",
-    "stars": 482113,
+    "stars": 483255,
     "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
     "badge": "🔥"
   },
@@ -13,7 +13,7 @@
     "title": "⚡ Skills",
     "query": "skills",
     "repoFullName": "mattpocock/skills",
-    "stars": 334725,
+    "stars": 335511,
     "description": "Skills for Real Engineers. Straight from my .agents directory.",
     "badge": "🔥"
   },
@@ -22,7 +22,7 @@
     "title": "⚡ Superpowers",
     "query": "superpowers",
     "repoFullName": "obra/superpowers",
-    "stars": 329059,
+    "stars": 329822,
     "description": "An agentic skills framework & software development methodology that works.",
     "badge": "🔥"
   },
@@ -31,7 +31,7 @@
     "title": "🔌 Ecc",
     "query": "ECC",
     "repoFullName": "affaan-m/ECC",
-    "stars": 312428,
+    "stars": 312941,
     "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
     "badge": "🔥"
   },
@@ -40,7 +40,7 @@
     "title": "🤖 Deepseek Harness",
     "query": "deepseek-harness",
     "repoFullName": "deepseek-ai/deepseek-harness",
-    "stars": 288391,
+    "stars": 288752,
     "description": "DeepSeek Harness: Everything is a Plugin.",
     "badge": "🔥"
   },
@@ -49,7 +49,7 @@
     "title": "🤖 Hermes Agent",
     "query": "hermes-agent",
     "repoFullName": "NousResearch/hermes-agent",
-    "stars": 266746,
+    "stars": 267004,
     "description": "The agent that grows with you",
     "badge": "🔥"
   },
@@ -58,17 +58,8 @@
     "title": "⚡ Andrej Karpathy Skills",
     "query": "andrej-karpathy-skills",
     "repoFullName": "multica-ai/andrej-karpathy-skills",
-    "stars": 236700,
+    "stars": 237158,
     "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
-    "badge": "🔥"
-  },
-  {
-    "id": "n8n-io-n8n",
-    "title": "🔌 N8N",
-    "query": "n8n",
-    "repoFullName": "n8n-io/n8n",
-    "stars": 212378,
-    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
     "badge": "🔥"
   },
   {
@@ -76,8 +67,17 @@
     "title": "🤖 Firecrawl",
     "query": "firecrawl",
     "repoFullName": "firecrawl/firecrawl",
-    "stars": 212240,
+    "stars": 212907,
     "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+    "badge": "🔥"
+  },
+  {
+    "id": "n8n-io-n8n",
+    "title": "🔌 N8N",
+    "query": "n8n",
+    "repoFullName": "n8n-io/n8n",
+    "stars": 212480,
+    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
     "badge": "🔥"
   },
   {
@@ -85,7 +85,7 @@
     "title": "⚡ Skills",
     "query": "skills",
     "repoFullName": "anthropics/skills",
-    "stars": 201897,
+    "stars": 202298,
     "description": "Public repository for Agent Skills",
     "badge": "🔥"
   },
@@ -94,7 +94,7 @@
     "title": "🤖 Ponytail",
     "query": "ponytail",
     "repoFullName": "DietrichGebert/ponytail",
-    "stars": 200748,
+    "stars": 201399,
     "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
     "badge": "🔥"
   },
@@ -103,7 +103,7 @@
     "title": "🔌 Dify",
     "query": "dify",
     "repoFullName": "langgenius/dify",
-    "stars": 162054,
+    "stars": 162117,
     "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
     "badge": "🔥"
   },
@@ -112,7 +112,7 @@
     "title": "🔌 Open Webui",
     "query": "open-webui",
     "repoFullName": "open-webui/open-webui",
-    "stars": 159733,
+    "stars": 159818,
     "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
     "badge": "🔥"
   },
@@ -121,7 +121,7 @@
     "title": "🔌 Javaguide",
     "query": "JavaGuide",
     "repoFullName": "Snailclimb/JavaGuide",
-    "stars": 159694,
+    "stars": 159709,
     "description": "Java 面试 & 后端通用面试指南，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发",
     "badge": "🔥"
   },
@@ -130,7 +130,7 @@
     "title": "⚡ Ui Ux Pro Max Skill",
     "query": "ui-ux-pro-max-skill",
     "repoFullName": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "stars": 155514,
+    "stars": 155923,
     "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
     "badge": "🔥"
   },
@@ -139,7 +139,7 @@
     "title": "🤖 Graphify",
     "query": "graphify",
     "repoFullName": "Graphify-Labs/graphify",
-    "stars": 154569,
+    "stars": 154960,
     "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
     "badge": "🔥"
   }

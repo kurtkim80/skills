@@ -1,126 +1,125 @@
 ---
 name: workspace-surface-audit
-description: Audit the active repo, MCP servers, plugins, connectors, env surfaces, and harness setup, then recommend the highest-value ECC-native skills, hooks, agents, and operator workflows. Use when the user wants help setting up Claude Code or understanding what capabilities are actually available in their environment.
-metadata:
-  origin: ECC
+description: 审计活跃仓库、MCP服务器、插件、连接器、环境表面和工具设置，然后推荐最高价值的ECC原生技能、钩子、代理和操作员工作流。当用户希望帮助设置Claude Code或了解其环境中实际可用的功能时使用。
+origin: ECC
 ---
 
-# Workspace Surface Audit
+# 工作区表面审计
 
-Read-only audit skill for answering the question "what can this workspace and machine actually do right now, and what should we add or enable next?"
+只读审计技能，用于回答"这个工作区和机器当前实际上能做什么，以及我们下一步应该添加或启用什么？"
 
-This is the ECC-native answer to setup-audit plugins. It does not modify files unless the user explicitly asks for follow-up implementation.
+这是 ECC 原生对设置审计插件的回答。除非用户明确要求后续实现，否则不会修改文件。
 
-## When to Use
+## 何时使用
 
-- User says "set up Claude Code", "recommend automations", "what plugins or MCPs should I use?", or "what am I missing?"
-- Auditing a machine or repo before installing more skills, hooks, or connectors
-- Comparing official marketplace plugins against ECC-native coverage
-- Reviewing `.env`, `.mcp.json`, plugin settings, or connected-app surfaces to find missing workflow layers
-- Deciding whether a capability should be a skill, hook, agent, MCP, or external connector
+* 用户说"设置 Claude Code"、"推荐自动化"、"我应该使用什么插件或 MCP？"或"我缺少什么？"
+* 在安装更多技能、钩子或连接器之前审计机器或仓库
+* 比较官方市场插件与 ECC 原生覆盖范围
+* 审查 `.env`、`.mcp.json`、插件设置或连接的应用表面，以发现缺失的工作流层
+* 决定某项能力应该是技能、钩子、代理、MCP 还是外部连接器
 
-## Non-Negotiable Rules
+## 不可协商的规则
 
-- Never print secret values. Surface only provider names, capability names, file paths, and whether a key or config exists.
-- Prefer ECC-native workflows over generic "install another plugin" advice when ECC can reasonably own the surface.
-- Treat external plugins as benchmarks and inspiration, not authoritative product boundaries.
-- Separate three things clearly:
-  - already available now
-  - available but not wrapped well in ECC
-  - not available and would require a new integration
+* 绝不打印秘密值。仅显示提供商名称、能力名称、文件路径以及密钥或配置是否存在。
+* 当 ECC 能够合理拥有该表面时，优先选择 ECC 原生工作流，而非通用的"安装另一个插件"建议。
+* 将外部插件视为基准和灵感，而非权威的产品边界。
+* 清晰区分三件事：
+  * 当前已可用的
+  * 可用但 ECC 封装不佳的
+  * 不可用且需要新集成的
 
-## Audit Inputs
+## 审计输入
 
-Inspect only the files and settings needed to answer the question well:
+仅检查回答该问题所需的文件和设置：
 
-1. Repo surface
-   - `package.json`, lockfiles, language markers, framework config, `README.md`
-   - `.mcp.json`, `.lsp.json`, `.claude/settings*.json`, `.codex/*`
-   - `AGENTS.md`, `CLAUDE.md`, install manifests, hook configs
-2. Environment surface
-   - `.env*` files in the active repo and obvious adjacent ECC workspaces
-   - Surface only key names such as `STRIPE_API_KEY`, `TWILIO_AUTH_TOKEN`, `FAL_KEY`
-3. Connected tool surface
-   - Installed plugins, enabled connectors, MCP servers, LSPs, and app integrations
-4. ECC surface
-   - Existing skills, commands, hooks, agents, and install modules that already cover the need
+1. 仓库表面
+   * `package.json`、锁定文件、语言标记、框架配置、`README.md`
+   * `.mcp.json`、`.lsp.json`、`.claude/settings*.json`、`.codex/*`
+   * `AGENTS.md`、`CLAUDE.md`、安装清单、钩子配置
+2. 环境表面
+   * 活动仓库及明显相邻的 ECC 工作区中的 `.env*` 文件
+   * 仅显示密钥名称，如 `STRIPE_API_KEY`、`TWILIO_AUTH_TOKEN`、`FAL_KEY`
+3. 连接工具表面
+   * 已安装的插件、已启用的连接器、MCP 服务器、LSP 和应用集成
+4. ECC 表面
+   * 已覆盖需求的现有技能、命令、钩子、代理和安装模块
 
-## Audit Process
+## 审计流程
 
-### Phase 1: Inventory What Exists
+### 阶段 1：盘点现有内容
 
-Produce a compact inventory:
+生成简洁的清单：
 
-- active harness targets
-- installed plugins and connected apps
-- configured MCP servers
-- configured LSP servers
-- env-backed services implied by key names
-- existing ECC skills already relevant to the workspace
+* 活动的工具链目标
+* 已安装的插件和连接的应用
+* 已配置的 MCP 服务器
+* 已配置的 LSP 服务器
+* 由密钥名称暗示的基于环境的服务
+* 与工作区相关的现有 ECC 技能
 
-If a surface exists only as a primitive, call that out. Example:
+如果某个表面仅以原始形式存在，请指出。例如：
 
-- "Stripe is available via connected app, but ECC lacks a billing-operator skill"
-- "Google Drive is connected, but there is no ECC-native Google Workspace operator workflow"
+* "Stripe 可通过连接的应用使用，但 ECC 缺少计费操作技能"
+* "Google Drive 已连接，但 ECC 没有原生的 Google Workspace 操作工作流"
 
-### Phase 2: Benchmark Against Official and Installed Surfaces
+### 阶段 2：与官方和已安装表面进行基准比较
 
-Compare the workspace against:
+将工作区与以下内容进行比较：
 
-- official Claude plugins that overlap with setup, review, docs, design, or workflow quality
-- locally installed plugins in Claude or Codex
-- the user's currently connected app surfaces
+* 与设置、审查、文档、设计或工作流质量重叠的官方 Claude 插件
+* Claude 或 Codex 中本地安装的插件
+* 用户当前连接的应用表面
 
-Do not just list names. For each comparison, answer:
+不要仅列出名称。对于每个比较，回答：
 
-1. what they actually do
-2. whether ECC already has parity
-3. whether ECC only has primitives
-4. whether ECC is missing the workflow entirely
+1. 它们实际做什么
+2. ECC 是否已具备同等能力
+3. ECC 是否仅有原始形式
+4. ECC 是否完全缺失该工作流
 
-### Phase 3: Turn Gaps Into ECC Decisions
+### 阶段 3：将差距转化为 ECC 决策
 
-For every real gap, recommend the correct ECC-native shape:
+对于每个实际差距，推荐正确的 ECC 原生形态：
 
-| Gap Type | Preferred ECC Shape |
+| 差距类型 | 首选 ECC 形态 |
 |----------|---------------------|
-| Repeatable operator workflow | Skill |
-| Automatic enforcement or side-effect | Hook |
-| Specialized delegated role | Agent |
-| External tool bridge | MCP server or connector |
-| Install/bootstrap guidance | Setup or audit skill |
+| 可重复的操作工作流 | 技能 |
+| 自动执行或副作用 | 钩子 |
+| 专门的委派角色 | 代理 |
+| 外部工具桥接 | MCP 服务器或连接器 |
+| 安装/引导指南 | 设置或审计技能 |
 
-Default to user-facing skills that orchestrate existing tools when the need is operational rather than infrastructural.
+当需求是操作性的而非基础设施性的时，默认使用面向用户的技能来编排现有工具。
 
-## Output Format
+## 输出格式
 
-Return five sections in this order:
+按此顺序返回五个部分：
 
-1. **Current surface**
-   - what is already usable right now
-2. **Parity**
-   - where ECC already matches or exceeds the benchmark
-3. **Primitive-only gaps**
-   - tools exist, but ECC lacks a clean operator skill
-4. **Missing integrations**
-   - capability not available yet
-5. **Top 3-5 next moves**
-   - concrete ECC-native additions, ordered by impact
+1. **当前表面**
+   * 当前已可用的内容
+2. **同等能力**
+   * ECC 已匹配或超越基准的地方
+3. **仅有原始形式的差距**
+   * 工具存在，但 ECC 缺少简洁的操作技能
+4. **缺失的集成**
+   * 尚不可用的能力
+5. **前 3-5 个下一步行动**
+   * 具体的 ECC 原生新增内容，按影响排序
 
-## Recommendation Rules
+## 推荐规则
 
-- Recommend at most 1-2 highest-value ideas per category.
-- Favor skills with obvious user intent and business value:
-  - setup audit
-  - billing/customer ops
-  - issue/program ops
-  - Google Workspace ops
-  - deployment/ops control
-- If a connector is company-specific, recommend it only when it is genuinely available or clearly useful to the user's workflow.
-- If ECC already has a strong primitive, propose a wrapper skill instead of inventing a brand-new subsystem.
+* 每个类别最多推荐 1-2 个最高价值的想法。
+* 优先选择具有明显用户意图和商业价值的技能：
+  * 设置审计
+  * 计费/客户运营
+  * 问题/项目运营
+  * Google Workspace 运营
+  * 部署/运营控制
+* 如果连接器是公司特定的，仅在其确实可用或对用户工作流明显有用时才推荐。
+* 如果 ECC 已有强大的原始形式，建议封装技能而非发明全新的子系统。
 
-## Good Outcomes
+## 良好结果
 
-- The user can immediately see what is connected, what is missing, and what ECC should own next.
-- Recommendations are specific enough to implement in the repo without another discovery pass.
-- The final answer is organized around workflows, not API brands.
+* 用户可以立即看到已连接的内容、缺失的内容以及 ECC 下一步应拥有的内容。
+* 推荐足够具体，无需再次发现即可在仓库中实现。
+* 最终答案围绕工作流而非 API 品牌组织。

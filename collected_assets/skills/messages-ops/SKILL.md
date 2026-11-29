@@ -1,105 +1,104 @@
 ---
 name: messages-ops
-description: Evidence-first live messaging workflow for ECC. Use when the user wants to read texts or DMs, recover a recent one-time code, inspect a thread before replying, or prove which message source was actually checked.
-metadata:
-  origin: ECC
+description: 面向ECC的以证据为先的实时消息工作流。当用户想要阅读短信或私信、恢复最近的一次性验证码、在回复前检查对话线程，或证明实际检查了哪个消息来源时使用。
+origin: ECC
 ---
 
-# Messages Ops
+# 消息操作
 
-Use this when the task is live-message retrieval: iMessage, DMs, recent one-time codes, or thread inspection before a follow-up.
+当任务涉及实时消息检索时使用此功能：iMessage、私信、近期一次性验证码，或后续操作前的线程检查。
 
-This is not email work. If the dominant surface is a mailbox, use `email-ops`.
+这不属于邮件处理。如果主要操作界面是邮箱，请使用 `email-ops`。
 
-## Skill Stack
+## 技能栈
 
-Pull these ECC-native skills into the workflow when relevant:
+在相关情况下，将这些 ECC 原生技能纳入工作流程：
 
-- `email-ops` when the message task is really mailbox work
-- `connections-optimizer` when the DM thread belongs to outbound network work
-- `lead-intelligence` when the live thread should inform targeting or warm-path outreach
-- `knowledge-ops` when the thread contents need to be captured into durable context
+* `email-ops` 当消息任务实际上是邮箱操作时
+* `connections-optimizer` 当私信线程属于对外网络工作时
+* `lead-intelligence` 当实时线程应指导目标定位或预热路径外联时
+* `knowledge-ops` 当线程内容需要捕获到持久化上下文中时
 
-## When to Use
+## 使用时机
 
-- user says "read my messages", "check texts", "look in DMs", or "find the code"
-- the task depends on a live thread or a recent code delivered to a local messaging surface
-- the user wants proof of which source or thread was inspected
+* 用户说"读取我的消息"、"查看短信"、"查看私信"或"查找验证码"
+* 任务依赖于实时线程或发送到本地消息界面的近期验证码
+* 用户希望证明检查了哪个来源或线程
 
-## Guardrails
+## 防护措施
 
-- resolve the source first:
-  - local messages
-  - X / social DM
-  - another browser-gated message surface
-- do not claim a thread was checked without naming the source
-- do not improvise raw database access if a checked helper or standard path exists
-- if auth or MFA blocks the surface, report the exact blocker
+* 首先确定来源：
+  * 本地消息
+  * X/社交媒体私信
+  * 其他浏览器限制的消息界面
+* 未指明来源时，不得声称已检查线程
+* 如果存在经过检查的辅助程序或标准路径，不得自行进行原始数据库访问
+* 如果身份验证或多重身份验证阻止了界面访问，需报告确切阻碍因素
 
-## Workflow
+## 工作流程
 
-### 1. Resolve the exact thread
+### 1. 确定具体线程
 
-Before doing anything else, settle:
+在执行任何操作之前，先确定：
 
-- message surface
-- sender / recipient / service
-- time window
-- whether the task is retrieval, inspection, or prep for a reply
+* 消息界面
+* 发送者/接收者/服务
+* 时间窗口
+* 任务是检索、检查还是准备回复
 
-### 2. Read before drafting
+### 2. 先读取再起草
 
-If the task may turn into an outbound follow-up:
+如果任务可能转为对外跟进：
 
-- read the latest inbound
-- identify the open loop
-- then hand off to the correct outbound skill if needed
+* 读取最新的入站消息
+* 识别未完成的环节
+* 如有需要，再移交给正确的对外技能
 
-### 3. Handle codes as a focused retrieval task
+### 3. 将验证码作为重点检索任务处理
 
-For one-time codes:
+对于一次性验证码：
 
-- search the recent local message window first
-- narrow by service or sender when possible
-- stop once the code is found or the focused search is exhausted
+* 首先搜索近期本地消息窗口
+* 尽可能按服务或发送者缩小范围
+* 找到验证码或重点搜索完成后即停止
 
-### 4. Report exact evidence
+### 4. 报告确切证据
 
-Return:
+返回：
 
-- source used
-- thread or sender when possible
-- time window
-- exact status:
-  - read
-  - code-found
-  - blocked
-  - awaiting reply draft
+* 使用的来源
+* 尽可能提供线程或发送者
+* 时间窗口
+* 确切状态：
+  * 已读取
+  * 验证码已找到
+  * 被阻止
+  * 等待回复草稿
 
-## Output Format
+## 输出格式
 
 ```text
-SOURCE
-- message surface
-- sender / thread / service
+来源
+- 消息界面
+- 发送者 / 线程 / 服务
 
-RESULT
-- message summary or code
-- time window
+结果
+- 消息摘要或代码
+- 时间窗口
 
-STATUS
-- read / code-found / blocked / awaiting reply draft
+状态
+- 已读 / 已找到代码 / 受阻 / 等待回复草稿
 ```
 
-## Pitfalls
+## 常见陷阱
 
-- do not blur mailbox work and DM/text work
-- do not claim retrieval without naming the source
-- do not burn time on broad searches when the ask is a recent-code lookup
-- do not keep retrying a blocked auth path without surfacing the blocker
+* 不要混淆邮箱操作和私信/短信操作
+* 未指明来源时，不得声称已检索
+* 当要求是查找近期验证码时，不要在广泛搜索上浪费时间
+* 不要在不报告阻碍因素的情况下反复尝试被阻止的身份验证路径
 
-## Verification
+## 验证
 
-- the response names the message source
-- the response includes a sender, service, thread, or clear blocker
-- the final state is explicit and bounded
+* 回复中指明了消息来源
+* 回复中包含发送者、服务、线程或明确的阻碍因素
+* 最终状态明确且有边界

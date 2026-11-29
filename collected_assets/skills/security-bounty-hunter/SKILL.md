@@ -1,100 +1,99 @@
 ---
 name: security-bounty-hunter
-description: Hunt for exploitable, bounty-worthy security issues in repositories. Focuses on remotely reachable vulnerabilities that qualify for real reports instead of noisy local-only findings. Use when hunting reportable, remotely reachable vulnerabilities in a repository.
-metadata:
-  version: "1.0.0"
-  origin: ECC direct-port adaptation
+description: 在仓库中寻找可利用、值得赏金的安全问题。专注于远程可访问的漏洞，这些漏洞符合实际报告的条件，而不是嘈杂的仅本地发现。
+origin: ECC direct-port adaptation
+version: "1.0.0"
 ---
 
-# Security Bounty Hunter
+# 安全赏金猎人
 
-Use this when the goal is practical vulnerability discovery for responsible disclosure or bounty submission, not a broad best-practices review.
+当目标是针对负责任披露或赏金提交的实际漏洞发现，而非广泛的实践审查时使用此方法。
 
-## When to Use
+## 使用场景
 
-- Scanning a repository for exploitable vulnerabilities
-- Preparing a Huntr, HackerOne, or similar bounty submission
-- Triage where the question is "does this actually pay?" rather than "is this theoretically unsafe?"
+* 扫描代码库以发现可利用漏洞
+* 准备 Huntr、HackerOne 或类似赏金平台的提交材料
+* 判断"这个漏洞是否真的能获得赏金"而非"理论上是否不安全"的优先级分类
 
-## How It Works
+## 工作原理
 
-Bias toward remotely reachable, user-controlled attack paths and throw away patterns that platforms routinely reject as informative or out of scope.
+优先关注远程可达、用户可控的攻击路径，并剔除平台通常判定为信息性或超出范围的模式。
 
-## In-Scope Patterns
+## 有效模式
 
-These are the kinds of issues that consistently matter:
+以下是持续具有影响力的漏洞类型：
 
-| Pattern | CWE | Typical impact |
+| 模式 | CWE | 典型影响 |
 | --- | --- | --- |
-| SSRF through user-controlled URLs | CWE-918 | internal network access, cloud metadata theft |
-| Auth bypass in middleware or API guards | CWE-287 | unauthorized account or data access |
-| Remote deserialization or upload-to-RCE paths | CWE-502 | code execution |
-| SQL injection in reachable endpoints | CWE-89 | data exfiltration, auth bypass, data destruction |
-| Command injection in request handlers | CWE-78 | code execution |
-| Path traversal in file-serving paths | CWE-22 | arbitrary file read or write |
-| Auto-triggered XSS | CWE-79 | session theft, admin compromise |
+| 通过用户可控URL的SSRF | CWE-918 | 内网访问、云元数据窃取 |
+| 中间件或API防护中的认证绕过 | CWE-287 | 未授权账户或数据访问 |
+| 远程反序列化或上传至RCE路径 | CWE-502 | 代码执行 |
+| 可达端点中的SQL注入 | CWE-89 | 数据泄露、认证绕过、数据破坏 |
+| 请求处理程序中的命令注入 | CWE-78 | 代码执行 |
+| 文件服务路径中的路径遍历 | CWE-22 | 任意文件读取或写入 |
+| 自动触发的XSS | CWE-79 | 会话窃取、管理员权限沦陷 |
 
-## Skip These
+## 跳过这些
 
-These are usually low-signal or out of bounty scope unless the program says otherwise:
+除非项目另有说明，以下通常属于低信号或超出赏金范围：
 
-- Local-only `pickle.loads`, `torch.load`, or equivalent with no remote path
-- `eval()` or `exec()` in CLI-only tooling
-- `shell=True` on fully hardcoded commands
-- Missing security headers by themselves
-- Generic rate-limiting complaints without exploit impact
-- Self-XSS requiring the victim to paste code manually
-- CI/CD injection that is not part of the target program scope
-- Demo, example, or test-only code
+* 仅限本地的 `pickle.loads`、`torch.load` 或等效且无远程路径的漏洞
+* 仅限CLI工具中的 `eval()` 或 `exec()`
+* 完全硬编码命令上的 `shell=True`
+* 单独缺失安全标头
+* 无利用影响的通用速率限制投诉
+* 需要受害者手动粘贴代码的自XSS
+* 不属于目标项目范围的CI/CD注入
+* 演示、示例或仅测试代码
 
-## Workflow
+## 工作流程
 
-1. Check scope first: program rules, SECURITY.md, disclosure channel, and exclusions.
-2. Find real entrypoints: HTTP handlers, uploads, background jobs, webhooks, parsers, and integration endpoints.
-3. Run static tooling where it helps, but treat it as triage input only.
-4. Read the real code path end to end.
-5. Prove user control reaches a meaningful sink.
-6. Confirm exploitability and impact with the smallest safe PoC possible.
-7. Check for duplicates before drafting a report.
+1. 首先检查范围：项目规则、SECURITY.md、披露渠道和排除项。
+2. 寻找真实入口点：HTTP处理器、上传功能、后台任务、Webhook、解析器和集成端点。
+3. 在适用时运行静态工具，但仅将其作为分类输入。
+4. 从头到尾阅读实际代码路径。
+5. 证明用户控制能到达有意义的接收点。
+6. 使用最小安全PoC确认可利用性和影响。
+7. 在起草报告前检查重复项。
 
-## Example Triage Loop
+## 分类循环示例
 
 ```bash
 semgrep --config=auto --severity=ERROR --severity=WARNING --json
 ```
 
-Then manually filter:
+然后手动过滤：
 
-- drop tests, demos, fixtures, vendored code
-- drop local-only or non-reachable paths
-- keep only findings with a clear network or user-controlled route
+* 删除测试、演示、固定代码、供应商代码
+* 删除仅限本地或不可达路径
+* 仅保留具有明确网络或用户控制路由的发现
 
-## Report Structure
+## 报告结构
 
 ```markdown
-## Description
-[What the vulnerability is and why it matters]
+## 描述
+[漏洞是什么及其重要性]
 
-## Vulnerable Code
-[File path, line range, and a small snippet]
+## 漏洞代码
+[文件路径、行号范围及代码片段]
 
-## Proof of Concept
-[Minimal working request or script]
+## 概念验证
+[最小化可运行的请求或脚本]
 
-## Impact
-[What the attacker can achieve]
+## 影响
+[攻击者能够实现的目标]
 
-## Affected Version
-[Version, commit, or deployment target tested]
+## 受影响版本
+[已测试的版本、提交或部署目标]
 ```
 
-## Quality Gate
+## 质量关卡
 
-Before submitting:
+提交前需确认：
 
-- The code path is reachable from a real user or network boundary
-- The input is genuinely user-controlled
-- The sink is meaningful and exploitable
-- The PoC works
-- The issue is not already covered by an advisory, CVE, or open ticket
-- The target is actually in scope for the bounty program
+* 代码路径可从真实用户或网络边界到达
+* 输入确实由用户控制
+* 接收点有意义且可利用
+* PoC有效
+* 该问题尚未被公告、CVE或公开工单覆盖
+* 目标确实在赏金计划范围内

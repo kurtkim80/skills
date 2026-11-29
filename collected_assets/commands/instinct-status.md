@@ -1,28 +1,59 @@
 ---
-description: Show learned instincts (project + global) with confidence
-agent: build
+name: instinct-status
+description: Öğrenilen içgüdüleri (proje + global) güven seviyesiyle göster
+command: true
 ---
 
-# Instinct Status Command
+# Instinct Status Komutu
 
-Show instinct status from continuous-learning-v2: $ARGUMENTS
+Mevcut proje için öğrenilen içgüdüleri ve global içgüdüleri, domain'e göre gruplandırılmış şekilde gösterir.
 
-## Your Task
+## Uygulama
 
-Resolve the active ECC plugin root with the same walker `hooks/hooks.json`
-uses (env var → standard install → known plugin roots → plugin cache →
-fallback), then run the instinct CLI. This avoids reading a stale legacy
-`~/.claude/skills/continuous-learning-v2/` install when the plugin is
-active under `~/.claude/plugins/cache/...` (#2037).
+`hooks/hooks.json` ve diğer slash komutlarının (`/sessions`, `/skill-health`)
+kullandığı çözümleyiciyle (env var → standart kurulum → bilinen plugin
+kökleri → plugin önbelleği → fallback) instinct CLI'ı çalıştır.
+Bu, `CLAUDE_PLUGIN_ROOT` ayarlanmamışken eski bir
+`~/.claude/skills/continuous-learning-v2/` dizini hâlâ varsa oluşan
+yol sapmasını önler (#2037).
 
 ```bash
 ECC_ROOT="$(node -e "var r=(function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})();console.log(r)")" &&
 python3 "$ECC_ROOT/skills/continuous-learning-v2/scripts/instinct-cli.py" status
 ```
 
-## Behavior Notes
+## Kullanım
 
-- Output includes both project-scoped and global instincts.
-- Project instincts override global instincts when IDs conflict.
-- Output is grouped by domain with confidence bars.
-- This command does not support extra filters in v2.1.
+```
+/instinct-status
+```
+
+## Yapılacaklar
+
+1. Mevcut proje bağlamını tespit et (git remote/path hash)
+2. `~/.claude/homunculus/projects/<project-id>/instincts/` konumundan proje içgüdülerini oku
+3. `~/.claude/homunculus/instincts/` konumundan global içgüdüleri oku
+4. Öncelik kurallarıyla birleştir (ID çakışmasında proje global'i geçersiz kılar)
+5. Domain'e göre gruplandırılmış, güven çubukları ve gözlem istatistikleriyle göster
+
+## Çıktı Formatı
+
+```
+============================================================
+  INSTINCT STATUS - 12 total
+============================================================
+
+  Project: my-app (a1b2c3d4e5f6)
+  Project instincts: 8
+  Global instincts:  4
+
+## PROJECT-SCOPED (my-app)
+  ### WORKFLOW (3)
+    ███████░░░  70%  grep-before-edit [project]
+              trigger: when modifying code
+
+## GLOBAL (apply to all projects)
+  ### SECURITY (2)
+    █████████░  85%  validate-user-input [global]
+              trigger: when handling user input
+```
