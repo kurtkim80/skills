@@ -14348,6 +14348,15 @@
       "path": "collected_assets/skills/modular-slices",
       "description_ko": ">"
     },
+    "resource-authorization": {
+      "name": "resource-authorization",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/codewithmukesh/dotnet-claude-kit.git",
+      "source_name": "codewithmukesh/dotnet-claude-kit",
+      "path": "collected_assets/skills/resource-authorization",
+      "description_ko": ">"
+    },
     "scaffold": {
       "name": "scaffold",
       "type": "skill",
@@ -14355,6 +14364,15 @@
       "source_repo": "https://github.com/codewithmukesh/dotnet-claude-kit.git",
       "source_name": "codewithmukesh/dotnet-claude-kit",
       "path": "collected_assets/skills/scaffold",
+      "description_ko": ">"
+    },
+    "rate-limiting": {
+      "name": "rate-limiting",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/codewithmukesh/dotnet-claude-kit.git",
+      "source_name": "codewithmukesh/dotnet-claude-kit",
+      "path": "collected_assets/skills/rate-limiting",
       "description_ko": ">"
     },
     "desktop-mvvm": {
@@ -14517,6 +14535,15 @@
       "source_repo": "https://github.com/codewithmukesh/dotnet-claude-kit.git",
       "source_name": "codewithmukesh/dotnet-claude-kit",
       "path": "collected_assets/skills/architecture-advisor",
+      "description_ko": ">"
+    },
+    "api-hardening": {
+      "name": "api-hardening",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/codewithmukesh/dotnet-claude-kit.git",
+      "source_name": "codewithmukesh/dotnet-claude-kit",
+      "path": "collected_assets/skills/api-hardening",
       "description_ko": ">"
     },
     "docker": {
@@ -23126,6 +23153,14 @@
       "path": "collected_assets/skills/brainstorming",
       "description_ko": "창의적이거나 건설적인 작업(기능, 아키텍처, 동작) 전에 사용하세요. 모호한 아이디어를 규율 있는 추론과 협업을 통해 검증된 디자인으로 변환합니다."
     },
+    "tiktok-slideshows": {
+      "name": "tiktok-slideshows",
+      "type": "skill",
+      "description": "Plan TikTok and Instagram photo slideshows that bring users to an app: hooks, slide-by-slide recipes, picture briefs, captions and a read-the-numbers loop.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/tiktok-slideshows"
+    },
     "computer-use-agents": {
       "name": "computer-use-agents",
       "type": "skill",
@@ -23187,6 +23222,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/outlook-automation",
       "description_ko": "Rube MCP(Composio)를 통해 이메일, 일정, 연락처, 폴더, 첨부 파일 등 Outlook 작업을 자동화합니다. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
+    },
+    "nullclear-firewall": {
+      "name": "nullclear-firewall",
+      "type": "skill",
+      "description": "Audit EVM and Solana tokens, inspect proxies and bytecode, decode calldata or EIP-712 permits, and simulate transactions pre-sign via NullClear.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/nullclear-firewall"
     },
     "docs-architect": {
       "name": "docs-architect",
@@ -23790,6 +23833,14 @@
       "path": "collected_assets/skills/development",
       "description_ko": "엔드투엔드 애플리케이션 제공을 위한 프런트엔드, 백엔드, 풀 스택 및 모바일 개발 기술을 번들로 묶는 포괄적인 웹, 모바일 및 백엔드 개발 워크플로우입니다."
     },
+    "dealport-us-company-filings": {
+      "name": "dealport-us-company-filings",
+      "type": "skill",
+      "description": "Query cited US private company, 50-state parcel, and public-filing records via Dealport MCP or CLI. Use when sizing SMB markets, screening deeds, or resolving corporate owners.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/dealport-us-company-filings"
+    },
     "make-ugc": {
       "name": "make-ugc",
       "type": "skill",
@@ -23854,7 +23905,7 @@
     "cloro-mcp": {
       "name": "cloro-mcp",
       "type": "skill",
-      "description": "Get Google and Bing results with the AI Overview, and ChatGPT, Google AI Mode, Bing AI Mode and Gemini answers with their cited sources, through cloro's hosted MCP server. Use when the user chooses cloro.",
+      "description": "Get Google and Bing results with the AI Overview, and ChatGPT, Google AI Mode, Bing AI Mode, Gemini and Meta AI answers with their cited sources, through cloro's hosted MCP server. Use when the user chooses cloro.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cloro-mcp"
@@ -25973,6 +26024,14 @@
       "path": "collected_assets/skills/seo-aeo-blog-writer",
       "description_ko": "답변 우선 구조, FAQ 범위, 내부 링크, SEO 및 AEO 전환 경로를 갖춘 검색 의도 중심의 장문 기사를 작성합니다."
     },
+    "dialectic-citation-guard": {
+      "name": "dialectic-citation-guard",
+      "type": "skill",
+      "description": "Verify code citations within ±4 lines and route multi-agent debates across 4 risk tiers to stop hallucinated line numbers and sycophancy.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/dialectic-citation-guard"
+    },
     "understand-customers": {
       "name": "understand-customers",
       "type": "skill",
@@ -27030,6 +27089,14 @@
       "path": "collected_assets/skills/leiloeiro-ia",
       "description_ko": "Especialista em leiloes judiciais e extrajudiciais de imoveis. Anaise juridica, pericial e de mercado integrada. Orquestra os 5 특별 모듈."
     },
+    "ai-text-check": {
+      "name": "ai-text-check",
+      "type": "skill",
+      "description": "Estimate how much of an English text reads as AI-written with the AssetFeed AI Detector API. Use when asked whether a draft or file was written by AI. English only, 50+ words.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ai-text-check"
+    },
     "image-studio": {
       "name": "image-studio",
       "type": "skill",
@@ -28014,6 +28081,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-storage-file-share-ts",
       "description_ko": "SMB 파일 공유 작업을 위한 Azure 파일 공유 JavaScript/TypeScript SDK(@azure/storage-file-share)."
+    },
+    "quant-backtest-guard": {
+      "name": "quant-backtest-guard",
+      "type": "skill",
+      "description": "Audit Python quantitative trading backtests statically for look-ahead bias, full-sample leakage, zero friction, and crypto perp funding omissions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/quant-backtest-guard"
     },
     "expo-animation": {
       "name": "expo-animation",
@@ -30517,6 +30592,14 @@
       "path": "collected_assets/skills/expo-examples",
       "description_ko": "Expo의 공식 예제 프로젝트 — ~70개의 'with-*' 통합(Stripe, Clerk, Supabase, OpenAI, 지도, Reanimated, SQLite, Skia, NativeWind 등)의 엑스포/예제 저장소입니다."
     },
+    "xarray-coordinate-alignment": {
+      "name": "xarray-coordinate-alignment",
+      "type": "skill",
+      "description": "Diagnose xarray coordinate mismatches and choose explicit alignment before comparing or merging labeled scientific datasets, including weather and climate grids.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xarray-coordinate-alignment"
+    },
     "viral-video-teardown-remake": {
       "name": "viral-video-teardown-remake",
       "type": "skill",
@@ -31009,6 +31092,14 @@
       "path": "collected_assets/skills/huggingface-tool-builder",
       "description_ko": "사용자가 도구/스크립트를 작성하거나 Hugging Face API의 데이터를 사용하는 것이 도움이 되는 작업을 수행하려는 경우 이 기술을 사용하십시오. 이는 API 호출을 연결하거나 결합하거나 작업이 반복/자동화될 때 특히 유용합니다."
     },
+    "guest-post-price-check": {
+      "name": "guest-post-price-check",
+      "type": "skill",
+      "description": "Price a guest post on a given site across link-building marketplaces before buying, and find sites by niche, DR, traffic and budget. Use before paying for a placement.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/guest-post-price-check"
+    },
     "hunt-exceptional-conditions": {
       "name": "hunt-exceptional-conditions",
       "type": "skill",
@@ -31211,6 +31302,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/composition-patterns",
       "description_ko": "구성 패턴 작업 또는 워크플로 작업 시 사용"
+    },
+    "webrouter-research": {
+      "name": "webrouter-research",
+      "type": "skill",
+      "description": "Search for public sources and read selected pages with WebRouter, using keyless backends or explicitly configured providers through one Python interface.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/webrouter-research"
     },
     "codebase-cleanup-deps-audit": {
       "name": "codebase-cleanup-deps-audit",
@@ -32197,6 +32296,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/boring-marketing-paid-ads"
     },
+    "nameio-ai-visibility": {
+      "name": "nameio-ai-visibility",
+      "type": "skill",
+      "description": "Audit AI search visibility, funnel gaps, GSC/GA4 attribution, and draft page fixes through an authorized NameIO MCP connection.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/nameio-ai-visibility"
+    },
     "seo-plan": {
       "name": "seo-plan",
       "type": "skill",
@@ -33104,6 +33211,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/api-documentation-generator",
       "description_ko": "엔드포인트, 매개변수, 예제 및 모범 사례를 포함하여 코드에서 포괄적이고 개발자 친화적인 API 문서를 생성합니다."
+    },
+    "ios-appstore-preflight": {
+      "name": "ios-appstore-preflight",
+      "type": "skill",
+      "description": "Run a 12-rule pre-submission App Store Review audit on Swift/SwiftUI and Info.plist files to catch common Guideline 2.1, 3.1.1, and 5.1.1 rejections.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ios-appstore-preflight"
     },
     "c4-architecture-c4-architecture": {
       "name": "c4-architecture-c4-architecture",
@@ -39526,6 +39641,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/trending-keyword-visualizer"
     },
+    "image-ocr": {
+      "name": "image-ocr",
+      "type": "skill",
+      "description": "Read the text in images (screenshots, scans, document photos) with the AssetFeed OCR model. Use when given an image file or URL and asked for its text. Up to 8 images per request.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/image-ocr"
+    },
     "social-proof-architect": {
       "name": "social-proof-architect",
       "type": "skill",
@@ -40558,6 +40681,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/apify-ultimate-scraper"
+    },
+    "vibe-security-guard": {
+      "name": "vibe-security-guard",
+      "type": "skill",
+      "description": "Run a 16-rule pre-launch static security checklist for AI-generated Next.js, Supabase, Stripe, and Node/Python web apps before deployment.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/vibe-security-guard"
     },
     "efficient-web-research": {
       "name": "efficient-web-research",
@@ -42191,6 +42322,14 @@
       "path": "collected_assets/skills/shodan-reconnaissance",
       "description_ko": "침투 테스트 중에 Shodan을 정찰 도구로 활용하기 위한 체계적인 방법론을 제공합니다."
     },
+    "oursmeme-bnb-perp-mcp": {
+      "name": "oursmeme-bnb-perp-mcp",
+      "type": "skill",
+      "description": "Query BNB Chain perpetual markets, 0-fee or low-fee launch parameters, and build unsigned on-chain calldata through the public OursMeme Streamable HTTP MCP endpoint.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/oursmeme-bnb-perp-mcp"
+    },
     "red-team-tactics": {
       "name": "red-team-tactics",
       "type": "skill",
@@ -43487,6 +43626,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/longbridge"
+    },
+    "cinetic": {
+      "name": "cinetic",
+      "type": "skill",
+      "description": "Use when directing or rendering a product video, launch film, teaser or UI animation in Remotion. Scaffold the project, plan beats, source licensed sound and verify frames and joins.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/cinetic"
     },
     "minicut-film-studio": {
       "name": "minicut-film-studio",
@@ -46076,6 +46223,23 @@
       "path": "collected_assets/skills/dataverse-python-usecase-builder",
       "description_ko": "아키텍처 권장사항을 통해 특정 Dataverse SDK 사용 사례에 대한 완전한 솔루션 생성"
     },
+    "flowstudio-power-apps-canvas-mcp": {
+      "name": "flowstudio-power-apps-canvas-mcp",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/flowstudio-power-apps-canvas-mcp",
+      "description_ko": ">-"
+    },
+    "intent-drift": {
+      "name": "intent-drift",
+      "type": "skill",
+      "description": "Use when the user asks whether current work still matches the original request, or when an agent has made several edits and is about to continue. Compares the working-tree diff against the stated request and lists out-of-scope changes before more edits are made.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/intent-drift"
+    },
     "java-upgrade": {
       "name": "java-upgrade",
       "type": "skill",
@@ -46532,6 +46696,14 @@
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/pr-address-feedback"
+    },
+    "ingress-nginx-security-backport": {
+      "name": "ingress-nginx-security-backport",
+      "type": "skill",
+      "description": "Backport specific CVE fixes to a selected older Kubernetes ingress-nginx controller release, preparing a maintained fork and PR with a reproducible image build, CI integration tests, and an evidence-based confidence summary. Also use to verify an existing backport.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/ingress-nginx-security-backport"
     },
     "typespec-create-agent": {
       "name": "typespec-create-agent",
@@ -47447,6 +47619,15 @@
       "path": "collected_assets/skills/memory-usage-optimization",
       "description_ko": "Qdrant 메모리 사용량을 진단하고 줄입니다. 누군가 '메모리가 너무 높음', 'RAM이 계속 증가함', '노드 충돌', '메모리 부족', '메모리 누수'를 보고하거나 '메모리 사용량이 왜 그렇게 높은가요?', 'RAM을 줄이는 방법은 무엇입니까?'라고 묻는 경우에 사용하세요. 또한 메모리가 계산과 일치하지 않거나, 양자화가 도움이 되지 않거나, 복구 중에 노드가 충돌하는 경우에도 사용합니다."
     },
+    "flowstudio-power-apps-canvas-edit": {
+      "name": "flowstudio-power-apps-canvas-edit",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/flowstudio-power-apps-canvas-edit",
+      "description_ko": ">-"
+    },
     "scout-issue": {
       "name": "scout-issue",
       "type": "skill",
@@ -47986,6 +48167,15 @@
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/spring-boot-4-migration"
+    },
+    "flowstudio-power-apps-canvas-read": {
+      "name": "flowstudio-power-apps-canvas-read",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/flowstudio-power-apps-canvas-read",
+      "description_ko": ">-"
     },
     "npm-trusted-publishing": {
       "name": "npm-trusted-publishing",
@@ -48852,6 +49042,15 @@
       "path": "collected_assets/skills/agent-skill-stack",
       "description_ko": "엔드투엔드 자연어 목표를 위해 호환 가능한 가장 작은 AI 에이전트 기술 세트를 찾고, 평가하고, 조합합니다. 사용자가 다단계 워크플로를 위한 스킬을 원하거나, 어떤 스킬이 프로젝트에 적합한지 묻거나, 설치된 스킬 감사 또는 충돌 확인이 필요하거나, 스킬 리콜이 낮거나, 휴머나이저 또는 규정 준수 확인과 같은 간접적인 도우미를 원하거나, 설치가 제어된 프로젝트별 스킬 스택을 원할 때 사용합니다. 로컬 기술, 레지스트리, GitHub 및 OpenCLI를 검색합니다. 채택, 검증된 적합성, 안전성 및 중복을 비교합니다. 알려졌거나 일반적인 스킬을 찾는 데 사용하지 마십시오. 일반 기술 찾기 작업 흐름을 사용합니다."
     },
+    "flowstudio-power-apps-canvas-ship": {
+      "name": "flowstudio-power-apps-canvas-ship",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/flowstudio-power-apps-canvas-ship",
+      "description_ko": ">-"
+    },
     "sql-optimization": {
       "name": "sql-optimization",
       "type": "skill",
@@ -49050,11 +49249,10 @@
     "typescript-mcp-server-generator": {
       "name": "typescript-mcp-server-generator",
       "type": "skill",
-      "description": "Generate a complete MCP server project in TypeScript using the MCP TypeScript SDK v2 (@modelcontextprotocol/server) with tools, resources, and proper configuration",
+      "description": "Use this skill when the user wants to create a new Model Context Protocol (MCP) server in TypeScript or Node.js. Also use it to expose TypeScript code, an API, or a database to AI clients as MCP tools. The skill makes an npm project with the MCP TypeScript SDK 2.x, Vitest tests, and client configuration. Do not use it for an MCP client or for a server in another language.",
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
-      "path": "collected_assets/skills/typescript-mcp-server-generator",
-      "description_ko": "도구, 리소스 및 적절한 구성과 함께 MCP TypeScript SDK v2(@modelcontextprotocol/server)를 사용하여 TypeScript에서 완전한 MCP 서버 프로젝트 생성"
+      "path": "collected_assets/skills/typescript-mcp-server-generator"
     },
     "update-specification": {
       "name": "update-specification",
@@ -51551,6 +51749,15 @@
       "source_repo": "https://github.com/Files-com/files-cli.git",
       "source_name": "Files-com/files-cli",
       "path": "collected_assets/skills/filescom-database-destinations",
+      "description_ko": "|"
+    },
+    "filescom-application-connections": {
+      "name": "filescom-application-connections",
+      "type": "skill",
+      "description": "|",
+      "source_repo": "https://github.com/Files-com/files-cli.git",
+      "source_name": "Files-com/files-cli",
+      "path": "collected_assets/skills/filescom-application-connections",
       "description_ko": "|"
     },
     "filescom-event-targets": {
@@ -66717,11 +66924,10 @@
     "typescript-mcp-expert.agent": {
       "name": "typescript-mcp-expert.agent",
       "type": "agent",
-      "description": "Expert assistant for developing Model Context Protocol (MCP) servers in TypeScript",
+      "description": "Expert assistant that helps developers build Model Context Protocol (MCP) servers in TypeScript with the MCP TypeScript SDK 2.x",
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
-      "path": "collected_assets/agents/typescript-mcp-expert.agent.md",
-      "description_ko": "TypeScript에서 MCP(Model Context Protocol) 서버 개발을 위한 전문 도우미"
+      "path": "collected_assets/agents/typescript-mcp-expert.agent.md"
     },
     "Ultimate-Transparent-Thinking-Beast-Mode.agent": {
       "name": "Ultimate-Transparent-Thinking-Beast-Mode.agent",
