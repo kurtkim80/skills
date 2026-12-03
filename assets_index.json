@@ -9420,6 +9420,14 @@
       "source_name": "alirezarezvani/claude-skills",
       "path": "collected_assets/skills/behuman"
     },
+    "figure-view": {
+      "name": "figure-view",
+      "type": "skill",
+      "description": "Use when an agent produces or hands over a diagram, chart, screenshot or other image file: render HTML, SVG, PNG, JPG, GIF or WebP figures to a PNG the agent can look at before claiming the figure is right, deliver figures as file:// links with browser zoom controls instead of inline previews that cannot be enlarged, and show them enlarged in the terminal with zoom, pan and fit. Standard-library scripts plus a local Chrome, Chromium or Edge; the viewer works in Kitty-graphics terminals (kitty, Ghostty, WezTerm, Konsole, herdr). Not for designing the figure itself.",
+      "source_repo": "https://github.com/alirezarezvani/claude-skills.git",
+      "source_name": "alirezarezvani/claude-skills",
+      "path": "collected_assets/skills/figure-view"
+    },
     "collab-proof": {
       "name": "collab-proof",
       "type": "skill",
@@ -13341,11 +13349,20 @@
     "fetch-and-send-data": {
       "name": "fetch-and-send-data",
       "type": "skill",
-      "description": "Call APIs, load data into components, and handle the async lifecycle in Blazor. USE FOR fetching data from a backend, submitting data to an API, displaying loading/error states, registering HttpClient, building service abstractions for Auto/WebAssembly render modes. DO NOT USE for form validation (see collect-user-input), prerendering persistence (see support-prerendering), or project scaffolding (see create-blazor-project).",
+      "description": ">-",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
       "path": "collected_assets/skills/fetch-and-send-data",
-      "description_ko": "Blazor에서 API를 호출하고, 구성 요소에 데이터를 로드하고, 비동기 수명 주기를 처리합니다. 백엔드에서 데이터 가져오기, API에 데이터 제출, 로딩/오류 상태 표시, HttpClient 등록, 자동/웹어셈블리 렌더링 모드에 대한 서비스 추상화 구축에 사용됩니다. 양식 유효성 검사(사용자 입력 수집 참조), 사전 렌더링 지속성(support-prerendering 참조) 또는 프로젝트 스캐폴딩(create-blazor-project 참조)에는 사용하지 마세요."
+      "description_ko": ">-"
+    },
+    "add-aspire-to-blazor": {
+      "name": "add-aspire-to-blazor",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/dotnet/skills.git",
+      "source_name": "dotnet/skills",
+      "path": "collected_assets/skills/add-aspire-to-blazor",
+      "description_ko": ">-"
     },
     "coordinate-components": {
       "name": "coordinate-components",
