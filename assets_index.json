@@ -13014,6 +13014,14 @@
       "path": "collected_assets/skills/opentelementry-dotnet-instrumentation",
       "description_ko": "추적(활동/범위), 메트릭, 로그, 명명 규칙, 오류 처리, 성능, SDK 설정, 리소스, 컨텍스트 전파 및 API 디자인 모범 사례를 다루면서 .NET 코드베이스에서 OpenTelemetry 계측을 구현하기 위한 지침을 제공합니다."
     },
+    "csharp-unsafe-code": {
+      "name": "csharp-unsafe-code",
+      "type": "skill",
+      "description": "Write, review, audit, reduce, and migrate C# unsafe code. Use for designing safe-callable boundaries and requires-unsafe contracts; diagnosing unsafe compiler errors; choosing safe replacements; or working with AllowUnsafeBlocks, the updated memory-safety rules (unsafe-v2, safe modifier, MemorySafetyRulesVersion), unsafe contexts, pointers, fixed, stackalloc, function pointers, Span/ref structs, Unsafe, MemoryMarshal, Marshal, UnsafeAccessor, native allocation, and P/Invoke.",
+      "source_repo": "https://github.com/Aaronontheweb/dotnet-skills.git",
+      "source_name": "Aaronontheweb/dotnet-skills",
+      "path": "collected_assets/skills/csharp-unsafe-code"
+    },
     "dotnet-devcert-trust": {
       "name": "dotnet-devcert-trust",
       "type": "skill",
@@ -19367,6 +19375,14 @@
       "path": "collected_assets/skills/spec-driven-loop",
       "description_ko": "중대형 Codex 작업 전에 PRD, 기술 설계 및 승인 기준을 동결합니다. 명시적인 소유권으로 에이전트를 조정한 다음 차이점, 테스트 및 증거를 바탕으로 전달을 판단합니다."
     },
+    "x402-wire-watch": {
+      "name": "x402-wire-watch",
+      "type": "skill",
+      "description": "Check x402, MCP or A2A header budgets and status drift against a baseline.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/x402-wire-watch"
+    },
     "architect-review": {
       "name": "architect-review",
       "type": "skill",
@@ -19860,6 +19876,14 @@
       "path": "collected_assets/skills/cc-skill-strategic-compact",
       "description_ko": "단계 경계에서 에이전트 대화를 압축하기 전에 확인된 체크포인트를 준비하세요. 컨텍스트가 반복되는 긴 작업 중에 사용합니다. 제약 조건, 증거, 결정 및 다음 작업을 보존합니다."
     },
+    "rust-semver-prerelease-selection": {
+      "name": "rust-semver-prerelease-selection",
+      "type": "skill",
+      "description": "Select Rust semver prereleases for a named release line. Verify VersionReq admission for preview versions separately from version precedence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-semver-prerelease-selection"
+    },
     "ai-native-cli": {
       "name": "ai-native-cli",
       "type": "skill",
@@ -19886,6 +19910,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/network-engineer",
       "description_ko": "최신 클라우드 네트워킹, 보안 아키텍처 및 성능 최적화를 전문으로 하는 전문 네트워크 엔지니어입니다."
+    },
+    "x402-cors-and-tags-check": {
+      "name": "x402-cors-and-tags-check",
+      "type": "skill",
+      "description": "Check that x402 CORS headers and resource tags fit client requirements.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/x402-cors-and-tags-check"
     },
     "code-showcase-core-components": {
       "name": "code-showcase-core-components",
@@ -20396,6 +20428,14 @@
       "path": "collected_assets/skills/mcp-server-security",
       "description_ko": "전송 암호화 기능을 갖춘 보안 모델 컨텍스트 프로토콜(MCP) 서버,"
     },
+    "rust-arc-swap-snapshot-reads": {
+      "name": "rust-arc-swap-snapshot-reads",
+      "type": "skill",
+      "description": "Keep related Rust ArcSwap configuration reads in one generation. Reproduce a mixed snapshot and verify reload behavior for old and new readers.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-arc-swap-snapshot-reads"
+    },
     "rehabilitation-analyzer": {
       "name": "rehabilitation-analyzer",
       "type": "skill",
@@ -20842,6 +20882,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/container-hardening",
       "description_ko": "Docker 이미지 및 컨테이너 런타임 구성을 보호합니다."
+    },
+    "rust-roxmltree-expanded-names": {
+      "name": "rust-roxmltree-expanded-names",
+      "type": "skill",
+      "description": "Match Rust XML elements and attributes by namespace URI and local name with roxmltree. Verify prefix aliases and unqualified attributes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-roxmltree-expanded-names"
     },
     "hyperframes-registry": {
       "name": "hyperframes-registry",
@@ -21939,6 +21987,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/atelier-ui"
     },
+    "chord-market-calendar": {
+      "name": "chord-market-calendar",
+      "type": "skill",
+      "description": "List market-moving events ahead from the Chord API: US earnings with EPS forecasts, Fed decisions, high-impact data releases and US market closures, by New York day.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/chord-market-calendar"
+    },
     "code-showcase-testing-patterns": {
       "name": "code-showcase-testing-patterns",
       "type": "skill",
@@ -23006,6 +23062,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/market-validator"
     },
+    "webmcp-lint": {
+      "name": "webmcp-lint",
+      "type": "skill",
+      "description": "Lint WebMCP registration evidence before deploying a page.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/webmcp-lint"
+    },
     "deep-research-framework": {
       "name": "deep-research-framework",
       "type": "skill",
@@ -23360,6 +23424,14 @@
       "path": "collected_assets/skills/seo-content-auditor",
       "description_ko": "품질, E-E-A-T 신호 및 SEO 모범 사례에 대해 제공된 콘텐츠를 분석합니다. 콘텐츠에 점수를 매기고 확립된 지침을 기반으로 개선 권장 사항을 제공합니다."
     },
+    "git-submodule-release-archive-coverage": {
+      "name": "git-submodule-release-archive-coverage",
+      "type": "skill",
+      "description": "Compare delivered source-release member hashes with a required inventory captured from each exact pinned Git submodule commit.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/git-submodule-release-archive-coverage"
+    },
     "llm-caching": {
       "name": "llm-caching",
       "type": "skill",
@@ -23376,6 +23448,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ux-persuasion-engineer"
+    },
+    "zip-filename-encoding-audit": {
+      "name": "zip-filename-encoding-audit",
+      "type": "skill",
+      "description": "Inspect bounded ZIP central-directory filename bytes for UTF-8 flag errors, Unicode path extra-field conflicts, and decoded-name collisions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/zip-filename-encoding-audit"
     },
     "azure-aks": {
       "name": "azure-aks",
@@ -23920,6 +24000,14 @@
       "path": "collected_assets/skills/triage-validation",
       "description_ko": "보고서를 작성하기 전에 검증 찾기"
     },
+    "agent-storefront-lint": {
+      "name": "agent-storefront-lint",
+      "type": "skill",
+      "description": "Lint storefront discovery documents and advertised free routes before release.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agent-storefront-lint"
+    },
     "keyword-clustering-tool": {
       "name": "keyword-clustering-tool",
       "type": "skill",
@@ -23961,6 +24049,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/weather-data-lifecycle-management",
       "description_ko": "일회성 작업, 대화형 뷰어, 캐시, 실패 및 취소 전반에 걸쳐 다운로드한 날씨 데이터의 소유권, 보존 및 정리를 관리합니다."
+    },
+    "chord-token-safety-check": {
+      "name": "chord-token-safety-check",
+      "type": "skill",
+      "description": "Check whether a token is safe to buy: sell simulation, taxes, owner powers and holder share, from the Chord API on eight EVM chains and Solana. Read only.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/chord-token-safety-check"
     },
     "free-design-resources": {
       "name": "free-design-resources",
@@ -24702,6 +24798,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/robots-txt-validator"
     },
+    "git-tree-path-portability-audit": {
+      "name": "git-tree-path-portability-audit",
+      "type": "skill",
+      "description": "Find case and naming conflicts in a committed Git tree before a Windows, Linux, or macOS checkout changes what is visible.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/git-tree-path-portability-audit"
+    },
     "design-how-token-mapping": {
       "name": "design-how-token-mapping",
       "type": "skill",
@@ -24874,6 +24978,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/graceful-shutdown",
       "description_ko": "서버 및 작업자에 대한 단계적 종료를 구현합니다. 연결을 비우고, 진행 중인 작업을 완료하고, 리소스를 해제하고, SIGTERM/SIGINT에서 완전히 종료합니다."
+    },
+    "rust-globset-path-separators": {
+      "name": "rust-globset-path-separators",
+      "type": "skill",
+      "description": "Match direct children and recursive paths explicitly with Rust globset. Check literal separators and verify both patterns against native Windows paths.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-globset-path-separators"
     },
     "professional-proofreader": {
       "name": "professional-proofreader",
@@ -25532,6 +25644,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/design-orchestration",
       "description_ko": "브레인스토밍, 다중 에이전트 검토, 실행 준비를 올바른 순서로 통해 작업을 라우팅하여 설계 워크플로우를 조율합니다."
+    },
+    "react-doctor-verified-cleanup": {
+      "name": "react-doctor-verified-cleanup",
+      "type": "skill",
+      "description": "Fix verified React Doctor findings. Reproduce effect bugs, profile expensive updates, and confirm entry points before removing dead modules.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/react-doctor-verified-cleanup"
     },
     "receipt-accounting": {
       "name": "receipt-accounting",
@@ -26547,6 +26667,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-dev-jobs-mcp"
     },
+    "llm-api-purity-check": {
+      "name": "llm-api-purity-check",
+      "type": "skill",
+      "description": "Audit third-party LLM API proxies and gateways locally for hidden prompt injection, model substitution, broken Prompt Caching, unexpected thinking-signature behavior, and token billing inflation.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/llm-api-purity-check"
+    },
     "osterwalder-canvas-architect": {
       "name": "osterwalder-canvas-architect",
       "type": "skill",
@@ -26994,6 +27122,14 @@
       "path": "collected_assets/skills/vercel-deployments",
       "description_ko": "미리보기, 에지 기능,"
     },
+    "rust-petgraph-node-index-lifetimes": {
+      "name": "rust-petgraph-node-index-lifetimes",
+      "type": "skill",
+      "description": "Preserve Rust petgraph node lookups across removal. Reproduce compact graph index moves and verify stable indices without treating reusable slots as IDs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-petgraph-node-index-lifetimes"
+    },
     "swiftui-view-refactor": {
       "name": "swiftui-view-refactor",
       "type": "skill",
@@ -27124,6 +27260,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/wordpress"
+    },
+    "rust-sqlx-migration-checksums": {
+      "name": "rust-sqlx-migration-checksums",
+      "type": "skill",
+      "description": "Repair SQLx migration checksum mismatches. Recover the applied SQL text, add a new migration, and verify both upgrade and fresh SQLite databases.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-sqlx-migration-checksums"
     },
     "multi-advisor": {
       "name": "multi-advisor",
@@ -28878,6 +29022,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/viral-video-teardown-remake"
     },
+    "rust-ndarray-row-major-output": {
+      "name": "rust-ndarray-row-major-output",
+      "type": "skill",
+      "description": "Preserve row-major output from Rust ndarray views. Verify shape, strides, and element order after transposing or slicing a matrix.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-ndarray-row-major-output"
+    },
     "observability-engineer": {
       "name": "observability-engineer",
       "type": "skill",
@@ -28971,6 +29123,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/workflow-yylo",
       "description_ko": "검증된 YYLO Ledger 워크플로 기록을 생성하고 유지하면서 보관합니다."
+    },
+    "gmail-privacy-shield": {
+      "name": "gmail-privacy-shield",
+      "type": "skill",
+      "description": "Classify minimal Gmail metadata for sensitive messages and suspicious instructions before approving any message body read.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gmail-privacy-shield"
     },
     "git-workflow": {
       "name": "git-workflow",
@@ -29790,6 +29950,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/web3-rate-limiting-circuit-breaker"
     },
+    "rust-tokio-child-timeout-cleanup": {
+      "name": "rust-tokio-child-timeout-cleanup",
+      "type": "skill",
+      "description": "Clean up a Tokio child process after an elapsed wait. Preserve ownership, request termination, and verify exit with a local Windows fixture.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-tokio-child-timeout-cleanup"
+    },
     "geo-compare": {
       "name": "geo-compare",
       "type": "skill",
@@ -29919,6 +30087,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-eventhub-dotnet",
       "description_ko": ".NET용 Azure Event Hubs SDK."
+    },
+    "rust-clap-config-precedence": {
+      "name": "rust-clap-config-precedence",
+      "type": "skill",
+      "description": "Keep Rust Clap parser defaults from overriding file configuration. Use ArgMatches value sources to preserve explicit flags, false values, and documented setting precedence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-clap-config-precedence"
     },
     "geo-audit": {
       "name": "geo-audit",
@@ -30303,6 +30479,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/multi-layer-seo-governance"
     },
+    "git-lfs-pointer-payload-audit": {
+      "name": "git-lfs-pointer-payload-audit",
+      "type": "skill",
+      "description": "Check the declared size and SHA-256 of a Git LFS v1 pointer against an explicitly supplied local payload without fetching it.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/git-lfs-pointer-payload-audit"
+    },
     "party-planning": {
       "name": "party-planning",
       "type": "skill",
@@ -30484,6 +30668,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/backup-recovery",
       "description_ko": "백업 및 복구 전략을 구현합니다. rsync, Restic 및 구성"
+    },
+    "rust-tower-service-readiness": {
+      "name": "rust-tower-service-readiness",
+      "type": "skill",
+      "description": "Repair Tower middleware that polls one Rust service handle and calls a clone. Keep readiness, backpressure reservations, and calls on the same service instance.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-tower-service-readiness"
     },
     "closed-loop-delivery": {
       "name": "closed-loop-delivery",
@@ -31045,6 +31237,14 @@
       "path": "collected_assets/skills/distributed-debugging-debug-trace",
       "description_ko": "귀하는 포괄적인 디버깅 환경, 분산 추적 및 진단 도구 설정을 전문으로 하는 디버깅 전문가입니다. 디버깅 워크플로를 구성하고, 추적 솔루션을 구현하고, 개발 및 프로덕션 환경에 대한 문제 해결 방법을 확립합니다."
     },
+    "rust-binary-record-byte-order": {
+      "name": "rust-binary-record-byte-order",
+      "type": "skill",
+      "description": "Decode fixed-width Rust binary records with the format's byte order. Diagnose bytemuck alignment errors and verify unaligned payloads and partial words.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-binary-record-byte-order"
+    },
     "newman-cicd-integration": {
       "name": "newman-cicd-integration",
       "type": "skill",
@@ -31425,6 +31625,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/music-for-robots",
       "description_ko": ">-"
+    },
+    "post-quantum-crypto-audit": {
+      "name": "post-quantum-crypto-audit",
+      "type": "skill",
+      "description": "Audit or migrate cryptography in a codebase. Trace quantum exposure and legacy crypto, then verify NIST-aligned replacements, compatibility, and performance.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/post-quantum-crypto-audit"
     },
     "carrier-relationship-management": {
       "name": "carrier-relationship-management",
@@ -32239,6 +32447,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/faber-language"
     },
+    "acp-feed-lint": {
+      "name": "acp-feed-lint",
+      "type": "skill",
+      "description": "Lint an ACP product feed before uploading it.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/acp-feed-lint"
+    },
     "microsoft-teams-automation": {
       "name": "microsoft-teams-automation",
       "type": "skill",
@@ -32342,6 +32558,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/code-of-conduct"
+    },
+    "reddit-rules-first": {
+      "name": "reddit-rules-first",
+      "type": "skill",
+      "description": "Post to Reddit the way communities accept it: read each subreddit's rules first, one fresh post per community, disclose affiliation, check what stayed up.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/reddit-rules-first"
     },
     "azure-resource-manager-cosmosdb-dotnet": {
       "name": "azure-resource-manager-cosmosdb-dotnet",
@@ -33434,6 +33658,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cloudflare-workers-expert",
       "description_ko": "Cloudflare Workers 및 Edge Computing 생태계의 전문가입니다. Wrangler, KV, D1, 내구성 개체 및 R2 스토리지를 포함합니다."
+    },
+    "mcp-wire-check": {
+      "name": "mcp-wire-check",
+      "type": "skill",
+      "description": "Check MCP initialization and tool listing before integrating an endpoint.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mcp-wire-check"
     },
     "brand-kit-print-collateral": {
       "name": "brand-kit-print-collateral",
@@ -35082,6 +35314,14 @@
       "path": "collected_assets/skills/multi-tenant-llm-hosting",
       "description_ko": "테넌트 격리를 통해 안전한 다중 테넌트 LLM 호스팅 플랫폼을 설계합니다."
     },
+    "x402-bazaar-check": {
+      "name": "x402-bazaar-check",
+      "type": "skill",
+      "description": "Check x402 Bazaar discovery metadata before expecting a resource listing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/x402-bazaar-check"
+    },
     "tdd-workflow": {
       "name": "tdd-workflow",
       "type": "skill",
@@ -35149,6 +35389,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/convertkit-automation",
       "description_ko": "Rube MCP(Composio)를 통해 ConvertKit(Kit) 작업 자동화: 구독자, 태그, 방송 및 방송 통계를 관리합니다. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
+    },
+    "stripe-supabase-billing-guard": {
+      "name": "stripe-supabase-billing-guard",
+      "type": "skill",
+      "description": "Review and harden Stripe webhooks, Postgres/Supabase billing migrations, RLS, SECURITY DEFINER RPCs, and streaming LLM credit holds against leaks and replay drift.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/stripe-supabase-billing-guard"
     },
     "qoder-delegate": {
       "name": "qoder-delegate",
@@ -35394,6 +35642,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/database-design",
       "description_ko": "데이터베이스 설계 원칙 및 의사결정. 스키마 설계, 인덱싱 전략, ORM 선택, 서버리스 데이터베이스."
+    },
+    "mcp-registry-lint": {
+      "name": "mcp-registry-lint",
+      "type": "skill",
+      "description": "Lint an MCP Registry manifest before publication.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mcp-registry-lint"
     },
     "youtube-transcript-skills": {
       "name": "youtube-transcript-skills",
@@ -36370,6 +36626,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/stellar-anchor-integration"
     },
+    "wasp-add-feature": {
+      "name": "wasp-add-feature",
+      "type": "skill",
+      "description": "Add Wasp's built-in full-stack features (auth, PostgreSQL/SQLite database, email provider, Tailwind/shadcn styling, and app branding) to a Wasp app.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/wasp-add-feature"
+    },
     "huntapi-mcp": {
       "name": "huntapi-mcp",
       "type": "skill",
@@ -36594,6 +36858,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/linktree-link-hub"
     },
+    "rust-file-lock-lifetime": {
+      "name": "rust-file-lock-lifetime",
+      "type": "skill",
+      "description": "Keep a Rust file lock alive for the protected operation. Verify a competing process sees contention until the lock owner releases it.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-file-lock-lifetime"
+    },
     "petty-cash-management": {
       "name": "petty-cash-management",
       "type": "skill",
@@ -36704,6 +36976,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/prisma-expert",
       "description_ko": "귀하는 PostgreSQL, MySQL 및 SQLite 전반에 걸쳐 스키마 디자인, 마이그레이션, 쿼리 최적화, 관계 모델링 및 데이터베이스 운영에 대한 깊은 지식을 갖춘 Prisma ORM의 전문가입니다."
+    },
+    "a2a-card-lint": {
+      "name": "a2a-card-lint",
+      "type": "skill",
+      "description": "Lint an A2A card before publishing its discovery URL.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/a2a-card-lint"
     },
     "latex-paper-conversion": {
       "name": "latex-paper-conversion",
@@ -37329,6 +37609,14 @@
       "path": "collected_assets/skills/supabase",
       "description_ko": "Supabase와 관련된 모든 작업을 수행할 때 사용합니다."
     },
+    "finite-batch-job": {
+      "name": "finite-batch-job",
+      "type": "skill",
+      "description": "Turn a long list of identical items into a scheduled job that processes a quota per run, logs each run and switches itself off when the queue is empty.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/finite-batch-job"
+    },
     "astro": {
       "name": "astro",
       "type": "skill",
@@ -37636,6 +37924,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/dei-dashboard"
     },
+    "chord-token-holders": {
+      "name": "chord-token-holders",
+      "type": "skill",
+      "description": "Show who holds a token and how concentrated it is: holder count, top-10 share, and full ranked balances on Robinhood Chain and Arc, from the Chord API. Read only.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/chord-token-holders"
+    },
     "vibecode-production-qa-validator": {
       "name": "vibecode-production-qa-validator",
       "type": "skill",
@@ -37705,6 +38001,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/better-colors"
+    },
+    "post-quantum-crypto-research": {
+      "name": "post-quantum-crypto-research",
+      "type": "skill",
+      "description": "Search and verify current post-quantum standards, research, advisories, and library support. Refresh the local post-quantum audit skill with sourced changes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/post-quantum-crypto-research"
     },
     "bowmark": {
       "name": "bowmark",
@@ -39336,6 +39640,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/link-source-categorizer"
     },
+    "rust-serde-field-alias-conflicts": {
+      "name": "rust-serde-field-alias-conflicts",
+      "type": "skill",
+      "description": "Migrate renamed JSON fields in Rust Serde. Test alias collisions and accept agreeing old and new keys when the wire contract permits both.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-serde-field-alias-conflicts"
+    },
     "ffuf-web-fuzzing": {
       "name": "ffuf-web-fuzzing",
       "type": "skill",
@@ -39799,6 +40111,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-schema-markup-generator"
     },
+    "rust-sqlx-nullable-scalar-lookups": {
+      "name": "rust-sqlx-nullable-scalar-lookups",
+      "type": "skill",
+      "description": "Preserve missing rows, SQL NULL, and concrete values in Rust SQLx scalar lookups. Trace nested Option through SQLite queries and test the caller's decisions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-sqlx-nullable-scalar-lookups"
+    },
     "cucumber-skill": {
       "name": "cucumber-skill",
       "type": "skill",
@@ -39861,6 +40181,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cc-skill-project-guidelines-example",
       "description_ko": "프로젝트 지침 기술(예)"
+    },
+    "rust-slice-duplicate-key-ranges": {
+      "name": "rust-slice-duplicate-key-ranges",
+      "type": "skill",
+      "description": "Find every duplicate key or a bounded window in a Rust sorted slice. Use partition_point to preserve interval boundaries and verify equal-key order.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-slice-duplicate-key-ranges"
     },
     "feraterra-arena-trading": {
       "name": "feraterra-arena-trading",
@@ -40044,6 +40372,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-analyzer"
     },
+    "rust-reqwest-etag-revalidation": {
+      "name": "rust-reqwest-etag-revalidation",
+      "type": "skill",
+      "description": "Handle reqwest conditional GET responses using a stored ETag and JSON body. Reuse the representation on 304 and update the validator after a valid 200.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-reqwest-etag-revalidation"
+    },
     "azure-ai-contentsafety-ts": {
       "name": "azure-ai-contentsafety-ts",
       "type": "skill",
@@ -40137,6 +40473,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/hig-components-menus"
+    },
+    "rust-csv-logical-records": {
+      "name": "rust-csv-logical-records",
+      "type": "skill",
+      "description": "Fix Rust CSV imports that split quoted records across physical lines. Parse the original stream with the csv crate and report record positions on validation errors.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-csv-logical-records"
     },
     "idea-evaluator": {
       "name": "idea-evaluator",
@@ -40803,6 +41147,14 @@
       "path": "collected_assets/skills/ui-skills-root",
       "description_ko": "UI 관련 작업 전에 ui-skills CLI를 통해 가장 작은 유용한 UI Skills 컨텍스트를 선택하는 데 사용합니다."
     },
+    "rust-rayon-par-bridge-order": {
+      "name": "rust-rayon-par-bridge-order",
+      "type": "skill",
+      "description": "Preserve source order when Rust Rayon par_bridge processes a sequential iterator. Retain input positions and verify the output under out-of-order completion.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-rayon-par-bridge-order"
+    },
     "eas-simulator": {
       "name": "eas-simulator",
       "type": "skill",
@@ -41038,6 +41390,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/perp-dex-costs"
+    },
+    "rust-dashmap-guard-scope": {
+      "name": "rust-dashmap-guard-scope",
+      "type": "skill",
+      "description": "Diagnose Rust DashMap write contention caused by a held guard. Verify same-shard keys and preserve atomic updates with the entry API.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-dashmap-guard-scope"
     },
     "apify-actor-development": {
       "name": "apify-actor-development",
@@ -47986,6 +48346,14 @@
       "path": "collected_assets/skills/create-canvas-extension",
       "description_ko": "awesome-copilot 저장소에 캔버스 확장을 생성하거나 등록하세요. 새 캔버스 확장을 스캐폴드하거나, 해당plugin.json을 생성하거나, 하나 이상의 플러그인에 재사용 가능한 확장을 추가하거나, 확장 메타데이터를 마이그레이션하라는 요청을 받을 때 사용합니다. 확장은 Extensions/ 아래에서 재사용 가능한 소스입니다. 배송 가능한 플러그인 매니페스트는 플러그인/에 속합니다."
     },
+    "awesome-copilot-plugin-review": {
+      "name": "awesome-copilot-plugin-review",
+      "type": "skill",
+      "description": "Review external plugin submissions, plugin-related pull requests, and listed-plugin re-reviews for github/awesome-copilot. Assess shipped value, knowledge uplift, supply-chain and data boundaries, publisher history, and evidence before recommending inclusion.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/awesome-copilot-plugin-review"
+    },
     "continuous-delivery": {
       "name": "continuous-delivery",
       "type": "skill",
@@ -49626,7 +49994,7 @@
     "qovery-switch-source": {
       "name": "qovery-switch-source",
       "type": "skill",
-      "description": "Switches an existing Qovery container service in place between a registry image and a Git repository that Qovery builds, in either direction, keeping the same service id, name, Kubernetes resources, volumes, variables and domains. Builds the update from the live container so nothing else changes, confirms the plan, applies it through the Qovery API, deploys a chosen commit, sets up deploy on push (Qovery auto-deploy, or a CI job when tests must pass first), and verifies what was kept. Use when a user wants Qovery to build a container that was deployed from a registry image, wants to move a container from an image built in any CI (GitHub Actions, GitLab CI, CircleCI, Bitbucket Pipelines, Jenkins) to a Qovery build, wants to switch a container back to a registry image, or asks to change a container's source without recreating the service.",
+      "description": "Switches an existing Qovery container, application or job (cron or lifecycle) in place between a registry image and a Git repository that Qovery builds, in either direction, keeping the same service id, name, Kubernetes resources, volumes, variables and domains. Builds the update from the live service so nothing else changes, confirms the plan, applies it through the Qovery CLI or API, deploys a chosen commit or image tag, sets up deploy on push (Qovery auto-deploy, or a CI job when tests must pass first), and verifies what was kept. Use when a user wants Qovery to build a service that was deployed from a registry image, wants to move a container, application or job from an image built in any CI (GitHub Actions, GitLab CI, CircleCI, Bitbucket Pipelines, Jenkins) to a Qovery build, wants to switch a service back to a registry image, or asks to change the source of a container, application or job without recreating it.",
       "source_repo": "https://github.com/Qovery/qovery-skills.git",
       "source_name": "Qovery/qovery-skills",
       "path": "collected_assets/skills/qovery-switch-source"
@@ -60258,7 +60626,7 @@
     "qovery-switch-source": {
       "name": "qovery-switch-source",
       "type": "command",
-      "description": "Switch a Qovery container between a registry image and a Git build, in place",
+      "description": "Switch a Qovery container, application or job between a registry image and a Git build, in place",
       "source_repo": "https://github.com/Qovery/qovery-skills.git",
       "source_name": "Qovery/qovery-skills",
       "path": "collected_assets/commands/qovery-switch-source.md"
