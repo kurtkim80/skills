@@ -11124,7 +11124,7 @@
     "product-manager": {
       "name": "product-manager",
       "type": "skill",
-      "description": "Guide product strategy, discovery, prioritization and metrics; upstream templates and formula collections are external prerequisites.",
+      "description": "Review product decisions, discovery evidence and requirements, and turn them into measurable experiments or delivery plans.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/product-manager"
@@ -15211,11 +15211,10 @@
     "google-image-search": {
       "name": "google-image-search",
       "type": "skill",
-      "description": "Search and download images via Google Custom Search API with LLM-powered selection. This skill should be used when finding images for articles, presentations, research documents, or enriching Obsidian notes with relevant visuals. Supports simple queries, batch processing from JSON config, automatic config generation from terms, and full note enrichment with automatic image insertion below headings.",
+      "description": "Search and download images via SerpApi Google Images with LLM-powered selection. This skill should be used when finding images for articles, presentations, research documents, or enriching Obsidian notes with relevant visuals. Supports simple queries, batch processing from JSON config, automatic config generation from terms, and full note enrichment with automatic image insertion below headings.",
       "source_repo": "https://github.com/glebis/claude-skills.git",
       "source_name": "glebis/claude-skills",
-      "path": "collected_assets/skills/google-image-search",
-      "description_ko": "LLM 기반 선택 기능을 갖춘 Google Custom Search API를 통해 이미지를 검색하고 다운로드하세요. 이 기술은 기사, 프리젠테이션, 연구 문서에 대한 이미지를 찾거나 관련 시각 자료로 흑요석 노트를 강화할 때 사용해야 합니다. 간단한 쿼리, JSON 구성의 일괄 처리, 용어에서 자동 구성 생성, 제목 아래 자동 이미지 삽입을 통한 전체 노트 강화를 지원합니다."
+      "path": "collected_assets/skills/google-image-search"
     },
     "bridgework": {
       "name": "bridgework",
@@ -18318,11 +18317,10 @@
     "context7-auto-research": {
       "name": "context7-auto-research",
       "type": "skill",
-      "description": "Automatically fetch latest library/framework documentation for Claude Code via Context7 API. Use when you need up-to-date documentation for libraries and frameworks or asking about React, Next.js, Prisma, or any other popular library.",
+      "description": "Resolve a library in Context7 and retrieve documentation for the version used by the project.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/context7-auto-research",
-      "description_ko": "Context7 API를 통해 Claude Code의 최신 라이브러리/프레임워크 문서를 자동으로 가져옵니다. 라이브러리 및 프레임워크에 대한 최신 문서가 필요하거나 React, Next.js, Prisma 또는 기타 인기 있는 라이브러리에 대해 문의할 때 사용하세요."
+      "path": "collected_assets/skills/context7-auto-research"
     },
     "boring-marketing-keyword-research": {
       "name": "boring-marketing-keyword-research",
@@ -18339,6 +18337,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/disciplinary-pip-tracker"
+    },
+    "email-deliverability-gate": {
+      "name": "email-deliverability-gate",
+      "type": "skill",
+      "description": "Audit draft emails for unfilled placeholders, invalid recipient signals, deceptive Re:/Fwd: prefixes, spam triggers, and binding commitments before draft staging.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/email-deliverability-gate"
     },
     "stac-catalog-validation": {
       "name": "stac-catalog-validation",
@@ -18515,6 +18521,14 @@
       "path": "collected_assets/skills/orchestrate-batch-refactor",
       "description_ko": "종속성 인식 작업 패킷과 병렬 분석을 통해 대규모 리팩터링을 계획하고 실행합니다."
     },
+    "date-input-calendar-values": {
+      "name": "date-input-calendar-values",
+      "type": "skill",
+      "description": "Fix date pickers that save or reopen the previous day in some time zones. Preserve date-only form values through submission and display.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/date-input-calendar-values"
+    },
     "sfxmint": {
       "name": "sfxmint",
       "type": "skill",
@@ -18531,6 +18545,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/domain-modeling",
       "description_ko": "프로젝트의 도메인 모델을 구축하고 강화합니다. 사용자가 도메인 용어 또는 유비쿼터스 언어를 파악하고, 아키텍처 결정을 기록하려고 하거나, 다른 기술이 도메인 모델을 유지해야 하는 경우에 사용합니다."
+    },
+    "typescript-isolated-declaration-exports": {
+      "name": "typescript-isolated-declaration-exports",
+      "type": "skill",
+      "description": "Fix TypeScript exports that block isolated declaration emission. Verify emitted declarations and a downstream type check.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/typescript-isolated-declaration-exports"
     },
     "user-thoughts": {
       "name": "user-thoughts",
@@ -20419,6 +20441,14 @@
       "path": "collected_assets/skills/instagram-automation",
       "description_ko": "Rube MCP(Composio)를 통해 Instagram 작업 자동화: 게시물 작성, 캐러셀, 미디어 관리, 통찰력 확보 및 게시 제한. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
     },
+    "accessible-list-reordering": {
+      "name": "accessible-list-reordering",
+      "type": "skill",
+      "description": "Add click and keyboard alternatives to list dragging. Verify order, boundary controls, focus and status after each move.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/accessible-list-reordering"
+    },
     "mcp-server-security": {
       "name": "mcp-server-security",
       "type": "skill",
@@ -20869,7 +20899,7 @@
     "unpaid-intern": {
       "name": "unpaid-intern",
       "type": "skill",
-      "description": "A free second brain for work in plain markdown files the user owns. Turns transcripts, docs, and tickets into briefings, meeting prep, debriefs, follow-ups, and status tables.",
+      "description": "Turn user-supplied work notes into a local Markdown brief, decision log and action list.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/unpaid-intern"
@@ -20986,6 +21016,14 @@
       "path": "collected_assets/skills/aider-delegate",
       "description_ko": "사용자가 명시적으로 지정한 경우에만 코딩 작업을 Aider(`aider`)에게 위임하세요."
     },
+    "deja-handoff": {
+      "name": "deja-handoff",
+      "type": "skill",
+      "description": "Build a structured continuation brief from a past local coding session so another AI coding agent can pick up where it left off without losing settled decisions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/deja-handoff"
+    },
     "boring-marketing-social-content": {
       "name": "boring-marketing-social-content",
       "type": "skill",
@@ -21032,11 +21070,10 @@
     "awt-e2e-testing": {
       "name": "awt-e2e-testing",
       "type": "skill",
-      "description": "AI-powered E2E web testing — eyes and hands for AI coding tools. Declarative YAML scenarios, Playwright execution, visual matching (OpenCV + OCR), platform auto-detection (Flutter/React/Vue), learning DB. Install: npx skills add ksgisang/awt-skill --skill awt -g",
+      "description": "Specify and verify a browser scenario for a configured AI Watch Tester or Playwright runner.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/awt-e2e-testing",
-      "description_ko": "AI 기반 E2E 웹 테스트 — AI 코딩 도구를 위한 눈과 손. 선언적 YAML 시나리오, Playwright 실행, 시각적 매칭(OpenCV + OCR), 플랫폼 자동 감지(Flutter/React/Vue), 학습 DB. 설치: npx 기술 추가 ksgisang/awt-skill --skill awt -g"
+      "path": "collected_assets/skills/awt-e2e-testing"
     },
     "pronounce-word": {
       "name": "pronounce-word",
@@ -21483,6 +21520,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-communication-sms-java",
       "description_ko": "Azure Communication Services SMS Java SDK를 사용하여 SMS 메시지를 보냅니다. SMS 알림, 경고, OTP 전달, 대량 메시징 또는 전달 보고서를 구현할 때 사용합니다."
+    },
+    "xbox-codemode": {
+      "name": "xbox-codemode",
+      "type": "skill",
+      "description": "Query Xbox GDK headers/docs, xbox CLI, MicrosoftGame.config, and 763 PlayFab APIs via the xbox-codemode MCP server (search + execute). Use when working on Xbox or PlayFab.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xbox-codemode"
     },
     "claimable-postgres": {
       "name": "claimable-postgres",
@@ -22533,6 +22578,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/polars"
     },
+    "vietqr-emv-offline": {
+      "name": "vietqr-emv-offline",
+      "type": "skill",
+      "description": "Generate, decode, verify, and render offline EMVCo / Napas 247 VietQR payment payloads and SVG QR codes for 57 Vietnamese banks using zero-dependency pure Python.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/vietqr-emv-offline"
+    },
     "cockney": {
       "name": "cockney",
       "type": "skill",
@@ -23245,6 +23298,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/segment-cdp",
       "description_ko": "다음을 포함한 세그먼트 고객 데이터 플랫폼의 전문가 패턴"
+    },
+    "rust-criterion-fresh-inputs": {
+      "name": "rust-criterion-fresh-inputs",
+      "type": "skill",
+      "description": "Fix Rust Criterion benchmarks that reuse mutated input across iterations. Keep per-iteration setup outside timing and verify the work starts from the intended state.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-criterion-fresh-inputs"
     },
     "azure-ai-projects-dotnet": {
       "name": "azure-ai-projects-dotnet",
@@ -24687,11 +24748,10 @@
     "tavily-web": {
       "name": "tavily-web",
       "type": "skill",
-      "description": "Web search, content extraction, crawling, and research capabilities using Tavily API. Use when you need to search the web for current information, extracting content from URLs, or crawling websites.",
+      "description": "Search the web and extract source material with an already configured Tavily connector.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/tavily-web",
-      "description_ko": "Tavily API를 사용한 웹 검색, 콘텐츠 추출, 크롤링 및 연구 기능. 최신 정보를 찾기 위해 웹을 검색해야 하거나, URL에서 콘텐츠를 추출하거나, 웹사이트를 크롤링해야 할 때 사용하세요."
+      "path": "collected_assets/skills/tavily-web"
     },
     "seo-snippet-hunter": {
       "name": "seo-snippet-hunter",
@@ -25708,11 +25768,10 @@
     "technical-change-tracker": {
       "name": "technical-change-tracker",
       "type": "skill",
-      "description": "Track code changes with structured JSON records, state machine enforcement, and AI session handoff for bot continuity",
+      "description": "Track versioned technical changes using primary release notes and repository diffs.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/technical-change-tracker",
-      "description_ko": "구조화된 JSON 레코드, 상태 머신 적용, 봇 연속성을 위한 AI 세션 핸드오프를 통해 코드 변경 사항을 추적합니다."
+      "path": "collected_assets/skills/technical-change-tracker"
     },
     "remotion-render": {
       "name": "remotion-render",
@@ -26024,6 +26083,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/internal-linking"
+    },
+    "rust-cargo-package-verification": {
+      "name": "rust-cargo-package-verification",
+      "type": "skill",
+      "description": "Use when a Rust crate builds in its checkout but cargo package fails, compile-time assets are missing, or a release must verify the actual crate archive.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-cargo-package-verification"
     },
     "mobbin": {
       "name": "mobbin",
@@ -27020,11 +27087,10 @@
     "emblemai-crypto-wallet": {
       "name": "emblemai-crypto-wallet",
       "type": "skill",
-      "description": "Crypto wallet management across 7 blockchains via EmblemAI Agent Hustle API. Balance checks, token swaps, portfolio analysis, and transaction execution for Solana, Ethereum, Base, BSC, Polygon, Hedera, and Bitcoin.",
+      "description": "Inspect balances and portfolio holdings through a verified read-only EmblemAI tool or public chain explorer.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/emblemai-crypto-wallet",
-      "description_ko": "EmblemAI Agent Hustle API를 통해 7개 블록체인에 걸쳐 암호화폐 지갑을 관리합니다. Solana, Ethereum, Base, BSC, Polygon, Hedera 및 Bitcoin에 대한 잔액 확인, 토큰 스왑, 포트폴리오 분석 및 거래 실행."
+      "path": "collected_assets/skills/emblemai-crypto-wallet"
     },
     "scarf-single-cell": {
       "name": "scarf-single-cell",
@@ -27238,11 +27304,10 @@
     "firecrawl-scraper": {
       "name": "firecrawl-scraper",
       "type": "skill",
-      "description": "Deep web scraping, screenshots, PDF parsing, and website crawling using Firecrawl API. Use when you need deep content extraction from web pages, page interaction is required (clicking, scrolling, etc.), or you want screenshots or PDF parsing.",
+      "description": "Extract relevant content from authorized public URLs with an existing Firecrawl connector.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/firecrawl-scraper",
-      "description_ko": "Firecrawl API를 사용한 딥 웹 스크래핑, 스크린샷, PDF 구문 분석 및 웹사이트 크롤링. 웹 페이지에서 심층적인 콘텐츠 추출이 필요하거나, 페이지 상호 작용(클릭, 스크롤 등)이 필요하거나, 스크린샷이나 PDF 구문 분석을 원하는 경우에 사용하세요."
+      "path": "collected_assets/skills/firecrawl-scraper"
     },
     "hugging-face-community-evals": {
       "name": "hugging-face-community-evals",
@@ -29461,6 +29526,14 @@
       "path": "collected_assets/skills/hunt-ato",
       "description_ko": "헌트 계정 탈취 분류"
     },
+    "a2a": {
+      "name": "a2a",
+      "type": "skill",
+      "description": "Turn articles and research notes into distinct mixed-media editorial illustrations. Use when the user wants visual metaphors, conceptual article art, or research covers.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/a2a"
+    },
     "chartquery-mcp": {
       "name": "chartquery-mcp",
       "type": "skill",
@@ -29853,6 +29926,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/hunt-misc"
+    },
+    "mimikflow-hot-leads-rundown": {
+      "name": "mimikflow-hot-leads-rundown",
+      "type": "skill",
+      "description": "Morning sales brief from a MimikFlow account over its MCP server: hot leads and their dated signals, who to call, drafts to approve, replies waiting, meetings. Read-only.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mimikflow-hot-leads-rundown"
     },
     "fact-check-x-unified": {
       "name": "fact-check-x-unified",
@@ -30564,6 +30645,14 @@
       "path": "collected_assets/skills/ai-ml",
       "description_ko": "LLM 애플리케이션 개발, RAG 구현, 에이전트 아키텍처, ML 파이프라인 및 AI 기반 기능을 다루는 AI 및 기계 학습 워크플로입니다."
     },
+    "pyarrow-parquet-datasets": {
+      "name": "pyarrow-parquet-datasets",
+      "type": "skill",
+      "description": "Use when Python Parquet datasets lose columns after schema changes, alter zero-padded Hive partition IDs, or scan unexpected files in PyArrow.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/pyarrow-parquet-datasets"
+    },
     "security-scanning-security-sast": {
       "name": "security-scanning-security-sast",
       "type": "skill",
@@ -30967,7 +31056,7 @@
     "infinite-gratitude": {
       "name": "infinite-gratitude",
       "type": "skill",
-      "description": "Plan and synthesize multi-perspective research; use parallel agents only when authorized and verify findings against sources.",
+      "description": "Coordinate bounded research across distinct lines of inquiry, then reconcile evidence into a single report.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/infinite-gratitude"
@@ -32201,11 +32290,10 @@
     "codex-review": {
       "name": "codex-review",
       "type": "skill",
-      "description": "Professional code review with auto CHANGELOG generation, integrated with Codex AI. Use when you want professional code review before commits, you need automatic CHANGELOG generation, or reviewing large-scale refactoring.",
+      "description": "Review a concrete code change for reproducible defects and prepare an evidence-based changelog entry.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/codex-review",
-      "description_ko": "Codex AI와 통합된 자동 CHANGELOG 생성을 통한 전문적인 코드 검토. 커밋 전 전문적인 코드 검토를 원할 때, 자동 CHANGELOG 생성이 필요하거나 대규모 리팩토링 검토가 필요할 때 사용하세요."
+      "path": "collected_assets/skills/codex-review"
     },
     "us-property-data": {
       "name": "us-property-data",
@@ -32322,11 +32410,10 @@
     "using-neon": {
       "name": "using-neon",
       "type": "skill",
-      "description": "Neon is a serverless Postgres platform that separates compute and storage to offer autoscaling, branching, instant restore, and scale-to-zero. It's fully compatible with Postgres and works with any language, framework, or ORM that supports Postgres.",
+      "description": "Route legacy using-neon requests to neon-postgres for Neon database setup, connection troubleshooting, branching, and tooling.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/using-neon",
-      "description_ko": "Neon은 컴퓨팅과 스토리지를 분리하여 자동 확장, 분기, 즉시 복원 및 0으로 축소를 제공하는 서버리스 Postgres 플랫폼입니다. Postgres와 완벽하게 호환되며 Postgres를 지원하는 모든 언어, 프레임워크 또는 ORM에서 작동합니다."
+      "path": "collected_assets/skills/using-neon"
     },
     "jenkins": {
       "name": "jenkins",
@@ -32455,6 +32542,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/acp-feed-lint"
     },
+    "http-precondition-order-testing": {
+      "name": "http-precondition-order-testing",
+      "type": "skill",
+      "description": "Check RFC 9110 precondition order for controlled GET, HEAD, and PATCH cases, including stale writes and competing validators.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/http-precondition-order-testing"
+    },
     "microsoft-teams-automation": {
       "name": "microsoft-teams-automation",
       "type": "skill",
@@ -32511,7 +32606,7 @@
     "agent-manager-skill": {
       "name": "agent-manager-skill",
       "type": "skill",
-      "description": "Manage multiple local CLI agents via tmux sessions (start/stop/monitor/assign) in an explicitly authorized workspace.",
+      "description": "Coordinate authorized agent tasks using the host's available delegation and lifecycle controls.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agent-manager-skill"
@@ -32940,6 +33035,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/apify-lead-generation",
       "description_ko": "Apify Actors를 사용하여 여러 플랫폼에서 리드를 스크랩합니다."
+    },
+    "rust-serde-partial-updates": {
+      "name": "rust-serde-partial-updates",
+      "type": "skill",
+      "description": "Preserve omitted, null, and supplied fields in Rust Serde JSON partial updates. Use when a missing property must leave state intact and an explicit null must clear it.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-serde-partial-updates"
     },
     "looot": {
       "name": "looot",
@@ -33564,6 +33667,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/matematico-tao"
+    },
+    "file-write-crash-testing": {
+      "name": "file-write-crash-testing",
+      "type": "skill",
+      "description": "Test whether an interrupted state-file update leaves readable old or new data. Reproduce truncation and verify staged replacement in a child process.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/file-write-crash-testing"
     },
     "boring-marketing-meta-ads": {
       "name": "boring-marketing-meta-ads",
@@ -34646,6 +34757,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-native-ui",
       "description_ko": "AI Native UI를 위한 웹 및 앱 구현 가이드입니다. 사용자가 대화형 인터페이스, 적응형 레이아웃, 생성적 AI 미학을 원할 때 트리거됩니다."
+    },
+    "http-304-cache-freshening-testing": {
+      "name": "http-304-cache-freshening-testing",
+      "type": "skill",
+      "description": "Verify which eligible stored responses receive a 304 Cache-Control update while retaining their captured body bytes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/http-304-cache-freshening-testing"
     },
     "objection-preemptor": {
       "name": "objection-preemptor",
@@ -35950,6 +36069,14 @@
       "path": "collected_assets/skills/interview-style-doc-building",
       "description_ko": "한 번에 하나의 질문을 하고 파일을 패치하여 구조화된 전략 문서를 작성하세요."
     },
+    "rust-tracing-async-spans": {
+      "name": "rust-tracing-async-spans",
+      "type": "skill",
+      "description": "Use when Rust tracing assigns async events to the wrong request, a span guard crosses await, or spawned work loses its expected span parent.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-tracing-async-spans"
+    },
     "startup-business-analyst-market-opportunity": {
       "name": "startup-business-analyst-market-opportunity",
       "type": "skill",
@@ -36271,6 +36398,14 @@
       "path": "collected_assets/skills/semgrep-rule-variant-creator",
       "description_ko": "기존 Semgrep 규칙의 언어 변형을 만듭니다. Semgrep 규칙을 지정된 대상 언어로 이식할 때 사용합니다. 기존 규칙과 대상 언어를 입력으로 사용하고 각 언어에 대해 독립적인 규칙+테스트 디렉터리를 생성합니다."
     },
+    "http-vary-variant-selection-testing": {
+      "name": "http-vary-variant-selection-testing",
+      "type": "skill",
+      "description": "Check saved requests and a stored response's Vary fields for incorrect variant matching, including absent fields and the wildcard rule.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/http-vary-variant-selection-testing"
+    },
     "ai-agent-tool-routing": {
       "name": "ai-agent-tool-routing",
       "type": "skill",
@@ -36312,6 +36447,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/recon-scope-triage",
       "description_ko": "테스트하기 전에 소유권에 대한 ASM/정찰 출력 분류"
+    },
+    "rust-loom-atomic-publication": {
+      "name": "rust-loom-atomic-publication",
+      "type": "skill",
+      "description": "Use when a Rust reader sees a ready flag but stale data, or when atomic ordering needs a reproducible Loom model instead of a scheduling stress loop.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rust-loom-atomic-publication"
     },
     "azure-cosmos-ts": {
       "name": "azure-cosmos-ts",
@@ -37484,6 +37627,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/privilege-escalation-methods",
       "description_ko": "손상된 Linux 및 Windows 시스템에서 권한이 낮은 사용자에서 루트/관리자 액세스로 권한을 상승시키는 포괄적인 기술을 제공합니다. 침투 테스트 후 공격 단계 및 레드팀 운영에 필수적입니다."
+    },
+    "agentsvc": {
+      "name": "agentsvc",
+      "type": "skill",
+      "description": "Call pay-per-call agentsvc.io web tools (URL to Markdown, screenshots, PDF/OCR, email, VAT, sanctions, token risk) paid per call in USDC via x402 or a prepaid credit token.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agentsvc"
     },
     "netcdf-cf-time-audit": {
       "name": "netcdf-cf-time-audit",
@@ -38679,11 +38830,10 @@
     "uxui-principles": {
       "name": "uxui-principles",
       "type": "skill",
-      "description": "Evaluate interfaces against 168 research-backed UX/UI principles, detect antipatterns, and inject UX context into AI coding sessions.",
+      "description": "Audit a concrete user flow for usability and accessibility with reproducible findings and targeted remediation.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/uxui-principles",
-      "description_ko": "연구 기반 UX/UI 원칙 168개에 대해 인터페이스를 평가하고, 안티패턴을 감지하고, AI 코딩 세션에 UX 컨텍스트를 주입합니다."
+      "path": "collected_assets/skills/uxui-principles"
     },
     "epub-accessibility-audit": {
       "name": "epub-accessibility-audit",
@@ -39142,6 +39292,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/address-github-comments",
       "description_ko": "gh CLI를 사용하여 공개 GitHub 끌어오기 요청에 대한 검토를 처리하거나 의견을 발행해야 할 때 사용합니다."
+    },
+    "http-cache-age-calculation-audit": {
+      "name": "http-cache-age-calculation-audit",
+      "type": "skill",
+      "description": "Recompute a cache's current age from bounded Date, Age, transit, and residency evidence for the RFC 9111 conservative profile.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/http-cache-age-calculation-audit"
     },
     "odoo-upgrade-advisor": {
       "name": "odoo-upgrade-advisor",
@@ -39732,7 +39890,7 @@
     "us-watchlist-alerts": {
       "name": "us-watchlist-alerts",
       "type": "skill",
-      "description": "Free US stock watchlists, price alerts and daily briefs; no API key, NYSE-holiday aware. Informational only, never places trades.",
+      "description": "Evaluate a US equity watchlist against user-defined price thresholds and report timestamped observations.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/us-watchlist-alerts"
@@ -41167,11 +41325,10 @@
     "vexor": {
       "name": "vexor",
       "type": "skill",
-      "description": "Vector-powered CLI for semantic file search with a Claude/Codex skill",
+      "description": "Locate code or documentation by intent with an existing Vexor CLI and verify candidate files against the repository.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/vexor",
-      "description_ko": "Claude/Codex 기술을 사용한 의미 체계 파일 검색을 위한 벡터 기반 CLI"
+      "path": "collected_assets/skills/vexor"
     },
     "traderspy-market-screener": {
       "name": "traderspy-market-screener",
@@ -41881,6 +42038,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/performance-audit-static"
     },
+    "http-content-digest-verification": {
+      "name": "http-content-digest-verification",
+      "type": "skill",
+      "description": "Check Content-Digest and Repr-Digest independently against the correct saved HTTP byte sequences, including partial responses.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/http-content-digest-verification"
+    },
     "ranking-opportunity-finder": {
       "name": "ranking-opportunity-finder",
       "type": "skill",
@@ -42571,14 +42736,6 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/bifrost-gateway"
-    },
-    "auri-core": {
-      "name": "auri-core",
-      "type": "skill",
-      "description": "Auri: assistente de voz inteligente (Alexa + modelo Claude configurado e verificado). Visao do produto, persona Vitoria Neural, stack AWS, modelo Free/Pro/Business/Enterprise, roadmap 4 fases, GTM, north star WAC e analise competitiva.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/auri-core"
     },
     "socialclaw": {
       "name": "socialclaw",
@@ -43408,6 +43565,15 @@
       "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
       "source_name": "microsoft/upgrade-agent-plugins",
       "path": "collected_assets/skills/managing-shared-database-schema",
+      "description_ko": ">"
+    },
+    "upgrading-ef-core-versions": {
+      "name": "upgrading-ef-core-versions",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/upgrading-ef-core-versions",
       "description_ko": ">"
     },
     "migrating-ef6-code-first-to-ef-core": {

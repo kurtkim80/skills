@@ -42,7 +42,7 @@ Migration: `--recursive` now walks repos under a directory. The old
 `<path> --recursive` (Check 13 Sub-skill Model Plan depth) is `--deep-subskills`;
 the old form exits 2 with that hint.
 
-Checks run (19 total):
+Checks run (20 total):
   Structure (1-5):    Line Count, Progressive Disclosure, Frontmatter Validity,
                       References Directory Usage, Output Report Defined
   UX Quality (6-12):  Help Flag Pattern, Step Structure, Options Documentation,
@@ -52,10 +52,12 @@ Checks run (19 total):
                       rubric: references/model-recommendation.md)
   Security (14-15, 19): License Declaration, Capability Declaration
                       Consistency, Credential-to-Network Flow (19 is
-                      model-judged, WARN-only, numbered last so ids 1-18 stay
-                      stable; read-only policy alignment; pre-empts security
-                      scanners)
+                      model-judged, WARN-only, numbered after 18 so ids 1-18
+                      stay stable; read-only policy alignment; pre-empts
+                      security scanners)
   Budget (16):        Description Length (PASS <=250 chars / WARN 251-400 /
                       FAIL >400; characters not bytes)
   Portability (17-18): Bundle Self-containment, Plugin-root Fallback
                       (WARN-only: runs outside Claude Code's full-plugin install)
+  Invocation (20):    Invocation Gate (WARN-only: disable-model-invocation on
+                      entry skills, never on skills that others call)

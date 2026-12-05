@@ -14,6 +14,10 @@ filing are in `references/issue-filing.md`.
 | repo | `-r, --repo <git-url>` | `git clone --depth 1` into a temp dir, then as dir; deleted afterwards |
 | recursive | `-R, --recursive <root>` | each git repo (`<d>/.git` exists) **directly** under `<root>`, each as dir |
 
+In recursive mode run `skill_check.sh` with `SKILL_CHECK_CALLER_ROOT=<root>`, so
+Check 20 counts a `Skill(` caller in a sibling repo (counted, never named);
+other modes search the audited repo only.
+
 `skill_scan.sh args` validates the arguments. Exit 2, with a message, for: more
 than one of `<path>`/`-d`/`-r`/`-R`; `--issue` with `--no-issue`; `-d`/`-r`/`-R`
 without a value; a `-r` value that is not a git URL; and the pre-rename
@@ -97,7 +101,7 @@ path is never deleted.
 `-R` can mean ~100 skills across ~20 repos — too much for one context. Where
 the harness has subagents, run **one subagent per repo in parallel** at this
 skill's `model_recommendation` tier (sonnet). Each runs Step 2 for its repo's
-rows and returns, per skill, only the compressed result: the 19 result rows,
+rows and returns, per skill, only the compressed result: the 20 result rows,
 the score row, and the Problem/How-to-fix detail of each WARN/FAIL (with the
 quoted SKILL.md lines). Without subagents, process the repos one by one.
 

@@ -57,6 +57,7 @@ metadata:
     reason: "bounded analysis"
     claude: prefer
     non_claude: advisory-only
+  callee: true
 ---
 # Clean Skill
 Nothing but prose here.
@@ -901,10 +902,71 @@ eq "flnk: 18 links to read files (data/, references/, SKILL.md) stay silent" "$(
 
 eq "self: 15 skill-check's git/gh helpers declare compatibility.network" "$(row "$(sh "$here/skill_check.sh" "$here/../SKILL.md")" 15)" PASS
 
+# ---------- Check 20: Invocation Gate (issue #115) ----------
+inv="$work/inv"
+mkdir -p "$inv/repo/.git" "$inv/other"
+mkskill "$inv/repo/.claude-plugin/plugin.json" <<'EOF'
+{"name": "plug"}
+EOF
+# inv_skill <name> <extra-frontmatter-line> [body-line]
+inv_skill() {
+  printf -- '---\nname: %s\ndescription: d.\n%s\n---\n# %s\n%s\n' "$1" "$2" "$1" "${3:-}" |
+    mkskill "$inv/repo/skills/$1/SKILL.md"
+}
+inv_skill called-dmi 'disable-model-invocation: true'
+inv_skill called-open 'license: MIT'
+inv_skill entry-open 'license: MIT'
+inv_skill entry-dmi 'disable-model-invocation: true'
+inv_skill marked-dmi "disable-model-invocation: true
+metadata:
+  callee: true"
+inv_skill caller 'license: MIT' 'Run `Skill(plug:called-dmi, "x")`, then skill: "called-open", then Skill(plug:entry-open-two).'
+inv_skill entry-open-two 'disable-model-invocation: true'
+c20() { row "$(sh "$here/skill_check.sh" "$inv/repo/skills/$1/SKILL.md")" 20; }
+# wide <skill> -- the full report with SKILL_CHECK_CALLER_ROOT widened to $inv.
+wide() { SKILL_CHECK_CALLER_ROOT="$inv" sh "$here/skill_check.sh" "$inv/repo/skills/$1/SKILL.md"; }
+eq "inv: callee with the field warns"         "$(c20 called-dmi)" WARN
+eq "inv: callee without the field passes"     "$(c20 called-open)" PASS
+eq "inv: entry skill without the field warns" "$(c20 entry-open)" WARN
+case $(note "$(sh "$here/skill_check.sh" "$inv/repo/skills/entry-open/SKILL.md")" 20) in
+  *'confirm intent before adding it'*) ok "inv: warning preserves automatic invocation until intent is confirmed" ;;
+  *) no "inv: warning preserves automatic invocation until intent is confirmed" "missing intent guidance" ;;
+esac
+eq "inv: entry skill with the field passes"   "$(c20 entry-dmi)" PASS
+eq "inv: metadata.callee marker + field warns" "$(c20 marked-dmi)" WARN
+eq "inv: a longer name is not a caller of its prefix" "$(c20 entry-open)" WARN
+n=$(note "$(sh "$here/skill_check.sh" "$inv/repo/skills/called-dmi/SKILL.md")" 20)
+case $n in
+  *skills/caller/SKILL.md*) ok "inv: note names the caller file" ;;
+  *) no "inv: note names the caller file" "got [$n]" ;;
+esac
+inv_skill plug:colon 'disable-model-invocation: true'
+inv_skill colon-caller 'license: MIT' 'Skill(plug:colon)'
+eq "inv: a colon name is matched whole" "$(c20 plug:colon)" WARN
+inv_skill commented-dmi "disable-model-invocation: true
+metadata:
+  callee: true # a cron prompt"
+eq "inv: a commented callee marker counts" "$(c20 commented-dmi)" WARN
+# A nested worktree is no caller; matching plugin names do not prove identity.
+inv_skill self-ref 'disable-model-invocation: true'
+printf 'Skill(plug:self-ref)\n' | mkskill "$inv/repo/.claude/worktrees/w/skills/self-ref/SKILL.md"
+printf '{"name": "plug"}\n' | mkskill "$inv/copy/.claude-plugin/plugin.json"
+printf 'Skill(plug:self-ref)\n' | mkskill "$inv/copy/skills/self-ref/SKILL.md"
+eq "inv: same-named independent repo remains a caller" "$(row "$(wide self-ref)" 20)" WARN
+# A caller outside the repo is seen only once SKILL_CHECK_CALLER_ROOT widens the search.
+printf 'Skill(plug:entry-dmi)\n' | mkskill "$inv/other/SKILL.md"
+eq "inv: repo-root search misses an outside caller" "$(c20 entry-dmi)" PASS
+case $(note "$(wide entry-dmi)" 20) in
+  *other/*) no "inv: sibling repo paths stay out of the note" "note names the sibling file" ;;
+  *"sibling repos"*) ok "inv: sibling repo paths stay out of the note" ;;
+  *) no "inv: sibling repo paths stay out of the note" "no sibling count in the note" ;;
+esac
+eq "inv: SKILL_CHECK_CALLER_ROOT finds it" "$(row "$(wide entry-dmi)" 20)" WARN
+
 # ---------- Check 19: eleven judged results ----------
 o=$(sh "$here/skill_check.sh" "$good" PASS PASS PASS PASS PASS PASS PASS PASS PASS PASS WARN)
 eq "j19: eleven-result form emits row 19" "$(row "$o" 19)" WARN
-eq "j19: score counts 19 checks" "$(printf '%s\n' "$o" | awk -F'\t' '$1 == "score" { print $2 }')" 16/17
+eq "j19: score counts 20 checks" "$(printf '%s\n' "$o" | awk -F'\t' '$1 == "score" { print $2 }')" 17/18
 if sh "$here/skill_check.sh" "$good" $j10 >/dev/null 2>&1; then
   no "j19: ten-result form rejected" "exited 0, expected 2"
 else
