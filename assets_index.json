@@ -14888,6 +14888,14 @@
       "source_name": "wdm0006/python-skills",
       "path": "collected_assets/skills/interaction-states"
     },
+    "branch-protection": {
+      "name": "enforcing-branch-protection",
+      "type": "skill",
+      "description": "Audits and enforces GitHub branch protection across repos with Rampart — define your policy once in rampart.yaml, audit every repo against it, and apply fixes with a dry-run-first, fail-closed workflow. Covers the config format (approvals, status checks, force-push and deletion protection, push allowlists), per-repo overrides, scheduled audits in CI with baselines, and the audit/apply exit contract. Use when setting up branch protection on a new repo, checking whether an org's repos are actually protected, remediating drift, or wiring a scheduled compliance audit.",
+      "source_repo": "https://github.com/wdm0006/python-skills.git",
+      "source_name": "wdm0006/python-skills",
+      "path": "collected_assets/skills/branch-protection"
+    },
     "destructive-operations": {
       "name": "guarding-destructive-operations",
       "type": "skill",
@@ -18150,11 +18158,10 @@
     "typescript-expert": {
       "name": "typescript-expert",
       "type": "skill",
-      "description": "TypeScript and JavaScript expert with deep knowledge of type-level programming, performance optimization, monorepo management, migration strategies, and modern tooling.",
+      "description": "TypeScript and JavaScript expert. Use when diagnosing TypeScript compiler errors or slow type checks, migrating JavaScript to TypeScript, enabling strict mode, setting up monorepo project references, or configuring TypeScript tooling.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/typescript-expert",
-      "description_ko": "유형 수준 프로그래밍, 성능 최적화, 단일 저장소 관리, 마이그레이션 전략 및 최신 도구에 대한 깊은 지식을 갖춘 TypeScript 및 JavaScript 전문가입니다."
+      "path": "collected_assets/skills/typescript-expert"
     },
     "tailwind-patterns": {
       "name": "tailwind-patterns",
@@ -20229,6 +20236,14 @@
       "path": "collected_assets/skills/vexor-cli",
       "description_ko": "`vexor`를 통한 의미론적 파일 검색. 중형 또는 대규모 저장소에서 무언가가 구현/로드/정의된 위치를 찾을 때마다 또는 파일 위치가 불분명할 때 사용합니다. 수동 탐색보다 이것을 선호합니다."
     },
+    "component-canvas": {
+      "name": "component-canvas",
+      "type": "skill",
+      "description": "Build an interactive pan-and-zoom canvas for a project's live UI components and their variants.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/component-canvas"
+    },
     "zambo": {
       "name": "zambo",
       "type": "skill",
@@ -22147,6 +22162,14 @@
       "path": "collected_assets/skills/weather-model-data-fetching",
       "description_ko": "GRIB2 인벤토리, 바이트 범위, Herbie, 공급자 폴백 및 검증된 캐싱을 사용하여 공개 AWS S3 및 HTTP 아카이브에서 수치적 날씨 예측 데이터를 검색합니다."
     },
+    "improve-ui": {
+      "name": "improve-ui",
+      "type": "skill",
+      "description": "Audit an existing interface against its own design evidence and write implementation plans for verified problems without editing product source.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/improve-ui"
+    },
     "development": {
       "name": "development",
       "type": "skill",
@@ -23175,6 +23198,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/culture-retention"
     },
+    "extract-taste": {
+      "name": "extract-taste",
+      "type": "skill",
+      "description": "Measure typography, color, spacing, and motion from permitted visual references and turn those patterns into an original editable canvas.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/extract-taste"
+    },
     "writing-great-skills": {
       "name": "writing-great-skills",
       "type": "skill",
@@ -23997,6 +24028,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/score-eval"
+    },
+    "create-canvas": {
+      "name": "create-canvas",
+      "type": "skill",
+      "description": "Build a freeform, pannable and zoomable canvas for comparing live previews, designs, or other ideas.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/create-canvas"
     },
     "obsidian-bases": {
       "name": "obsidian-bases",
@@ -28100,6 +28139,14 @@
       "path": "collected_assets/skills/hunt-api-misconfig",
       "description_ko": "헌트 API 보안 구성 오류"
     },
+    "filming-software": {
+      "name": "filming-software",
+      "type": "skill",
+      "description": "Create cinematic software product films from real screens, using planned camera moves, hard cuts, and frame-by-frame MP4 rendering.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/filming-software"
+    },
     "fixing-accessibility": {
       "name": "fixing-accessibility",
       "type": "skill",
@@ -30366,6 +30413,22 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/footval-follow-matches-and-tables"
+    },
+    "create-design-md": {
+      "name": "create-design-md",
+      "type": "skill",
+      "description": "Create or update DESIGN.md from an existing product repository or public site, grounding design tokens and guidance in observed evidence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/create-design-md"
+    },
+    "photographing-software": {
+      "name": "photographing-software",
+      "type": "skill",
+      "description": "Create photographic software visuals by compositing real UI into device screens with a physical camera, realistic lighting, and readable detail.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/photographing-software"
     },
     "figma-automation": {
       "name": "figma-automation",
@@ -39200,6 +39263,14 @@
       "path": "collected_assets/skills/agent-orchestrator",
       "description_ko": "메타 스킬 que orquestra todos os Agentes do ecossistema. 자동으로 기술을 스캔하고, 용량에 따라 일치시키고, 워크플로를 조정하고, 다중 기술 및 레지스트리 관리를 수행합니다."
     },
+    "device-frames": {
+      "name": "device-frames",
+      "type": "skill",
+      "description": "Frame screenshots, recordings, webpages, or live UI in dimensionally plausible phone, tablet, laptop, and monitor hardware.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/device-frames"
+    },
     "windows-shell-reliability": {
       "name": "windows-shell-reliability",
       "type": "skill",
@@ -42908,14 +42979,6 @@
       "path": "collected_assets/skills/claude-settings-audit",
       "description_ko": "리포지토리를 분석하여 권장 Claude Code settings.json 권한을 생성하세요. 새 프로젝트를 설정하거나, 기존 설정을 감사하거나, 허용할 읽기 전용 bash 명령을 결정할 때 사용합니다. 기술 스택, 빌드 도구 및 모노레포 구조를 감지합니다."
     },
-    "component-canvas": {
-      "name": "component-canvas",
-      "type": "skill",
-      "description": "Build an interactive pan-and-zoom canvas for a project's live UI components and their variants.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/component-canvas"
-    },
     "apple-notes-search": {
       "name": "apple-notes-search",
       "type": "skill",
@@ -42988,14 +43051,6 @@
       "path": "collected_assets/skills/ejentum-reasoning-harness",
       "description_ko": "네 가지 인지 활용 모드(추론, 코드, 사기 방지, 메모리)를 노출하는 MCP 서버입니다. 각 호출은 에이전트가 생성하기 전에 수집하는 엔지니어링된 스캐폴드(실패 패턴, 절차, 억제 벡터, 위조 테스트)를 반환합니다."
     },
-    "improve-ui": {
-      "name": "improve-ui",
-      "type": "skill",
-      "description": "Audit an existing interface against its own design evidence and write implementation plans for verified problems without editing product source.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/improve-ui"
-    },
     "cowork-to-code-bridge": {
       "name": "cowork-to-code-bridge",
       "type": "skill",
@@ -43032,14 +43087,6 @@
       "path": "collected_assets/skills/mock-hunter",
       "description_ko": "5단계(카탈로그, 클릭, 추적, 분류, 보고)로 라이브 웹 페이지를 감사하여 모의 데이터, 하드코딩된 값, LLM 생성 지표 및 손상된 엔드포인트를 식별합니다. 표시되는 값당 REAL/MOCK/LLM/HARDCODED/BROKEN/UNKNOWN 결과가 포함된 마크다운 보고서를 출력합니다."
     },
-    "extract-taste": {
-      "name": "extract-taste",
-      "type": "skill",
-      "description": "Measure typography, color, spacing, and motion from permitted visual references and turn those patterns into an original editable canvas.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/extract-taste"
-    },
     "polis-protocol": {
       "name": "polis-protocol",
       "type": "skill",
@@ -43057,14 +43104,6 @@
       "source_name": "sangrokjung/claude-forge",
       "path": "collected_assets/skills/manage-skills",
       "description_ko": "세션 변경사항을 분석하여 검증 스킬 누락을 탐지합니다. 기존 스킬을 동적으로 탐색하고, 새 스킬을 생성하거나 기존 스킬을 업데이트한 뒤 프로젝트 CLAUDE.md를 관리합니다."
-    },
-    "create-canvas": {
-      "name": "create-canvas",
-      "type": "skill",
-      "description": "Build a freeform, pannable and zoomable canvas for comparing live previews, designs, or other ideas.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/create-canvas"
     },
     "dos-verify-done-claims": {
       "name": "dos-verify-done-claims",
@@ -43172,14 +43211,6 @@
       "path": "collected_assets/skills/sendblue-api",
       "description_ko": "Sendblue HTTP API(텍스트, 미디어, 그룹 메시지, 전송 스타일, 반응, 입력 표시기, 상태 콜백 및 인바운드 웹후크)를 통해 애플리케이션 코드에서 iMessage, SMS 및 RCS를 보내고 받습니다."
     },
-    "filming-software": {
-      "name": "filming-software",
-      "type": "skill",
-      "description": "Create cinematic software product films from real screens, using planned camera moves, hard cuts, and frame-by-frame MP4 rendering.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/filming-software"
-    },
     "macos-screen-recorder": {
       "name": "macos-screen-recorder",
       "type": "skill",
@@ -43240,22 +43271,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/audit-skills",
       "description_ko": "AI 기술 및 번들에 대한 전문 보안 감사자입니다. 비침해적 정적 분석을 수행하여 Windows, macOS, Linux/Unix 및 모바일(Android/iOS) 전반에 걸쳐 악성 패턴, 데이터 유출, 시스템 안정성 위험 및 난독화된 페이로드를 식별합니다."
-    },
-    "create-design-md": {
-      "name": "create-design-md",
-      "type": "skill",
-      "description": "Create or update DESIGN.md from an existing product repository or public site, grounding design tokens and guidance in observed evidence.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/create-design-md"
-    },
-    "photographing-software": {
-      "name": "photographing-software",
-      "type": "skill",
-      "description": "Create photographic software visuals by compositing real UI into device screens with a physical camera, realistic lighting, and readable detail.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/photographing-software"
     },
     "bifrost-gateway": {
       "name": "bifrost-gateway",
@@ -43437,14 +43452,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/bilig-workpaper",
       "description_ko": "Excel이나 브라우저 UI를 구동하지 않고도 상담원 스프레드시트 작업을 위해 수식 지원 WorkPaper JSON 및 MCP 도구를 사용하세요."
-    },
-    "device-frames": {
-      "name": "device-frames",
-      "type": "skill",
-      "description": "Frame screenshots, recordings, webpages, or live UI in dimensionally plausible phone, tablet, laptop, and monitor hardware.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/device-frames"
     },
     "using-git-worktrees": {
       "name": "using-git-worktrees",
@@ -45046,11 +45053,10 @@
     "codebase-memory-mcp": {
       "name": "codebase-memory-mcp",
       "type": "skill",
-      "description": "Use when exploring unfamiliar code, mapping architecture, finding symbols or relationships, tracing callers, callees, data flow or dependencies, assessing impact, auditing dead or complex code, or handling explicit Codebase Memory requests. Otherwise skip tasks confined to a supplied known file, tiny one-file check, exact literal, configuration value, error string, or non-code text.",
+      "description": "Use for code structure, symbol/caller/dependency tracing, impact analysis, or Codebase Memory questions. Skip simple value lookups, exact literals, small supplied files and unrelated memory.",
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
-      "path": "collected_assets/skills/codebase-memory-mcp",
-      "description_ko": "익숙하지 않은 코드 탐색, 아키텍처 매핑, 기호 또는 관계 찾기, 호출자, 피호출자, 데이터 흐름 또는 종속성 추적, 영향 평가, 데드 코드 또는 복잡한 코드 감사 또는 명시적 코드베이스 메모리 요청 처리 시 사용합니다. 그렇지 않으면 제공된 알려진 파일, 작은 단일 파일 검사, 정확한 리터럴, 구성 값, 오류 문자열 또는 비코드 텍스트로 제한된 작업을 건너뜁니다."
+      "path": "collected_assets/skills/codebase-memory-mcp"
     },
     "salesforce-component-standards": {
       "name": "salesforce-component-standards",
@@ -46974,6 +46980,14 @@
       "path": "collected_assets/skills/react18-enzyme-to-rtl",
       "description_ko": "React 18 업그레이드를 위한 정확한 효소 → React 테스트 라이브러리 마이그레이션 패턴을 제공합니다. 얕은, 마운트, 래퍼.find(), 래퍼.simulate(), 래퍼.prop(), 래퍼.상태(), 래퍼.인스턴스(), 효소 구성/어댑터 호출 또는 효소에서 가져오는 모든 테스트 파일 등 효소 테스트를 다시 작성해야 할 때마다 이 기술을 사용하세요. 이 기술은 전체 API 매핑과 구현 테스트에서 동작 테스트로의 철학 전환을 다룹니다. 효소 테스트를 다시 작성하기 전에 항상 이 기술을 읽으십시오. 깨지기 쉬운 RTL 테스트를 생성하는 효소 API를 1:1로 번역하지 마십시오."
     },
+    "activity-log": {
+      "name": "activity-log",
+      "type": "skill",
+      "description": "Append structured events to a local append-only JSONL activity log (~/.copilot/activity-log.jsonl). Use after creating a pull request, committing or pushing code, triggering CI workflows, or when the user asks to log meaningful work, decisions, or findings.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/activity-log"
+    },
     "azure-role-selector": {
       "name": "azure-role-selector",
       "type": "skill",
@@ -47214,6 +47228,14 @@
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/arch-linux-triage",
       "description_ko": "pacman, systemd 및 롤링 릴리스 모범 사례를 통해 Arch Linux 문제를 분류하고 해결하세요."
+    },
+    "adobe-after-effects-scripting": {
+      "name": "adobe-after-effects-scripting",
+      "type": "skill",
+      "description": "Automate Adobe After Effects and write, edit, debug or review its scripts and expressions. Covers ExtendScript (.jsx, .jsxbin) and its ECMAScript 3 limits, the object model (app, project, items, folders, compositions, layers, properties, keyframes, effects, text), undo groups, the render queue and the hand-off to Adobe Media Encoder, ScriptUI panels, the Scripts, ScriptUI Panels, Startup and Shutdown folders, running a script from outside with AfterFX.exe -r and -s or AppleScript DoScriptFile, rendering with aerender, and expressions on both expression engines. Use for any code that After Effects itself runs. For CEP or UXP panels, C++ SDK plugins, or an MCP server or other bridge that drives After Effects from another process, use adobe-after-effects-integrations instead; the ExtendScript such a component sends into After Effects is still this skill.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/adobe-after-effects-scripting"
     },
     "arize-instrumentation": {
       "name": "arize-instrumentation",
@@ -47533,6 +47555,14 @@
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/breakdown-feature-implementation",
       "description_ko": "Epoch 모노레포 구조에 따라 세부 기능 구현 계획을 작성하라는 메시지가 표시됩니다."
+    },
+    "adobe-after-effects-integrations": {
+      "name": "adobe-after-effects-integrations",
+      "type": "skill",
+      "description": "Build, package, install and debug components that run beside or inside Adobe After Effects, and choose between them. Covers CEP extension panels (CSXS/manifest.xml, CSInterface.evalScript, Node.js in a panel, .debug files, PlayerDebugMode, ZXP signing and UPIA installs, and CEP''s retirement schedule), UXP plugins (After Effects beta from 27.0), C++ effect, AEGP and AEIO plugins on the After Effects SDK (PiPL, entry points, Multi-Frame Rendering, SmartFX, GPU, AEGP_ExecuteScript, idle hooks), and MCP servers or other bridges that let an AI agent, a pipeline or another application drive After Effects (command-line scripts, file mailboxes polled with app.scheduleTask, loopback servers in a CEP panel, AEGP sockets). Use when deciding how an outside program reaches After Effects, or when building, installing or fixing one of these components. For the ExtendScript or expressions such a component runs inside After Effects, use adobe-after-effects-scripting.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/adobe-after-effects-integrations"
     },
     "microsoft-docs": {
       "name": "microsoft-docs",
@@ -48023,6 +48053,14 @@
       "path": "collected_assets/skills/gsap-framer-scroll-animation",
       "description_ko": ">-"
     },
+    "web-performance-investigation": {
+      "name": "web-performance-investigation",
+      "type": "skill",
+      "description": "Audit web performance experiments and choose a first optimization from traces. Use for matched control and treatment runs, startup and readiness critical paths, Web Vitals tradeoffs, or lazy-loading decisions. Distinguishes causal evidence from release or smoke comparisons. Not a tool-specific guide to capturing traces.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/web-performance-investigation"
+    },
     "dataverse-python-quickstart": {
       "name": "dataverse-python-quickstart",
       "type": "skill",
@@ -48210,6 +48248,14 @@
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/make-blog-post"
+    },
+    "power-platform-alm-review": {
+      "name": "power-platform-alm-review",
+      "type": "skill",
+      "description": "Review a source-controlled Microsoft Power Platform solution (Dataverse solution unpacked with pac CLI / SolutionPackager, Dataverse Git integration YAML, or an exported solution .zip) for ALM and deployment readiness. Finds problems with environment variables, connection references, missing and unmanaged dependencies, hard-coded environment URLs and IDs, solution layering, configuration separation, Dev/Test/Prod assumptions, deployment settings, CI/CD pipelines (Azure DevOps Power Platform Build Tools, GitHub powerplatform-actions, pac) and committed secrets. Produces a prioritized ALM REVIEW report with deployment blockers, environment-specific dependencies and remediation steps. Use when asked to review, audit or check a Power Apps, Power Automate, Copilot Studio or Dataverse solution, its pipeline or its deployment settings before promoting it to Test or Production.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/power-platform-alm-review"
     },
     "adobe-illustrator-integrations": {
       "name": "adobe-illustrator-integrations",
@@ -67521,7 +67567,7 @@
     "adobe-creative-cloud.agent": {
       "name": "adobe-creative-cloud.agent",
       "type": "agent",
-      "description": "Expert technical artist for Adobe Creative Cloud: picks the right app or combination of apps (Illustrator, Photoshop, InDesign, After Effects, and more), knows Creative Cloud storage (cloud documents, Projects, Libraries, Stock, local files), moving work off discontinued apps, and how each app is extended (scripts, CEP extensions, UXP and C++ plug-ins, MCP servers). Leads the adobe-illustrator-scripting and adobe-illustrator-integrations skills for Illustrator scripts, extensions, plug-ins, automation, and asset management.",
+      "description": "Expert technical artist for Adobe Creative Cloud: picks the right app or combination of apps (Illustrator, Photoshop, InDesign, After Effects, and more), knows Creative Cloud storage (cloud documents, Projects, Libraries, Stock, local files), moving work off discontinued apps, and how each app is extended (scripts, CEP extensions, UXP and C++ plug-ins, MCP servers). Leads the adobe-illustrator-scripting and adobe-illustrator-integrations skills for Illustrator scripts, extensions, plug-ins, automation, and asset management, and the adobe-after-effects-scripting and adobe-after-effects-integrations skills for After Effects scripts, expressions, panels, plugins, automation, and renders.",
       "source_repo": "https://github.com/github/awesome-copilot.git",
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/agents/adobe-creative-cloud.agent.md"
