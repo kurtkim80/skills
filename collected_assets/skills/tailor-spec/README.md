@@ -38,6 +38,12 @@ Once, before the first phase is drafted, a repo-rule preflight reads `AGENTS.md`
 or equivalent agent-native guidance so specs align with local conventions — re-run when a spec
 is resumed later or repo guidance changes, not on every phase.
 
+Before drafting, the agent sweeps the request for gaps — business rules, user workflows, and
+the unusual conditions where defects hide — and settles each one: asks, recommends, assumes,
+excludes, or drops it. Only what is unsafe to guess becomes a question, asked in a single
+initial batch; follow-ups are limited to contradictions or newly revealed points unsafe to guess.
+Relevant findings land in the draft for the normal review gate; dropped items are omitted.
+
 Output lands in `.specs/<feature-name>/` and is committed alongside the code.
 
 ## Installation
@@ -210,6 +216,7 @@ tailor-spec/
 └── references/               # Spec templates and optional repository-guidance starter
     ├── AGENTS.md             # Optional starting point when a repository has no agent guidance
     ├── ears.md               # The acceptance-criteria format, defined once for both paths
+    ├── refinement.md         # How requirements are refined: sweep, classify, ask once, stop
     ├── compact-spec.md       # Compact path, whole spec: intent, criteria, design, risks, verification, plan
     ├── requirements.md       # Full path: intent, criteria, out of scope
     ├── design.md             # Full path: architecture, data model, decisions, coverage, testability

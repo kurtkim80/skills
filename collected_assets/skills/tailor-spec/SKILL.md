@@ -72,7 +72,9 @@ resuming a spec in a later session, or when repo guidance may have changed since
 - Respect custom rule files the repo already uses; do not introduce a new constitution convention
 - Surface conflicts between rule sources instead of silently picking one
 
-Then check whether the request is missing anything that would materially change the spec — goals and success criteria, scope boundaries, constraints and integrations, edge cases and failure handling. Ask only what the preflight and the existing spec cannot answer. If the prompt is already clear, proceed.
+Then check whether the request is missing anything that would materially change the spec — goals and success criteria, scope boundaries, constraints and integrations, edge cases and failure handling.
+
+Refine with `references/refinement.md` before drafting, even when the request looks clear: run a proportional sweep, settle the open points, and ask only what the repository and the existing spec cannot answer safely. With nothing to ask, draft.
 
 ## Requirement IDs
 
@@ -136,7 +138,7 @@ Use `references/requirements.md`. Focus on user value and externally visible beh
 - Write the intent: who benefits, what they need, and why it matters
 - Write acceptance criteria that are testable and specific
 - Include edge cases, failure modes, and explicit out-of-scope items
-- Resolve ambiguity before moving on; call out assumptions the user has not confirmed
+- Settle open points as `references/refinement.md` describes; call out assumptions the user has not confirmed
 
 Stop and ask: "Does this look right? Should I proceed to design?"
 

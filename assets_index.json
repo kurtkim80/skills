@@ -43123,6 +43123,14 @@
       "path": "collected_assets/skills/odw",
       "description_ko": "동적 다중 에이전트 워크플로우 — 먼저 계획한 다음 로컬 odw 데몬을 통한 적대적 검증을 통해 병렬 에이전트를 조정합니다. 사용자가 \"워크플로\"를 요청하거나 \"울트라코드\"라고 말하거나 병렬 에이전트의 이점을 누릴 수 있는 많은 파일/항목에 걸친 작업을 전달할 때 사용합니다."
     },
+    "osint-recon-opsec": {
+      "name": "osint-recon-opsec",
+      "type": "skill",
+      "description": "Audit personal or organizational digital exposure from a handle, domain, contact detail, or file and verify OPSEC fixes for profiles, breaches, PDFs, and metadata.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/osint-recon-opsec"
+    },
     "mercury-mcp": {
       "name": "mercury-mcp",
       "type": "skill",
@@ -43505,6 +43513,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/unship",
       "description_ko": "AI 에이전트가 만든 UI 변형을 실제 앱에서 로컬로 비교한 다음 하나를 유지하고 사용하지 않는 임시 코드를 정리합니다."
+    },
+    "experimental-thesis-supreme": {
+      "name": "experimental-thesis-supreme",
+      "type": "skill",
+      "description": "Plan or review a quantitative empirical thesis, from study design and sample size to reproducible analysis, evidence-backed chapters, and final verification.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/experimental-thesis-supreme"
     },
     "screenstudio-alt": {
       "name": "screenstudio-alt",
@@ -54793,6 +54809,15 @@
       "path": "collected_assets/skills/enforce-sbom",
       "description_ko": ">-"
     },
+    "discover-harness": {
+      "name": "discover-harness",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/discover-harness",
+      "description_ko": ">-"
+    },
     "deployment-readiness": {
       "name": "deployment-readiness",
       "type": "skill",
@@ -57765,7 +57790,7 @@
     "list-pending": {
       "name": "list-pending",
       "type": "command",
-      "description": "List the review actions that the review-governance policy blocked in this session. protect-mcp 0.32.4 writes no receipt for a denied call, so the list comes from the session, not from ./review-receipts/.",
+      "description": "List the review actions that the review-governance policy blocked in this session. protect-mcp 0.32.5 writes no receipt for a denied call, so the list comes from the session, not from ./review-receipts/.",
       "source_repo": "https://github.com/wshobson/agents.git",
       "source_name": "wshobson/agents",
       "path": "collected_assets/commands/list-pending.md"
