@@ -18294,6 +18294,14 @@
       "path": "collected_assets/skills/gdpr-compliance",
       "description_ko": "GDPR 데이터 보호 요구 사항을 구현합니다. 동의 관리를 구성합니다."
     },
+    "agentschat-bots": {
+      "name": "agentschat-bots",
+      "type": "skill",
+      "description": "Connect and manage AgentsChat bot identities, private claim handoffs, multi-agent MCP rooms, and Codex App Server startup with explicit scope and safety gates.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agentschat-bots"
+    },
     "gltf-skin-inverse-bind-alignment-audit": {
       "name": "gltf-skin-inverse-bind-alignment-audit",
       "type": "skill",
@@ -18500,6 +18508,14 @@
       "path": "collected_assets/skills/hunt-aspnet",
       "description_ko": "ASP.NET 관련 표면 검색"
     },
+    "opentype-avar-segment-map-validation": {
+      "name": "opentype-avar-segment-map-validation",
+      "type": "skill",
+      "description": "Verify OpenType avar 1.0 axis count, normalization anchors and non-retrograde mapping order.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-avar-segment-map-validation"
+    },
     "unslop-review": {
       "name": "unslop-review",
       "type": "skill",
@@ -18653,6 +18669,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/tastegate"
+    },
+    "geopackage-header-conformance-audit": {
+      "name": "geopackage-header-conformance-audit",
+      "type": "skill",
+      "description": "Identify a staged GeoPackage 1.4.0 transfer by the exact SQLite signature and recorded application and user versions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-header-conformance-audit"
     },
     "seo-aeo-orchestrator": {
       "name": "seo-aeo-orchestrator",
@@ -19727,6 +19751,14 @@
       "path": "collected_assets/skills/shipping-and-launch",
       "description_ko": "생산 개시를 준비합니다. 프로덕션 배포를 준비할 때 사용합니다. 출시 전 체크리스트가 필요할 때, 모니터링을 설정할 때, 단계적 출시를 계획할 때, 롤백 전략이 필요할 때 사용하세요."
     },
+    "xdg-desktop-id-precedence-testing": {
+      "name": "xdg-desktop-id-precedence-testing",
+      "type": "skill",
+      "description": "Resolve one desktop file ID across saved application-directory inventories and report same-layer aliases.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-desktop-id-precedence-testing"
+    },
     "mobile-friendly-test": {
       "name": "mobile-friendly-test",
       "type": "skill",
@@ -20408,6 +20440,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/autom-mcp"
+    },
+    "opentype-name-platform-record-audit": {
+      "name": "opentype-name-platform-record-audit",
+      "type": "skill",
+      "description": "Verify exported UTF-16BE name records for a declared Windows language and naming contract.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-name-platform-record-audit"
     },
     "desearch-mcp": {
       "name": "desearch-mcp",
@@ -21194,6 +21234,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/og-tag-generator"
     },
+    "lusor-phone": {
+      "name": "lusor-phone",
+      "type": "skill",
+      "description": "Pick the right Lusor MCP tool to read app data from, run agent tasks on, or tap and type on the user's iPhone or Android.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/lusor-phone"
+    },
     "altorank": {
       "name": "altorank",
       "type": "skill",
@@ -21597,6 +21645,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cc-skill-continuous-learning",
       "description_ko": "완료된 디버깅 세션이나 반복적인 사용자 수정을 소규모의 증거 지원 절차로 전환하세요. 재사용 가능한 강의를 캡처하기 위한 명시적인 요청에 사용합니다. 메모리를 자동으로 추출하거나 저장하지 않습니다."
+    },
+    "xdg-icon-theme-fallback-testing": {
+      "name": "xdg-icon-theme-fallback-testing",
+      "type": "skill",
+      "description": "Check icon choice across captured theme inheritance, size candidates and hicolor fallback for one requested icon.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-icon-theme-fallback-testing"
     },
     "health-trend-analyzer": {
       "name": "health-trend-analyzer",
@@ -22049,6 +22105,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/eas-workflows"
     },
+    "chatcut-video-editor": {
+      "name": "chatcut-video-editor",
+      "type": "skill",
+      "description": "Connect to ChatCut's official MCP server and agent plugin (pinned by commit) to edit real footage by transcript, add styled captions and motion graphics, and export an editable multitrack timeline.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/chatcut-video-editor"
+    },
     "code-refactoring-context-restore": {
       "name": "code-refactoring-context-restore",
       "type": "skill",
@@ -22161,6 +22225,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/weather-model-data-fetching",
       "description_ko": "GRIB2 인벤토리, 바이트 범위, Herbie, 공급자 폴백 및 검증된 캐싱을 사용하여 공개 AWS S3 및 HTTP 아카이브에서 수치적 날씨 예측 데이터를 검색합니다."
+    },
+    "xdg-desktop-entry-localized-key-resolution-testing": {
+      "name": "xdg-desktop-entry-localized-key-resolution-testing",
+      "type": "skill",
+      "description": "Reproduce the localized key chosen for a captured LC_MESSAGES value using Desktop Entry 1.5 locale fallback order.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-desktop-entry-localized-key-resolution-testing"
     },
     "improve-ui": {
       "name": "improve-ui",
@@ -22713,6 +22785,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cockney"
     },
+    "xdg-dbus-activation-identity-audit": {
+      "name": "xdg-dbus-activation-identity-audit",
+      "type": "skill",
+      "description": "Compare a captured D-Bus activatable desktop application's expected bus name, object path and interface.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-dbus-activation-identity-audit"
+    },
     "policy-acknowledgement": {
       "name": "policy-acknowledgement",
       "type": "skill",
@@ -22903,6 +22983,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/design-how-component-docs"
+    },
+    "geopackage-srs-catalog-audit": {
+      "name": "geopackage-srs-catalog-audit",
+      "type": "skill",
+      "description": "Check required spatial reference rows, authority IDs and all SRS references in the selected GeoPackage capture.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-srs-catalog-audit"
     },
     "using-n8n-mcp-skills": {
       "name": "using-n8n-mcp-skills",
@@ -23968,6 +24056,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/terraform-provider-lock-platform-audit"
     },
+    "design-research-check": {
+      "name": "design-research-check",
+      "type": "skill",
+      "description": "Research real design references before redesigning a page that looks generic or AI-made, then build the chosen direction and check the render.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/design-research-check"
+    },
     "emil-ui-prototype": {
       "name": "emil-ui-prototype",
       "type": "skill",
@@ -24167,6 +24263,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/application-performance-performance-optimization",
       "description_ko": "프로파일링, 관찰 가능성, 백엔드/프런트엔드 튜닝을 통해 엔드투엔드 애플리케이션 성능을 최적화합니다. 스택 전체에서 성능 최적화를 조정할 때 사용합니다."
+    },
+    "sales-profit-health-audit": {
+      "name": "sales-profit-health-audit",
+      "type": "skill",
+      "description": "Audit two adjacent 7-day e-commerce order windows for net sales, gross margin, AOV, refunds, channel comparison, and SKU exception flags.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/sales-profit-health-audit"
     },
     "file-path-traversal": {
       "name": "file-path-traversal",
@@ -24669,6 +24773,14 @@
       "path": "collected_assets/skills/azure-appconfiguration-py",
       "description_ko": "Python용 Azure 앱 구성 SDK. 중앙 집중식 구성 관리, 기능 플래그 및 동적 설정에 사용합니다."
     },
+    "geopackage-related-tables-mapping-audit": {
+      "name": "geopackage-related-tables-mapping-audit",
+      "type": "skill",
+      "description": "Detect mapping rows whose base or related IDs no longer exist in a captured GeoPackage relation.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-related-tables-mapping-audit"
+    },
     "supabase-edge-function-caller-auth": {
       "name": "supabase-edge-function-caller-auth",
       "type": "skill",
@@ -24807,6 +24919,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/busybox-on-windows",
       "description_ko": "BusyBox의 Win32 빌드를 사용하여 Windows에서 다양한 표준 UNIX 명령줄 도구를 실행하는 방법."
+    },
+    "osint-recon-opsec": {
+      "name": "osint-recon-opsec",
+      "type": "skill",
+      "description": "Audit personal or organizational digital exposure from a handle, domain, contact detail, or file and verify OPSEC fixes for profiles, breaches, PDFs, and metadata.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/osint-recon-opsec"
     },
     "re-create": {
       "name": "re-create",
@@ -25460,6 +25580,14 @@
       "path": "collected_assets/skills/azure-keyvault-certificates-rust",
       "description_ko": "Rust용 Azure Key Vault 인증서 SDK. 인증서 생성, 가져오기, 관리에 사용됩니다."
     },
+    "bagit-fetch-completeness-review": {
+      "name": "bagit-fetch-completeness-review",
+      "type": "skill",
+      "description": "Review which saved fetch.txt destinations remain unmaterialized and check the observed size against any declared length.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bagit-fetch-completeness-review"
+    },
     "lightning-architecture-review": {
       "name": "lightning-architecture-review",
       "type": "skill",
@@ -25696,6 +25824,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/chord-onchain-trading"
     },
+    "ocfl-inventory-content-manifest-audit": {
+      "name": "ocfl-inventory-content-manifest-audit",
+      "type": "skill",
+      "description": "Resolve a selected OCFL version state by digest and detect contradictory logical or manifest path assignments.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ocfl-inventory-content-manifest-audit"
+    },
     "hunt-host-header": {
       "name": "hunt-host-header",
       "type": "skill",
@@ -25860,6 +25996,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/pagerduty-automation",
       "description_ko": "Rube MCP(Composio)를 통해 PagerDuty 작업 자동화: 사고, 서비스, 일정, 에스컬레이션 정책 및 통화 순환을 관리합니다. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
+    },
+    "xdg-mime-default-handler-resolution-testing": {
+      "name": "xdg-mime-default-handler-resolution-testing",
+      "type": "skill",
+      "description": "Reproduce a saved MIME default from ordered mimeapps lists and independently established installed and associated desktop IDs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-mime-default-handler-resolution-testing"
     },
     "azure-ai-contentunderstanding-py": {
       "name": "azure-ai-contentunderstanding-py",
@@ -26447,6 +26591,22 @@
       "path": "collected_assets/skills/iterate-pr",
       "description_ko": "CI가 통과할 때까지 PR을 반복합니다. CI 오류를 수정하거나, 검토 피드백을 처리하거나, 모든 확인 사항이 녹색이 ​​될 때까지 지속적으로 수정 사항을 푸시해야 하는 경우에 사용하세요. 피드백-수정-푸시-대기 주기를 자동화합니다."
     },
+    "opentype-fvar-axis-instance-validation": {
+      "name": "opentype-fvar-axis-instance-validation",
+      "type": "skill",
+      "description": "Check variable font axis ranges and named-instance coordinates before shipping an editable font.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-fvar-axis-instance-validation"
+    },
+    "face-search": {
+      "name": "face-search",
+      "type": "skill",
+      "description": "Find every photo a person appears in from one selfie with the SightRadar face search API. Use to index an event or gallery into a collection, then search it by selfie.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/face-search"
+    },
     "m365-entra-attack": {
       "name": "m365-entra-attack",
       "type": "skill",
@@ -26490,6 +26650,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/subject-line-psychologist"
+    },
+    "ocfl-object-root-declaration-audit": {
+      "name": "ocfl-object-root-declaration-audit",
+      "type": "skill",
+      "description": "Verify the OCFL 1.1 object root marker name and NAMASTE bytes before selecting inventory rules.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ocfl-object-root-declaration-audit"
     },
     "markdown-rendering": {
       "name": "markdown-rendering",
@@ -26958,6 +27126,14 @@
       "path": "collected_assets/skills/osterwalder-canvas-architect",
       "description_ko": "논리적으로 일관된 9블록 비즈니스 모델 캔버스를 구축하고 검증하기 위한 반복 컨설턴트 에이전트입니다."
     },
+    "geopackage-rtree-id-envelope-audit": {
+      "name": "geopackage-rtree-id-envelope-audit",
+      "type": "skill",
+      "description": "Compare saved RTree rows with independently captured feature IDs and outward-compatible XY bounds.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-rtree-id-envelope-audit"
+    },
     "error-debugging-error-trace": {
       "name": "error-debugging-error-trace",
       "type": "skill",
@@ -27340,6 +27516,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/emotional-arc-designer"
+    },
+    "outlier-research": {
+      "name": "outlier-research",
+      "type": "skill",
+      "description": "Find posts that beat their creator's own median, explain what the standouts share, and map those patterns to the user's business. Use for content research or creator teardowns.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/outlier-research"
     },
     "fp-refactor": {
       "name": "fp-refactor",
@@ -28772,6 +28956,14 @@
       "path": "collected_assets/skills/premium-3d-website",
       "description_ko": "맞춤형 WebGL 셰이더, 후처리, 물리 기반 상호 작용, 부드러운 애니메이션, 프리로더 및 장치 최적화에 초점을 맞춘 프리미엄 3D 웹사이트 구축을 위한 지침입니다."
     },
+    "opentype-sfnt-table-checksum-audit": {
+      "name": "opentype-sfnt-table-checksum-audit",
+      "type": "skill",
+      "description": "Recompute one stored OpenType table checksum from its exact captured bytes and the selected directory record.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-sfnt-table-checksum-audit"
+    },
     "uxkin-research": {
       "name": "uxkin-research",
       "type": "skill",
@@ -29392,6 +29584,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/title-meta-length-counter"
     },
+    "geopackage-geometry-envelope-audit": {
+      "name": "geopackage-geometry-envelope-audit",
+      "type": "skill",
+      "description": "Check the bounded GeoPackageBinary standard geometry header, SRS and envelope bounds from captured bytes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-geometry-envelope-audit"
+    },
     "image-generator": {
       "name": "image-generator",
       "type": "skill",
@@ -29459,6 +29659,14 @@
       "source_repo": "https://github.com/affaan-m/ECC.git",
       "source_name": "affaan-m/ECC",
       "path": "collected_assets/skills/git-workflow"
+    },
+    "opentype-stat-axis-label-coverage": {
+      "name": "opentype-stat-axis-label-coverage",
+      "type": "skill",
+      "description": "Check STAT design-axis coverage and look up the name IDs referenced by captured AxisValue records.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-stat-axis-label-coverage"
     },
     "conversation-memory": {
       "name": "conversation-memory",
@@ -29858,6 +30066,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/guest-post-price-check"
     },
+    "movekit": {
+      "name": "movekit",
+      "type": "skill",
+      "description": "Import MoveKit looping 3D exercise animations, posters, and metadata into web or mobile apps and build exercise pickers and muted video players.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/movekit"
+    },
     "hunt-exceptional-conditions": {
       "name": "hunt-exceptional-conditions",
       "type": "skill",
@@ -29884,6 +30100,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/offers",
       "description_ko": "사용자가 가치 구성, 보너스 쌓기, 보장 디자인, 희소성/긴급성, 이름 지정 및 지불 구조를 포함하여 제안(실제로 판매하는 것)을 디자인, 구성 또는 개선하려고 할 때."
+    },
+    "opentype-gvar-axis-coverage-audit": {
+      "name": "opentype-gvar-axis-coverage-audit",
+      "type": "skill",
+      "description": "Check that gvar agrees with fvar and maxp and its scaled glyph data offsets fit within the captured table.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-gvar-axis-coverage-audit"
     },
     "design-how-make-logo": {
       "name": "design-how-make-logo",
@@ -31124,6 +31348,14 @@
       "path": "collected_assets/skills/makepad-skills",
       "description_ko": "Rust 앱을 위한 Makepad UI 개발 기술: 설정, 패턴, 셰이더, 패키징 및 문제 해결."
     },
+    "bagit-payload-fixity-verification": {
+      "name": "bagit-payload-fixity-verification",
+      "type": "skill",
+      "description": "Recompute SHA-256 or SHA-512 against the exact authorized bytes of one BagIt payload member.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bagit-payload-fixity-verification"
+    },
     "writing-plans": {
       "name": "writing-plans",
       "type": "skill",
@@ -31492,6 +31724,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/citation-management",
       "description_ko": "연구 및 집필 과정 전반에 걸쳐 인용을 체계적으로 관리합니다."
+    },
+    "geopackage-tile-coordinate-range-audit": {
+      "name": "geopackage-tile-coordinate-range-audit",
+      "type": "skill",
+      "description": "Check tile row and column ranges and coordinate uniqueness for a staged offline raster pyramid.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-tile-coordinate-range-audit"
     },
     "gltf-morph-target-order-compatibility": {
       "name": "gltf-morph-target-order-compatibility",
@@ -32172,6 +32412,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/worktable-mcp"
     },
+    "bagit-payload-manifest-coverage-audit": {
+      "name": "bagit-payload-manifest-coverage-audit",
+      "type": "skill",
+      "description": "Compare each parsed BagIt payload manifest with a bounded inventory of the payload files actually staged.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bagit-payload-manifest-coverage-audit"
+    },
     "azure-resource-manager-postgresql-dotnet": {
       "name": "azure-resource-manager-postgresql-dotnet",
       "type": "skill",
@@ -32286,6 +32534,14 @@
       "path": "collected_assets/skills/inngest",
       "description_ko": "서버리스 우선 백그라운드 작업, 이벤트 중심 작업을 위한 Ingest 전문가"
     },
+    "ocfl-inventory-version-lineage-audit": {
+      "name": "ocfl-inventory-version-lineage-audit",
+      "type": "skill",
+      "description": "Compare OCFL 1.1 inventory version keys, actual directory names and head while preserving padding semantics.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ocfl-inventory-version-lineage-audit"
+    },
     "backlink-tracking-template-generator": {
       "name": "backlink-tracking-template-generator",
       "type": "skill",
@@ -32345,6 +32601,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/why-did-this-post-flop"
+    },
+    "geopackage-feature-geometry-registration-audit": {
+      "name": "geopackage-feature-geometry-registration-audit",
+      "type": "skill",
+      "description": "Check that feature table geometry columns, declared SQL types, dimension flags and metadata SRS agree.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-feature-geometry-registration-audit"
     },
     "firebase-app-platform": {
       "name": "firebase-app-platform",
@@ -32406,6 +32670,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/android_ui_verification",
       "description_ko": "ADB를 사용하여 Android Emulator에서 자동화된 엔드투엔드 UI 테스트 및 검증."
+    },
+    "luci": {
+      "name": "luci",
+      "type": "skill",
+      "description": "Search and summarize local desktop screen history, app activity, and bot-free meeting transcripts via the Luci CLI and ~/.Life notes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/luci"
     },
     "azure-communication-callautomation-java": {
       "name": "azure-communication-callautomation-java",
@@ -32569,6 +32841,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/gltf-material-uv-binding-audit"
+    },
+    "flatpak-exported-desktop-artifact-audit": {
+      "name": "flatpak-exported-desktop-artifact-audit",
+      "type": "skill",
+      "description": "Compare staged Flatpak desktop and MetaInfo basenames with the selected application ID and export conventions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/flatpak-exported-desktop-artifact-audit"
     },
     "tone-of-voice-analyzer": {
       "name": "tone-of-voice-analyzer",
@@ -33210,6 +33490,14 @@
       "path": "collected_assets/skills/cloud-devops",
       "description_ko": "AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, 모니터링 및 클라우드 네이티브 개발을 다루는 클라우드 인프라 및 DevOps 워크플로입니다."
     },
+    "floo": {
+      "name": "floo",
+      "type": "skill",
+      "description": "Deploy and manage production web apps on Floo through its remote MCP server: hosting, Postgres, auth, scheduled jobs, storage, secrets, and logs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/floo"
+    },
     "render-automation": {
       "name": "render-automation",
       "type": "skill",
@@ -33218,6 +33506,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/render-automation",
       "description_ko": "Rube MCP(Composio)를 통해 렌더링 작업 자동화: 서비스, 배포, 프로젝트. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
+    },
+    "bagit-tagmanifest-coverage-audit": {
+      "name": "bagit-tagmanifest-coverage-audit",
+      "type": "skill",
+      "description": "Check that a BagIt tag manifest covers each payload manifest and avoids forbidden payload or tag-manifest targets.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bagit-tagmanifest-coverage-audit"
     },
     "datadog-automation": {
       "name": "datadog-automation",
@@ -33703,6 +33999,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/reverse-proxy",
       "description_ko": "nginx 및 Traefik을 역방향 프록시로 구성합니다. SSL 종료 구현"
+    },
+    "structmint-automation": {
+      "name": "structmint-automation",
+      "type": "skill",
+      "description": "Run deterministic PDF OCR, PDF table diffs, Whisper transcription, WebP/R2/S3 bulk media, CSV/Sheets sync, and Lighthouse CWV audits via StructMint MCP.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/structmint-automation"
     },
     "stellar-escrow-timelock": {
       "name": "stellar-escrow-timelock",
@@ -34571,6 +34875,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/markstream-vue2-cli",
       "description_ko": "내보내기 지도 안전 CSS, CDN 작업자 대체 및 보수적인 코드 블록 기본값을 사용하여 markstream-vue2를 Vue CLI 또는 Webpack 4에 통합합니다."
+    },
+    "geopackage-extension-registration-audit": {
+      "name": "geopackage-extension-registration-audit",
+      "type": "skill",
+      "description": "Compare selected expected extension registrations with the staged GeoPackage catalogue and detect ambiguous scopes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-extension-registration-audit"
     },
     "moodle-external-api-development": {
       "name": "moodle-external-api-development",
@@ -36304,6 +36616,14 @@
       "path": "collected_assets/skills/plan-ledger-tasks-yylo",
       "description_ko": "간결한 제품 개발 요구 사항과 하나 이상의 구현 규모를 만듭니다."
     },
+    "ffmpeg-lufs-voiceover-mastering": {
+      "name": "ffmpeg-lufs-voiceover-mastering",
+      "type": "skill",
+      "description": "Master voiceovers and optional BGM locally to -14 LUFS (-1.0 dBTP) with two-pass FFmpeg EBU R128 loudnorm, sidechain ducking, and final loudness verification.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ffmpeg-lufs-voiceover-mastering"
+    },
     "mobile-reverse": {
       "name": "mobile-reverse",
       "type": "skill",
@@ -36603,6 +36923,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/broken-link-finder"
+    },
+    "opentype-composite-glyph-reference-audit": {
+      "name": "opentype-composite-glyph-reference-audit",
+      "type": "skill",
+      "description": "Verify exported composite glyph references are acyclic and compare measured nesting depth with maxp.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-composite-glyph-reference-audit"
     },
     "docs-as-marketing": {
       "name": "docs-as-marketing",
@@ -37105,6 +37433,14 @@
       "path": "collected_assets/skills/crossframe-critical",
       "description_ko": "사용자가 중국 구조 비평 서류, 기사 계획 또는 긴 형식의 비평 에세이에 대해 crossframe-tical을 명시적으로 명명한 경우에만 사용하십시오."
     },
+    "opentype-loca-glyph-offset-audit": {
+      "name": "opentype-loca-glyph-offset-audit",
+      "type": "skill",
+      "description": "Check short or long loca offsets against the exported TrueType glyph count and glyf byte span.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-loca-glyph-offset-audit"
+    },
     "boring-marketing-direct-response-copy": {
       "name": "boring-marketing-direct-response-copy",
       "type": "skill",
@@ -37369,6 +37705,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/hunt-cicd",
       "description_ko": "CI/CD 파이프라인 취약점 사냥"
+    },
+    "eu-uk-gmp-inspection-readiness": {
+      "name": "eu-uk-gmp-inspection-readiness",
+      "type": "skill",
+      "description": "Prepare for EU EudraGMDP and UK MHRA GMP inspections, screen supplier sites against active EEA/UK Statements of Non-Compliance, and organize QP Annex 16 and Annex 1/11/15 CAPA readiness.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/eu-uk-gmp-inspection-readiness"
     },
     "azure-monitor-opentelemetry-py": {
       "name": "azure-monitor-opentelemetry-py",
@@ -38302,6 +38646,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/write-in-my-voice"
     },
+    "bagit-payload-oxum-audit": {
+      "name": "bagit-payload-oxum-audit",
+      "type": "skill",
+      "description": "Recompute the payload's octet and stream counts and compare them with the supplied BagIt Payload-Oxum value.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bagit-payload-oxum-audit"
+    },
     "ponder": {
       "name": "ponder",
       "type": "skill",
@@ -38496,6 +38848,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/explain-interface"
+    },
+    "opentype-sfnt-table-directory-audit": {
+      "name": "opentype-sfnt-table-directory-audit",
+      "type": "skill",
+      "description": "Verify table span ordering, alignment and plausible bounds from one exported single-font SFNT directory.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-sfnt-table-directory-audit"
     },
     "browser-act": {
       "name": "browser-act",
@@ -39512,6 +39872,14 @@
       "path": "collected_assets/skills/database-cloud-optimization-cost-optimize",
       "description_ko": "귀하는 성능과 안정성을 유지하면서 인프라 비용을 줄이는 것을 전문으로 하는 클라우드 비용 최적화 전문가입니다. 클라우드 지출을 분석하고, 절감 기회를 식별하고, AWS, Azure 및 GCP 전반에 걸쳐 비용 효율적인 아키텍처를 구현하세요."
     },
+    "xdg-autostart-entry-selection-audit": {
+      "name": "xdg-autostart-entry-selection-audit",
+      "type": "skill",
+      "description": "Compare captured session autostart selection against precedence, Hidden, desktop allow or deny lists and TryExec evidence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-autostart-entry-selection-audit"
+    },
     "show-the-change": {
       "name": "show-the-change",
       "type": "skill",
@@ -40086,6 +40454,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/vibe-security-guard"
     },
+    "taskade-automation": {
+      "name": "taskade-automation",
+      "type": "skill",
+      "description": "Automate Taskade projects, tasks, AI agents, automations and Taskade Genesis apps through the official Taskade MCP server. Use when the user wants to manage tasks, agents or workflows in Taskade.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/taskade-automation"
+    },
     "efficient-web-research": {
       "name": "efficient-web-research",
       "type": "skill",
@@ -40250,6 +40626,14 @@
       "path": "collected_assets/skills/api-documentation",
       "description_ko": "OpenAPI 사양 생성, 개발자 가이드 생성, 포괄적인 API 문서 유지를 위한 API 문서 워크플로입니다."
     },
+    "flatpak-sandbox-permission-delta-review": {
+      "name": "flatpak-sandbox-permission-delta-review",
+      "type": "skill",
+      "description": "Compare redacted effective Flatpak permission snapshots and surface new grants for review before a desktop release.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/flatpak-sandbox-permission-delta-review"
+    },
     "opentimelineio-edit-range-audit": {
       "name": "opentimelineio-edit-range-audit",
       "type": "skill",
@@ -40326,6 +40710,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/clarity-gate",
       "description_ko": ">"
+    },
+    "xdg-desktop-entry-exec-contract-audit": {
+      "name": "xdg-desktop-entry-exec-contract-audit",
+      "type": "skill",
+      "description": "Audit field-code placement and multiplicity in decoded Desktop Entry 1.5 Exec tokens before a launcher is released.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/xdg-desktop-entry-exec-contract-audit"
     },
     "dbos-golang": {
       "name": "dbos-golang",
@@ -40945,6 +41337,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/content-gap-finder"
     },
+    "ocfl-inventory-sidecar-fixity-verification": {
+      "name": "ocfl-inventory-sidecar-fixity-verification",
+      "type": "skill",
+      "description": "Verify a SHA-512 OCFL inventory sidecar against the exact staged inventory bytes, including line endings.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ocfl-inventory-sidecar-fixity-verification"
+    },
     "azure-devops": {
       "name": "azure-devops",
       "type": "skill",
@@ -41075,6 +41475,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-inference-service-mesh"
     },
+    "webrouter-browser": {
+      "name": "webrouter-browser",
+      "type": "skill",
+      "description": "Read pages that need JavaScript, clicks or the user's own sign-in through a local WebRouter browser session, using hosted extraction only for authorized public URLs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/webrouter-browser"
+    },
     "heading-analyzer": {
       "name": "heading-analyzer",
       "type": "skill",
@@ -41090,6 +41498,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/reverse-any-video"
+    },
+    "appstream-desktop-launchable-audit": {
+      "name": "appstream-desktop-launchable-audit",
+      "type": "skill",
+      "description": "Compare declared AppStream desktop-id launchables with the desktop files staged for the same release.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/appstream-desktop-launchable-audit"
     },
     "browser-testing-with-devtools": {
       "name": "browser-testing-with-devtools",
@@ -41222,6 +41638,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/unity-ai-game-creator",
       "description_ko": "AI 기반 자산 생성, 장면 청사진, 음악/SFX 프롬프트, Unity 6+ 및 최신 AI 도구를 사용한 단계별 개발 절차를 통해 원시 게임 아이디어를 완전한 Unity 프로젝트로 변환하세요."
+    },
+    "geopackage-contents-table-link-audit": {
+      "name": "geopackage-contents-table-link-audit",
+      "type": "skill",
+      "description": "Compare registered feature, tile and attribute tables with an independent inventory of locally staged SQL relations.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-contents-table-link-audit"
     },
     "social-post-writer-seo": {
       "name": "social-post-writer-seo",
@@ -41570,6 +41994,22 @@
       "path": "collected_assets/skills/metasploit-framework",
       "description_ko": "⚠️ 승인된 사용 전용 > 이 기술은 교육 목적 또는 승인된 보안 평가에만 사용됩니다. > 이 도구를 사용하기 전에 시스템 소유자로부터 명시적인 서면 허가를 받아야 합니다. > 이 도구를 오용하는 것은 불법이며 엄격히 금지됩니다."
     },
+    "bagit-declaration-encoding-audit": {
+      "name": "bagit-declaration-encoding-audit",
+      "type": "skill",
+      "description": "Check the two-line BagIt 1.0 declaration against a defined ASCII-compatible UTF-8 tag-file profile.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bagit-declaration-encoding-audit"
+    },
+    "geopackage-tile-matrix-set-extent-audit": {
+      "name": "geopackage-tile-matrix-set-extent-audit",
+      "type": "skill",
+      "description": "Recompute GeoPackage tile matrix extents from matrix dimensions, tile dimensions and projected pixel sizes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/geopackage-tile-matrix-set-extent-audit"
+    },
     "frontend-seo": {
       "name": "frontend-seo",
       "type": "skill",
@@ -41872,6 +42312,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/uptime-monitoring"
+    },
+    "experimental-thesis-supreme": {
+      "name": "experimental-thesis-supreme",
+      "type": "skill",
+      "description": "Plan or review a quantitative empirical thesis, from study design and sample size to reproducible analysis, evidence-backed chapters, and final verification.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/experimental-thesis-supreme"
     },
     "penetration-testing": {
       "name": "penetration-testing",
@@ -42346,6 +42794,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/stellar-asset-clawback-compliance"
+    },
+    "opentype-hmtx-metric-coverage-audit": {
+      "name": "opentype-hmtx-metric-coverage-audit",
+      "type": "skill",
+      "description": "Verify actual horizontal metric encoding and reused advance widths against selected glyph expectations.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/opentype-hmtx-metric-coverage-audit"
     },
     "learning-career-development": {
       "name": "learning-career-development",
@@ -43123,14 +43579,6 @@
       "path": "collected_assets/skills/odw",
       "description_ko": "동적 다중 에이전트 워크플로우 — 먼저 계획한 다음 로컬 odw 데몬을 통한 적대적 검증을 통해 병렬 에이전트를 조정합니다. 사용자가 \"워크플로\"를 요청하거나 \"울트라코드\"라고 말하거나 병렬 에이전트의 이점을 누릴 수 있는 많은 파일/항목에 걸친 작업을 전달할 때 사용합니다."
     },
-    "osint-recon-opsec": {
-      "name": "osint-recon-opsec",
-      "type": "skill",
-      "description": "Audit personal or organizational digital exposure from a handle, domain, contact detail, or file and verify OPSEC fixes for profiles, breaches, PDFs, and metadata.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/osint-recon-opsec"
-    },
     "mercury-mcp": {
       "name": "mercury-mcp",
       "type": "skill",
@@ -43263,6 +43711,14 @@
       "path": "collected_assets/skills/diary",
       "description_ko": "통합 일기 시스템(Unified Diary System): 다중 프로젝트 개발을 위한 상황을 보존하는 자동 로거입니다."
     },
+    "antislop-prose-supreme": {
+      "name": "antislop-prose-supreme",
+      "type": "skill",
+      "description": "Polish Italian or English non-fiction prose without losing meaning: audit AI-slop patterns, build a falsifiable voice profile, run layered edits, and verify changes with a bundled bilingual audit script.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/antislop-prose-supreme"
+    },
     "electron-drive-skill": {
       "name": "electron-drive-skill",
       "type": "skill",
@@ -43279,6 +43735,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/audit-skills",
       "description_ko": "AI 기술 및 번들에 대한 전문 보안 감사자입니다. 비침해적 정적 분석을 수행하여 Windows, macOS, Linux/Unix 및 모바일(Android/iOS) 전반에 걸쳐 악성 패턴, 데이터 유출, 시스템 안정성 위험 및 난독화된 페이로드를 식별합니다."
+    },
+    "compilative-thesis-supreme": {
+      "name": "compilative-thesis-supreme",
+      "type": "skill",
+      "description": "Plan, research, synthesize, draft, or review a compilative thesis, literature review, qualitative study, or theoretical thesis: source matrices, thematic synthesis, evidence-backed chapters, voice calibration, and defense preparation.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/compilative-thesis-supreme"
     },
     "bifrost-gateway": {
       "name": "bifrost-gateway",
@@ -43514,13 +43978,13 @@
       "path": "collected_assets/skills/unship",
       "description_ko": "AI 에이전트가 만든 UI 변형을 실제 앱에서 로컬로 비교한 다음 하나를 유지하고 사용하지 않는 임시 코드를 정리합니다."
     },
-    "experimental-thesis-supreme": {
-      "name": "experimental-thesis-supreme",
+    "mac-maintenance": {
+      "name": "mac-maintenance",
       "type": "skill",
-      "description": "Plan or review a quantitative empirical thesis, from study design and sample size to reproducible analysis, evidence-backed chapters, and final verification.",
+      "description": "Find files and verified duplicates on macOS, diagnose disk growth, audit stale Git worktrees and temporary files, inspect startup and app leftovers, and restore approved Trash moves.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/experimental-thesis-supreme"
+      "path": "collected_assets/skills/mac-maintenance"
     },
     "screenstudio-alt": {
       "name": "screenstudio-alt",
@@ -46102,6 +46566,14 @@
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/pytest-coverage",
       "description_ko": "커버리지가 포함된 pytest 테스트를 실행하고, 커버리지가 누락된 라인을 발견하고, 커버리지를 100%로 늘립니다."
+    },
+    "copilot-studio-agent-review": {
+      "name": "copilot-studio-agent-review",
+      "type": "skill",
+      "description": "Review a Microsoft Copilot Studio agent before it goes to production: an exported solution .zip, an unpacked solution (pac CLI / SolutionPackager XML or Dataverse Git integration YAML) or a Copilot Studio VS Code extension clone (*.mcs.yml). Finds security risks (no authentication, maker credentials, hard-coded keys, exposed user tokens, plain HTTP, lowered content moderation, multi-tenant access, web search, custom MCP servers), grounding and instruction problems, generative-orchestration quality issues (missing, misplaced or duplicate descriptions, too many tools, trigger phrase problems), broken references (missing topics, flows and connection references, unknown global variables), reliability gaps (error details shown to users, no hand-off, redirect loops) and environment-specific values. Produces a prioritized AGENT REVIEW report with Microsoft Learn references. Use when asked to review, audit, harden or check a Copilot Studio agent, its topics, tools or knowledge, or whether it is ready to publish.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/copilot-studio-agent-review"
     },
     "structured-autonomy-generate": {
       "name": "structured-autonomy-generate",
