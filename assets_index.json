@@ -1887,11 +1887,10 @@
     "screen-reader-testing": {
       "name": "screen-reader-testing",
       "type": "skill",
-      "description": "Practical guide to testing web applications with screen readers for comprehensive accessibility validation.",
+      "description": "Test web forms and announcements with screen readers, including VoiceOver on Safari. Check navigation, ARIA and dynamic feedback.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/screen-reader-testing",
-      "description_ko": "포괄적인 접근성 검증을 위해 스크린 리더를 사용하여 웹 애플리케이션을 테스트하는 방법에 대한 실용 가이드입니다."
+      "path": "collected_assets/skills/screen-reader-testing"
     },
     "prometheus-configuration": {
       "name": "prometheus-configuration",
@@ -2492,11 +2491,10 @@
     "startup-metrics-framework": {
       "name": "startup-metrics-framework",
       "type": "skill",
-      "description": "Comprehensive guide to tracking, calculating, and optimizing key performance metrics for different startup business models from seed through Series A.",
+      "description": "Calculate startup metrics including CAC, LTV, payback, churn and revenue retention. Use for unit economics across business models from seed through Series A.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/startup-metrics-framework",
-      "description_ko": "시드부터 시리즈 A까지 다양한 스타트업 비즈니스 모델에 대한 핵심 성과 측정항목을 추적, 계산 및 최적화하기 위한 종합 가이드입니다."
+      "path": "collected_assets/skills/startup-metrics-framework"
     },
     "market-sizing-analysis": {
       "name": "market-sizing-analysis",
@@ -13465,11 +13463,10 @@
     "exp-test-maintainability": {
       "name": "exp-test-maintainability",
       "type": "skill",
-      "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use writing-mstest-tests), reviewing test quality or anti-patterns (use test-anti-patterns), or deep mock auditing (use exp-mock-usage-analysis).",
+      "description": "Detects duplicate boilerplate, copy-paste tests, and structural maintainability issues across .NET test suites. Use when the user asks to reduce repetition, consolidate similar test methods, convert copy-paste tests to data-driven parameterized tests, suggest a better test structure, or identify refactoring opportunities. Identifies repeated construction, assertion patterns, copy-paste methods convertible to DataRow/Theory/TestCase, redundant setup/teardown, and shared infrastructure. Produces an analysis report with concrete before/after suggestions. Works with MSTest, xUnit, NUnit, and TUnit. DO NOT USE FOR: writing new tests (use test-authoring), reviewing test quality or anti-patterns (use test-review), or deep mock auditing (use exp-mock-usage-analysis).",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/exp-test-maintainability",
-      "description_ko": ".NET 테스트 모음 전체에서 중복된 상용구, 복사-붙여넣기 테스트 및 구조적 유지 관리 문제를 감지합니다. 사용자가 반복 감소, 유사한 테스트 방법 통합, 복사-붙여넣기 테스트를 데이터 기반 매개변수화된 테스트로 변환, 더 나은 테스트 구조 제안 또는 리팩토링 기회 식별을 요청할 때 사용합니다. 반복되는 구성, 어설션 패턴, DataRow/이론/TestCase로 변환 가능한 복사-붙여넣기 방법, 중복 설정/해체 및 공유 인프라를 식별합니다. 구체적인 전후 제안이 포함된 분석 보고서를 생성합니다. MSTest, xUnit, NUnit 및 TUnit에서 작동합니다. 사용하지 마십시오: 새 테스트 작성(writing-mstest-tests 사용), 테스트 품질 또는 안티 패턴 검토(테스트 안티 패턴 사용) 또는 심층 모의 감사(exp-mock-usage-analytic 사용)."
+      "path": "collected_assets/skills/exp-test-maintainability"
     },
     "exp-mock-usage-analysis": {
       "name": "exp-mock-usage-analysis",
@@ -13909,219 +13906,49 @@
       "path": "collected_assets/skills/csharp-expert",
       "description_ko": ">-"
     },
-    "grade-tests": {
-      "name": "grade-tests",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/grade-tests",
-      "description_ko": ">"
-    },
-    "coverage-analysis": {
-      "name": "coverage-analysis",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/coverage-analysis",
-      "description_ko": ">"
-    },
-    "generate-testability-wrappers": {
-      "name": "generate-testability-wrappers",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/generate-testability-wrappers",
-      "description_ko": ">"
-    },
-    "mtp-hot-reload": {
-      "name": "mtp-hot-reload",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/mtp-hot-reload",
-      "description_ko": ">"
-    },
-    "test-value-evidence": {
-      "name": "test-value-evidence",
+    "test-authoring": {
+      "name": "test-authoring",
       "type": "skill",
       "description": ">-",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/test-value-evidence",
+      "path": "collected_assets/skills/test-authoring",
       "description_ko": ">-"
     },
-    "detect-static-dependencies": {
-      "name": "detect-static-dependencies",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/detect-static-dependencies",
-      "description_ko": ">"
-    },
-    "test-smell-detection": {
-      "name": "test-smell-detection",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/test-smell-detection",
-      "description_ko": ">"
-    },
-    "assertion-quality": {
-      "name": "assertion-quality",
-      "type": "skill",
-      "description": "Analyze weak, shallow, trivial, self-referential, assertion-free, or presence-only assertions; Contains fragments or totals replacing predictable generated code, JSON, CLI, report, or protocol output. Supports MSTest, Jest, pytest, and Go. DO NOT USE for direct assertion fixes (writing-mstest-tests for MSTest, code-testing for other frameworks), new cases (code-testing), missing scenarios or identified production changes (test-gap-analysis), or general severity-ranked audits (test-anti-patterns).",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/assertion-quality"
-    },
-    "testability-obstacle": {
-      "name": "testability-obstacle",
+    "test-review": {
+      "name": "test-review",
       "type": "skill",
       "description": ">-",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/testability-obstacle",
+      "path": "collected_assets/skills/test-review",
       "description_ko": ">-"
     },
-    "test-analysis-extensions": {
-      "name": "test-analysis-extensions",
+    "dotnet-testability": {
+      "name": "dotnet-testability",
       "type": "skill",
       "description": ">-",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/test-analysis-extensions",
+      "path": "collected_assets/skills/dotnet-testability",
       "description_ko": ">-"
     },
-    "code-testing-agent": {
-      "name": "code-testing-agent",
+    "dotnet-test-runner": {
+      "name": "dotnet-test-runner",
       "type": "skill",
       "description": ">-",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/code-testing-agent",
+      "path": "collected_assets/skills/dotnet-test-runner",
       "description_ko": ">-"
     },
-    "platform-detection": {
-      "name": "platform-detection",
+    "test-evidence": {
+      "name": "test-evidence",
       "type": "skill",
       "description": ">-",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/platform-detection",
-      "description_ko": ">-"
-    },
-    "test-gap-analysis": {
-      "name": "test-gap-analysis",
-      "type": "skill",
-      "description": ">-",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/test-gap-analysis",
-      "description_ko": ">-"
-    },
-    "test-anti-patterns": {
-      "name": "test-anti-patterns",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/test-anti-patterns",
-      "description_ko": ">"
-    },
-    "code-testing": {
-      "name": "code-testing",
-      "type": "skill",
-      "description": ">-",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/code-testing",
-      "description_ko": ">-"
-    },
-    "code-testing-extensions": {
-      "name": "code-testing-extensions",
-      "type": "skill",
-      "description": ">-",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/code-testing-extensions",
-      "description_ko": ">-"
-    },
-    "test-tagging": {
-      "name": "test-tagging",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/test-tagging",
-      "description_ko": ">"
-    },
-    "writing-mstest-tests": {
-      "name": "writing-mstest-tests",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/writing-mstest-tests",
-      "description_ko": ">"
-    },
-    "scaffold-dotnet-test-project": {
-      "name": "scaffold-dotnet-test-project",
-      "type": "skill",
-      "description": ">-",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/scaffold-dotnet-test-project",
-      "description_ko": ">-"
-    },
-    "migrate-static-to-wrapper": {
-      "name": "migrate-static-to-wrapper",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/migrate-static-to-wrapper",
-      "description_ko": ">"
-    },
-    "filter-syntax": {
-      "name": "filter-syntax",
-      "type": "skill",
-      "description": "Reference-only filter syntax for VSTest and MTP with MSTest, NUnit, xUnit v3, and TUnit. Load only after the platform/framework is known and a consumer needs to create or translate a filter. Do not load for unfiltered runs or platform detection. Used by run-tests and mtp-hot-reload; never invoke directly.",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/filter-syntax",
-      "description_ko": "MSTest, NUnit, xUnit v3 및 TUnit을 사용하는 VSTest 및 MTP에 대한 참조 전용 필터 구문입니다. 플랫폼/프레임워크가 알려진 후에만 로드하고 소비자가 필터를 생성하거나 번역해야 합니다. 필터링되지 않은 실행이나 플랫폼 감지를 위해 로드하지 마세요. 실행 테스트 및 mtp-hot-reload에서 사용됩니다. 절대 직접 호출하지 마세요."
-    },
-    "crap-score": {
-      "name": "crap-score",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/crap-score",
-      "description_ko": ">"
-    },
-    "find-untested-sources": {
-      "name": "find-untested-sources",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/find-untested-sources",
-      "description_ko": ">"
-    },
-    "run-tests": {
-      "name": "run-tests",
-      "type": "skill",
-      "description": ">-",
-      "source_repo": "https://github.com/dotnet/skills.git",
-      "source_name": "dotnet/skills",
-      "path": "collected_assets/skills/run-tests",
+      "path": "collected_assets/skills/test-evidence",
       "description_ko": ">-"
     },
     "create-skill": {
@@ -18719,6 +18546,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/git-commit-message"
     },
+    "video-annotator": {
+      "name": "video-annotator",
+      "type": "skill",
+      "description": "Local frame-accurate video review workbench over stdio MCP (pinned by commit): draw boxes, target moves, arrows, or ranges, verify v1 vs v2 pixel diffs, run FFmpeg QC, and export EDL/FCPXML.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/video-annotator"
+    },
     "deployment-validation-config-validate": {
       "name": "deployment-validation-config-validate",
       "type": "skill",
@@ -19067,11 +18902,10 @@
     "templates": {
       "name": "templates",
       "type": "skill",
-      "description": "Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 12 templates for various tech stacks.",
+      "description": "Project scaffolding templates for new applications. Use when creating new projects from scratch. Contains 13 templates for various tech stacks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/templates",
-      "description_ko": "새로운 애플리케이션을 위한 프로젝트 스캐폴딩 템플릿입니다. 처음부터 새 프로젝트를 만들 때 사용합니다. 다양한 기술 스택을 위한 12개의 템플릿이 포함되어 있습니다."
+      "path": "collected_assets/skills/templates"
     },
     "devops-deploy": {
       "name": "devops-deploy",
@@ -20413,6 +20247,14 @@
       "path": "collected_assets/skills/zeroize-audit",
       "description_ko": "소스 코드에서 민감한 데이터의 누락된 초기화를 감지하고 어셈블리 수준 분석 및 제어 흐름 검증을 통해 컴파일러 최적화로 제거된 초기화를 식별합니다. C/C++/Rust 코드 처리 비밀, 키, 비밀번호 또는 기타 민감한 데이터를 감사하는 데 사용합니다."
     },
+    "trtc-ai-realtime-interpreter": {
+      "name": "trtc-ai-realtime-interpreter",
+      "type": "skill",
+      "description": "Build real-time AI interpretation powered by Tencent Cloud TRTC Conversational AI (voice-first).",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-ai-realtime-interpreter"
+    },
     "uiverify-triage-visual-changes": {
       "name": "uiverify-triage-visual-changes",
       "type": "skill",
@@ -20883,6 +20725,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/martllm-media"
+    },
+    "vidmoat-editing": {
+      "name": "vidmoat-editing",
+      "type": "skill",
+      "description": "Edit existing footage on a hosted Vidmoat timeline over MCP, adjust pacing, captions, motion and sound, then verify the saved edit against the brief.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/vidmoat-editing"
     },
     "acceptance-orchestrator": {
       "name": "acceptance-orchestrator",
@@ -21391,6 +21241,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/competitor-summary-report-creator"
     },
+    "vidnavigator-watch": {
+      "name": "vidnavigator-watch",
+      "type": "skill",
+      "description": "Watch an online video by link: read what it says and shows, scene by scene with on-screen text, and answer with timestamps. YouTube, TikTok, Instagram, X and more.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/vidnavigator-watch"
+    },
     "awareness-stage-mapper": {
       "name": "awareness-stage-mapper",
       "type": "skill",
@@ -21529,6 +21387,22 @@
       "path": "collected_assets/skills/setup-matt-pocock-skills",
       "description_ko": "엔지니어링 기술을 위해 이 저장소를 구성합니다. 문제 추적기, 분류 레이블 어휘 및 도메인 문서 레이아웃을 설정합니다. 다른 엔지니어링 기술을 처음 사용하기 전에 한 번 실행하십시오."
     },
+    "suprsonic-web-data": {
+      "name": "suprsonic-web-data",
+      "type": "skill",
+      "description": "Get Google results, Maps places and reviews, pages as Markdown, screenshots, company data and verified work emails through the Suprsonic API with one key.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/suprsonic-web-data"
+    },
+    "eu-web-compliance": {
+      "name": "eu-web-compliance",
+      "type": "skill",
+      "description": "Heuristic static scanner and implementation patterns for Next.js, React, and HTML frontends targeting GDPR/CNIL consent gating, EAA/WCAG 2.1 AA, and EU legal footers.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/eu-web-compliance"
+    },
     "arrowspace": {
       "name": "arrowspace",
       "type": "skill",
@@ -21562,6 +21436,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/tiktok-slideshows"
+    },
+    "trtc-chat-ohos": {
+      "name": "trtc-chat-ohos",
+      "type": "skill",
+      "description": "HarmonyOS NEXT / OpenHarmony ArkTS Chat UI for TUIKit AtomicX: existing app or demo integration, customization, troubleshooting, demo data and capability boundaries.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-chat-ohos"
     },
     "computer-use-agents": {
       "name": "computer-use-agents",
@@ -21711,6 +21593,14 @@
       "path": "collected_assets/skills/health-trend-analyzer",
       "description_ko": "分析一段时间内健康数据的趋势및模式. 。识别令人担忧的趋势, 改善情况，并提供数据驱动的洞察。或\"나의 健康状况는 什么变化?\"时使用입니다.结果、情绪睡眠)，以关性分析，变化检测，以及交互式HTML可视化报告（ECharts图表）。"
     },
+    "surfaceloom-verify": {
+      "name": "surfaceloom-verify",
+      "type": "skill",
+      "description": "Run registered SurfaceLoom MCP verification Cases and triage failure-first ai-review.md reports while keeping untrusted evidence isolated.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/surfaceloom-verify"
+    },
     "azure-communication-sms-java": {
       "name": "azure-communication-sms-java",
       "type": "skill",
@@ -21736,6 +21626,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/claimable-postgres",
       "description_ko": "로그인, 가입 또는 신용카드 없이 Claimable Postgres by Neon(neon.new)을 통해 즉각적인 임시 Postgres 데이터베이스를 프로비저닝하세요. REST API, CLI, SDK를 지원합니다."
+    },
+    "whisperx-diarized-captions": {
+      "name": "whisperx-diarized-captions",
+      "type": "skill",
+      "description": "Run WhisperX (BSD-2-Clause) locally for forced phoneme word-level alignment and pyannote speaker diarization, generating speaker-labeled 9:16 safe-zone ASS/SRT captions with FFmpeg.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/whisperx-diarized-captions"
     },
     "azure-identity-rust": {
       "name": "azure-identity-rust",
@@ -22164,7 +22062,7 @@
     "code-refactoring-context-restore": {
       "name": "code-refactoring-context-restore",
       "type": "skill",
-      "description": "Resume interrupted project work from a handoff and current checkout evidence; reconcile completed work, pending changes and existing user constraints.",
+      "description": "Compatibility alias of context-management-context-restore. Resume interrupted project work from handoff notes and current checkout evidence.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/code-refactoring-context-restore"
@@ -23533,6 +23431,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/proof-kb"
     },
+    "suzhe-ui": {
+      "name": "suzhe-ui",
+      "type": "skill",
+      "description": "Build restrained commerce and editorial web UIs with CJK/Latin tokens, one signature visual per page, device-tiered motion, and 16 rejected anti-patterns.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/suzhe-ui"
+    },
     "hunt-dom": {
       "name": "hunt-dom",
       "type": "skill",
@@ -23694,6 +23600,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-ai-voicelive-dotnet",
       "description_ko": ".NET용 Azure AI Voice Live SDK. 양방향 WebSocket 통신을 통해 실시간 음성 AI 애플리케이션을 구축하세요."
+    },
+    "dark-money": {
+      "name": "dark-money",
+      "type": "skill",
+      "description": "Route a Dark Money member's purchase through a tracked cashback link so they earn cashback at 200+ online stores.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/dark-money"
     },
     "brain-to-docs": {
       "name": "brain-to-docs",
@@ -24983,6 +24897,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/busybox-on-windows",
       "description_ko": "BusyBox의 Win32 빌드를 사용하여 Windows에서 다양한 표준 UNIX 명령줄 도구를 실행하는 방법."
+    },
+    "shapers-x402": {
+      "name": "shapers-x402",
+      "type": "skill",
+      "description": "Discover and verify engineers and scientists from public work (GitHub PRs, ORCID papers, patents, SBIR) over stateless Base USDC x402 endpoints.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/shapers-x402"
     },
     "osint-recon-opsec": {
       "name": "osint-recon-opsec",
@@ -26835,6 +26757,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/flash-compare"
     },
+    "duckdb-timestamptz-day-bounds": {
+      "name": "duckdb-timestamptz-day-bounds",
+      "type": "skill",
+      "description": "Fix DuckDB TIMESTAMPTZ filters whose results change with the session time zone. Define calendar-day bounds explicitly and verify DST and boundary rows.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/duckdb-timestamptz-day-bounds"
+    },
     "seo-images": {
       "name": "seo-images",
       "type": "skill",
@@ -27172,6 +27102,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-dev-jobs-mcp"
+    },
+    "trtc-ai-oral-coach": {
+      "name": "trtc-ai-oral-coach",
+      "type": "skill",
+      "description": "Build an AI English speaking coach powered by Tencent Cloud TRTC Conversational AI (voice-first).",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-ai-oral-coach"
     },
     "llm-api-purity-check": {
       "name": "llm-api-purity-check",
@@ -27988,6 +27926,14 @@
       "path": "collected_assets/skills/startup-analyst",
       "description_ko": "초기 단계 기업을 위한 시장 규모, 재무 모델링, 경쟁 분석 및 전략 계획을 전문으로 하는 전문 스타트업 비즈니스 분석가입니다."
     },
+    "trtc-call": {
+      "name": "trtc-call",
+      "type": "skill",
+      "description": "Integrate TRTC Call (TUICallKit) into a Flutter or native iOS Swift app: 1v1 and group audio/video calls, embedding a call button in IM chat, feature extension and troubleshooting.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-call"
+    },
     "smart-contract-formal-verification": {
       "name": "smart-contract-formal-verification",
       "type": "skill",
@@ -27995,6 +27941,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/smart-contract-formal-verification"
+    },
+    "hermes-rubric-assessment-gate": {
+      "name": "hermes-rubric-assessment-gate",
+      "type": "skill",
+      "description": "Gate saved Hermes Rubric 1.2.3 assessments offline on evidence coverage and a caller-defined score threshold, with JUnit output for CI.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/hermes-rubric-assessment-gate"
     },
     "identity-access-management": {
       "name": "identity-access-management",
@@ -28438,6 +28392,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/firmware-pentest",
       "description_ko": "OWASP FSTM 9단계 흐름에 따른 펌웨어 침투 테스트: 추출, EMBA 자동화, Firmadyne/QEMU 에뮬레이션, AFL++ 퍼징 및 승인된 실험실에서의 실습 활용."
+    },
+    "trading-overfitting-dsr-validator": {
+      "name": "trading-overfitting-dsr-validator",
+      "type": "skill",
+      "description": "Audit closed-trade CSV backtests for curve-fitting with Deflated Sharpe Ratio, t-stat, Ex-Top-5 stripping, and deterministic bootstrap.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trading-overfitting-dsr-validator"
     },
     "datawebot": {
       "name": "datawebot",
@@ -29714,6 +29676,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/seo-cannibalization-detector",
       "description_ko": "제공된 여러 페이지를 분석하여 키워드 중복 및 잠재적인 자기잠식 문제를 식별합니다. 차별화 전략을 제안합니다. 유사한 콘텐츠를 검토할 때 적극적으로 사용하세요."
+    },
+    "trtc": {
+      "name": "trtc",
+      "type": "skill",
+      "description": "Use for Tencent RTC (TRTC) requests: integrate, build, troubleshoot, price, migrate or query SDK/docs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc"
     },
     "workflow-yylo": {
       "name": "workflow-yylo",
@@ -31747,7 +31717,7 @@
     "design-token-contrast": {
       "name": "design-token-contrast",
       "type": "skill",
-      "description": "Checks WCAG 2.2 contrast between the color tokens of a project (light and dark theme) and suggests the closest passing color that keeps the hue.",
+      "description": "Checks WCAG 2.2 contrast between color tokens across light and dark themes and evaluates candidate replacements for explicit pairs.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/design-token-contrast"
@@ -33083,6 +33053,14 @@
       "path": "collected_assets/skills/rayden-code",
       "description_ko": "올바른 소품, 토큰 및 프리미엄 레이아웃 패턴을 사용하여 Rayden UI 구성 요소로 React 코드 생성"
     },
+    "cutline-drops": {
+      "name": "cutline-drops",
+      "type": "skill",
+      "description": "Check public short-video metrics, flag unusual engagement and estimate clipping payouts with Cutline MCP. Paid x402 verification requires explicit approval.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/cutline-drops"
+    },
     "s3-multipart-checksum-audit": {
       "name": "s3-multipart-checksum-audit",
       "type": "skill",
@@ -33217,6 +33195,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/launch-check"
+    },
+    "sql-running-totals-tied-order": {
+      "name": "sql-running-totals-tied-order",
+      "type": "skill",
+      "description": "Fix SQL running totals that jump or vary when events share a timestamp. Specify the window frame, stable row order, partition, and report cutoff.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/sql-running-totals-tied-order"
     },
     "what-could-break": {
       "name": "what-could-break",
@@ -33353,6 +33339,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agent-manager-skill"
+    },
+    "python-sqlite-batch-returning": {
+      "name": "python-sqlite-batch-returning",
+      "type": "skill",
+      "description": "Fix Python sqlite3 batches that write rows but discard RETURNING records. Collect generated values and verify the transaction result.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/python-sqlite-batch-returning"
     },
     "cirq": {
       "name": "cirq",
@@ -34314,14 +34308,21 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/talking-avatar-video"
     },
+    "dev-session": {
+      "name": "dev-session",
+      "type": "skill",
+      "description": "Implement a single approved increment on its own branch and report the agreed acceptance checks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/dev-session"
+    },
     "agent-memory-mcp": {
       "name": "agent-memory-mcp",
       "type": "skill",
-      "description": "A hybrid memory system that provides persistent, searchable knowledge management for AI agents (Architecture, Patterns, Decisions).",
+      "description": "Guide to the external agentMemory MCP server and its dashboard for persistent, searchable agent knowledge. Requires a separate setup.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/agent-memory-mcp",
-      "description_ko": "AI 에이전트(아키텍처, 패턴, 의사결정)에 지속적이고 검색 가능한 지식 관리를 제공하는 하이브리드 메모리 시스템입니다."
+      "path": "collected_assets/skills/agent-memory-mcp"
     },
     "cinematic-ui-ux": {
       "name": "cinematic-ui-ux",
@@ -34740,6 +34741,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-resource-manager-sql-dotnet",
       "description_ko": ".NET의 Azure SQL용 Azure Resource Manager SDK."
+    },
+    "plan-session": {
+      "name": "plan-session",
+      "type": "skill",
+      "description": "Agree on a product backlog, a Definition of Done and a sequence of testable increments with the project owner.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/plan-session"
     },
     "cdn-setup": {
       "name": "cdn-setup",
@@ -35648,6 +35657,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blog-title-generator"
     },
+    "wp-acf-to-blocks": {
+      "name": "wp-acf-to-blocks",
+      "type": "skill",
+      "description": "Inventory WordPress ACF fields, repeaters and Flexible Content before migrating to Gutenberg blocks and Block Bindings while preserving existing post metadata.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/wp-acf-to-blocks"
+    },
     "social-media-setup": {
       "name": "social-media-setup",
       "type": "skill",
@@ -36399,6 +36416,14 @@
       "path": "collected_assets/skills/hybrid-cloud-architect",
       "description_ko": "AWS/Azure/GCP 및 프라이빗 클라우드(OpenStack/VMware) 전반에 걸친 복잡한 멀티 클라우드 솔루션을 전문으로 하는 전문 하이브리드 클라우드 설계자입니다."
     },
+    "trtc-push": {
+      "name": "trtc-push",
+      "type": "skill",
+      "description": "Integrate and troubleshoot TIMPush (Tencent Cloud IM Push) on Android, iOS, Flutter, uni-app, HarmonyOS and server APIs: vendor channels, APNs, badges, console limits and 800006 errors.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-push"
+    },
     "conductor-revert": {
       "name": "conductor-revert",
       "type": "skill",
@@ -36564,6 +36589,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/tmux",
       "description_ko": "터미널 멀티플렉싱, 지속적인 원격 워크플로우 및 쉘 스크립팅 자동화를 위한 전문적인 tmux 세션, 창 및 창 관리."
+    },
+    "trtc-ai-service": {
+      "name": "trtc-ai-service",
+      "type": "skill",
+      "description": "Build AI customer service powered by Tencent Cloud TRTC Conversational AI (voice-first).",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-ai-service"
     },
     "keyword-suggestion-tool": {
       "name": "keyword-suggestion-tool",
@@ -36743,6 +36776,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/plan-ledger-tasks-yylo",
       "description_ko": "간결한 제품 개발 요구 사항과 하나 이상의 구현 규모를 만듭니다."
+    },
+    "trtc-chat": {
+      "name": "trtc-chat",
+      "type": "skill",
+      "description": "Chat (IM) integration domain skill for Vue 3 Web: full/direct chat integration (Path A/B/C/D), customization and troubleshooting. Entered via the root trtc dispatcher after product=chat routing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-chat"
     },
     "ffmpeg-lufs-voiceover-mastering": {
       "name": "ffmpeg-lufs-voiceover-mastering",
@@ -37172,6 +37213,14 @@
       "path": "collected_assets/skills/llm-ops",
       "description_ko": "LLM 운영 -- RAG, 임베딩, 벡터 데이터베이스, 미세 조정, 신속한 엔지니어링 서비스, LLM 관리, IA 생산에 대한 자격 평가 및 아키텍처 평가."
     },
+    "trtc-sdk-log-analysis": {
+      "name": "trtc-sdk-log-analysis",
+      "type": "skill",
+      "description": "Manual SDK runtime troubleshooting workflow for TRTC, IM, TUI, application and crash logs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-sdk-log-analysis"
+    },
     "dotlottie-bundle-validation": {
       "name": "dotlottie-bundle-validation",
       "type": "skill",
@@ -37396,6 +37445,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/hunt-lfi",
       "description_ko": "LFI(로컬 파일 포함), RFI(원격 파일 포함) 및 경로 헌트"
+    },
+    "accept-session": {
+      "name": "accept-session",
+      "type": "skill",
+      "description": "Independently verify one increment against its agreed scope and Definition of Done.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/accept-session"
     },
     "growth-engine": {
       "name": "growth-engine",
@@ -37628,6 +37685,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/tauri-development"
     },
+    "python-sqlite-transaction-control": {
+      "name": "python-sqlite-transaction-control",
+      "type": "skill",
+      "description": "Fix partial SQLite writes in Python after an error. Trace sqlite3 autocommit and executescript boundaries, then verify rollback from a separate connection.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/python-sqlite-transaction-control"
+    },
     "sops-encryption": {
       "name": "sops-encryption",
       "type": "skill",
@@ -37679,6 +37744,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/wasp-add-feature"
+    },
+    "three-session-setup": {
+      "name": "three-session-setup",
+      "type": "skill",
+      "description": "Set up templates for separate planning, implementation and acceptance sessions in an existing repository.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/three-session-setup"
     },
     "huntapi-mcp": {
       "name": "huntapi-mcp",
@@ -38345,6 +38418,14 @@
       "path": "collected_assets/skills/debugging-and-error-recovery",
       "description_ko": "체계적인 근본 원인 디버깅을 안내합니다. 테스트가 실패하거나, 빌드가 중단되거나, 동작이 예상과 일치하지 않거나, 예상치 못한 오류가 발생한 경우에 사용하세요. 추측보다는 근본 원인을 찾고 해결하기 위한 체계적인 접근이 필요할 때 사용하세요."
     },
+    "trtc-chat-android": {
+      "name": "trtc-chat-android",
+      "type": "skill",
+      "description": "Android Chat (IM) integration for TUIKit: View/Compose UI integration, customization, troubleshooting, demo data and capability boundaries.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-chat-android"
+    },
     "whatsapp-automation": {
       "name": "whatsapp-automation",
       "type": "skill",
@@ -38433,6 +38514,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/threejs-materials",
       "description_ko": "Three.js 재질 - PBR, 기본, 퐁, 셰이더 재질, 재질 속성. 메시 스타일 지정, 텍스처 작업, 사용자 정의 셰이더 생성 또는 재료 성능 최적화 시 사용합니다."
+    },
+    "trtc-docs": {
+      "name": "trtc-docs",
+      "type": "skill",
+      "description": "Check Tencent RTC pricing, quotas, errors, API usage, product comparisons and migration decisions against official documentation.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-docs"
     },
     "compile-knowledge": {
       "name": "compile-knowledge",
@@ -38636,7 +38725,7 @@
     "meeting-notes": {
       "name": "meeting-notes",
       "type": "skill",
-      "description": "Turns raw meeting notes into structured minutes: conclusion first, then decisions / action items / open questions; every action item must have an owner and a deadline. Use when the user pastes meeting transcripts or rough notes and asks for minutes or a summary.",
+      "description": "Turn rough notes into minutes with conclusions, decisions, action items and open questions. Flag unknown owners and deadlines without inventing commitments.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/meeting-notes"
@@ -38649,6 +38738,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/baseline-ui",
       "description_ko": "간격, 계층 구조, 타이포그래피 및 작은 레이아웃 문제를 수정하여 UI 코드를 신속하게 정리합니다. 인터페이스에 빠른 정리나 마무리 작업이 필요할 때 사용하세요."
+    },
+    "trtc-conference": {
+      "name": "trtc-conference",
+      "type": "skill",
+      "description": "Build a TRTC Conference Web app step by step: capability overview, scenario matching, integration mode selection, screen sharing, in-meeting chat, feature extension and troubleshooting.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-conference"
     },
     "webflow-automation": {
       "name": "webflow-automation",
@@ -39281,6 +39378,14 @@
       "path": "collected_assets/skills/testing-qa",
       "description_ko": "단위 테스트, 통합 테스트, E2E 테스트, 브라우저 자동화 및 품질 보증을 포괄하는 포괄적인 테스트 및 QA 워크플로입니다."
     },
+    "trtc-voice-ai-starter": {
+      "name": "trtc-voice-ai-starter",
+      "type": "skill",
+      "description": "Use when the user has a conversational AI / voice agent integration intent but has not named a specific scenario.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-voice-ai-starter"
+    },
     "policy-as-code": {
       "name": "policy-as-code",
       "type": "skill",
@@ -39485,6 +39590,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/social-proof-architect"
+    },
+    "greatpages-landing-page": {
+      "name": "greatpages-landing-page",
+      "type": "skill",
+      "description": "Creates, redesigns and publishes high-converting landing pages on GreatPages through its MCP server. Use for lead capture, sales, local business, event and launch pages.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/greatpages-landing-page"
     },
     "laravel-security-audit": {
       "name": "laravel-security-audit",
@@ -40837,6 +40950,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ffuf-web-fuzzing",
       "description_ko": "원시 요청을 사용한 인증된 퍼징, 자동 보정 및 결과 분석을 포함하여 침투 테스트 중 ffuf 웹 퍼징에 대한 전문가 지침"
+    },
+    "sqlite-versioned-write-conflicts": {
+      "name": "sqlite-versioned-write-conflicts",
+      "type": "skill",
+      "description": "Prevent stale reads from overwriting newer SQLite changes. Use versioned conditional writes and verify the conflict path with separate connections.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/sqlite-versioned-write-conflicts"
     },
     "clarity-gate": {
       "name": "clarity-gate",
@@ -42499,6 +42620,14 @@
       "path": "collected_assets/skills/machine-learning-ops-ml-pipeline",
       "description_ko": "$ARGUMENTS에 대한 완전한 ML 파이프라인 설계 및 구현"
     },
+    "drawio-diagrams": {
+      "name": "drawio-diagrams",
+      "type": "skill",
+      "description": "Use when creating, validating, or re-exporting editable .drawio architecture, DFD, sequence, and slide diagrams with non-crossing orthogonal routing and native CLI export.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/drawio-diagrams"
+    },
     "competitor-gap-analyzer": {
       "name": "competitor-gap-analyzer",
       "type": "skill",
@@ -42767,6 +42896,22 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/bluebook-writing"
+    },
+    "eu-einvoicing-en16931-compliance": {
+      "name": "eu-einvoicing-en16931-compliance",
+      "type": "skill",
+      "description": "Audit and convert European EN 16931 B2B e-invoices (Factur-X PDF/A-3, XRechnung 3.0, Peppol BIS 3.0 UBL), EU VAT/VIES Art. 138, and ISO 20022 SEPA pain.001 XML.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/eu-einvoicing-en16931-compliance"
+    },
+    "trtc-chat-ios": {
+      "name": "trtc-chat-ios",
+      "type": "skill",
+      "description": "Integrate or troubleshoot Tencent TUIChatKit for iOS, tracing UIKit and SwiftUI components, configuration and source changes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/trtc-chat-ios"
     },
     "feature-tracking": {
       "name": "feature-tracking",
@@ -43284,11 +43429,10 @@
     "codebase-cleanup-tech-debt": {
       "name": "codebase-cleanup-tech-debt",
       "type": "skill",
-      "description": "Identify technical debt from actual code and change history, estimate its impact, and prioritize bounded improvements with explicit assumptions.",
+      "description": "Compatibility alias of code-refactoring-tech-debt. Estimate technical debt from code and change history and prioritize improvements.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/codebase-cleanup-tech-debt",
-      "description_ko": "실제 코드 및 변경 내역에서 기술 부채를 식별하고, 그 영향을 추정하고, 명시적인 가정을 통해 제한된 개선의 우선순위를 지정합니다."
+      "path": "collected_assets/skills/codebase-cleanup-tech-debt"
     },
     "cross-platform-contract-propagation-audit": {
       "name": "cross-platform-contract-propagation-audit",
@@ -43628,6 +43772,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/gh-image",
       "description_ko": "GitHub에 로컬 이미지를 업로드하고 표준 사용자 첨부 파일 포함 URL을 가져옵니다. PR, 문제 또는 댓글에 스크린샷을 첨부하라는 요청을 받거나 README에 이전/이후 이미지를 포함하라는 요청을 받을 때 사용합니다."
+    },
+    "task-archive": {
+      "name": "task-archive",
+      "type": "skill",
+      "description": "Persist task plans, decisions, and verification evidence to .agent-archive/ at milestones so multi-session debugging, design, and review workflows resume cleanly.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/task-archive"
     },
     "dispatch": {
       "name": "dispatch",
@@ -52239,6 +52391,15 @@
       "source_repo": "https://github.com/Files-com/files-cli.git",
       "source_name": "Files-com/files-cli",
       "path": "collected_assets/skills/filescom-payments",
+      "description_ko": "|"
+    },
+    "filescom-automation-form-filler-previews": {
+      "name": "filescom-automation-form-filler-previews",
+      "type": "skill",
+      "description": "|",
+      "source_repo": "https://github.com/Files-com/files-cli.git",
+      "source_name": "Files-com/files-cli",
+      "path": "collected_assets/skills/filescom-automation-form-filler-previews",
       "description_ko": "|"
     },
     "filescom-action-notification-export-results": {
