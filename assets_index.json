@@ -227,11 +227,10 @@
     "api-designer": {
       "name": "api-designer",
       "type": "skill",
-      "description": "Generates complete, production-ready REST API endpoint specifications for any system or domain the user describes.",
+      "description": "Design a REST API from requirements. Use for resource boundaries, endpoint contracts, pagination, errors and request or response examples.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/api-designer",
-      "description_ko": "사용자가 설명하는 모든 시스템 또는 도메인에 대해 프로덕션에 즉시 사용 가능한 완전한 REST API 엔드포인트 사양을 생성합니다."
+      "path": "collected_assets/skills/api-designer"
     },
     "python-pro": {
       "name": "python-pro",
@@ -1891,6 +1890,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/screen-reader-testing"
+    },
+    "shot-sheet-qc": {
+      "name": "shot-sheet-qc",
+      "type": "skill",
+      "description": "Use when producing a rendered video that has to match a plan — a narrated documentary, explainer, or demo built in Remotion or any MP4 pipeline. Lock the ingredients, write a timed shot sheet, then verify the finished render against the sheet with a contact-sheet check before delivery.",
+      "source_repo": "https://github.com/wshobson/agents.git",
+      "source_name": "wshobson/agents",
+      "path": "collected_assets/skills/shot-sheet-qc"
     },
     "prometheus-configuration": {
       "name": "prometheus-configuration",
@@ -10963,11 +10970,10 @@
     "app-store-optimization": {
       "name": "app-store-optimization",
       "type": "skill",
-      "description": "Complete App Store Optimization (ASO) toolkit for researching, optimizing, and tracking mobile app performance on Apple App Store and Google Play Store",
+      "description": "Draft Apple App Store and Google Play metadata and analyze supplied reviews and performance data with local ASO calculators. Requires owner data for ranking and conversion analysis.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/app-store-optimization",
-      "description_ko": "Apple App Store 및 Google Play Store에서 모바일 앱 성능을 조사, 최적화 및 추적하기 위한 완전한 앱 스토어 최적화(ASO) 툴킷"
+      "path": "collected_assets/skills/app-store-optimization"
     },
     "social-media-manager": {
       "name": "social-media-manager",
@@ -11988,11 +11994,10 @@
     "vendor-management": {
       "name": "vendor-management",
       "type": "skill",
-      "description": "Implement vendor risk management programs. Assess third-party security",
+      "description": "Assess third-party vendor risk. Tier suppliers, prepare due diligence questionnaires, track contract and SLA evidence and plan reassessments through offboarding.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/vendor-management",
-      "description_ko": "공급업체 위험 관리 프로그램을 구현합니다. 타사 보안 평가"
+      "path": "collected_assets/skills/vendor-management"
     },
     "capacity-planner": {
       "name": "capacity-planner",
@@ -12237,11 +12242,10 @@
     "change-management": {
       "name": "change-management",
       "type": "skill",
-      "description": "Implement change management processes. Configure CAB reviews, change",
+      "description": "Review production change requests, classify risk and plan CAB approval, emergency changes and freeze exceptions. Use for change records and deployment traceability.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/change-management",
-      "description_ko": "변경 관리 프로세스를 구현합니다. CAB 검토 구성, 변경"
+      "path": "collected_assets/skills/change-management"
     },
     "arquiteto-de-empresa": {
       "name": "arquiteto-de-empresa",
@@ -14815,7 +14819,7 @@
     "skill-developer": {
       "name": "skill-developer",
       "type": "skill",
-      "description": "Comprehensive guide for creating and managing skills in Claude Code with auto-activation system, using an illustrative custom hook architecture and concise progressive disclosure and progressive disclosure pattern.",
+      "description": "Design Claude Code skills and troubleshoot trigger rules for a custom hook system. Includes prompt and file examples for projects that implement their own hooks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/skill-developer"
@@ -18115,11 +18119,10 @@
     "gdpr-compliance": {
       "name": "gdpr-compliance",
       "type": "skill",
-      "description": "Implement GDPR data protection requirements. Configure consent management,",
+      "description": "Prepare a GDPR evidence review. Map personal data processing, document legal bases and consent, and plan access requests (DSARs) and processor agreement checks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/gdpr-compliance",
-      "description_ko": "GDPR 데이터 보호 요구 사항을 구현합니다. 동의 관리를 구성합니다."
+      "path": "collected_assets/skills/gdpr-compliance"
     },
     "agentschat-bots": {
       "name": "agentschat-bots",
@@ -18149,11 +18152,10 @@
     "codebase-cleanup-refactor-clean": {
       "name": "codebase-cleanup-refactor-clean",
       "type": "skill",
-      "description": "You are a code refactoring expert specializing in clean code principles, SOLID design patterns, and modern software engineering best practices. Analyze and refactor the provided code to improve its quality, maintainability, and performance.",
+      "description": "Prioritize technical debt across a codebase. Plan incremental refactors across modules, identify duplication and verify behavior after each change.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/codebase-cleanup-refactor-clean",
-      "description_ko": "귀하는 클린 코드 원칙, SOLID 디자인 패턴 및 최신 소프트웨어 엔지니어링 모범 사례를 전문으로 하는 코드 리팩토링 전문가입니다. 제공된 코드를 분석하고 리팩터링하여 품질, 유지 관리 가능성 및 성능을 개선합니다."
+      "path": "collected_assets/skills/codebase-cleanup-refactor-clean"
     },
     "warp-delegate": {
       "name": "warp-delegate",
@@ -18661,7 +18663,7 @@
     "error-diagnostics-smart-debug": {
       "name": "error-diagnostics-smart-debug",
       "type": "skill",
-      "description": "Diagnose failures from reproduction steps, traces, logs and code; test hypotheses and verify a scoped fix without inventing production evidence.",
+      "description": "Triage an incident from redacted stack traces, logs and deployment changes. Compare hypotheses and list missing evidence before proposing a fix.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/error-diagnostics-smart-debug"
@@ -19448,11 +19450,10 @@
     "supabase-postgres-best-practices": {
       "name": "supabase-postgres-best-practices",
       "type": "skill",
-      "description": "Postgres performance optimization and best practices from Supabase. Use this skill when writing, reviewing, or optimizing Postgres queries, schema designs, or database configurations.",
+      "description": "Use the Supabase agent-skills reference files for Postgres query plans, indexes, connection pooling and row-level security reviews.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/supabase-postgres-best-practices",
-      "description_ko": "Supabase의 Postgres 성능 최적화 및 모범 사례. Postgres 쿼리, 스키마 디자인 또는 데이터베이스 구성을 작성, 검토 또는 최적화할 때 이 기술을 사용하십시오."
+      "path": "collected_assets/skills/supabase-postgres-best-practices"
     },
     "gmb-optimization-helper": {
       "name": "gmb-optimization-helper",
@@ -20067,11 +20068,10 @@
     "incident-management": {
       "name": "incident-management",
       "type": "skill",
-      "description": "Implement incident management processes and escalation procedures. Configure",
+      "description": "Coordinate service outages and on-call response. Assign severity, escalate to owners, run an incident room and write a postmortem. Use incident-response for suspected security breaches.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/incident-management",
-      "description_ko": "사고 관리 프로세스 및 에스컬레이션 절차를 구현합니다. 구성"
+      "path": "collected_assets/skills/incident-management"
     },
     "geo-platform-optimizer": {
       "name": "geo-platform-optimizer",
@@ -20153,7 +20153,7 @@
     "zambo": {
       "name": "zambo",
       "type": "skill",
-      "description": "Connect an agent to Zambo: 153 tools behind one remote MCP endpoint, cross-AI handover, memory, and a verifiable AER-1 receipt for every call. Use when a task needs real work done.",
+      "description": "Connect an agent to Zambo: hosted tools behind one remote MCP endpoint, cross-AI handover, memory, and a verifiable AER-1 receipt for every call. Use when a task needs real work done.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/zambo"
@@ -20872,11 +20872,10 @@
     "longbridge-research": {
       "name": "longbridge-research",
       "type": "skill",
-      "description": "Curated upstream guidance for Longbridge Research; use when the workflow matches the user goal.",
+      "description": "Inspect analyst ratings, earnings estimates and company events with Longbridge research tools.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/longbridge-research",
-      "description_ko": "Longbridge Research를 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/longbridge-research"
     },
     "llm-cost-optimization": {
       "name": "llm-cost-optimization",
@@ -20890,20 +20889,18 @@
     "longbridge-derivatives": {
       "name": "longbridge-derivatives",
       "type": "skill",
-      "description": "Curated upstream guidance for Longbridge Derivatives; use when the workflow matches the user goal.",
+      "description": "Read option chains, implied volatility and Greeks using Longbridge derivatives data.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/longbridge-derivatives",
-      "description_ko": "Longbridge 파생상품에 대한 선별된 업스트림 지침; 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/longbridge-derivatives"
     },
     "apify-integration-development": {
       "name": "apify-integration-development",
       "type": "skill",
-      "description": "Curated upstream guidance for Apify Integration Development; use when the workflow matches the user goal.",
+      "description": "Design an Apify Actor integration for another application, from choosing the integration pattern to handling run results.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/apify-integration-development",
-      "description_ko": "Apify 통합 개발을 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/apify-integration-development"
     },
     "unpaid-intern": {
       "name": "unpaid-intern",
@@ -21457,11 +21454,10 @@
     "rclone-cli": {
       "name": "rclone-cli",
       "type": "skill",
-      "description": "Rclone command-line cloud storage manager reference and usage guide. Use this skill whenever the user mentions rclone, or any task involving terminal-based cloud file operations such as upload, download, sync, copy, move, mount, or remote management.",
+      "description": "Use when working with rclone to compare storage backends, interpret flags or plan a transfer. Verify endpoints, direction and deletion risks before running a command.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/rclone-cli",
-      "description_ko": "Rclone 명령줄 클라우드 스토리지 관리자 참조 및 사용 가이드. 사용자가 rclone을 언급하거나 업로드, 다운로드, 동기화, 복사, 이동, 마운트 또는 원격 관리와 같은 터미널 기반 클라우드 파일 작업과 관련된 작업을 언급할 때마다 이 기술을 사용하세요."
+      "path": "collected_assets/skills/rclone-cli"
     },
     "csvw-metadata-contract-testing": {
       "name": "csvw-metadata-contract-testing",
@@ -21908,11 +21904,10 @@
     "makepad-2-0-widgets": {
       "name": "makepad-2-0-widgets",
       "type": "skill",
-      "description": "Makepad 2.0 guidance for widgets; use when building or debugging Makepad UI code.",
+      "description": "Choose and configure Makepad 2.0 widgets, including virtualized lists, using the installed widget API.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/makepad-2-0-widgets",
-      "description_ko": "위젯에 대한 Makepad 2.0 지침; Makepad UI 코드를 빌드하거나 디버깅할 때 사용합니다."
+      "path": "collected_assets/skills/makepad-2-0-widgets"
     },
     "sast-scanning": {
       "name": "sast-scanning",
@@ -22148,11 +22143,10 @@
     "code-showcase-testing-patterns": {
       "name": "code-showcase-testing-patterns",
       "type": "skill",
-      "description": "Jest testing patterns, factory functions, mocking strategies, and TDD workflow. Use when writing unit tests, creating test factories, or following TDD red-green-refactor cycle.",
+      "description": "Use when writing Jest tests for React Native screens with theme providers, mocked GraphQL hooks or repeated setup. Build reusable factories and verify visible behavior after a press.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/code-showcase-testing-patterns",
-      "description_ko": "Jest 테스트 패턴, 팩토리 기능, 모의 전략 및 TDD 작업 흐름. 단위 테스트를 작성하거나, 테스트 팩토리를 생성하거나, TDD 빨간색-녹색-리팩터링 주기를 따를 때 사용합니다."
+      "path": "collected_assets/skills/code-showcase-testing-patterns"
     },
     "api-documenter": {
       "name": "api-documenter",
@@ -22216,11 +22210,10 @@
     "pci-dss-compliance": {
       "name": "pci-dss-compliance",
       "type": "skill",
-      "description": "Implement PCI DSS requirements for payment card data. Configure cardholder",
+      "description": "Prepare a PCI DSS assessment of a cardholder data environment. Scope payment flows and review segmentation, encryption, monitoring and supporting evidence with the assessor.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/pci-dss-compliance",
-      "description_ko": "결제 카드 데이터에 대한 PCI DSS 요구 사항을 구현합니다. 카드홀더 구성"
+      "path": "collected_assets/skills/pci-dss-compliance"
     },
     "ecl-harness-engineer": {
       "name": "ecl-harness-engineer",
@@ -22768,11 +22761,10 @@
     "huggingface-community-evals": {
       "name": "huggingface-community-evals",
       "type": "skill",
-      "description": "Curated upstream guidance for Huggingface Community Evals; use when the workflow matches the user goal.",
+      "description": "Evaluate Hugging Face Hub models with Inspect using local GPU inference or explicitly approved remote providers.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/huggingface-community-evals",
-      "description_ko": "Huggingface Community Evals를 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/huggingface-community-evals"
     },
     "reference-builder": {
       "name": "reference-builder",
@@ -23150,11 +23142,10 @@
     "eas-observe": {
       "name": "eas-observe",
       "type": "skill",
-      "description": "Curated upstream guidance for Eas Observe; use when the workflow matches the user goal.",
+      "description": "Investigate Expo app startup, navigation and custom event performance using EAS Observe.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/eas-observe",
-      "description_ko": "Eas Observe에 대한 엄선된 업스트림 지침; 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/eas-observe"
     },
     "llm-application-dev-ai-assistant": {
       "name": "llm-application-dev-ai-assistant",
@@ -24423,7 +24414,7 @@
     "performance-testing-review-multi-agent-review": {
       "name": "performance-testing-review-multi-agent-review",
       "type": "skill",
-      "description": "Review a defined code diff from relevant correctness, authorization and performance perspectives; delegate only when authorized and reproduce findings centrally.",
+      "description": "Compatibility alias of error-debugging-multi-agent-review. Review a code diff from multiple perspectives and delegate only when authorized.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/performance-testing-review-multi-agent-review"
@@ -25150,11 +25141,10 @@
     "2slides-ppt-generator": {
       "name": "2slides-ppt-generator",
       "type": "skill",
-      "description": "AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into decks, add AI voice narration, and export pages/audio. Use for any \\\"make slides\\\", \\\"create a deck\\\", or \\\"slides from this document\\\" request.",
+      "description": "AI-powered presentation generation via the 2slides API — create slides from text, match a reference image style, summarize documents into decks, add AI voice narration, and export pages/audio. Use when the user chooses 2slides and authorizes sending the source material to this service.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/2slides-ppt-generator",
-      "description_ko": "2slides API를 통한 AI 기반 프레젠테이션 생성 — 텍스트에서 슬라이드 생성, 참조 이미지 스타일 일치, 문서를 데크로 요약, AI 음성 내레이션 추가, 페이지/오디오 내보내기. \\\"슬라이드 만들기\\\", \\\"데크 만들기\\\" 또는 \\\"이 문서에서 슬라이드\\\" 요청에 사용하세요."
+      "path": "collected_assets/skills/2slides-ppt-generator"
     },
     "conductor-implement": {
       "name": "conductor-implement",
@@ -25366,11 +25356,10 @@
     "monte-carlo-analyze-root-cause": {
       "name": "monte-carlo-analyze-root-cause",
       "type": "skill",
-      "description": "Curated upstream guidance for Monte Carlo Analyze Root Cause; use when the workflow matches the user goal.",
+      "description": "Trace a Monte Carlo data incident through upstream dependencies and recent changes to test possible causes.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/monte-carlo-analyze-root-cause",
-      "description_ko": "Monte Carlo 분석 근본 원인을 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/monte-carlo-analyze-root-cause"
     },
     "analytics": {
       "name": "analytics",
@@ -25481,11 +25470,10 @@
     "makepad-2-0-animation": {
       "name": "makepad-2-0-animation",
       "type": "skill",
-      "description": "Makepad 2.0 guidance for animation; use when building or debugging Makepad UI code.",
+      "description": "Implement Makepad 2.0 widget transitions and animator states using the syntax supported by the installed revision.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/makepad-2-0-animation",
-      "description_ko": "애니메이션을 위한 Makepad 2.0 지침; Makepad UI 코드를 빌드하거나 디버깅할 때 사용합니다."
+      "path": "collected_assets/skills/makepad-2-0-animation"
     },
     "poka-yoke": {
       "name": "poka-yoke",
@@ -25743,11 +25731,10 @@
     "image-studio": {
       "name": "image-studio",
       "type": "skill",
-      "description": "Studio de geracao de imagens inteligente — roteamento automatico entre ai-studio-image (fotos humanizadas/influencer) e stability-ai (arte/ ilustracao/edicao). Detecta o tipo de imagem solicitada e escolhe o modelo ideal automaticamente.",
+      "description": "Escolha um gerador de imagens disponível conforme o estilo solicitado, as permissões e o orçamento. Confirme o destino antes de enviar arquivos privados.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/image-studio",
-      "description_ko": "Studio de geracao de imagens inteligente — roteamento automatico entre ai-studio-image(fotos humanizadas/influencer) 및 stable-ai(arte/ilustracao/edicao). 이미지의 팁을 감지하여 이상적인 자동 모델을 찾고자 합니다."
+      "path": "collected_assets/skills/image-studio"
     },
     "salesforce-development": {
       "name": "salesforce-development",
@@ -26492,11 +26479,10 @@
     "hf-cli": {
       "name": "hf-cli",
       "type": "skill",
-      "description": "Curated upstream guidance for Hf Cli; use when the workflow matches the user goal.",
+      "description": "Use the Hugging Face hf CLI to inspect Hub repositories, manage local downloads or prepare an authorized upload.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/hf-cli",
-      "description_ko": "Hf Cli에 대한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/hf-cli"
     },
     "kpi-tracker": {
       "name": "kpi-tracker",
@@ -26855,11 +26841,10 @@
     "expo-animation": {
       "name": "expo-animation",
       "type": "skill",
-      "description": "Curated upstream guidance for Expo Animation; use when the workflow matches the user goal.",
+      "description": "Implement animation and gesture-driven transitions in Expo and React Native, then check motion on a physical device.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/expo-animation",
-      "description_ko": "Expo Animation을 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/expo-animation"
     },
     "break": {
       "name": "break",
@@ -27790,11 +27775,10 @@
     "longbridge-quant": {
       "name": "longbridge-quant",
       "type": "skill",
-      "description": "Curated upstream guidance for Longbridge Quant; use when the workflow matches the user goal.",
+      "description": "Analyze historical price series with Longbridge indicator scripts, quantitative methods and pairs analysis.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/longbridge-quant",
-      "description_ko": "Longbridge Quant에 대한 엄선된 업스트림 지침; 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/longbridge-quant"
     },
     "pakistan-payments-stack": {
       "name": "pakistan-payments-stack",
@@ -27833,11 +27817,10 @@
     "makepad-2-0-events": {
       "name": "makepad-2-0-events",
       "type": "skill",
-      "description": "Makepad 2.0 guidance for events; use when building or debugging Makepad UI code.",
+      "description": "Trace Makepad 2.0 widget actions, event routing and handlers when input does not reach the expected component.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/makepad-2-0-events",
-      "description_ko": "이벤트를 위한 Makepad 2.0 지침; Makepad UI 코드를 빌드하거나 디버깅할 때 사용합니다."
+      "path": "collected_assets/skills/makepad-2-0-events"
     },
     "apify-youtube-transcript-scraper": {
       "name": "apify-youtube-transcript-scraper",
@@ -27886,11 +27869,10 @@
     "monte-carlo-asset-health": {
       "name": "monte-carlo-asset-health",
       "type": "skill",
-      "description": "Curated upstream guidance for Monte Carlo Asset Health; use when the workflow matches the user goal.",
+      "description": "Assess a Monte Carlo data asset’s freshness, alerts, monitoring coverage and upstream health.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/monte-carlo-asset-health",
-      "description_ko": "Monte Carlo Asset Health에 대한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/monte-carlo-asset-health"
     },
     "legal-pages": {
       "name": "legal-pages",
@@ -28889,11 +28871,10 @@
     "backend-development-feature-development": {
       "name": "backend-development-feature-development",
       "type": "skill",
-      "description": "Orchestrate end-to-end backend feature development from requirements to deployment. Use when coordinating multi-phase feature delivery across teams and services.",
+      "description": "Plan and implement a backend feature across services, storage and rollout stages. Use for service contracts, migrations and compatibility checks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/backend-development-feature-development",
-      "description_ko": "요구사항부터 배포까지 엔드투엔드 백엔드 기능 개발을 조율합니다. 팀과 서비스 전반에 걸쳐 다단계 기능 제공을 조정할 때 사용합니다."
+      "path": "collected_assets/skills/backend-development-feature-development"
     },
     "phase-gated-debugging": {
       "name": "phase-gated-debugging",
@@ -29181,11 +29162,10 @@
     "code-showcase-react-ui-patterns": {
       "name": "code-showcase-react-ui-patterns",
       "type": "skill",
-      "description": "Modern React UI patterns for loading states, error handling, and data fetching. Use when building UI components, handling async data, or managing UI states.",
+      "description": "Use when a React list flashes a loading spinner on refresh, error handling hides a retry, or a form accepts duplicate submissions. Includes a standalone React web example.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/code-showcase-react-ui-patterns",
-      "description_ko": "상태 로드, 오류 처리 및 데이터 가져오기를 위한 최신 React UI 패턴입니다. UI 구성 요소를 빌드하거나, 비동기 데이터를 처리하거나, UI 상태를 관리할 때 사용합니다."
+      "path": "collected_assets/skills/code-showcase-react-ui-patterns"
     },
     "swiftui-performance-audit": {
       "name": "swiftui-performance-audit",
@@ -29422,11 +29402,10 @@
     "skill-router": {
       "name": "skill-router",
       "type": "skill",
-      "description": "Use when the user is unsure which skill to use or where to start. Interviews the user with targeted questions and recommends the best skill(s) from the installed library for their goal.",
+      "description": "Help someone choose between available skills or find a starting point for an unclear goal. Compare actual requirements, access and limitations before recommending a workflow.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/skill-router",
-      "description_ko": "사용자가 어떤 스킬을 사용해야 할지, 어디서 시작해야 할지 확신이 없을 때 사용하세요. 타겟 질문으로 사용자를 인터뷰하고 목표에 맞게 설치된 라이브러리에서 최고의 기술을 추천합니다."
+      "path": "collected_assets/skills/skill-router"
     },
     "web-performance-optimization": {
       "name": "web-performance-optimization",
@@ -29521,11 +29500,10 @@
     "makepad-2-0-layout": {
       "name": "makepad-2-0-layout",
       "type": "skill",
-      "description": "Makepad 2.0 guidance for layout; use when building or debugging Makepad UI code.",
+      "description": "Diagnose Makepad 2.0 sizing, flow, clipping and scrolling using Walk and Layout settings.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/makepad-2-0-layout",
-      "description_ko": "레이아웃을 위한 Makepad 2.0 지침; Makepad UI 코드를 빌드하거나 디버깅할 때 사용합니다."
+      "path": "collected_assets/skills/makepad-2-0-layout"
     },
     "photopea-embedded-editor": {
       "name": "photopea-embedded-editor",
@@ -29809,11 +29787,10 @@
     "gcp-audit-logs": {
       "name": "gcp-audit-logs",
       "type": "skill",
-      "description": "Configure GCP Cloud Audit Logs for compliance. Set up log routing and",
+      "description": "Review Google Cloud Audit Logs, Data Access settings and export sinks. Use for Cloud Logging queries, BigQuery analysis and audit alerts in GCP.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/gcp-audit-logs",
-      "description_ko": "규정 준수를 위해 GCP Cloud 감사 로그를 구성합니다. 로그 라우팅을 설정하고"
+      "path": "collected_assets/skills/gcp-audit-logs"
     },
     "moatmri": {
       "name": "moatmri",
@@ -30230,11 +30207,10 @@
     "azure-monitor-audit": {
       "name": "azure-monitor-audit",
       "type": "skill",
-      "description": "Configure Azure Monitor and Activity Log for auditing. Set up diagnostic",
+      "description": "Route Azure Activity Logs and resource diagnostics to Log Analytics. Use for Azure Monitor diagnostic settings, Azure Policy coverage, KQL investigations and alerts.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/azure-monitor-audit",
-      "description_ko": "감사를 위해 Azure Monitor 및 활동 로그를 구성합니다. 진단 설정"
+      "path": "collected_assets/skills/azure-monitor-audit"
     },
     "redesign-existing-projects": {
       "name": "redesign-existing-projects",
@@ -30266,11 +30242,10 @@
     "context-agent": {
       "name": "context-agent",
       "type": "skill",
-      "description": "Agente de contexto para continuidade entre sessoes. Salva resumos, decisoes, tarefas pendentes e carrega briefing automatico na sessao seguinte.",
+      "description": "Agente de contexto para continuidade entre sessoes. Salva resumos, decisoes, tarefas pendentes e permite carregar um briefing na sessao seguinte.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/context-agent",
-      "description_ko": "상담사는 세션 시작부터 계속됩니다. Salva 이력서, decisoes, tarfas pendentes 및 carrega 브리핑은 자동으로 sessao seguinte로 이루어집니다."
+      "path": "collected_assets/skills/context-agent"
     },
     "aws-serverless-eda": {
       "name": "aws-serverless-eda",
@@ -30346,11 +30321,10 @@
     "codebase-cleanup-deps-audit": {
       "name": "codebase-cleanup-deps-audit",
       "type": "skill",
-      "description": "You are a dependency security expert specializing in vulnerability scanning, license compliance, and supply chain security. Analyze project dependencies for known vulnerabilities, licensing issues, outdated packages, and provide actionable remediation strategies.",
+      "description": "Prepare a dependency cleanup report with direct and transitive risks, license findings, upgrade priorities and unresolved follow-up tasks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/codebase-cleanup-deps-audit",
-      "description_ko": "귀하는 취약성 검색, 라이센스 준수 및 공급망 보안을 전문으로 하는 종속성 보안 전문가입니다. 알려진 취약점, 라이선스 문제, 오래된 패키지에 대한 프로젝트 종속성을 분석하고 실행 가능한 해결 전략을 제공합니다."
+      "path": "collected_assets/skills/codebase-cleanup-deps-audit"
     },
     "makepad-dsl": {
       "name": "makepad-dsl",
@@ -30838,7 +30812,7 @@
     "last30days": {
       "name": "last30days",
       "type": "skill",
-      "description": "Research a topic from the last 30 days on Reddit + X + Web, summarize evidence, and write copy-paste-ready prompts for the user's target tool.",
+      "description": "Use for recent news, trending discussions, recommendations or tool-specific prompts from the last 30 days. Compare Reddit, X and web sources, verify dates and cite findings.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/last30days"
@@ -31861,11 +31835,10 @@
     "makepad-2-0-dsl": {
       "name": "makepad-2-0-dsl",
       "type": "skill",
-      "description": "Makepad 2.0 guidance for dsl; use when building or debugging Makepad UI code.",
+      "description": "Read and repair Makepad 2.0 UI declarations, property assignments and bindings in the project’s DSL version.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/makepad-2-0-dsl",
-      "description_ko": "DSL용 Makepad 2.0 지침; Makepad UI 코드를 빌드하거나 디버깅할 때 사용합니다."
+      "path": "collected_assets/skills/makepad-2-0-dsl"
     },
     "memory-handoff": {
       "name": "memory-handoff",
@@ -32196,11 +32169,10 @@
     "audit-logging": {
       "name": "audit-logging",
       "type": "skill",
-      "description": "Implement centralized audit logging and SIEM integration. Configure log",
+      "description": "Plan centralized audit logging and SIEM ingestion across hosts and applications. Choose events, structure JSON logs, configure forwarding and review retention.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/audit-logging",
-      "description_ko": "중앙 집중식 감사 로깅 및 SIEM 통합을 구현합니다. 로그 구성"
+      "path": "collected_assets/skills/audit-logging"
     },
     "agentic-verify": {
       "name": "agentic-verify",
@@ -32834,11 +32806,10 @@
     "aws-mcp-setup": {
       "name": "aws-mcp-setup",
       "type": "skill",
-      "description": "Configure AWS MCP servers for documentation search and API access. Use when setting up AWS MCP, configuring AWS documentation tools, troubleshooting MCP connectivity, or when user mentions aws-mcp, awsdocs, uvx setup, or MCP server configuration.",
+      "description": "Set up AWS MCP for documentation search or authorized account access. Use to choose a server, review configuration or diagnose a connection.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/aws-mcp-setup",
-      "description_ko": "문서 검색 및 API 액세스를 위해 AWS MCP 서버를 구성합니다. AWS MCP 설정, AWS 설명서 도구 구성, MCP 연결 문제 해결 시 또는 사용자가 aws-mcp, awsdocs, uvx 설정 또는 MCP 서버 구성을 언급할 때 사용합니다."
+      "path": "collected_assets/skills/aws-mcp-setup"
     },
     "nosql-expert": {
       "name": "nosql-expert",
@@ -33368,20 +33339,18 @@
     "writing-guidelines": {
       "name": "writing-guidelines",
       "type": "skill",
-      "description": "Curated upstream guidance for Writing Guidelines; use when the workflow matches the user goal.",
+      "description": "Check prose against Vercel writing guidelines and report actionable edits with file and line references.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/writing-guidelines",
-      "description_ko": "글쓰기 지침에 대한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/writing-guidelines"
     },
     "devcontainer-setup": {
       "name": "devcontainer-setup",
       "type": "skill",
-      "description": "Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a project, setting up isolated development environments, or configuring sandboxed Claude Code workspaces.",
+      "description": "Draft a new devcontainer configuration for Python, Node, Rust or Go projects. Covers editor settings, language features and persistent volumes. The upstream template and setup helpers are not bundled.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/devcontainer-setup",
-      "description_ko": "Claude Code, 언어별 도구(Python/Node/Rust/Go) 및 영구 볼륨을 사용하여 devcontainer를 생성합니다. 프로젝트에 devcontainer 지원을 추가하거나, 격리된 개발 환경을 설정하거나, 샌드박스 Claude Code 작업 영역을 구성할 때 사용합니다."
+      "path": "collected_assets/skills/devcontainer-setup"
     },
     "code-of-conduct": {
       "name": "code-of-conduct",
@@ -33547,11 +33516,10 @@
     "eas-app-stores": {
       "name": "eas-app-stores",
       "type": "skill",
-      "description": "Curated upstream guidance for Eas App Stores; use when the workflow matches the user goal.",
+      "description": "Prepare Expo or React Native builds for App Store or Google Play distribution, including signing and submission checks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/eas-app-stores",
-      "description_ko": "Eas App Store를 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/eas-app-stores"
     },
     "optimize-react": {
       "name": "optimize-react",
@@ -34072,11 +34040,10 @@
     "asset-inventory": {
       "name": "asset-inventory",
       "type": "skill",
-      "description": "Maintain IT asset inventory and configuration management database. Track",
+      "description": "Build an IT asset inventory or reconcile cloud resources with a CMDB. Use for asset schemas, ownership tags, configuration records and inventory coverage checks.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/asset-inventory",
-      "description_ko": "IT 자산 인벤토리 및 구성 관리 데이터베이스를 유지 관리합니다. 길"
+      "path": "collected_assets/skills/asset-inventory"
     },
     "hunt-csrf": {
       "name": "hunt-csrf",
@@ -34937,11 +34904,10 @@
     "brand-guidelines-community": {
       "name": "brand-guidelines-community",
       "type": "skill",
-      "description": "To access Anthropic's official brand identity and style resources, use this skill.",
+      "description": "Compatibility alias of brand-guidelines-anthropic. Apply the local snapshot of Anthropic colors and typography only when that brand is requested.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/brand-guidelines-community",
-      "description_ko": "Anthropic의 공식 브랜드 아이덴티티와 스타일 리소스에 접근하려면 이 스킬을 사용하세요."
+      "path": "collected_assets/skills/brand-guidelines-community"
     },
     "board-governance": {
       "name": "board-governance",
@@ -38308,11 +38274,10 @@
     "full-stack-orchestration-full-stack-feature": {
       "name": "full-stack-orchestration-full-stack-feature",
       "type": "skill",
-      "description": "Use when working with full stack orchestration full stack feature",
+      "description": "Deliver a feature spanning an API and its consuming UI. Agree on the contract, test client and server together and plan a compatible rollout.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/full-stack-orchestration-full-stack-feature",
-      "description_ko": "전체 스택 오케스트레이션 전체 스택 기능으로 작업할 때 사용"
+      "path": "collected_assets/skills/full-stack-orchestration-full-stack-feature"
     },
     "gltf-glb-chunk-layout-audit": {
       "name": "gltf-glb-chunk-layout-audit",
@@ -40690,7 +40655,7 @@
     "apify-ultimate-scraper": {
       "name": "apify-ultimate-scraper",
       "type": "skill",
-      "description": "Select a candidate Apify Actor for the requested extraction after checking its current schema, provenance, pricing and limits. The Actor table is a historical shortlist, not a verified availability or best-choice guarantee.",
+      "description": "Use when asked to scrape public posts, reviews or listings via Apify. Select an Actor, check its schema and costs, then run an approved extraction and export CSV or JSON.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/apify-ultimate-scraper"
@@ -41543,11 +41508,10 @@
     "error-debugging-error-analysis": {
       "name": "error-debugging-error-analysis",
       "type": "skill",
-      "description": "You are an expert error analysis specialist with deep expertise in debugging distributed systems, analyzing production incidents, and implementing comprehensive observability solutions.",
+      "description": "Compatibility alias of error-diagnostics-error-analysis. Investigate distributed failures and trace incident causes from available telemetry.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/error-debugging-error-analysis",
-      "description_ko": "귀하는 분산 시스템 디버깅, 생산 사고 분석 및 포괄적인 관찰 솔루션 구현에 대한 심층적인 전문 지식을 갖춘 전문 오류 분석 전문가입니다."
+      "path": "collected_assets/skills/error-debugging-error-analysis"
     },
     "idea-darwin": {
       "name": "idea-darwin",
@@ -42216,11 +42180,10 @@
     "eas-hosting": {
       "name": "eas-hosting",
       "type": "skill",
-      "description": "Curated upstream guidance for Eas Hosting; use when the workflow matches the user goal.",
+      "description": "Deploy an Expo web export and API routes to EAS Hosting and distinguish preview deployments from production.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/eas-hosting",
-      "description_ko": "Eas Hosting을 위한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/eas-hosting"
     },
     "weather-data-reproducibility": {
       "name": "weather-data-reproducibility",
@@ -42363,7 +42326,7 @@
     "datacircle": {
       "name": "datacircle",
       "type": "skill",
-      "description": "Every plan of every GTM API on datacircle.dev, as one file you download and query. Use the file to compare or price a GTM API.",
+      "description": "Compare GTM API plans from a dated Datacircle export, normalizing price, units, coverage and missing fields for a specified workload.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/datacircle"
@@ -42564,11 +42527,10 @@
     "eas-simulator": {
       "name": "eas-simulator",
       "type": "skill",
-      "description": "Curated upstream guidance for Eas Simulator; use when the workflow matches the user goal.",
+      "description": "Run and interact with a remote iOS simulator or Android emulator on EAS infrastructure when local devices are unavailable.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/eas-simulator",
-      "description_ko": "Eas Simulator에 대한 엄선된 업스트림 지침 워크플로가 사용자 목표와 일치할 때 사용합니다."
+      "path": "collected_assets/skills/eas-simulator"
     },
     "vexor": {
       "name": "vexor",
@@ -43274,11 +43236,10 @@
     "access-review": {
       "name": "access-review",
       "type": "skill",
-      "description": "Conduct periodic access reviews and certifications. Implement access",
+      "description": "Use for quarterly access audits and permission recertification in AWS IAM, GitHub and Okta. Review possible dormant accounts, record owner decisions and prepare evidence from approved exports.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/access-review",
-      "description_ko": "정기적인 액세스 검토 및 인증을 수행합니다. 액세스 구현"
+      "path": "collected_assets/skills/access-review"
     },
     "gemini-api-dev": {
       "name": "gemini-api-dev",
@@ -43594,7 +43555,7 @@
     "loki-mode": {
       "name": "loki-mode",
       "type": "skill",
-      "description": "Historical 2.35.x multi-agent workflow for turning a scoped PRD into reviewed implementation; includes experimental runner and benchmark artifacts.",
+      "description": "Use when asked to build from a product spec or PRD with a multi-agent workflow. Plan one feature, coordinate task ownership, verify acceptance criteria and record continuity.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/loki-mode"
@@ -44033,11 +43994,10 @@
     "diary": {
       "name": "diary",
       "type": "skill",
-      "description": "Unified Diary System: A context-preserving automated logger for multi-project development.",
+      "description": "Append a private daily project log. Use optional cross-project summaries, Notion sync or Obsidian backup only when requested. A local entry needs no cloud account.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/diary",
-      "description_ko": "통합 일기 시스템(Unified Diary System): 다중 프로젝트 개발을 위한 상황을 보존하는 자동 로거입니다."
+      "path": "collected_assets/skills/diary"
     },
     "electron-drive-skill": {
       "name": "electron-drive-skill",
@@ -64473,6 +64433,15 @@
       "path": "collected_assets/agents/architect.md",
       "description_ko": "시스템 기술, ölçeklenebilirlik 및 teknik karar alma için yazılım mimarisi 전문가. 계획을 세우는 사람들은 시스템을 살펴보고 PROAKTİF의 계획을 확인하는 데 도움을 받을 수 있습니다."
     },
+    "qa-tester": {
+      "name": "qa-tester",
+      "type": "agent",
+      "description": "QA Agent. Tests all acceptance criteria and edge cases from orchestrator-output.md. Generates a structured qa-report.md with pass/fail per criterion and bug triage. Loops back to implement if bugs found (max 2 iterations).",
+      "source_repo": "https://github.com/wshobson/agents.git",
+      "source_name": "wshobson/agents",
+      "path": "collected_assets/agents/qa-tester.md",
+      "description_ko": "QA 에이전트. Orchestrator-output.md에서 모든 승인 기준과 엣지 케이스를 테스트합니다. 기준에 따라 합격/불합격 및 버그 분류가 포함된 구조화된 qa-report.md를 생성합니다. 버그가 발견되면 구현하기 위해 루프백합니다(최대 2회 반복)."
+    },
     "playwright": {
       "name": "playwright",
       "type": "agent",
@@ -64481,15 +64450,6 @@
       "source_name": "wshobson/agents",
       "path": "collected_assets/agents/playwright.md",
       "description_ko": "극작가 테스트 에이전트. FRONTEND 작업에 대해서만 실행됩니다. 페이지 개체 패턴을 사용하여 실제 브라우저에서 허용 기준을 확인합니다. 성공하면 전달하고 실패하면 개발자에게 다시 라우팅합니다."
-    },
-    "qa": {
-      "name": "qa",
-      "type": "agent",
-      "description": "QA Agent. Tests all acceptance criteria and edge cases from orchestrator-output.md. Generates a structured qa-report.md with pass/fail per criterion and bug triage. Loops back to implement if bugs found (max 2 iterations).",
-      "source_repo": "https://github.com/wshobson/agents.git",
-      "source_name": "wshobson/agents",
-      "path": "collected_assets/agents/qa.md",
-      "description_ko": "QA 에이전트. Orchestrator-output.md에서 모든 승인 기준과 엣지 케이스를 테스트합니다. 기준에 따라 합격/불합격 및 버그 분류가 포함된 구조화된 qa-report.md를 생성합니다. 버그가 발견되면 구현하기 위해 루프백합니다(최대 2회 반복)."
     },
     "implement": {
       "name": "implement",
