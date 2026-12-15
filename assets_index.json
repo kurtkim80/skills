@@ -13879,7 +13879,7 @@
     "msbuild": {
       "name": "msbuild",
       "type": "skill",
-      "description": "Use before MSBuild custom-target or incremental-generation repairs, XML/import/hook review, .binlog capture/replay, or assessing supported/unsupported build-speedup claims and controlled timings, even without a checkout. For MSBuild authoring itself, activate before reviewing/editing .proj/.props/.targets/.csproj/.fsproj/.vbproj or Directory.Build files, including no-change import reviews. Framework/API/.NET/ASP.NET upgrade plans and working non-SDK-to-SDK/packages.config conversions are migrations, even if they mention .csproj/NuGet: DO NOT activate. A failing assertion after a successful build is code/test debugging: DO NOT activate. Check Import/Exists, required and NuGet build/buildTransitive/nuspec imports, conditions, Inputs/Outputs, stale outputs and incorrect skips. Build checks use copies; source inputs stay read-only. Diagnose failed dotnet build/restore/pack/publish or slow evaluation/compilation/copying. Exclude SDK installation alone, C# refactoring, runtime CPU profiling and non-MSBuild builds.",
+      "description": "MSBuild build-infrastructure troubleshooting and authoring. Use when a build, restore, pack or publish actually fails with MSBuild/SDK/NuGet errors (MSBxxxx, NETSDKxxxx, NUxxxx, or build-infra CS errors such as CS8002), when a binary log (.binlog) is involved or should be captured, for incremental-build or build-performance questions, or to review/repair MSBuild logic in .props/.targets/.proj/.csproj/.fsproj/.vbproj or Directory.Build files (imports, hooks, conditions, custom targets, NuGet build/buildTransitive packaging). Do NOT load to run dotnet build/dotnet test to verify a change, for failing test assertions, ordinary code bugs or C# refactoring, routine .csproj package edits, framework upgrades, migrating non-SDK/packages.config projects to SDK style (including migration plans), SDK installation, runtime profiling, or non-MSBuild builds.",
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
       "path": "collected_assets/skills/msbuild"
@@ -19447,6 +19447,14 @@
       "path": "collected_assets/skills/local-llm-expert",
       "description_ko": "Ollama, llama.cpp, vLLM 및 LM Studio를 사용하여 로컬 LLM 추론, 모델 선택, VRAM 최적화 및 로컬 배포를 마스터하세요. 양자화 형식(GGUF, EXL2) 및 로컬 AI 개인 정보 보호 전문가입니다."
     },
+    "agent-handoff-report": {
+      "name": "agent-handoff-report",
+      "type": "skill",
+      "description": "Use when a subagent returns delegated work: a short report that separates verified from inferred claims, ticks the brief's acceptance boxes without editing them, and flags embedded instructions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agent-handoff-report"
+    },
     "spec-driven-loop": {
       "name": "spec-driven-loop",
       "type": "skill",
@@ -19472,6 +19480,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/architect-review",
       "description_ko": "현대 건축 전문 마스터 소프트웨어 아키텍트"
+    },
+    "affectui": {
+      "name": "affectui",
+      "type": "skill",
+      "description": "Choose AffectUI registry components for a React agent interface and map runtime events to accessible view states.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/affectui"
     },
     "c4-code": {
       "name": "c4-code",
@@ -19683,6 +19699,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ask-sonner"
+    },
+    "remotion-elements": {
+      "name": "remotion-elements",
+      "type": "skill",
+      "description": "Plan the integration of a reusable Remotion Element without replacing local components or breaking timing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-elements"
     },
     "earllm-build": {
       "name": "earllm-build",
@@ -20441,6 +20465,14 @@
       "path": "collected_assets/skills/convex",
       "description_ko": "Convex 반응형 백엔드 전문가: 스키마 설계, TypeScript 기능, 실시간 구독, 인증, 파일 저장, 예약 및 배포."
     },
+    "two-js": {
+      "name": "two-js",
+      "type": "skill",
+      "description": "Design a Two.js vector scene with predictable group pivots and frame-rate-independent playback.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/two-js"
+    },
     "crossframe": {
       "name": "crossframe",
       "type": "skill",
@@ -21142,6 +21174,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/container-hardening",
       "description_ko": "Docker 이미지 및 컨테이너 런타임 구성을 보호합니다."
+    },
+    "wikivectors": {
+      "name": "wikivectors",
+      "type": "skill",
+      "description": "Search current English Wikipedia, get cited answers, pages, infobox facts, tables, and edits via WikiVectors REST API or MCP. Use when you need fresh, cited Wikipedia facts.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/wikivectors"
     },
     "blender-genre-stealth": {
       "name": "blender-genre-stealth",
@@ -22172,6 +22212,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/pentest-checklist",
       "description_ko": "침투 테스트 계획, 실행 및 후속 조치를 위한 포괄적인 체크리스트를 제공합니다. 발견된 취약점에 대한 철저한 준비, 적절한 범위 지정 및 효과적인 해결을 보장합니다."
+    },
+    "parallel-workstream-delegation": {
+      "name": "parallel-workstream-delegation",
+      "type": "skill",
+      "description": "Split one goal into dependency-aware workstreams, run independent lines concurrently, verify each claimed artifact, resume interrupted work and merge one evidence-backed report.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/parallel-workstream-delegation"
     },
     "remotion-to-hyperframes": {
       "name": "remotion-to-hyperframes",
@@ -23480,6 +23528,14 @@
       "path": "collected_assets/skills/azure-microsoft-playwright-testing-ts",
       "description_ko": "클라우드 호스팅 브라우저와 통합 Azure Portal 보고를 통해 대규모로 Playwright 테스트를 실행하세요."
     },
+    "marches-du-maroc": {
+      "name": "marches-du-maroc",
+      "type": "skill",
+      "description": "Search Moroccan public procurement over MCP: open tenders, purchase orders, buyers, winning companies and price benchmarks. Use when asked about tenders, public buyers or public bid pricing in Morocco.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/marches-du-maroc"
+    },
     "neon-postgres-branches": {
       "name": "neon-postgres-branches",
       "type": "skill",
@@ -23753,6 +23809,22 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/hls-subtitle-rendition-group-audit"
+    },
+    "tinyfish-web-agent": {
+      "name": "tinyfish-web-agent",
+      "type": "skill",
+      "description": "Run a TinyFish Web Agent (TinyAgent) task on a real website and get JSON back, or open a hosted TinyFish browser session for your own Playwright code.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/tinyfish-web-agent"
+    },
+    "gifenc": {
+      "name": "gifenc",
+      "type": "skill",
+      "description": "Plan RGBA to GIF encoding with gifenc and diagnose palette flicker, timing drift or transparency artifacts.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gifenc"
     },
     "geo-prospect": {
       "name": "geo-prospect",
@@ -24936,6 +25008,14 @@
       "path": "collected_assets/skills/hugo-to-markdown",
       "description_ko": "Hugo 문서 사이트와 Hugo 관리 콘텐츠를 표준 Markdown으로 변환합니다."
     },
+    "backlinks": {
+      "name": "backlinks",
+      "type": "skill",
+      "description": "Get a website its first backlinks: pick sites that fit, write each listing, keep a tracker in the repository and check that the links are live and dofollow.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/backlinks"
+    },
     "stitch-loop": {
       "name": "stitch-loop",
       "type": "skill",
@@ -25153,6 +25233,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/unreal-packaging"
+    },
+    "council": {
+      "name": "council",
+      "type": "skill",
+      "description": "召集四方会议处理模糊决策、权衡取舍及继续/停止决策。当存在多个有效路径且需要在选择前进行结构化异议时使用。",
+      "source_repo": "https://github.com/affaan-m/ECC.git",
+      "source_name": "affaan-m/ECC",
+      "path": "collected_assets/skills/council"
     },
     "seo-aeo-blog-writer": {
       "name": "seo-aeo-blog-writer",
@@ -25392,6 +25480,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/train-sentence-transformers",
       "description_ko": "검색, 유사성, 클러스터링, 분류, 순위 재지정 및 관련 임베딩 작업을 위해 SentenceTransformer, CrossEncoder 및 SparseEncoder 모델을 훈련하거나 미세 조정합니다."
+    },
+    "tweenjs": {
+      "name": "tweenjs",
+      "type": "skill",
+      "description": "Trace CreateJS TweenJS timelines and resolve conflicting target updates or duplicate ticks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/tweenjs"
     },
     "clearprose-editorial": {
       "name": "clearprose-editorial",
@@ -26877,6 +26973,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/keyword-density-checker"
     },
+    "otc-fund-holding-period-check": {
+      "name": "otc-fund-holding-period-check",
+      "type": "skill",
+      "description": "Read-only holding-period and prospectus-based redemption-fee audit for China OTC mutual fund exports (no order execution or wallet access).",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/otc-fund-holding-period-check"
+    },
     "linux-hardening": {
       "name": "linux-hardening",
       "type": "skill",
@@ -27338,6 +27442,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/iterate-pr",
       "description_ko": "CI가 통과할 때까지 PR을 반복합니다. CI 오류를 수정하거나, 검토 피드백을 처리하거나, 모든 확인 사항이 녹색이 ​​될 때까지 지속적으로 수정 사항을 푸시해야 하는 경우에 사용하세요. 피드백-수정-푸시-대기 주기를 자동화합니다."
+    },
+    "konva": {
+      "name": "konva",
+      "type": "skill",
+      "description": "Diagnose Konva canvas editor drift during zoom, dragging and nested group transforms.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/konva"
     },
     "procedural-gen": {
       "name": "procedural-gen",
@@ -27953,6 +28065,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/geopackage-rtree-id-envelope-audit"
     },
+    "motion-canvas": {
+      "name": "motion-canvas",
+      "type": "skill",
+      "description": "Plan generator-based Motion Canvas scenes and diagnose unexpected overlap or pauses.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/motion-canvas"
+    },
     "error-debugging-error-trace": {
       "name": "error-debugging-error-trace",
       "type": "skill",
@@ -28428,6 +28548,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-vegetation-artist"
     },
+    "remotion-markup": {
+      "name": "remotion-markup",
+      "type": "skill",
+      "description": "Review frame-driven React composition markup for deterministic timing, layering and clipping in Remotion.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-markup"
+    },
     "markstream-vue2-vite": {
       "name": "markstream-vue2-vite",
       "type": "skill",
@@ -28529,6 +28657,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/text-to-html-converter"
+    },
+    "slidemuse": {
+      "name": "slidemuse",
+      "type": "skill",
+      "description": "Turn PDFs, papers, or reports into visually unified image-based PPT decks, with optional editable PPTX restoration. Use for presentation generation from source documents.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/slidemuse"
     },
     "dependency-analysis": {
       "name": "dependency-analysis",
@@ -29369,6 +29505,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/kubernetes-crd-storage-version-audit"
+    },
+    "remotion-maps": {
+      "name": "remotion-maps",
+      "type": "skill",
+      "description": "Plan a reproducible map animation in Remotion and keep route overlays aligned with the camera.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-maps"
     },
     "shader-programming": {
       "name": "shader-programming",
@@ -30411,6 +30555,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agents-v2-py"
     },
+    "remotion-multimedia": {
+      "name": "remotion-multimedia",
+      "type": "skill",
+      "description": "Plan a Mediabunny metadata probe for Remotion and diagnose missing tracks or incorrect frame estimates.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-multimedia"
+    },
     "remotion-interactivity": {
       "name": "remotion-interactivity",
       "type": "skill",
@@ -31041,6 +31193,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/bevy-ecs-expert",
       "description_ko": "시스템, 쿼리, 리소스 및 병렬 스케줄링을 다루는 Master Bevy의 Rust 기반 엔터티 구성 요소 시스템(ECS)입니다."
+    },
+    "motion-animation": {
+      "name": "motion-animation",
+      "type": "skill",
+      "description": "Design interruptible React enter and exit transitions with Motion and diagnose missing exits.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/motion-animation"
     },
     "container-registries": {
       "name": "container-registries",
@@ -31768,6 +31928,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/complexity-cuts",
       "description_ko": "확인-복귀-중지 기능을 갖춘 한 번에 하나씩 변환하는 플레이북을 통해 기존 코드의 Big-O를 낮춥니다. 새로운 코드의 경우 lemmaly를 사용하세요. 수학 수준의 승리를 얻으려면 mathguard로 에스컬레이션하세요."
+    },
+    "remotion-license": {
+      "name": "remotion-license",
+      "type": "skill",
+      "description": "Prepare a Remotion licensing question with project facts, official references and unresolved terms.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-license"
     },
     "faf-wizard": {
       "name": "faf-wizard",
@@ -33906,6 +34074,14 @@
       "path": "collected_assets/skills/mailtrap-setting-up-sending-domain",
       "description_ko": "메일트랩 전송 도메인을 추가 또는 확인하고, DNS 전파 문제를 해결하고, SPF/DKIM/DMARC 레코드를 게시하고, 규정 준수를 완료하세요."
     },
+    "infracircle": {
+      "name": "infracircle",
+      "type": "skill",
+      "description": "Find the best bare metal server for a need: dedicated servers of thousands of providers, with price, specs, location and provider rating, from infracircle's open API or MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/infracircle"
+    },
     "hunt-tls-network": {
       "name": "hunt-tls-network",
       "type": "skill",
@@ -35210,6 +35386,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/trello-automation",
       "description_ko": "Rube MCP(Composio)를 통해 Trello 보드, 카드 및 워크플로를 자동화합니다. 프로그래밍 방식으로 카드를 만들고, 목록을 관리하고, 구성원을 할당하고, 보드 전체를 검색하세요."
+    },
+    "remotion-saas": {
+      "name": "remotion-saas",
+      "type": "skill",
+      "description": "Design tenant-isolated render jobs for a Remotion application with retries and bounded costs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-saas"
     },
     "seo-page": {
       "name": "seo-page",
@@ -37176,7 +37360,7 @@
     "lintlang-audit": {
       "name": "lintlang-audit",
       "type": "skill",
-      "description": "Audit named agent instructions, tool definitions, and supported Python prompts with local LintLang checks; return finding codes and locations without changing files.",
+      "description": "Lint SKILL.md, AGENTS.md, CLAUDE.md, Cursor rules and Python prompts. Audit agent instructions for direct conflicts and check tool descriptions and schemas in named local files.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/lintlang-audit"
@@ -39436,6 +39620,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/python-sqlite-transaction-control"
     },
+    "lume": {
+      "name": "lume",
+      "type": "skill",
+      "description": "Diagnose invisible LUME custom elements, camera placement and sizing in a web component scene.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/lume"
+    },
     "sops-encryption": {
       "name": "sops-encryption",
       "type": "skill",
@@ -39826,6 +40018,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ldraw-spacecraft"
+    },
+    "ola-animation": {
+      "name": "ola-animation",
+      "type": "skill",
+      "description": "Smooth rapidly changing numeric targets with Ola while preserving the authoritative input state.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ola-animation"
     },
     "customer-research": {
       "name": "customer-research",
@@ -42942,6 +43142,14 @@
       "path": "collected_assets/skills/lightning-channel-factories",
       "description_ko": "라이트닝 네트워크 채널 팩토리, 다자간 채널, LSP 아키텍처 및 소프트 포크가 없는 비트코인 ​​레이어 2 확장에 대한 기술 참조입니다. Decker-Wattenhofer, 타임아웃 트리, MuSig2 키 집계, HTLC/PTLC 전달 및 감시탑 침해 탐지를 다룹니다."
     },
+    "openshorts-local-clip-pipeline": {
+      "name": "openshorts-local-clip-pipeline",
+      "type": "skill",
+      "description": "Deploy and operate mutonby/openshorts (MIT) locally via Docker Compose for watermark-free long-to-short 9:16 video clipping, active face-tracking or split-screen podcast framing, and FFmpeg safe-zone/loudness QA.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/openshorts-local-clip-pipeline"
+    },
     "upgrading-expo": {
       "name": "upgrading-expo",
       "type": "skill",
@@ -43051,6 +43259,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-collision-proxy"
+    },
+    "btai": {
+      "name": "btai",
+      "type": "skill",
+      "description": "Install and run tested one-shot CLI tools for document and data chores through the btai command. Use when the agent must create or convert files and you want a tool that was tested before it shipped.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/btai"
     },
     "pre-boarding": {
       "name": "pre-boarding",
@@ -43462,6 +43678,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/junta-leiloeiros"
+    },
+    "be-delusional": {
+      "name": "be-delusional",
+      "type": "skill",
+      "description": "Rewrite a prompt around a measurable stretch goal, a hard constraint and a verification plan when the user asks to push a target 10x or 100x.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/be-delusional"
     },
     "vulnerability-scanning": {
       "name": "vulnerability-scanning",
@@ -44195,6 +44419,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/pkg-config-static-link-closure-testing"
+    },
+    "remotion-studio": {
+      "name": "remotion-studio",
+      "type": "skill",
+      "description": "Diagnose a missing or incorrect composition preview in Remotion Studio using local project evidence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-studio"
     },
     "kotler-macro-analyzer": {
       "name": "kotler-macro-analyzer",
@@ -44956,6 +45188,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ldraw-find-constructions-and-parts"
     },
+    "remotion-upgrade": {
+      "name": "remotion-upgrade",
+      "type": "skill",
+      "description": "Plan a version-aligned Remotion upgrade across workspaces and identify rollback and render checks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/remotion-upgrade"
+    },
     "blender-compositing": {
       "name": "blender-compositing",
       "type": "skill",
@@ -45213,6 +45453,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/eu-einvoicing-en16931-compliance"
+    },
+    "shifty": {
+      "name": "shifty",
+      "type": "skill",
+      "description": "Design Shifty object tweens that remain continuous when an interaction changes target midway.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/shifty"
     },
     "trtc-chat-ios": {
       "name": "trtc-chat-ios",
@@ -46553,6 +46801,14 @@
       "path": "collected_assets/skills/skill-optimizer",
       "description_ko": "실제 세션 데이터와 연구 지원 정적 분석을 통해 상담원 기술(SKILL.md)을 진단하고 최적화합니다. Claude Code, Codex 및 모든 Agent Skills 호환 에이전트와 함께 작동합니다."
     },
+    "readanydoc-document-parsing": {
+      "name": "readanydoc-document-parsing",
+      "type": "skill",
+      "description": "Use when the user needs a PDF, scan, photo or Office file read into Markdown, or exact fields extracted as JSON with the page each value came from, via the open-source ReadAnyDoc MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/readanydoc-document-parsing"
+    },
     "codex-subagent": {
       "name": "codex-subagent",
       "type": "skill",
@@ -46665,14 +46921,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/unship",
       "description_ko": "AI 에이전트가 만든 UI 변형을 실제 앱에서 로컬로 비교한 다음 하나를 유지하고 사용하지 않는 임시 코드를 정리합니다."
-    },
-    "be-delusional": {
-      "name": "be-delusional",
-      "type": "skill",
-      "description": "Rewrite a prompt around a measurable stretch goal, a hard constraint and a verification plan when the user asks to push a target 10x or 100x.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/be-delusional"
     },
     "screenstudio-alt": {
       "name": "screenstudio-alt",
@@ -58005,6 +58253,15 @@
       "path": "collected_assets/skills/discover-harness",
       "description_ko": ">-"
     },
+    "migrate-policy-rego-v1": {
+      "name": "migrate-policy-rego-v1",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/migrate-policy-rego-v1",
+      "description_ko": ">-"
+    },
     "deployment-readiness": {
       "name": "deployment-readiness",
       "type": "skill",
@@ -58993,14 +59250,6 @@
       "source_repo": "https://github.com/affaan-m/ECC.git",
       "source_name": "affaan-m/ECC",
       "path": "collected_assets/skills/kotlin-ktor-patterns"
-    },
-    "council": {
-      "name": "council",
-      "type": "skill",
-      "description": "召集四方会议处理模糊决策、权衡取舍及继续/停止决策。当存在多个有效路径且需要在选择前进行结构化异议时使用。",
-      "source_repo": "https://github.com/affaan-m/ECC.git",
-      "source_name": "affaan-m/ECC",
-      "path": "collected_assets/skills/council"
     },
     "config-health": {
       "name": "config-health",
