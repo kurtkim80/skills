@@ -18623,6 +18623,14 @@
       "path": "collected_assets/skills/slack-bot-builder",
       "description_ko": "Python 전반에 걸쳐 Bolt 프레임워크를 사용하여 Slack 앱을 구축하고,"
     },
+    "receipts": {
+      "name": "receipts",
+      "type": "skill",
+      "description": "Review, rate, or honestly assess a coding project: verified how-done, remaining agent-hours, hell zone, and next steps.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/receipts"
+    },
     "payment-integration": {
       "name": "payment-integration",
       "type": "skill",
@@ -19098,6 +19106,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/email-crm-contact-scorer"
+    },
+    "og-social-card-audit": {
+      "name": "og-social-card-audit",
+      "type": "skill",
+      "description": "Audit a web repository's OpenGraph/Twitter social preview cards, favicon/PWA icon matrix (180x180, 192x192, 512x512), relative og:image bugs, and oversized (>500 KB) LCP images offline before launch.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/og-social-card-audit"
     },
     "emil-design-eng": {
       "name": "emil-design-eng",
@@ -21493,6 +21509,14 @@
       "path": "collected_assets/skills/api-analyzer",
       "description_ko": "제공된 입력(메서드, URL, 헤더, 본문, 인증, 쿼리 매개변수)을 기반으로 API 요청이 올바른지 확인합니다."
     },
+    "takhrij": {
+      "name": "takhrij",
+      "type": "skill",
+      "description": "Verify Quranic verses, classical Arabic hadith citations, and known fabrications offline before emitting or merging text using the takhrij CLI or MCP.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/takhrij"
+    },
     "motion-art-direction": {
       "name": "motion-art-direction",
       "type": "skill",
@@ -23467,6 +23491,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/geopackage-srs-catalog-audit"
     },
+    "agentapigate-web-data-mcp": {
+      "name": "agentapigate-web-data-mcp",
+      "type": "skill",
+      "description": "Query live Google SERP, news, B2B company firmographics, ATS jobs, and e-commerce prices in normalized JSON via AgentAPIGate's read-only MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agentapigate-web-data-mcp"
+    },
     "using-n8n-mcp-skills": {
       "name": "using-n8n-mcp-skills",
       "type": "skill",
@@ -25373,6 +25405,14 @@
       "path": "collected_assets/skills/hunt-spa-api",
       "description_ko": "공개 JS 번들에서 단일 페이지 앱의 숨겨진 백엔드 API를 찾아보세요."
     },
+    "difftorule": {
+      "name": "difftorule",
+      "type": "skill",
+      "description": "Infer deterministic business rules and restricted SQL from before/after CSV/XLSX diffs, resolve ambiguity with Q(x), and gate 3-lane updates.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/difftorule"
+    },
     "read-all-adrs": {
       "name": "read-all-adrs",
       "type": "skill",
@@ -25642,6 +25682,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/osint-recon-opsec"
     },
+    "nidooffice": {
+      "name": "nidooffice",
+      "type": "skill",
+      "description": "Create, read, audit, convert and edit local DOCX, XLSX, PPTX and PDF files via NidoOffice CLI and MCP without cloud uploads.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/nidooffice"
+    },
     "re-create": {
       "name": "re-create",
       "type": "skill",
@@ -25796,6 +25844,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/find-bugs",
       "description_ko": "로컬 브랜치 변경 사항에서 버그, 보안 취약점, 코드 품질 문제를 찾아보세요. 현재 분기의 변경 사항 검토, 버그 찾기, 보안 검토 또는 감사 코드를 요청받을 때 사용합니다."
+    },
+    "light-rsi": {
+      "name": "light-rsi",
+      "type": "skill",
+      "description": "Keep acceptance criteria and review prompts with a project, then have fresh sessions check raw results across repeated rounds.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/light-rsi"
     },
     "sync-lipsync": {
       "name": "sync-lipsync",
@@ -26733,6 +26789,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-eventhub-rust",
       "description_ko": "Rust용 Azure Event Hubs SDK. 이벤트 전송 및 수신, 스트리밍 데이터 수집에 사용됩니다."
+    },
+    "browser-dst-fold-check": {
+      "name": "browser-dst-fold-check",
+      "type": "skill",
+      "description": "Check whether a browser agenda distinguishes two bookings in the repeated hour when daylight saving time ends. Use when the same local time appears twice or a slot seems missing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/browser-dst-fold-check"
     },
     "sharp-coder": {
       "name": "sharp-coder",
@@ -27833,6 +27897,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-texture-workflow"
+    },
+    "podcast-splitscreen-916-reframe": {
+      "name": "podcast-splitscreen-916-reframe",
+      "type": "skill",
+      "description": "Convert 16:9 two-speaker podcasts into 1080x1920 (9:16) stacked split-screen Shorts locally via FFmpeg with distortion-free 1080x960 halves, 1-frame alignment proof, -14 LUFS loudness, and non-destructive (-n) writes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/podcast-splitscreen-916-reframe"
     },
     "active-directory-attacks": {
       "name": "active-directory-attacks",
@@ -34056,6 +34128,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/lurkapi-ad-research"
     },
+    "inspect-ai-regression-check": {
+      "name": "inspect-ai-regression-check",
+      "type": "skill",
+      "description": "Compare two saved Inspect AI evaluation logs against a planned roster. Find regressions hidden by unchanged accuracy, account for missing scores and optionally make a replay for review.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/inspect-ai-regression-check"
+    },
     "crossframe-teach": {
       "name": "crossframe-teach",
       "type": "skill",
@@ -35666,6 +35746,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/prometheus-alert-rule-testing"
+    },
+    "parlayapi-archive-coverage": {
+      "name": "parlayapi-archive-coverage",
+      "type": "skill",
+      "description": "Check historical sports odds coverage for an exact sport and source in ParlayAPI. Use before a backtest to catch empty source filters, date gaps and rows without verified prices.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/parlayapi-archive-coverage"
     },
     "posix-shell-pro": {
       "name": "posix-shell-pro",
@@ -38991,6 +39079,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agent-reels"
     },
+    "runware-media": {
+      "name": "runware-media",
+      "type": "skill",
+      "description": "Generate images, videos, audio and 3D through the Runware API: read the model's public schema and price, estimate the price, get approval, submit once as an async task, poll and download.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/runware-media"
+    },
     "javascript-animation": {
       "name": "javascript-animation",
       "type": "skill",
@@ -41900,6 +41996,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/etsy-search-listings"
+    },
+    "astra-video-rough-cut-budget-guard": {
+      "name": "astra-video-rough-cut-budget-guard",
+      "type": "skill",
+      "description": "Pre-chunk long raw videos locally with FFmpeg/FFprobe (or the zero-dependency MIT astra-video-guard CLI) to stay under GPT-6.3 Astra's 272K input-token pricing cliff, produce bounded rough-cut EDLs, cut directly from the high-res master non-destructively, and verify -14 LUFS & 9:16 safe zones.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/astra-video-rough-cut-budget-guard"
     },
     "subagent-driven-development": {
       "name": "subagent-driven-development",
@@ -46425,6 +46529,14 @@
       "path": "collected_assets/skills/apple-notes-search",
       "description_ko": "apple-notes MCP 서버를 통해 사용자 자신의 Apple Notes 전반에 걸쳐 의미론적 + 키워드 검색 및 연결 검색이 가능합니다. 사용자가 자신의 노트에서 무언가를 찾고, 회상하고, 종합하고 싶거나 명확하지 않은 연결/관련 노트를 표면화하려는 경우에 사용하세요. macOS, 온디바이스."
     },
+    "blender-medical-animation": {
+      "name": "blender-medical-animation",
+      "type": "skill",
+      "description": "Create educational 3D anatomy animations in Blender with Python, including exploded views, tracked labels, anatomical mesh checks and verified FFmpeg exports.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/blender-medical-animation"
+    },
     "gh-image": {
       "name": "gh-image",
       "type": "skill",
@@ -46490,11 +46602,10 @@
     "ejentum-reasoning-harness": {
       "name": "ejentum-reasoning-harness",
       "type": "skill",
-      "description": "MCP server exposing four cognitive harness modes (reasoning, code, anti-deception, memory). Each call returns an engineered scaffold (failure pattern, procedure, suppression vectors, falsification test) the agent ingests before generating.",
+      "description": "MCP server exposing four cognitive harness modes (reasoning, code, anti-deception, memory). Each call returns an engineered scaffold (failure pattern, procedure, suppression vectors, falsification test) for optional review.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/ejentum-reasoning-harness",
-      "description_ko": "네 가지 인지 활용 모드(추론, 코드, 사기 방지, 메모리)를 노출하는 MCP 서버입니다. 각 호출은 에이전트가 생성하기 전에 수집하는 엔지니어링된 스캐폴드(실패 패턴, 절차, 억제 벡터, 위조 테스트)를 반환합니다."
+      "path": "collected_assets/skills/ejentum-reasoning-harness"
     },
     "cowork-to-code-bridge": {
       "name": "cowork-to-code-bridge",
@@ -46568,6 +46679,14 @@
       "path": "collected_assets/skills/odw",
       "description_ko": "동적 다중 에이전트 워크플로우 — 먼저 계획한 다음 로컬 odw 데몬을 통한 적대적 검증을 통해 병렬 에이전트를 조정합니다. 사용자가 \"워크플로\"를 요청하거나 \"울트라코드\"라고 말하거나 병렬 에이전트의 이점을 누릴 수 있는 많은 파일/항목에 걸친 작업을 전달할 때 사용합니다."
     },
+    "isometric-technical-svg": {
+      "name": "isometric-technical-svg",
+      "type": "skill",
+      "description": "Draw dimension-driven isometric SVG diagrams of hardware, stacked modules and exploded assemblies with aligned details, readable outlines and a fitted viewBox.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/isometric-technical-svg"
+    },
     "mercury-mcp": {
       "name": "mercury-mcp",
       "type": "skill",
@@ -46619,6 +46738,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/fp-backend",
       "description_ko": "fp-ts, ReaderTaskEither 및 기능적 종속성 주입을 사용한 Node.js/Deno 백엔드 개발을 위한 기능적 프로그래밍 패턴"
+    },
+    "gemini-api-cli": {
+      "name": "gemini-api-cli",
+      "type": "skill",
+      "description": "Use the gemini-api shell client to preview Gemini requests, analyze files, transcribe recordings, generate media and inspect managed agent runs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gemini-api-cli"
     },
     "sendblue-notify": {
       "name": "sendblue-notify",
@@ -46748,6 +46875,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/gemini-agents"
     },
+    "blender-supreme": {
+      "name": "blender-supreme",
+      "type": "skill",
+      "description": "Coordinate Blender modeling, rigging, rendering and export with bpy or Blender MCP. Route tasks to local specialists and check evaluated mesh dimensions before delivery.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/blender-supreme"
+    },
     "gemini-deep-research": {
       "name": "gemini-deep-research",
       "type": "skill",
@@ -46782,6 +46917,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blockrun",
       "description_ko": "BlockRun은 Claude Code 및 Google Antigravity와 함께 작동합니다."
+    },
+    "genie-4-live-world": {
+      "name": "genie-4-live-world",
+      "type": "skill",
+      "description": "Build or migrate interactive Genie 4 worlds using Live Interactions, scoped browser tokens, WebRTC or WebSocket, keyboard controls and explicit session shutdown.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/genie-4-live-world"
     },
     "sql-sentinel": {
       "name": "sql-sentinel",
@@ -46912,6 +47055,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agy-powerline"
+    },
+    "dollar-bill-texture-shader-figma": {
+      "name": "dollar-bill-texture-shader-figma",
+      "type": "skill",
+      "description": "Apply banknote-style engraving to photos with a Figma effect or WGSL. Use for fine intaglio hatching, looping guilloche and selective or full-color prints.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/dollar-bill-texture-shader-figma"
     },
     "huggingface-datasets": {
       "name": "huggingface-datasets",
