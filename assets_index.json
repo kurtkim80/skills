@@ -20822,6 +20822,14 @@
       "path": "collected_assets/skills/artifact-yylo",
       "description_ko": "의도적인 목적으로 내구성 있는 YYLO Ledger 아티팩트 레코드를 캡처하고 검색합니다."
     },
+    "au-privacy-adm-compliance": {
+      "name": "au-privacy-adm-compliance",
+      "type": "skill",
+      "description": "Audit Australian software, AI workflows, and privacy policies against Privacy Act APP 1.7-1.9 ADM, APP 8 cross-border, ATO ABN/GST, and call-recording rules.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/au-privacy-adm-compliance"
+    },
     "azure-functions-devsec": {
       "name": "azure-functions-devsec",
       "type": "skill",
@@ -20933,6 +20941,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/long-tail-keyword-generator"
+    },
+    "blender-medical-animation": {
+      "name": "blender-medical-animation",
+      "type": "skill",
+      "description": "Create educational 3D anatomy animations in Blender with Python, including exploded views, tracked labels, anatomical mesh checks and verified FFmpeg exports.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/blender-medical-animation"
     },
     "using-superpowers": {
       "name": "using-superpowers",
@@ -23179,6 +23195,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-genre-puzzle-platformer"
     },
+    "scenepond-media": {
+      "name": "scenepond-media",
+      "type": "skill",
+      "description": "Generate voiced AI videos (Seedance 2.5, HappyWan 45s lip-sync) and 4K images through Scenepond's asynchronous tasks API with live schema checks and idempotent polling.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/scenepond-media"
+    },
     "parasite-and-pr": {
       "name": "parasite-and-pr",
       "type": "skill",
@@ -24100,6 +24124,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-ai-projects-dotnet",
       "description_ko": ".NET용 Azure AI 프로젝트 SDK. 에이전트, 연결, 데이터 세트, 배포, 평가 및 인덱스를 포함한 Azure AI Foundry 프로젝트를 위한 상위 수준 클라이언트입니다."
+    },
+    "visual-diff-gate-lite": {
+      "name": "visual-diff-gate-lite",
+      "type": "skill",
+      "description": "Verify a visual claim (screen, page, render, image) against a real reference capture across eight defect classes before reporting it matching, correct, or fixed. MATCH, DEFECT, or UNVERIFIED.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/visual-diff-gate-lite"
     },
     "rust-migration": {
       "name": "rust-migration",
@@ -26006,6 +26038,14 @@
       "path": "collected_assets/skills/database-admin",
       "description_ko": "최신 클라우드 데이터베이스, 자동화, 안정성 엔지니어링을 전문으로 하는 전문 데이터베이스 관리자입니다."
     },
+    "podcast-local-notes": {
+      "name": "podcast-local-notes",
+      "type": "skill",
+      "description": "Transcribe podcasts locally with zero-HF_TOKEN diarization, synthesize bilingual structured notes in 8 languages, and export to Obsidian, Notion, Readwise, Anki, or SRT.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/podcast-local-notes"
+    },
     "code-review-ai-ai-review": {
       "name": "code-review-ai-ai-review",
       "type": "skill",
@@ -26047,6 +26087,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/helpdesk-automation",
       "description_ko": "Rube MCP(Composio)를 통해 헬프데스크 작업 자동화: 티켓 나열, 보기 관리, 미리 준비된 답변 사용 및 사용자 정의 필드 구성. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
+    },
+    "isometric-technical-svg": {
+      "name": "isometric-technical-svg",
+      "type": "skill",
+      "description": "Draw dimension-driven isometric SVG diagrams of hardware, stacked modules and exploded assemblies with aligned details, readable outlines and a fitted viewBox.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/isometric-technical-svg"
     },
     "tdd-orchestrator": {
       "name": "tdd-orchestrator",
@@ -29071,6 +29119,14 @@
       "path": "collected_assets/skills/expo-observe",
       "description_ko": "루트 통합, 대화형 마커, 경로 메트릭, CLI 요약, 추적, 로그 및 성능 진단을 포함하여 Expo 앱용 EAS Observe를 설정하고 쿼리합니다."
     },
+    "model-handoff": {
+      "name": "model-handoff",
+      "type": "skill",
+      "description": "Pack a bounded (<1,500 est. tokens) HANDOFF.md snapshot before switching models or sessions without re-reading raw chat logs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/model-handoff"
+    },
     "redirect-301-generator": {
       "name": "redirect-301-generator",
       "type": "skill",
@@ -29439,6 +29495,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/steam-publish"
+    },
+    "gemini-api-cli": {
+      "name": "gemini-api-cli",
+      "type": "skill",
+      "description": "Use the gemini-api shell client to preview Gemini requests, analyze files, transcribe recordings, generate media and inspect managed agent runs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gemini-api-cli"
     },
     "systemd-services": {
       "name": "systemd-services",
@@ -29945,6 +30009,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/startup-business-analyst-financial-projections",
       "description_ko": "수익, 비용, 현금을 포함하는 상세한 3~5년 재무 모델 생성"
+    },
+    "magic-hour-image-to-video": {
+      "name": "magic-hour-image-to-video",
+      "type": "skill",
+      "description": "Animate a still frame into video with Magic Hour MCP or API: inspect the start frame first, direct subject and camera motion, and verify the rendered clip.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/magic-hour-image-to-video"
     },
     "tdd-workflows-tdd-green": {
       "name": "tdd-workflows-tdd-green",
@@ -30966,6 +31038,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/weightloss-analyzer",
       "description_ko": "分析减肥数据、计算代谢率、追踪能weight缺口、管理减肥阶段"
+    },
+    "rizamo-social-publishing": {
+      "name": "rizamo-social-publishing",
+      "type": "skill",
+      "description": "Publish, schedule and measure social media posts and answer comments through Rizamo's MCP server or REST API, with the user's yes before anything goes live.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rizamo-social-publishing"
     },
     "hosted-agents-v2-py": {
       "name": "hosted-agents-v2-py",
@@ -32894,6 +32974,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/boring-marketing-paid-ads"
+    },
+    "shopify-jan1-audit": {
+      "name": "shopify-jan1-audit",
+      "type": "skill",
+      "description": "Audit a Shopify app repo for the January 2027 network access and token deadlines, webhook version and GDPR topics. Use when asked if an app is ready or could be delisted.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/shopify-jan1-audit"
     },
     "blender-genre-metroidvania-roguelike": {
       "name": "blender-genre-metroidvania-roguelike",
@@ -34991,6 +35079,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-rendering"
     },
+    "blender-supreme": {
+      "name": "blender-supreme",
+      "type": "skill",
+      "description": "Coordinate Blender modeling, rigging, rendering and export with bpy or Blender MCP. Route tasks to local specialists and check evaluated mesh dimensions before delivery.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/blender-supreme"
+    },
     "macos-spm-app-packaging": {
       "name": "macos-spm-app-packaging",
       "type": "skill",
@@ -36188,6 +36284,15 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/pentest-commands",
       "description_ko": "네트워크 스캐닝, 악용, 비밀번호 크래킹, 웹 애플리케이션 테스트를 포함한 침투 테스트 도구에 대한 포괄적인 명령 참조를 제공합니다. 보안 평가 중에 빠른 명령 조회를 활성화합니다."
+    },
+    "dora-metrics": {
+      "name": "dora-metrics",
+      "type": "skill",
+      "description": "Generate DORA metrics and engineering performance reports using Harness SEI via MCP. Track deployment frequency, lead time, change failure rate, and MTTR. Use when user says \"DORA metrics\", \"deployment frequency\", \"lead time\", \"engineering metrics\", or asks about team performance.",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/dora-metrics",
+      "description_ko": "MCP를 통해 Harness SEI를 사용하여 DORA 지표 및 엔지니어링 성능 보고서를 생성합니다. 배포 빈도, 리드 타임, 변경 실패율 및 MTTR을 추적합니다. 사용자가 'DORA 측정항목', '배포 빈도', '리드 타임', '엔지니어링 측정항목'이라고 말하거나 팀 성과에 관해 질문할 때 사용하세요."
     },
     "boring-marketing-reviews": {
       "name": "boring-marketing-reviews",
@@ -37718,6 +37823,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/exploded-view"
     },
+    "genie-4-live-world": {
+      "name": "genie-4-live-world",
+      "type": "skill",
+      "description": "Build or migrate interactive Genie 4 worlds using Live Interactions, scoped browser tokens, WebRTC or WebSocket, keyboard controls and explicit session shutdown.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/genie-4-live-world"
+    },
     "game-feel": {
       "name": "game-feel",
       "type": "skill",
@@ -38643,6 +38756,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/global-chat-agent-discovery"
+    },
+    "parrotrank": {
+      "name": "parrotrank",
+      "type": "skill",
+      "description": "Run offline aeo-lint technical checks and authorized ParrotRank MCP or CLI queries for Google SERP ranks, Core Web Vitals, and 4-engine AI citations.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/parrotrank"
     },
     "cohesivity": {
       "name": "cohesivity",
@@ -41395,6 +41516,14 @@
       "path": "collected_assets/skills/vibecode-production-qa-validator",
       "description_ko": "풀스택 Next.js 앱을 위한 13단계 프로덕션 QA: 빌드 확인, SEO 태그, OG 이미지, 파비콘, 경로 회귀, API 인증, 페이지 속도, 지연 로드, 취약점 스캔, UI/UX 카드, 오류 경계, 데이터베이스, 보안 렌더링 및 정리."
     },
+    "testmu-embody": {
+      "name": "testmu-embody",
+      "type": "skill",
+      "description": "Lease a real iPhone, Android phone, iOS Simulator, Android emulator, macOS VM or Linux desktop through the TestMu Embody MCP server to run, debug and check apps.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/testmu-embody"
+    },
     "monday-automation": {
       "name": "monday-automation",
       "type": "skill",
@@ -42316,6 +42445,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/devops-pipeline-builder",
       "description_ko": "CI/CD 파이프라인, Docker 구성, 배포 설계 및 구현"
+    },
+    "rds-pg14-audit": {
+      "name": "rds-pg14-audit",
+      "type": "skill",
+      "description": "Estimate AWS RDS PostgreSQL 11-14 Extended Support surcharges from Terraform, CDK, CloudFormation or instance JSON. Use when asked what staying on RDS PostgreSQL 14 will cost.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rds-pg14-audit"
     },
     "blender-pixel-art-style": {
       "name": "blender-pixel-art-style",
@@ -43297,6 +43434,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/motion-background"
     },
+    "dollar-bill-texture-shader-figma": {
+      "name": "dollar-bill-texture-shader-figma",
+      "type": "skill",
+      "description": "Apply banknote-style engraving to photos with a Figma effect or WGSL. Use for fine intaglio hatching, looping guilloche and selective or full-color prints.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/dollar-bill-texture-shader-figma"
+    },
     "ai-headshot-studio": {
       "name": "ai-headshot-studio",
       "type": "skill",
@@ -43602,6 +43747,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agent-qa-result-triage",
       "description_ko": "분류 실패 에이전트 QA는 MCP 증거, 아티팩트, 로그, 수정된 실패 범주, 신뢰도 및 실행 가능한 다음 단계를 사용하여 실행됩니다."
+    },
+    "computer-use-mini": {
+      "name": "computer-use-mini",
+      "type": "skill",
+      "description": "Drive a real signed-in Chrome browser, background desktop GUI, persistent PTY shells, and local files via the computer-use-mini (mini-mcpd) Streamable HTTP MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/computer-use-mini"
     },
     "quit-sponsor": {
       "name": "quit-sponsor",
@@ -45737,6 +45890,14 @@
       "path": "collected_assets/skills/startup-it-troubleshooting",
       "description_ko": "전담 인력이 없는 소규모 팀을 위한 실용적인 IT 문제 해결 플레이북"
     },
+    "gemlatch-delegate": {
+      "name": "gemlatch-delegate",
+      "type": "skill",
+      "description": "Delegate read-only repo recon, code review, or second opinions to Gemini Web via GemLatch to preserve scarce host quota.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gemlatch-delegate"
+    },
     "product-engineering-start-here": {
       "name": "product-engineering-start-here",
       "type": "skill",
@@ -46270,6 +46431,14 @@
       "path": "collected_assets/skills/bb-methodology",
       "description_ko": "버그 현상금 사냥 세션 시작 시 대상을 전환할 때 사용하세요."
     },
+    "yolf": {
+      "name": "yolf",
+      "type": "skill",
+      "description": "Set up, verify, and use YOLF for training-free adaptive small-object detection on high-resolution, aerial, satellite, and surveillance imagery.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/yolf"
+    },
     "biopython": {
       "name": "biopython",
       "type": "skill",
@@ -46529,14 +46698,6 @@
       "path": "collected_assets/skills/apple-notes-search",
       "description_ko": "apple-notes MCP 서버를 통해 사용자 자신의 Apple Notes 전반에 걸쳐 의미론적 + 키워드 검색 및 연결 검색이 가능합니다. 사용자가 자신의 노트에서 무언가를 찾고, 회상하고, 종합하고 싶거나 명확하지 않은 연결/관련 노트를 표면화하려는 경우에 사용하세요. macOS, 온디바이스."
     },
-    "blender-medical-animation": {
-      "name": "blender-medical-animation",
-      "type": "skill",
-      "description": "Create educational 3D anatomy animations in Blender with Python, including exploded views, tracked labels, anatomical mesh checks and verified FFmpeg exports.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/blender-medical-animation"
-    },
     "gh-image": {
       "name": "gh-image",
       "type": "skill",
@@ -46679,14 +46840,6 @@
       "path": "collected_assets/skills/odw",
       "description_ko": "동적 다중 에이전트 워크플로우 — 먼저 계획한 다음 로컬 odw 데몬을 통한 적대적 검증을 통해 병렬 에이전트를 조정합니다. 사용자가 \"워크플로\"를 요청하거나 \"울트라코드\"라고 말하거나 병렬 에이전트의 이점을 누릴 수 있는 많은 파일/항목에 걸친 작업을 전달할 때 사용합니다."
     },
-    "isometric-technical-svg": {
-      "name": "isometric-technical-svg",
-      "type": "skill",
-      "description": "Draw dimension-driven isometric SVG diagrams of hardware, stacked modules and exploded assemblies with aligned details, readable outlines and a fitted viewBox.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/isometric-technical-svg"
-    },
     "mercury-mcp": {
       "name": "mercury-mcp",
       "type": "skill",
@@ -46738,14 +46891,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/fp-backend",
       "description_ko": "fp-ts, ReaderTaskEither 및 기능적 종속성 주입을 사용한 Node.js/Deno 백엔드 개발을 위한 기능적 프로그래밍 패턴"
-    },
-    "gemini-api-cli": {
-      "name": "gemini-api-cli",
-      "type": "skill",
-      "description": "Use the gemini-api shell client to preview Gemini requests, analyze files, transcribe recordings, generate media and inspect managed agent runs.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/gemini-api-cli"
     },
     "sendblue-notify": {
       "name": "sendblue-notify",
@@ -46843,6 +46988,14 @@
       "path": "collected_assets/skills/audit-skills",
       "description_ko": "AI 기술 및 번들에 대한 전문 보안 감사자입니다. 비침해적 정적 분석을 수행하여 Windows, macOS, Linux/Unix 및 모바일(Android/iOS) 전반에 걸쳐 악성 패턴, 데이터 유출, 시스템 안정성 위험 및 난독화된 페이로드를 식별합니다."
     },
+    "oceandive": {
+      "name": "oceandive",
+      "type": "skill",
+      "description": "Supervise OceanDive v1.0.1 on macOS/Windows: zero-key desktop control in Antigravity/DSH or Gemini Live voice+screen, Guide annotations, semantic targeting, and a hard local Safety Gate.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/oceandive"
+    },
     "bifrost-gateway": {
       "name": "bifrost-gateway",
       "type": "skill",
@@ -46874,14 +47027,6 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/gemini-agents"
-    },
-    "blender-supreme": {
-      "name": "blender-supreme",
-      "type": "skill",
-      "description": "Coordinate Blender modeling, rigging, rendering and export with bpy or Blender MCP. Route tasks to local specialists and check evaluated mesh dimensions before delivery.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/blender-supreme"
     },
     "gemini-deep-research": {
       "name": "gemini-deep-research",
@@ -46917,14 +47062,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blockrun",
       "description_ko": "BlockRun은 Claude Code 및 Google Antigravity와 함께 작동합니다."
-    },
-    "genie-4-live-world": {
-      "name": "genie-4-live-world",
-      "type": "skill",
-      "description": "Build or migrate interactive Genie 4 worlds using Live Interactions, scoped browser tokens, WebRTC or WebSocket, keyboard controls and explicit session shutdown.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/genie-4-live-world"
     },
     "sql-sentinel": {
       "name": "sql-sentinel",
@@ -47055,14 +47192,6 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agy-powerline"
-    },
-    "dollar-bill-texture-shader-figma": {
-      "name": "dollar-bill-texture-shader-figma",
-      "type": "skill",
-      "description": "Apply banknote-style engraving to photos with a Figma effect or WGSL. Use for fine intaglio hatching, looping guilloche and selective or full-color prints.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/dollar-bill-texture-shader-figma"
     },
     "huggingface-datasets": {
       "name": "huggingface-datasets",
@@ -58502,15 +58631,6 @@
       "path": "collected_assets/skills/analyze-costs",
       "description_ko": "MCP를 통해 Harness CCM을 사용하여 클라우드 비용을 분석하고, 최적화 기회를 찾고, 이상 현상을 추적합니다. 사용자가 \"클라우드 비용\", \"비용 분석\", \"비용 최적화\", \"지출 감소\", \"비용 보고서\"라고 말하거나 클라우드 청구서에 대해 질문할 때 사용합니다."
     },
-    "dora-metrics": {
-      "name": "dora-metrics",
-      "type": "skill",
-      "description": "Generate DORA metrics and engineering performance reports using Harness SEI via MCP. Track deployment frequency, lead time, change failure rate, and MTTR. Use when user says \"DORA metrics\", \"deployment frequency\", \"lead time\", \"engineering metrics\", or asks about team performance.",
-      "source_repo": "https://github.com/harness/harness-skills.git",
-      "source_name": "harness/harness-skills",
-      "path": "collected_assets/skills/dora-metrics",
-      "description_ko": "MCP를 통해 Harness SEI를 사용하여 DORA 지표 및 엔지니어링 성능 보고서를 생성합니다. 배포 빈도, 리드 타임, 변경 실패율 및 MTTR을 추적합니다. 사용자가 'DORA 측정항목', '배포 빈도', '리드 타임', '엔지니어링 측정항목'이라고 말하거나 팀 성과에 관해 질문할 때 사용하세요."
-    },
     "chaos-code-risk-scan": {
       "name": "chaos-code-risk-scan",
       "type": "skill",
@@ -58896,7 +59016,7 @@
     "verification-loop": {
       "name": "verification-loop",
       "type": "skill",
-      "description": "Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass.",
+      "description": "Verify coding changes with project-pinned build, type, lint, test, security, and diff checks. Use when verifying work after completing a feature or refactor, before creating a PR, or when quality gates must pass.",
       "source_repo": "https://github.com/affaan-m/ECC.git",
       "source_name": "affaan-m/ECC",
       "path": "collected_assets/skills/verification-loop"
