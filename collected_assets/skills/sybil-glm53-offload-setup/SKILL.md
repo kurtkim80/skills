@@ -1,15 +1,16 @@
 ---
-name: "sybil-glm53-offload-setup"
-description: "Select, verify and benchmark a GLM-5.3-Flash EXL3 offload mode on a single supported Linux NVIDIA host."
-category: "ai-ml"
-risk: "critical"
-source: "https://github.com/sybil-solutions/glm-flash-lite/tree/6fe077da79a4d6fc842cf9f50cb703e4409924ca/skills/glm53-offload-setup"
-source_repo: "sybil-solutions/glm-flash-lite"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/sybil-solutions/glm-flash-lite/blob/6fe077da79a4d6fc842cf9f50cb703e4409924ca/LICENSE"
-author: "0xSero"
-date_added: "2026-11-19"
+name: sybil-glm53-offload-setup
+description: Select, verify and benchmark a GLM-5.3-Flash EXL3 offload mode on a single supported Linux NVIDIA host.
+license: MIT
+metadata:
+  aas-category: ai-ml
+  aas-risk: critical
+  aas-source: https://github.com/sybil-solutions/glm-flash-lite/tree/6fe077da79a4d6fc842cf9f50cb703e4409924ca/skills/glm53-offload-setup
+  aas-source-repo: sybil-solutions/glm-flash-lite
+  aas-source-type: community
+  aas-license-source: https://github.com/sybil-solutions/glm-flash-lite/blob/6fe077da79a4d6fc842cf9f50cb703e4409924ca/LICENSE
+  aas-author: 0xSero
+  aas-date-added: '2026-11-19'
 ---
 
 # Set Up GLM-5.3-Flash Offload

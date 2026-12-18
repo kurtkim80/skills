@@ -1,21 +1,18 @@
 ---
 name: ai-sre-incident-response
-description: Build AI-focused SRE incident response practices for LLM outages, degraded
-  quality, runaway cost events, and safety regressions.
-category: devops
-risk: critical
-source: https://github.com/BagelHole/DevOps-Security-Agent-Skills
-source_repo: BagelHole/DevOps-Security-Agent-Skills
-source_type: community
-date_added: '2026-09-20'
+description: Build AI-focused SRE incident response practices for LLM outages, degraded quality, runaway cost events, and safety regressions.
 license: MIT
-license_source: https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE
-compatibility: Requires the relevant platform CLIs (kubectl, helm, terraform, git,
-  CI runners) and authorized access to the target environment. Docs-only; helper scripts
-  and templates not bundled.
+compatibility: Requires the relevant platform CLIs (kubectl, helm, terraform, git, CI runners) and authorized access to the target environment. Docs-only; helper scripts and templates not bundled.
 metadata:
   author: devops-skills
   version: '1.0'
+  aas-category: devops
+  aas-risk: critical
+  aas-source: https://github.com/BagelHole/DevOps-Security-Agent-Skills
+  aas-source-repo: BagelHole/DevOps-Security-Agent-Skills
+  aas-source-type: community
+  aas-date-added: '2026-09-20'
+  aas-license-source: https://github.com/BagelHole/DevOps-Security-Agent-Skills/blob/main/LICENSE
 ---
 
 # AI SRE Incident Response

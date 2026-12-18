@@ -1,31 +1,30 @@
 ---
 name: perl-patterns
-description: Modern Perl 5.36+ idioms, best practices, and conventions for building robust, maintainable Perl applications. Use when writing or reviewing modern Perl 5.36+ code.
-metadata:
-  origin: ECC
+description: 现代 Perl 5.36+ 的惯用法、最佳实践和约定，用于构建稳健、可维护的 Perl 应用程序。
+origin: ECC
 ---
 
-# Modern Perl Development Patterns
+# 现代 Perl 开发模式
 
-Idiomatic Perl 5.36+ patterns and best practices for building robust, maintainable applications.
+适用于构建健壮、可维护应用程序的 Perl 5.36+ 惯用模式和最佳实践。
 
-## When to Activate
+## 何时启用
 
-- Writing new Perl code or modules
-- Reviewing Perl code for idiom compliance
-- Refactoring legacy Perl to modern standards
-- Designing Perl module architecture
-- Migrating pre-5.36 code to modern Perl
+* 编写新的 Perl 代码或模块时
+* 审查 Perl 代码是否符合惯用法时
+* 重构遗留 Perl 代码以符合现代标准时
+* 设计 Perl 模块架构时
+* 将 5.36 之前的代码迁移到现代 Perl 时
 
-## How It Works
+## 工作原理
 
-Apply these patterns as a bias toward modern Perl 5.36+ defaults: signatures, explicit modules, focused error handling, and testable boundaries. The examples below are meant to be copied as starting points, then tightened for the actual app, dependency stack, and deployment model in front of you.
+将这些模式作为偏向现代 Perl 5.36+ 默认设置的指南应用：签名、显式模块、聚焦的错误处理和可测试的边界。下面的示例旨在作为起点被复制，然后根据您面前的实际应用程序、依赖栈和部署模型进行调整。
 
-## Core Principles
+## 核心原则
 
-### 1. Use `v5.36` Pragma
+### 1. 使用 `v5.36` 编译指令
 
-A single `use v5.36` replaces the old boilerplate and enables strict, warnings, and subroutine signatures.
+单个 `use v5.36` 即可替代旧的样板代码，并启用严格模式、警告和子程序签名。
 
 ```perl
 # Good: Modern preamble
@@ -47,9 +46,9 @@ sub greet {
 }
 ```
 
-### 2. Subroutine Signatures
+### 2. 子程序签名
 
-Use signatures for clarity and automatic arity checking.
+使用签名以提高清晰度和自动参数数量检查。
 
 ```perl
 use v5.36;
@@ -77,9 +76,9 @@ sub connect_db {
 }
 ```
 
-### 3. Context Sensitivity
+### 3. 上下文敏感性
 
-Understand scalar vs list context — a core Perl concept.
+理解标量上下文与列表上下文——这是 Perl 的核心概念。
 
 ```perl
 use v5.36;
@@ -91,9 +90,9 @@ my $count = @items;            # Scalar context: count (5)
 say "Items: " . scalar @items; # Force scalar context
 ```
 
-### 4. Postfix Dereferencing
+### 4. 后缀解引用
 
-Use postfix dereference syntax for readability with nested structures.
+对嵌套结构使用后缀解引用语法以提高可读性。
 
 ```perl
 use v5.36;
@@ -115,18 +114,18 @@ my @users = @{ $data->{users} };
 my @roles = @{ $data->{users}[0]{roles} };
 ```
 
-### 5. The `isa` Operator (5.32+)
+### 5. `isa` 运算符 (5.32+)
 
-Infix type-check — replaces `blessed($o) && $o->isa('X')`.
+中缀类型检查——替代 `blessed($o) && $o->isa('X')`。
 
 ```perl
 use v5.36;
 if ($obj isa 'My::Class') { $obj->do_something }
 ```
 
-## Error Handling
+## 错误处理
 
-### eval/die Pattern
+### eval/die 模式
 
 ```perl
 use v5.36;
@@ -138,7 +137,7 @@ sub parse_config($path) {
 }
 ```
 
-### Try::Tiny (Reliable Exception Handling)
+### Try::Tiny（可靠的异常处理）
 
 ```perl
 use v5.36;
@@ -157,7 +156,7 @@ sub fetch_user($id) {
 }
 ```
 
-### Native try/catch (5.40+)
+### 原生 try/catch (5.40+)
 
 ```perl
 use v5.40;
@@ -174,9 +173,9 @@ sub divide($x, $y) {
 }
 ```
 
-## Modern OO with Moo
+## 使用 Moo 的现代 OO
 
-Prefer Moo for lightweight, modern OO. Use Moose only when its metaprotocol is needed.
+优先使用 Moo 进行轻量级、现代的面向对象编程。仅当需要 Moose 的元协议时才使用它。
 
 ```perl
 # Good: Moo class
@@ -217,7 +216,7 @@ sub name { return $_[0]->{name} }
 1;
 ```
 
-### Moo Roles
+### Moo 角色
 
 ```perl
 package Role::Serializable;
@@ -236,7 +235,7 @@ sub TO_HASH($self) { { name => $self->name, email => $self->email } }
 1;
 ```
 
-### Native `class` Keyword (5.38+, Corinna)
+### 原生 `class` 关键字 (5.38+, Corinna)
 
 ```perl
 use v5.38;
@@ -253,9 +252,9 @@ my $p = Point->new(x => 3, y => 4);
 say $p->magnitude;  # 5
 ```
 
-## Regular Expressions
+## 正则表达式
 
-### Named Captures and `/x` Flag
+### 命名捕获和 `/x` 标志
 
 ```perl
 use v5.36;
@@ -278,7 +277,7 @@ if ($line =~ /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s+\[(\w+)\]\s+(.+)$/) {
 }
 ```
 
-### Precompiled Patterns
+### 预编译模式
 
 ```perl
 use v5.36;
@@ -291,9 +290,9 @@ sub validate_emails(@emails) {
 }
 ```
 
-## Data Structures
+## 数据结构
 
-### References and Safe Deep Access
+### 引用和安全深度访问
 
 ```perl
 use v5.36;
@@ -326,9 +325,9 @@ for my ($key, $val) (%$config) {
 }
 ```
 
-## File I/O
+## 文件 I/O
 
-### Three-Argument Open
+### 三参数 open
 
 ```perl
 use v5.36;
@@ -349,7 +348,7 @@ open FH, $path;            # NEVER do this
 open FH, "< $path";        # Still bad — user data in mode string
 ```
 
-### Path::Tiny for File Operations
+### 使用 Path::Tiny 进行文件操作
 
 ```perl
 use v5.36;
@@ -365,30 +364,30 @@ for my $child (path('src')->children(qr/\.pl$/)) {
 }
 ```
 
-## Module Organization
+## 模块组织
 
-### Standard Project Layout
+### 标准项目布局
 
 ```text
 MyApp/
 ├── lib/
 │   └── MyApp/
-│       ├── App.pm           # Main module
-│       ├── Config.pm        # Configuration
-│       ├── DB.pm            # Database layer
-│       └── Util.pm          # Utilities
+│       ├── App.pm           # 主模块
+│       ├── Config.pm        # 配置
+│       ├── DB.pm            # 数据库层
+│       └── Util.pm          # 工具集
 ├── bin/
-│   └── myapp                # Entry-point script
+│   └── myapp                # 入口脚本
 ├── t/
-│   ├── 00-load.t            # Compilation tests
-│   ├── unit/                # Unit tests
-│   └── integration/         # Integration tests
-├── cpanfile                 # Dependencies
-├── Makefile.PL              # Build system
-└── .perlcriticrc            # Linting config
+│   ├── 00-load.t            # 编译测试
+│   ├── unit/                # 单元测试
+│   └── integration/         # 集成测试
+├── cpanfile                 # 依赖项
+├── Makefile.PL              # 构建系统
+└── .perlcriticrc            # 代码检查配置
 ```
 
-### Exporter Patterns
+### 导出器模式
 
 ```perl
 package MyApp::Util;
@@ -403,20 +402,20 @@ sub trim($str) { $str =~ s/^\s+|\s+$//gr }
 1;
 ```
 
-## Tooling
+## 工具
 
-### perltidy Configuration (.perltidyrc)
+### perltidy 配置 (.perltidyrc)
 
 ```text
--i=4        # 4-space indent
--l=100      # 100-char line length
--ci=4       # continuation indent
--ce         # cuddled else
--bar        # opening brace on same line
--nolq       # don't outdent long quoted strings
+-i=4        # 4 空格缩进
+-l=100      # 100 字符行宽
+-ci=4       # 续行缩进
+-ce         # else 与右花括号同行
+-bar        # 左花括号与语句同行
+-nolq       # 不对长引用字符串进行反向缩进
 ```
 
-### perlcritic Configuration (.perlcriticrc)
+### perlcritic 配置 (.perlcriticrc)
 
 ```ini
 severity = 3
@@ -433,7 +432,7 @@ severity = 4
 allowed_values = 0 1 2 -1
 ```
 
-### Dependency Management (cpanfile + carton)
+### 依赖管理 (cpanfile + carton)
 
 ```bash
 cpanm App::cpanminus Carton   # Install tools
@@ -454,24 +453,24 @@ on test => sub {
 };
 ```
 
-## Quick Reference: Modern Perl Idioms
+## 快速参考：现代 Perl 惯用法
 
-| Legacy Pattern | Modern Replacement |
+| 遗留模式 | 现代替代方案 |
 |---|---|
 | `use strict; use warnings;` | `use v5.36;` |
 | `my ($x, $y) = @_;` | `sub foo($x, $y) { ... }` |
 | `@{ $ref }` | `$ref->@*` |
 | `%{ $ref }` | `$ref->%*` |
 | `open FH, "< $file"` | `open my $fh, '<:encoding(UTF-8)', $file` |
-| `blessed hashref` | `Moo` class with types |
-| `$1, $2, $3` | `$+{name}` (named captures) |
-| `eval { }; if ($@)` | `Try::Tiny` or native `try/catch` (5.40+) |
+| `blessed hashref` | `Moo` 带类型的类 |
+| `$1, $2, $3` | `$+{name}` (命名捕获) |
+| `eval { }; if ($@)` | `Try::Tiny` 或原生 `try/catch` (5.40+) |
 | `BEGIN { require Exporter; }` | `use Exporter 'import';` |
-| Manual file ops | `Path::Tiny` |
+| 手动文件操作 | `Path::Tiny` |
 | `blessed($o) && $o->isa('X')` | `$o isa 'X'` (5.32+) |
-| `builtin::true / false` | `use builtin 'true', 'false';` (5.36+, experimental) |
+| `builtin::true / false` | `use builtin 'true', 'false';` (5.36+, 实验性) |
 
-## Anti-Patterns
+## 反模式
 
 ```perl
 # 1. Two-arg open (security risk)
@@ -502,4 +501,4 @@ use Module::Runtime 'require_module';    # Good: safe module loading
 require_module($module);
 ```
 
-**Remember**: Modern Perl is clean, readable, and safe. Let `use v5.36` handle the boilerplate, use Moo for objects, and prefer CPAN's battle-tested modules over hand-rolled solutions.
+**记住**：现代 Perl 是简洁、可读且安全的。让 `use v5.36` 处理样板代码，使用 Moo 处理对象，并优先使用 CPAN 上经过实战检验的模块，而不是自己动手的解决方案。

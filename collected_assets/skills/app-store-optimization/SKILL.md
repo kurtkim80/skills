@@ -1,9 +1,10 @@
 ---
 name: app-store-optimization
-description: "Draft Apple App Store and Google Play metadata and analyze supplied reviews and performance data with local ASO calculators. Requires owner data for ranking and conversion analysis."
-risk: critical
-source: community
-date_added: "2026-02-27"
+description: Draft Apple App Store and Google Play metadata and analyze supplied reviews and performance data with local ASO calculators. Requires owner data for ranking and conversion analysis.
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-02-27'
 ---
 
 # App Store Optimization (ASO) Skill

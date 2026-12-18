@@ -1,15 +1,16 @@
 ---
-name: "design-how-component-docs"
-description: "Write one component entry from implementation, stories and real call sites, including states, behavior and usage constraints."
-category: "design"
-risk: "critical"
-source: "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/component-docs"
-source_repo: "arla6ka/design.how"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE"
-author: "Arlan Marat"
-date_added: "2026-11-19"
+name: design-how-component-docs
+description: Write one component entry from implementation, stories and real call sites, including states, behavior and usage constraints.
+license: MIT
+metadata:
+  aas-category: design
+  aas-risk: critical
+  aas-source: https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/component-docs
+  aas-source-repo: arla6ka/design.how
+  aas-source-type: community
+  aas-license-source: https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE
+  aas-author: Arlan Marat
+  aas-date-added: '2026-11-19'
 ---
 
 # Document a Design-System Component

@@ -1,9 +1,10 @@
 ---
 name: commit
-description: "Prepare or create commits using Sentry-style message conventions when the repository requests them; inspect staged scope and honor its protected branch workflow."
-risk: critical
-source: community
-date_added: "2026-01-30"
+description: Prepare or create commits using Sentry-style message conventions when the repository requests them; inspect staged scope and honor its protected branch workflow.
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-01-30'
 ---
 
 # Sentry Commit Messages

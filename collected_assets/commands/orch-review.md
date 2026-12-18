@@ -1,66 +1,57 @@
 ---
-description: Run the orch-review native Workflow over a diff (local changes or a GitHub PR) and report blocking vs advisory findings. Surface for the orch-review workflow. Use for a native-Workflow, adversarially-verified multi-dimension review with fan-out and dedup; for the step-by-step checklist pass use /code-review, and for the multi-agent pass use /review-pr.
+description: 差分（ローカルの変更または GitHub PR）に対して orch-review のネイティブ Workflow を実行し、ブロッキングと助言の指摘を報告します。orch-review ワークフローの窓口。ファンアウトと重複排除を備えた、ネイティブ Workflow による敵対的検証付きの多面元レビューに使います。ステップバイステップのチェックリストには /code-review を、マルチエージェントのパスには /review-pr を使います。
 argument-hint: "[pr-number | pr-url | blank for local uncommitted changes]"
 ---
 
 # /orch-review
 
-Surface for `workflows/orch-review.workflow.js` — the native Workflow port of
-orch-pipeline Phase 5 (Review). This command computes a diff, hands it to the
-workflow, and presents the result. The workflow owns the fan-out (one reviewer
-per dimension, dedup, adversarial verify); this command owns input and output.
+`workflows/orch-review.workflow.js` の窓口 — orch-pipeline フェーズ5（レビュー）のネイティブ Workflow 移植版です。このコマンドは差分を計算し、ワークフローに渡し、結果を提示します。ファンアウト（次元ごとに1人のレビュアー、重複排除、敵対的検証）はワークフローが担い、入力と出力はこのコマンドが担います。
 
-**Input**: $ARGUMENTS
+**入力**：$ARGUMENTS
 
 ---
 
-## Mode Selection
+## モード選択
 
-| Input | Mode |
+| 入力 | モード |
 |---|---|
-| Blank | **Local Mode** — review uncommitted changes |
-| Number (e.g. `42`) or PR URL | **PR Mode** — review a GitHub PR |
+| 空 | **ローカルモード** — コミットされていない変更をレビュー |
+| 数値（例：`42`）または PR URL | **PR モード** — GitHub PR をレビュー |
 
 ---
 
-## Phase 1 — GATHER
+## フェーズ1 — 収集
 
-Build the unified diff and the metadata the workflow needs.
+統一差分と、ワークフローが必要とするメタデータを構築します。
 
-**Local Mode:**
+**ローカルモード：**
+
+レビュー対象の新規ファイルは、ユーザー自身が `git add -- <path>` でステージしてください。`git ls-files --others --exclude-standard` に対象の未追跡ファイルがあれば、差分が空でもレビュー完了とせず、ステージ後に再実行します。追跡済み変更と新規ファイルが混在する場合も同様です。
 
 ```bash
 git diff --name-only HEAD          # changedFiles
 git diff HEAD                      # diff text
 ```
 
-If the diff is empty, stop: "Nothing to review."
+差分が空の場合は停止します：「レビューするものがありません。」
 
-**PR Mode:**
+**PR モード：**
 
-First derive a **safe numeric PR id** from `$ARGUMENTS` — never pass the raw
-argument to the shell. Accept either a bare integer, or the trailing number of a
-`https://github.com/<owner>/<repo>/pull/<N>` URL. Reject anything else (extra
-text, shell metacharacters, a non-PR URL) and stop with an error. Use only the
-extracted integer `<NUMBER>` below:
+`$ARGUMENTS` は安全な整数、または厳密な `https://github.com/<owner>/<repo>/pull/<N>` 形式のみ受け付けます。余分なテキスト、シェルのメタ文字、非PR URLを拒否します。生の引数をシェルに渡してはいけません。URLからは番号 `<NUMBER>` と検証済みの `<OWNER>/<REPO>` の両方を保持します。整数のみなら現在のリポジトリを `gh repo view --json nameWithOwner --jq .nameWithOwner` で解決します。以下の `<OWNER>/<REPO>` は解決したリポジトリです：
 
 ```bash
-gh pr diff <NUMBER>                       # diff text
-gh pr view <NUMBER> --json files \
+gh pr diff <NUMBER> --repo <OWNER>/<REPO>                       # diff text
+gh pr view <NUMBER> --repo <OWNER>/<REPO> --json files \
   --jq '.files[].path'                    # changedFiles
 ```
 
-If the PR is not found, stop with an error.
+PR が見つからない場合は、エラーで停止します。
 
-Then derive `language` from the dominant changed-file extension (for example
-`.ts`/`.tsx` to `typescript`, `.py` to `python`, `.go` to `go`). Leave it unset
-when the change is mixed or non-code — the workflow simply skips the
-language-specific reviewer.
+次に、変更ファイルの支配的な拡張子から `language` を導出します（例：`.ts`／`.tsx` は `typescript`、`.py` は `python`、`.go` は `go`）。変更が混在している場合やコードでない場合は未設定のままにします — ワークフローは言語固有のレビュアーを単にスキップします。
 
-## Phase 2 — INVOKE
+## フェーズ2 — 呼び出し
 
-Call the Workflow tool. The workflow validates its own input and fails closed on
-a missing or empty diff, so always pass a non-empty `diff`.
+Workflow ツールを呼び出します。ワークフローは自身の入力を検証し、差分が欠けているか空の場合はクローズドに失敗するため、常に空でない `diff` を渡します。
 
 ```jsonc
 Workflow({
@@ -73,9 +64,7 @@ Workflow({
 })
 ```
 
-The workflow fans out reviewers in parallel, dedups findings on the normalized
-evidence snippet, and runs an adversarial verifier on every unique CRITICAL/HIGH
-finding. It returns:
+ワークフローはレビュアーを並列にファンアウトし、正規化した証拠スニペットで指摘を重複排除し、一意な CRITICAL／HIGH の指摘すべてに敵対的検証者を実行します。返却値は次のとおりです：
 
 ```jsonc
 {
@@ -88,32 +77,23 @@ finding. It returns:
 }
 ```
 
-## Phase 3 — REPORT
+## フェーズ3 — 報告
 
-Present the result to the user (this is the human review gate; the workflow does
-not commit anything):
+結果をユーザーに提示します（これが人間によるレビューゲートです。ワークフローは何もコミットしません）：
 
-- Lead with `verdict` and the `stats` line (dimensions, raw to unique collapse).
-- List every `blocking` finding with file, severity, and evidence — these must
-  clear before a commit. Findings tagged "could not be verified" stay in
-  `blocking` by design; call them out as needing manual confirmation.
-- List `advisory` findings briefly (MEDIUM/LOW and verifier-refuted items).
-- If `incomplete` is true, state which dimensions in `failedDimensions` did not
-  run and that the verdict is therefore not a clean approval.
+- `verdict` と `stats` の行（次元数、生 → 一意への集約）を先頭に置きます。
+- すべての `blocking` の指摘を、ファイル、重大度、証拠とともに列挙します — これらはコミット前に解消しなければなりません。「検証できなかった」とタグ付けされた指摘は設計上 `blocking` に残ります。手動確認が必要なものとして明示してください。
+- `advisory` の指摘を簡潔に列挙します（MEDIUM／LOW と、検証者に反証された項目）。
+- `incomplete` が true の場合は、`failedDimensions` のどの次元が実行されなかったかと、そのため判定がクリーンな承認ではないことを述べます。
 
-## Fail-Closed Contract
+## フェイルクローズド契約
 
-This command must never present a clean APPROVE when the review could not fully
-run. If the Workflow tool itself errors, report the failure — do not fall back to
-a hand-rolled review and do not imply the diff was approved.
+レビューを完全に実行できなかった場合、このコマンドはクリーンな APPROVE を提示してはいけません。Workflow ツール自体がエラーになった場合は、その失敗を報告します — 手作業のレビューにフォールバックせず、差分が承認されたかのような印象を与えません。
 
 ---
 
-## Edge Cases
+## エッジケース
 
-- **No `gh` CLI (PR Mode)**: stop and tell the user PR Mode needs `gh`; suggest
-  Local Mode against a checked-out branch instead.
-- **Large diff**: the workflow caps reviewer concurrency automatically, so a
-  large diff is slower but safe; warn the user it may take longer.
-- **Binary or generated files**: drop them from `changedFiles` before invoking —
-  they add noise to the security trigger without reviewable content.
+- **`gh` CLI がない（PR モード）**：停止し、PR モードには `gh` が必要だとユーザーに伝えます。コミット済みPRのレビューは、`gh` を導入・復旧してから再実行します。ローカルモードが扱うのは未コミット変更のみです。
+- **大きな差分**：ワークフローはレビュアーの同時実行数を自動で制限するため、大きな差分は遅くなりますが安全です。時間がかかる可能性があるとユーザーに警告します。
+- **バイナリや生成ファイル**：呼び出し前に `changedFiles` から除外します — レビュー可能な内容がないままセキュリティトリガーにノイズを加えます。

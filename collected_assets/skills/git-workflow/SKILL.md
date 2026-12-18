@@ -1,28 +1,27 @@
 ---
 name: git-workflow
-description: Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict resolution, and collaborative development best practices for teams of all sizes. Use when choosing a branching strategy, writing commit conventions, cleaning up history before a pull request, deciding merge versus rebase, or resolving conflicts.
-metadata:
-  origin: ECC
+description: Git工作流模式，包括分支策略、提交约定、合并与变基、冲突解决以及适用于各种规模团队的协作开发最佳实践。
+origin: ECC
 ---
 
-# Git Workflow Patterns
+# Git 工作流模式
 
-Best practices for Git version control, branching strategies, and collaborative development.
+Git 版本控制、分支策略与协作开发的最佳实践。
 
-## When to Activate
+## 何时启用
 
-- Setting up Git workflow for a new project
-- Deciding on branching strategy (GitFlow, trunk-based, GitHub flow)
-- Writing commit messages and PR descriptions
-- Resolving merge conflicts
-- Managing releases and version tags
-- Onboarding new team members to Git practices
+* 为新项目设置 Git 工作流
+* 决定分支策略（GitFlow、主干开发、GitHub Flow）
+* 编写提交信息和 PR 描述
+* 解决合并冲突
+* 管理发布和版本标签
+* 让新团队成员熟悉 Git 实践
 
-## Branching Strategies
+## 分支策略
 
-### GitHub Flow (Simple, Recommended for Most)
+### GitHub Flow（简单，推荐大多数场景使用）
 
-Best for continuous deployment and small-to-medium teams.
+最适合持续部署以及中小型团队。
 
 ```
 main (protected, always deployable)
@@ -32,66 +31,69 @@ main (protected, always deployable)
   └── fix/login-bug          → PR → merge to main
 ```
 
-**Rules:**
-- `main` is always deployable
-- Create feature branches from `main`
-- Open Pull Request when ready for review
-- After approval and CI passes, merge to `main`
-- Deploy immediately after merge
+**规则：**
 
-### Trunk-Based Development (High-Velocity Teams)
+* `main` 始终可部署
+* 从 `main` 创建功能分支
+* 准备就绪后发起 Pull Request
+* 审核通过且 CI 通过后，合并到 `main`
+* 合并后立即部署
 
-Best for teams with strong CI/CD and feature flags.
+### 主干开发（高速度团队）
+
+最适合具备强大 CI/CD 和功能开关的团队。
 
 ```
-main (trunk)
+main (主干)
   │
-  ├── short-lived feature (1-2 days max)
-  ├── short-lived feature
-  └── short-lived feature
+  ├── 短期功能分支（最长1-2天）
+  ├── 短期功能分支
+  └── 短期功能分支
 ```
 
-**Rules:**
-- Everyone commits to `main` or very short-lived branches
-- Feature flags hide incomplete work
-- CI must pass before merge
-- Deploy multiple times per day
+**规则：**
 
-### GitFlow (Complex, Release-Cycle Driven)
+* 所有人直接提交到 `main` 或使用极短生命周期的分支
+* 功能开关隐藏未完成的工作
+* 合并前必须通过 CI
+* 每天多次部署
 
-Best for scheduled releases and enterprise projects.
+### GitFlow（复杂，基于发布周期）
+
+适合计划性发布和企业级项目。
 
 ```
-main (production releases)
+main (生产发布版本)
   │
-  └── develop (integration branch)
+  └── develop (集成分支)
         │
         ├── feature/user-auth
         ├── feature/payment
         │
-        ├── release/1.0.0    → merge to main and develop
+        ├── release/1.0.0    → 合并到 main 和 develop
         │
-        └── hotfix/critical  → merge to main and develop
+        └── hotfix/critical  → 合并到 main 和 develop
 ```
 
-**Rules:**
-- `main` contains production-ready code only
-- `develop` is the integration branch
-- Feature branches from `develop`, merge back to `develop`
-- Release branches from `develop`, merge to `main` and `develop`
-- Hotfix branches from `main`, merge to both `main` and `develop`
+**规则：**
 
-### When to Use Which
+* `main` 仅包含生产就绪代码
+* `develop` 是集成分支
+* 功能分支从 `develop` 创建，合并回 `develop`
+* 发布分支从 `develop` 创建，合并到 `main` 和 `develop`
+* 热修复分支从 `main` 创建，合并到 `main` 和 `develop`
 
-| Strategy | Team Size | Release Cadence | Best For |
+### 何时使用哪种策略
+
+| 策略 | 团队规模 | 发布频率 | 最佳适用场景 |
 |----------|-----------|-----------------|----------|
-| GitHub Flow | Any | Continuous | SaaS, web apps, startups |
-| Trunk-Based | 5+ experienced | Multiple/day | High-velocity teams, feature flags |
-| GitFlow | 10+ | Scheduled | Enterprise, regulated industries |
+| GitHub Flow | 任意 | 持续 | SaaS、Web 应用、初创公司 |
+| 主干开发 | 5 人以上有经验 | 每天多次 | 高速度团队、功能开关 |
+| GitFlow | 10 人以上 | 计划性 | 企业、受监管行业 |
 
-## Commit Messages
+## 提交信息
 
-### Conventional Commits Format
+### 常规提交格式
 
 ```
 <type>(<scope>): <subject>
@@ -101,57 +103,57 @@ main (production releases)
 [optional footer(s)]
 ```
 
-### Types
+### 类型
 
-| Type | Use For | Example |
+| 类型 | 用途 | 示例 |
 |------|---------|---------|
-| `feat` | New feature | `feat(auth): add OAuth2 login` |
-| `fix` | Bug fix | `fix(api): handle null response in user endpoint` |
-| `docs` | Documentation | `docs(readme): update installation instructions` |
-| `style` | Formatting, no code change | `style: fix indentation in login component` |
-| `refactor` | Code refactoring | `refactor(db): extract connection pool to module` |
-| `test` | Adding/updating tests | `test(auth): add unit tests for token validation` |
-| `chore` | Maintenance tasks | `chore(deps): update dependencies` |
-| `perf` | Performance improvement | `perf(query): add index to users table` |
-| `ci` | CI/CD changes | `ci: add PostgreSQL service to test workflow` |
-| `revert` | Revert previous commit | `revert: revert "feat(auth): add OAuth2 login"` |
+| `feat` | 新功能 | `feat(auth): add OAuth2 login` |
+| `fix` | 错误修复 | `fix(api): handle null response in user endpoint` |
+| `docs` | 文档 | `docs(readme): update installation instructions` |
+| `style` | 格式调整，无代码变更 | `style: fix indentation in login component` |
+| `refactor` | 代码重构 | `refactor(db): extract connection pool to module` |
+| `test` | 添加/更新测试 | `test(auth): add unit tests for token validation` |
+| `chore` | 维护任务 | `chore(deps): update dependencies` |
+| `perf` | 性能改进 | `perf(query): add index to users table` |
+| `ci` | CI/CD 变更 | `ci: add PostgreSQL service to test workflow` |
+| `revert` | 回滚之前的提交 | `revert: revert "feat(auth): add OAuth2 login"` |
 
-### Good vs Bad Examples
+### 好与坏的示例
 
 ```
-# BAD: Vague, no context
-git commit -m "fixed stuff"
-git commit -m "updates"
-git commit -m "WIP"
+# 不好：模糊，无上下文
+git commit -m "修复了一些东西"
+git commit -m "更新"
+git commit -m "进行中"
 
-# GOOD: Clear, specific, explains why
-git commit -m "fix(api): retry requests on 503 Service Unavailable
+# 好：清晰，具体，解释原因
+git commit -m "fix(api): 在 503 服务不可用时重试请求
 
-The external API occasionally returns 503 errors during peak hours.
-Added exponential backoff retry logic with max 3 attempts.
+外部 API 在高峰时段偶尔会返回 503 错误。
+添加了指数退避重试逻辑，最多尝试 3 次。
 
-Closes #123"
+关闭 #123"
 ```
 
-### Commit Message Template
+### 提交信息模板
 
-Create `.gitmessage` in repo root:
+在仓库根目录创建 `.gitmessage`：
 
 ```
 # <type>(<scope>): <subject>
-# # Types: feat, fix, docs, style, refactor, test, chore, perf, ci, revert
-# Scope: api, ui, db, auth, etc.
-# Subject: imperative mood, no period, max 50 chars
+# # 类型：feat, fix, docs, style, refactor, test, chore, perf, ci, revert
+# 范围：api, ui, db, auth 等
+# 主题：祈使语气，无句号，最多50个字符
 #
-# [optional body] - explain why, not what
-# [optional footer] - Breaking changes, closes #issue
+# [可选正文] - 解释原因，而非内容
+# [可选脚注] - 破坏性变更，关闭 #issue
 ```
 
-Enable with: `git config commit.template .gitmessage`
+启用方式：`git config commit.template .gitmessage`
 
-## Merge vs Rebase
+## 合并 vs 变基
 
-### Merge (Preserves History)
+### 合并（保留历史）
 
 ```bash
 # Creates a merge commit
@@ -166,13 +168,14 @@ git merge feature/user-auth
 # * main commits
 ```
 
-**Use when:**
-- Merging feature branches into `main`
-- You want to preserve exact history
-- Multiple people worked on the branch
-- The branch has been pushed and others may have based work on it
+**适用场景：**
 
-### Rebase (Linear History)
+* 将功能分支合并到 `main`
+* 希望保留完整历史
+* 多人共同开发该分支
+* 分支已推送，其他人可能基于它开展工作
+
+### 变基（线性历史）
 
 ```bash
 # Rewrites feature commits onto target branch
@@ -184,13 +187,14 @@ git rebase main
 # * main commits
 ```
 
-**Use when:**
-- Updating your local feature branch with latest `main`
-- You want a linear, clean history
-- The branch is local-only (not pushed)
-- You're the only one working on the branch
+**适用场景：**
 
-### Rebase Workflow
+* 用最新的 `main` 更新本地功能分支
+* 希望获得线性、干净的历史
+* 分支仅存在于本地（未推送）
+* 只有你一个人在该分支上工作
+
+### 变基工作流
 
 ```bash
 # Update feature branch with latest main (before PR)
@@ -205,109 +209,103 @@ git rebase origin/main
 git push --force-with-lease origin feature/user-auth
 ```
 
-### When NOT to Rebase
+### 何时不应变基
 
 ```
-# NEVER rebase branches that:
-- Have been pushed to a shared repository
-- Other people have based work on
-- Are protected branches (main, develop)
-- Are already merged
+# 切勿变基以下分支：
+- 已推送至共享仓库的分支
+- 他人已基于其工作的分支
+- 受保护分支（main、develop）
+- 已合并的分支
 
-# Why: Rebase rewrites history, breaking others' work
+# 原因：变基会重写历史，破坏他人的工作
 ```
 
-## Pull Request Workflow
+## Pull Request 工作流
 
-### PR Title Format
+### PR 标题格式
 
 ```
 <type>(<scope>): <description>
 
-Examples:
+示例：
 feat(auth): add SSO support for enterprise users
 fix(api): resolve race condition in order processing
 docs(api): add OpenAPI specification for v2 endpoints
 ```
 
-### PR Description Template
+### PR 描述模板
 
 ```markdown
-## What
+## 内容
 
-Brief description of what this PR does.
+简要描述此 PR 的内容。
 
-## Why
+## 动机
 
-Explain the motivation and context.
+解释动机和背景。
 
-## How
+## 实现方式
 
-Key implementation details worth highlighting.
+值得强调的关键实现细节。
 
-## Testing
+## 测试
 
-- [ ] Unit tests added/updated
-- [ ] Integration tests added/updated
-- [ ] Manual testing performed
+- [ ] 新增/更新单元测试
+- [ ] 新增/更新集成测试
+- [ ] 执行手动测试
 
-## Screenshots (if applicable)
+## 截图（如适用）
 
-Before/after screenshots for UI changes.
+UI 变更的前后对比截图。
 
-## Checklist
+## 检查清单
 
-- [ ] Code follows project style guidelines
-- [ ] Self-review completed
-- [ ] Comments added for complex logic
-- [ ] Documentation updated
-- [ ] No new warnings introduced
-- [ ] Tests pass locally
-- [ ] Related issues linked
+- [ ] 代码遵循项目风格指南
+- [ ] 完成自我审查
+- [ ] 为复杂逻辑添加注释
+- [ ] 更新文档
+- [ ] 未引入新警告
+- [ ] 测试在本地通过
+- [ ] 关联问题已链接
 
-Closes #123
+关闭 #123
 ```
 
-### Code Review Checklist
+### 代码审查清单
 
-**For Reviewers:**
+**审查者：**
 
-- [ ] Does the code solve the stated problem?
-- [ ] Are there any edge cases not handled?
-- [ ] Is the code readable and maintainable?
-- [ ] Are there sufficient tests?
-- [ ] Are there security concerns?
-- [ ] Is the commit history clean (squashed if needed)?
+* \[ ] 代码是否解决了所述问题？
+* \[ ] 是否处理了所有边界情况？
+* \[ ] 代码是否可读且易于维护？
+* \[ ] 是否有足够的测试？
+* \[ ] 是否存在安全问题？
+* \[ ] 提交历史是否干净（必要时已压缩）？
 
-**For Authors:**
+**作者：**
 
-- [ ] Self-review completed before requesting review
-- [ ] CI passes (tests, lint, typecheck)
-- [ ] PR size is reasonable (<500 lines ideal)
-- [ ] Related to a single feature/fix
-- [ ] Description clearly explains the change
+* \[ ] 在请求审查前已完成自我审查
+* \[ ] CI 通过（测试、lint、类型检查）
+* \[ ] PR 大小合理（理想情况下 <500 行）
+* \[ ] 与单个功能/修复相关
+* \[ ] 描述清晰解释了变更内容
 
-## Conflict Resolution
+## 冲突解决
 
-### Identify Conflicts
+### 识别冲突
 
 ```bash
-# Check for conflicts before merge (needs a clean working tree)
+# Check for conflicts before merge
 git checkout main
 git merge feature/user-auth --no-commit --no-ff
 
 # If conflicts, Git will show:
 # CONFLICT (content): Merge conflict in src/auth/login.ts
 # Automatic merge failed; fix conflicts and then commit the result.
-
-# If this was only a check, back out (the merge above stays in progress otherwise):
-git merge --abort
-
-# Git 2.38+: test the merge without touching the working tree or index
-git merge-tree --write-tree main feature/user-auth  # exit status 1 = conflicts
 ```
 
-### Resolve Conflicts
+### 解决冲突
 
 ```bash
 # See conflicted files
@@ -326,19 +324,16 @@ git status
 # Option 2: Use merge tool
 git mergetool
 
-# Option 3: Accept one side (discards the other side's changes to that file)
+# Option 3: Accept one side
 git checkout --ours src/auth/login.ts    # Keep main version
 git checkout --theirs src/auth/login.ts  # Keep feature version
-# During a rebase the sides are swapped: --ours is the branch being rebased
-# onto (main), --theirs is your commit being replayed.
 
-# After resolving, stage and continue
+# After resolving, stage and commit
 git add src/auth/login.ts
-git commit                # during a merge
-# git rebase --continue   # during a rebase
+git commit
 ```
 
-### Conflict Prevention Strategies
+### 冲突预防策略
 
 ```bash
 # 1. Keep feature branches small and short-lived
@@ -352,59 +347,50 @@ git rebase origin/main
 # 5. Review and merge PRs promptly
 ```
 
-## Branch Management
+## 分支管理
 
-### Naming Conventions
+### 命名规范
 
 ```
-# Feature branches
+# 功能分支
 feature/user-authentication
 feature/JIRA-123-payment-integration
 
-# Bug fixes
+# 错误修复
 fix/login-redirect-loop
 fix/456-null-pointer-exception
 
-# Hotfixes (production issues)
+# 热修复（生产问题）
 hotfix/critical-security-patch
 hotfix/database-connection-leak
 
-# Releases
+# 发布版本
 release/1.2.0
 release/2024-01-hotfix
 
-# Experiments/POCs
+# 实验/概念验证
 experiment/new-caching-strategy
 poc/graphql-migration
 ```
 
-### Branch Cleanup
+### 分支清理
 
 ```bash
-# List local branches already merged into main, and review the list
-# (--no-column: with column.ui=always the names would come out in columns;
-# lstrip=2: refname:short gives heads/x when a tag x also exists)
-git branch --no-column --merged main --format='%(refname:lstrip=2)' | grep -vxE 'main|master|develop'
-# Then delete the branches you checked, by name
-git branch -d <branch> [<branch>...]
-# (A `grep -v main` filter also skips any branch whose name merely
-# contains "main", such as feature/domain-model.)
+# Delete local branches that are merged
+git branch --merged main | grep -v "^\*\|main" | xargs -n 1 git branch -d
 
 # Delete remote-tracking references for deleted remote branches
 git fetch -p
 
 # Delete local branch
 git branch -d feature/user-auth  # Safe delete (only if merged)
-# Force delete. It also deletes the branch's reflog, so unmerged commits may
-# not be recoverable: note the tip first (git rev-parse feature/user-auth)
-# or keep a backup (git branch backup/user-auth feature/user-auth)
-git branch -D feature/user-auth
+git branch -D feature/user-auth  # Force delete
 
 # Delete remote branch
 git push origin --delete feature/user-auth
 ```
 
-### Stash Workflow
+### 暂存工作流
 
 ```bash
 # Save work in progress
@@ -423,24 +409,24 @@ git stash apply stash@{2}
 git stash drop stash@{0}
 ```
 
-## Release Management
+## 发布管理
 
-### Semantic Versioning
+### 语义化版本
 
 ```
 MAJOR.MINOR.PATCH
 
-MAJOR: Breaking changes
-MINOR: New features, backward compatible
-PATCH: Bug fixes, backward compatible
+MAJOR：破坏性变更
+MINOR：新功能，向后兼容
+PATCH：错误修复，向后兼容
 
-Examples:
-1.0.0 → 1.0.1 (patch: bug fix)
-1.0.1 → 1.1.0 (minor: new feature)
-1.1.0 → 2.0.0 (major: breaking change)
+示例：
+1.0.0 → 1.0.1（补丁：错误修复）
+1.0.1 → 1.1.0（次要：新功能）
+1.1.0 → 2.0.0（主要：破坏性变更）
 ```
 
-### Creating Releases
+### 创建发布
 
 ```bash
 # Create annotated tag
@@ -467,24 +453,19 @@ git tag -d v1.2.0
 git push origin --delete v1.2.0
 ```
 
-### Changelog Generation
+### 变更日志生成
 
 ```bash
 # Generate changelog from commits
 git log v1.1.0..v1.2.0 --oneline --no-merges
 
-# Or use conventional-changelog (v8+, installed as a dev dependency; the old
-# conventional-changelog-cli package is deprecated). --no-install (deprecated
-# alias of --no) stops npx from downloading and running a package that is not
-# installed. Run it after bumping the version in package.json and before
-# creating the release tag: it writes the section for that version and updates
-# the input file in place.
-npx --no-install conventional-changelog -i CHANGELOG.md
+# Or use conventional-changelog
+npx conventional-changelog -i CHANGELOG.md -s
 ```
 
-## Git Configuration
+## Git 配置
 
-### Essential Configs
+### 基本配置
 
 ```bash
 # User identity
@@ -500,11 +481,8 @@ git config --global pull.rebase true
 # Push behavior (push current branch only)
 git config --global push.default current
 
-# Typo correction: suggest the command and ask before running it
-# (`1`/`true` runs the guessed command immediately; older Git versions wait
-# 0.1 s with `1` and reject `true`).
-# `prompt` needs Git 2.34+; older versions reject it, so use `0` (only suggest) there.
-git config --global help.autocorrect prompt
+# Auto-correct typos
+git config --global help.autocorrect 1
 
 # Better diff algorithm
 git config --global diff.algorithm histogram
@@ -513,7 +491,7 @@ git config --global diff.algorithm histogram
 git config --global color.ui auto
 ```
 
-### Useful Aliases
+### 实用别名
 
 ```bash
 # Add to ~/.gitconfig
@@ -531,7 +509,7 @@ git config --global color.ui auto
     contributors = shortlog -sn
 ```
 
-### Gitignore Patterns
+### Gitignore 模式
 
 ```gitignore
 # Dependencies
@@ -571,9 +549,9 @@ coverage/
 *.tsbuildinfo
 ```
 
-## Common Workflows
+## 常见工作流
 
-### Starting a New Feature
+### 开始新功能
 
 ```bash
 # 1. Update main branch
@@ -593,7 +571,7 @@ git push -u origin feature/user-auth
 # 5. Create Pull Request on GitHub/GitLab
 ```
 
-### Updating a PR with New Changes
+### 用新变更更新 PR
 
 ```bash
 # 1. Make additional changes
@@ -604,7 +582,7 @@ git commit -m "feat(auth): add error handling"
 git push origin feature/user-auth
 ```
 
-### Syncing Fork with Upstream
+### 同步 Fork 与上游
 
 ```bash
 # 1. Add upstream remote (once)
@@ -621,14 +599,13 @@ git merge upstream/main
 git push origin main
 ```
 
-### Undoing Mistakes
+### 撤销错误操作
 
 ```bash
 # Undo last commit (keep changes)
 git reset --soft HEAD~1
 
-# Undo last commit (discard changes) - DESTRUCTIVE: also discards all
-# uncommitted changes in the working tree; check `git status` first
+# Undo last commit (discard changes)
 git reset --hard HEAD~1
 
 # Undo last commit pushed to remote
@@ -646,75 +623,98 @@ git add forgotten-file
 git commit --amend --no-edit
 ```
 
-## Git Hooks
+## Git 钩子
 
-Complete hook scripts to copy are in [references/git-hooks.md](references/git-hooks.md).
-Read it when you set up or review a hook:
+### 预提交钩子
 
-- **Pre-commit** - runs lint and tests, then blocks the commit if an added line
-  looks like a hardcoded secret (reports file names only, never the value)
-- **Pre-push** - runs the full test suite, then blocks the push if the branch adds
-  `console.log` statements
+```bash
+#!/bin/bash
+# .git/hooks/pre-commit
 
-Both stop when a check cannot run, instead of treating that as a pass. Hooks can
-be skipped with `--no-verify`, so run the same checks in CI. For secrets, prefer a
-dedicated scanner (gitleaks, trufflehog).
+# Run linting
+npm run lint || exit 1
 
-## Anti-Patterns
+# Run tests
+npm test || exit 1
+
+# Check for secrets
+if git diff --cached | grep -E '(password|api_key|secret)'; then
+    echo "Possible secret detected. Commit aborted."
+    exit 1
+fi
+```
+
+### 预推送钩子
+
+```bash
+#!/bin/bash
+# .git/hooks/pre-push
+
+# Run full test suite
+npm run test:all || exit 1
+
+# Check for console.log statements
+if git diff origin/main | grep -E 'console\.log'; then
+    echo "Remove console.log statements before pushing."
+    exit 1
+fi
+```
+
+## 反模式
 
 ```
-# BAD: Committing directly to main
+# 错误：直接提交到主分支
 git checkout main
-git commit -m "fix bug"
+git commit -m "修复bug"
 
-# GOOD: Use feature branches and PRs
+# 正确：使用功能分支和拉取请求
 
-# BAD: Committing secrets
-git add .env  # Contains API keys
+# 错误：提交机密信息
+git add .env  # 包含API密钥
 
-# GOOD: Add to .gitignore, use environment variables
+# 正确：添加到.gitignore，使用环境变量
 
-# BAD: Giant PRs (1000+ lines)
-# GOOD: Break into smaller, focused PRs
+# 错误：巨大的拉取请求（超过1000行）
+# 正确：拆分为更小、更聚焦的拉取请求
 
-# BAD: "Update" commit messages
-git commit -m "update"
-git commit -m "fix"
+# 错误："更新"类提交信息
+git commit -m "更新"
+git commit -m "修复"
 
-# GOOD: Descriptive messages
-git commit -m "fix(auth): resolve redirect loop after login"
+# 正确：描述性信息
+git commit -m "fix(auth): 解决登录后的重定向循环问题"
 
-# BAD: Rewriting public history
+# 错误：重写公共历史
 git push --force origin main
 
-# GOOD: Use revert for public branches
+# 正确：对公共分支使用回退
 git revert HEAD
 
-# BAD: Long-lived feature branches (weeks/months)
-# GOOD: Keep branches short (days), rebase frequently
+# 错误：长期存在的功能分支（数周/数月）
+# 正确：保持分支短期（数天），频繁变基
 
-# BAD: Committing generated files
+# 错误：提交生成的文件
 git add dist/
 git add node_modules/
 
-# GOOD: Add to .gitignore
+# 正确：添加到.gitignore
 ```
 
-## Quick Reference
+## 快速参考
 
-| Task | Command |
+| 任务 | 命令 |
 |------|---------|
-| Create branch | `git checkout -b feature/name` |
-| Switch branch | `git checkout branch-name` |
-| Delete branch | `git branch -d branch-name` |
-| Merge branch | `git merge branch-name` |
-| Rebase branch | `git rebase main` |
-| View history | `git log --oneline --graph` |
-| View changes | `git diff` |
-| Stage changes | `git add .` or `git add -p` |
-| Commit | `git commit -m "message"` |
-| Push | `git push origin branch-name` |
-| Pull | `git pull origin branch-name` |
-| Stash | `git stash push -m "message"` |
-| Undo last commit | `git reset --soft HEAD~1` |
-| Revert commit | `git revert HEAD` |
+| 创建分支 | `git checkout -b feature/name` |
+| 切换分支 | `git checkout branch-name` |
+| 删除分支 | `git branch -d branch-name` |
+| 合并分支 | `git merge branch-name` |
+| 变基分支 | `git rebase main` |
+| 查看历史 | `git log --oneline --graph` |
+| 查看变更 | `git diff` |
+| 暂存变更 | `git add .` 或 `git add -p` |
+| 提交 | `git commit -m "message"` |
+| 推送 | `git push origin branch-name` |
+| 拉取 | `git pull origin branch-name` |
+| 暂存 | `git stash push -m "message"` |
+| 撤销上次提交 | `git reset --soft HEAD~1` |
+| 回滚提交 | `git revert HEAD` |

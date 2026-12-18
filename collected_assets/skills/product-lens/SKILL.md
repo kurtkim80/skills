@@ -1,93 +1,93 @@
 ---
 name: product-lens
-description: Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces PRODUCT-BRIEF.md with a go/no-go recommendation, a founder review scoring product-market-fit signals, a user journey audit measuring time-to-value, and ICE feature prioritization. Use when pressure-testing product direction, choosing between features, sanity-checking a launch, or converting a vague idea into a product brief.
-metadata:
-  origin: ECC
+description: 使用此技能在构建前验证“为什么”，运行产品诊断，并在请求成为实施合同之前对产品方向进行压力测试。
+origin: ECC
 ---
 
-# Product Lens — Think Before You Build
+# 产品透镜 —— 先思考，再构建
 
-This lane owns product diagnosis, not implementation-ready specification writing.
+此通道负责产品诊断，而非编写可实施的规格文档。
 
-If the user needs a durable PRD-to-SRS or capability-contract artifact, hand off to `product-capability`.
+若用户需要持久的 PRD 到 SRS 或能力契约文档，请移交至 `product-capability`。
 
-## When to Use
+## 使用时机
 
-- Before starting any feature — validate the "why"
-- Weekly product review — are we building the right thing?
-- When stuck choosing between features
-- Before a launch — sanity check the user journey
-- When converting a vague idea into a product brief before engineering planning starts
+* 启动任何功能前 —— 验证"为什么"
+* 每周产品评审 —— 我们是否在构建正确的东西？
+* 在多个功能间难以抉择时
+* 发布前 —— 对用户旅程进行合理性检查
+* 将模糊想法转化为产品简报，并在工程规划启动前
 
-## How It Works
+## 工作原理
 
-### Mode 1: Product Diagnostic
+### 模式 1：产品诊断
 
-Like YC office hours but automated. Asks the hard questions:
-
-```
-1. Who is this for? (specific person, not "developers")
-2. What's the pain? (quantify: how often, how bad, what do they do today?)
-3. Why now? (what changed that makes this possible/necessary?)
-4. What's the 10-star version? (if money/time were unlimited)
-5. What's the MVP? (smallest thing that proves the thesis)
-6. What's the anti-goal? (what are you explicitly NOT building?)
-7. How do you know it's working? (metric, not vibes)
-```
-
-Output: a `PRODUCT-BRIEF.md` with answers, risks, and a go/no-go recommendation.
-
-If the result is "yes, build this," the next lane is `product-capability`, not more founder-theater.
-
-### Mode 2: Founder Review
-
-Reviews your current project through a founder lens:
+类似 YC 办公时间但自动化。提出尖锐问题：
 
 ```
-1. Read README, CLAUDE.md, package.json, recent commits
-2. Infer: what is this trying to be?
-3. Score: product-market fit signals (0-10)
-   - Usage growth trajectory
-   - Retention indicators (repeat contributors, return users)
-   - Revenue signals (pricing page, billing code, Stripe integration)
-   - Competitive moat (what's hard to copy?)
-4. Identify: the one thing that would 10x this
-5. Flag: things you're building that don't matter
+1. 这是为谁准备的？（具体的人，而非“开发者”）
+2. 痛点是什么？（量化：频率、严重程度、当前应对方式？）
+3. 为什么是现在？（什么变化使其成为可能/必要？）
+4. 10星版本是什么？（如果资金/时间无限）
+5. MVP是什么？（能验证假设的最小方案）
+6. 反目标是什么？（明确不构建什么？）
+7. 如何判断有效？（指标，而非感觉）
 ```
 
-### Mode 3: User Journey Audit
+输出：一份包含答案、风险及"可行/不可行"建议的 `PRODUCT-BRIEF.md`。
 
-Maps the actual user experience:
+若结果为"是，构建此功能"，下一通道为 `product-capability`，而非更多创始人表演。
 
-```
-1. Clone/install the product as a new user
-2. Document every friction point (confusing steps, errors, missing docs)
-3. Time each step
-4. Compare to competitor onboarding
-5. Score: time-to-value (how long until the user gets their first win?)
-6. Recommend: top 3 fixes for onboarding
-```
+### 模式 2：创始人评审
 
-### Mode 4: Feature Prioritization
-
-When you have 10 ideas and need to pick 2:
+以创始人视角审视当前项目：
 
 ```
-1. List all candidate features
-2. Score each on: impact (1-5) × confidence (1-5) ÷ effort (1-5)
-3. Rank by ICE score
-4. Apply constraints: runway, team size, dependencies
-5. Output: prioritized roadmap with rationale
+1. 阅读 README、CLAUDE.md、package.json、最近的提交
+2. 推断：这个项目试图成为什么？
+3. 评分：产品市场契合度信号（0-10分）
+   - 使用增长轨迹
+   - 留存指标（重复贡献者、回访用户）
+   - 收入信号（定价页面、计费代码、Stripe集成）
+   - 竞争护城河（什么难以复制？）
+4. 识别：能让这个项目实现10倍增长的关键因素
+5. 标记：你正在构建但无关紧要的内容
 ```
 
-## Output
+### 模式 3：用户旅程审计
 
-All modes output actionable docs, not essays. Every recommendation has a specific next step.
+映射实际用户体验：
 
-## Integration
+```
+1. 以新用户身份克隆/安装产品
+2. 记录每一个摩擦点（令人困惑的步骤、错误、缺失的文档）
+3. 为每个步骤计时
+4. 与竞争对手的入门流程进行比较
+5. 评分：价值实现时间（用户需要多久才能获得首次成功？）
+6. 建议：入门流程的三大修复方案
+```
 
-Pair with:
-- `/browser-qa` to verify the user journey audit findings
-- `/design-system audit` for visual polish assessment
-- `/canary-watch` for post-launch monitoring
-- `product-capability` when the product brief needs to become an implementation-ready capability plan
+### 模式 4：功能优先级排序
+
+当你有 10 个想法却需选出 2 个时：
+
+```
+1. 列出所有候选功能
+2. 对每个功能进行评分：影响（1-5）× 信心（1-5）÷ 工作量（1-5）
+3. 按 ICE 分数排序
+4. 应用约束条件：时间窗口、团队规模、依赖关系
+5. 输出：带有理由的优先级路线图
+```
+
+## 输出
+
+所有模式均输出可操作文档，而非长篇大论。每条建议均附带具体下一步行动。
+
+## 集成
+
+配合使用：
+
+* `/browser-qa` 验证用户旅程审计结果
+* `/design-system audit` 进行视觉优化评估
+* `/canary-watch` 用于发布后监控
+* `product-capability` 当产品简报需转化为可实施的能力计划时

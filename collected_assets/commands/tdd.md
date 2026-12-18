@@ -1,60 +1,61 @@
 ---
-description: Test odaklı geliştirme (TDD) iş akışını zorlar. Interface'leri tasarla, ÖNCE testleri oluştur, sonra minimal kodu uygula. %80+ kod kapsama oranı sağla.
+description: 强制执行测试驱动开发工作流。首先搭建接口，生成测试，然后实现最小化代码以通过测试。确保 80%+ 覆盖率。
 ---
 
-# TDD Komutu
+# TDD 命令
 
-Bu komut, test odaklı geliştirme metodolojisini zorlamak için **tdd-guide** agent'ını çağırır.
+此命令调用 **tdd-guide** 代理来强制执行测试驱动开发方法。
 
-## Bu Komut Ne Yapar
+## 此命令的作用
 
-1. **Interface'leri Tasarla** - Önce tip/interface'leri tanımla
-2. **Önce Testleri Oluştur** - Başarısız testler yaz (RED)
-3. **Minimal Kod Uygula** - Geçmek için yeterli kodu yaz (GREEN)
-4. **Refactor Et** - Testleri yeşil tutarken kodu iyileştir (REFACTOR)
-5. **Kapsama Oranını Doğrula** - %80+ test kapsama oranı sağla
+1. **搭建接口** - 首先定义类型/接口
+2. **首先生成测试** - 编写失败的测试（红）
+3. **实现最小化代码** - 编写刚好足够的代码以通过测试（绿）
+4. **重构** - 改进代码，同时保持测试通过（重构）
+5. **验证覆盖率** - 确保 80%+ 的测试覆盖率
 
-## Ne Zaman Kullanılır
+## 何时使用
 
-`/tdd` komutunu şu durumlarda kullanın:
-- Yeni özellikler uygularken
-- Yeni fonksiyonlar/componentler eklerken
-- Hataları düzeltirken (önce hatayı tekrar eden test yaz)
-- Mevcut kodu refactor ederken
-- Kritik iş mantığı oluştururken
+在以下情况下使用 `/tdd`：
 
-## Nasıl Çalışır
+* 实现新功能时
+* 添加新函数/组件时
+* 修复错误时（首先编写重现错误的测试）
+* 重构现有代码时
+* 构建关键业务逻辑时
 
-tdd-guide agent'ı şunları yapacaktır:
+## 工作原理
 
-1. Giriş/çıkışlar için **interface'leri tanımla**
-2. **BAŞARISIZ olacak testleri yaz** (çünkü kod henüz yok)
-3. **Testleri çalıştır** ve doğru sebepten başarısız olduklarını doğrula
-4. Testleri geçirmek için **minimal uygulama yaz**
-5. **Testleri çalıştır** ve geçtiklerini doğrula
-6. Testleri yeşil tutarken kodu **refactor et**
-7. **Kapsama oranını kontrol et** ve %80'in altındaysa daha fazla test ekle
+tdd-guide 代理将：
 
-## TDD Döngüsü
+1. 为输入/输出**定义接口**
+2. **编写将会失败的测试**（因为代码尚不存在）
+3. **运行测试**并验证它们因正确的原因而失败
+4. **编写最小化实现**以使测试通过
+5. **运行测试**并验证它们通过
+6. **重构**代码，同时保持测试通过
+7. **检查覆盖率**，如果低于 80% 则添加更多测试
 
-```
-RED → GREEN → REFACTOR → TEKRARLA
-
-RED:      Başarısız bir test yaz
-GREEN:    Geçmek için minimal kod yaz
-REFACTOR: Kodu iyileştir, testleri geçmeye devam et
-TEKRARLA: Bir sonraki özellik/senaryo
-```
-
-## Örnek Kullanım
+## TDD 循环
 
 ```
-Kullanıcı: /tdd Piyasa likidite skorunu hesaplamak için bir fonksiyona ihtiyacım var
+RED → GREEN → REFACTOR → REPEAT
+
+RED:      编写一个失败测试
+GREEN:    编写通过测试的最简代码
+REFACTOR: 改进代码，保持测试通过
+REPEAT:   开始下一个功能/场景
+```
+
+## 使用示例
+
+````
+User: /tdd I need a function to calculate market liquidity score
 
 Agent (tdd-guide):
-# TDD Oturumu: Piyasa Likidite Skoru Hesaplayıcı
+# TDD Session: Market Liquidity Score Calculator
 
-## Adım 1: Interface Tanımla (SCAFFOLD)
+## Step 1: Define Interface (SCAFFOLD)
 
 ```typescript
 // lib/liquidity.ts
@@ -66,19 +67,19 @@ export interface MarketData {
 }
 
 export function calculateLiquidityScore(market: MarketData): number {
-  // TODO: Uygulama
+  // TODO: Implementation
   throw new Error('Not implemented')
 }
-```
+````
 
-## Adım 2: Başarısız Test Yaz (RED)
+## 步骤 2：编写失败的测试（红）
 
 ```typescript
 // lib/liquidity.test.ts
 import { calculateLiquidityScore } from './liquidity'
 
 describe('calculateLiquidityScore', () => {
-  it('likit piyasa için yüksek skor döndürmeli', () => {
+  it('should return high score for liquid market', () => {
     const market = {
       totalVolume: 100000,
       bidAskSpread: 0.01,
@@ -92,12 +93,12 @@ describe('calculateLiquidityScore', () => {
     expect(score).toBeLessThanOrEqual(100)
   })
 
-  it('az likit piyasa için düşük skor döndürmeli', () => {
+  it('should return low score for illiquid market', () => {
     const market = {
       totalVolume: 100,
       bidAskSpread: 0.5,
       activeTraders: 2,
-      lastTradeTime: new Date(Date.now() - 86400000) // 1 gün önce
+      lastTradeTime: new Date(Date.now() - 86400000) // 1 day ago
     }
 
     const score = calculateLiquidityScore(market)
@@ -106,7 +107,7 @@ describe('calculateLiquidityScore', () => {
     expect(score).toBeGreaterThanOrEqual(0)
   })
 
-  it('edge case\'i idare etmeli: sıfır hacim', () => {
+  it('should handle edge case: zero volume', () => {
     const market = {
       totalVolume: 0,
       bidAskSpread: 0,
@@ -121,7 +122,7 @@ describe('calculateLiquidityScore', () => {
 })
 ```
 
-## Adım 3: Testleri Çalıştır - Başarısızlığı Doğrula
+## 步骤 3：运行测试 - 验证失败
 
 ```bash
 npm test lib/liquidity.test.ts
@@ -133,28 +134,28 @@ FAIL lib/liquidity.test.ts
 1 test failed, 0 passed
 ```
 
-PASS: Testler beklendiği gibi başarısız. Uygulamaya hazır.
+PASS: 测试按预期失败。准备实施。
 
-## Adım 4: Minimal Kod Uygula (GREEN)
+## 步骤 4：实现最小化代码（绿）
 
 ```typescript
 // lib/liquidity.ts
 export function calculateLiquidityScore(market: MarketData): number {
-  // Sıfır hacim edge case'ini idare et
+  // Handle zero volume edge case
   if (market.totalVolume === 0) {
     return 0
   }
 
-  // Bileşen skorlarını hesapla (0-100 ölçeği)
+  // Calculate component scores (0-100 scale)
   const volumeScore = Math.min(market.totalVolume / 1000, 100)
   const spreadScore = Math.max(100 - (market.bidAskSpread * 1000), 0)
   const traderScore = Math.min(market.activeTraders / 10, 100)
 
-  // Son aktivite bonusu
+  // Recent activity bonus
   const hoursSinceLastTrade = (Date.now() - market.lastTradeTime.getTime()) / (1000 * 60 * 60)
   const recencyScore = Math.max(100 - (hoursSinceLastTrade * 10), 0)
 
-  // Ağırlıklı ortalama
+  // Weighted average
   const score = (
     volumeScore * 0.4 +
     spreadScore * 0.3 +
@@ -162,11 +163,11 @@ export function calculateLiquidityScore(market: MarketData): number {
     recencyScore * 0.1
   )
 
-  return Math.min(Math.max(score, 0), 100) // 0-100 arası sınırla
+  return Math.min(Math.max(score, 0), 100) // Clamp to 0-100
 }
 ```
 
-## Adım 5: Testleri Çalıştır - Başarıyı Doğrula
+## 步骤 5：运行测试 - 验证通过
 
 ```bash
 npm test lib/liquidity.test.ts
@@ -179,12 +180,12 @@ PASS lib/liquidity.test.ts
 3 tests passed
 ```
 
-PASS: Tüm testler geçiyor!
+PASS: 所有测试通过！
 
-## Adım 6: Refactor Et (IYILEŞTIR)
+## 步骤 6：重构（改进）
 
 ```typescript
-// lib/liquidity.ts - Sabitler ve daha iyi okunabilirlik ile refactor edildi
+// lib/liquidity.ts - Refactored with constants and better readability
 const WEIGHTS = {
   VOLUME: 0.4,
   SPREAD: 0.3,
@@ -223,7 +224,7 @@ export function calculateLiquidityScore(market: MarketData): number {
 }
 ```
 
-## Adım 7: Testlerin Hala Geçtiğini Doğrula
+## 步骤 7：验证测试仍然通过
 
 ```bash
 npm test lib/liquidity.test.ts
@@ -236,9 +237,9 @@ PASS lib/liquidity.test.ts
 3 tests passed
 ```
 
-PASS: Refactoring tamamlandı, testler hala geçiyor!
+PASS: 重构完成，测试仍然通过！
 
-## Adım 8: Kapsama Oranını Kontrol Et
+## 步骤 8：检查覆盖率
 
 ```bash
 npm test -- --coverage lib/liquidity.test.ts
@@ -247,82 +248,83 @@ File           | % Stmts | % Branch | % Funcs | % Lines
 ---------------|---------|----------|---------|--------
 liquidity.ts   |   100   |   100    |   100   |   100
 
-Coverage: 100% PASS: (Hedef: 80%)
+Coverage: 100% PASS: (Target: 80%)
 ```
 
-PASS: TDD oturumu tamamlandı!
+PASS: TDD 会话完成！
+
 ```
+## TDD 最佳实践
 
-## TDD En İyi Uygulamaları
+**应做：**
+- PASS: 先写测试，再写实现
+- PASS: 运行测试并确认失败，再实现功能
+- PASS: 编写最少代码使测试通过
+- PASS: 仅在测试通过后进行重构
+- PASS: 添加边界情况和错误场景
+- PASS: 目标覆盖率 80% 以上（关键代码 100%）
 
-**YAPIN:**
-- PASS: Herhangi bir uygulamadan ÖNCE testi yazın
-- PASS: Testleri çalıştırın ve uygulamadan önce başarısız olduklarını doğrulayın
-- PASS: Testleri geçirmek için minimal kod yazın
-- PASS: Testler yeşil olduktan sonra refactor edin
-- PASS: Edge case'leri ve hata senaryolarını ekleyin
-- PASS: %80+ kapsama hedefleyin (kritik kod için %100)
+**不应做：**
+- FAIL: 先写实现再写测试
+- FAIL: 每次更改后跳过运行测试
+- FAIL: 一次性编写过多代码
+- FAIL: 忽略失败的测试
+- FAIL: 测试实现细节（应测试行为）
+- FAIL: 过度模拟（优先使用集成测试）
 
-**YAPMAYIN:**
-- FAIL: Testlerden önce uygulama yazmayın
-- FAIL: Her değişiklikten sonra testleri çalıştırmayı atlamayın
-- FAIL: Aynı anda çok fazla kod yazmayın
-- FAIL: Başarısız testleri görmezden gelmeyin
-- FAIL: Uygulama detaylarını test etmeyin (davranışı test edin)
-- FAIL: Her şeyi mock'lamayın (integration testleri tercih edin)
+## 应包含的测试类型
 
-## Dahil Edilecek Test Türleri
+**单元测试**（函数级别）：
+- 正常路径场景
+- 边界情况（空值、null、最大值）
+- 错误条件
+- 边界值
 
-**Unit Tests** (Fonksiyon seviyesi):
-- Happy path senaryoları
-- Edge case'ler (boş, null, maksimum değerler)
-- Hata koşulları
-- Sınır değerleri
+**集成测试**（组件级别）：
+- API 端点
+- 数据库操作
+- 外部服务调用
+- 包含钩子的 React 组件
 
-**Integration Tests** (Component seviyesi):
-- API endpoint'leri
-- Database operasyonları
-- Dış servis çağrıları
-- Hook'lu React componentleri
+**端到端测试**（使用 `/e2e` 命令）：
+- 关键用户流程
+- 多步骤流程
+- 全栈集成
 
-**E2E Tests** (`/e2e` komutunu kullanın):
-- Kritik kullanıcı akışları
-- Çok adımlı süreçler
-- Full stack entegrasyon
+## 覆盖率要求
 
-## Kapsama Gereksinimleri
+- 所有代码**最低 80%**
+- **必须达到 100%** 的代码：
+  - 财务计算
+  - 认证逻辑
+  - 安全关键代码
+  - 核心业务逻辑
 
-- **Minimum %80** tüm kod için
-- **%100 gerekli**:
-  - Finansal hesaplamalar
-  - Kimlik doğrulama mantığı
-  - Güvenlik açısından kritik kod
-  - Temel iş mantığı
+## 重要说明
 
-## Önemli Notlar
+**强制要求**：测试必须在实现之前编写。TDD 循环是：
 
-**ZORUNLU**: Testler uygulamadan ÖNCE yazılmalıdır. TDD döngüsü:
+1. **红** - 编写失败的测试
+2. **绿** - 实现功能使测试通过
+3. **重构** - 改进代码
 
-1. **RED** - Başarısız test yaz
-2. **GREEN** - Geçmek için uygula
-3. **REFACTOR** - Kodu iyileştir
+切勿跳过红阶段。切勿在测试之前编写代码。
 
-RED aşamasını asla atlamayın. Testlerden önce asla kod yazmayın.
+## 与其他命令的集成
 
-## Diğer Komutlarla Entegrasyon
+- 首先使用 `/plan` 来了解要构建什么
+- 使用 `/tdd` 进行带测试的实现
+- 如果出现构建错误，请使用 `/build-fix`
+- 使用 `/code-review` 审查实现
+- 使用 `/test-coverage` 验证覆盖率
 
-- Ne inşa edileceğini anlamak için önce `/plan` kullanın
-- Testlerle uygulamak için `/tdd` kullanın
-- Build hataları oluşursa `/build-fix` kullanın
-- Uygulamayı gözden geçirmek için `/code-review` kullanın
-- Kapsama oranını doğrulamak için `/test-coverage` kullanın
+## 相关代理
 
-## İlgili Agent'lar
+此命令调用由 ECC 提供的 `tdd-guide` 代理。
 
-Bu komut, ECC tarafından sağlanan `tdd-guide` agent'ını çağırır.
+相关的 `tdd-workflow` 技能也随 ECC 捆绑提供。
 
-İlgili `tdd-workflow` skill'i de ECC ile birlikte gelir.
-
-Manuel kurulumlar için, kaynak dosyalar şurada bulunur:
+对于手动安装，源文件位于：
 - `agents/tdd-guide.md`
 - `skills/tdd-workflow/SKILL.md`
+```

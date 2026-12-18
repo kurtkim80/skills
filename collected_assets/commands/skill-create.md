@@ -1,174 +1,176 @@
 ---
 name: skill-create
-description: Kodlama desenlerini çıkarmak ve SKILL.md dosyaları oluşturmak için yerel git geçmişini analiz et. Skill Creator GitHub App'ın yerel versiyonu.
+description: 分析本地Git历史以提取编码模式并生成SKILL.md文件。Skill Creator GitHub应用的本地版本。
 allowed-tools: ["Bash", "Read", "Write", "Grep", "Glob"]
 ---
 
-# /skill-create - Yerel Skill Oluşturma
+# /skill-create - 本地技能生成
 
-Repository'nizin git geçmişini analiz ederek kodlama desenlerini çıkarın ve Claude'a ekibinizin uygulamalarını öğreten SKILL.md dosyaları oluşturun.
+分析你的仓库的 git 历史，以提取编码模式并生成 SKILL.md 文件，用于向 Claude 传授你团队的实践方法。
 
-## Kullanım
+## 使用方法
 
 ```bash
-/skill-create                    # Mevcut repo'yu analiz et
-/skill-create --commits 100      # Son 100 commit'i analiz et
-/skill-create --output ./skills  # Özel çıktı dizini
-/skill-create --instincts        # continuous-learning-v2 için instinct'ler de oluştur
+/skill-create                    # Analyze current repo
+/skill-create --commits 100      # Analyze last 100 commits
+/skill-create --output ./skills  # Custom output directory
+/skill-create --instincts        # Also generate instincts for continuous-learning-v2
 ```
 
-## Ne Yapar
+## 功能说明
 
-1. **Git Geçmişini Parse Eder** - Commit'leri, dosya değişikliklerini ve desenleri analiz eder
-2. **Desenleri Tespit Eder** - Tekrarlayan iş akışlarını ve kuralları tanımlar
-3. **SKILL.md Oluşturur** - Geçerli Claude Code skill dosyaları oluşturur
-4. **İsteğe Bağlı Instinct'ler Oluşturur** - continuous-learning-v2 sistemi için
+1. **解析 Git 历史** - 分析提交记录、文件更改和模式
+2. **检测模式** - 识别重复出现的工作流程和约定
+3. **生成 SKILL.md** - 创建有效的 Claude Code 技能文件
+4. **可选创建 Instincts** - 用于 continuous-learning-v2 系统
 
-## Analiz Adımları
+## 分析步骤
 
-### Adım 1: Git Verilerini Topla
+### 步骤 1：收集 Git 数据
 
 ```bash
-# Dosya değişiklikleriyle son commit'leri al
+# Get recent commits with file changes
 git log --oneline -n ${COMMITS:-200} --name-only --pretty=format:"%H|%s|%ad" --date=short
 
-# Dosyaya göre commit sıklığını al
+# Get commit frequency by file
 git log --oneline -n 200 --name-only | grep -v "^$" | grep -v "^[a-f0-9]" | sort | uniq -c | sort -rn | head -20
 
-# Commit mesaj desenlerini al
+# Get commit message patterns
 git log --oneline -n 200 | cut -d' ' -f2- | head -50
 ```
 
-### Adım 2: Desenleri Tespit Et
+### 步骤 2：检测模式
 
-Bu desen türlerini ara:
+寻找以下模式类型：
 
-| Desen | Tespit Yöntemi |
+| 模式 | 检测方法 |
 |---------|-----------------|
-| **Commit kuralları** | Commit mesajlarında regex (feat:, fix:, chore:) |
-| **Dosya birlikte değişimleri** | Her zaman birlikte değişen dosyalar |
-| **İş akışı dizileri** | Tekrarlanan dosya değişim desenleri |
-| **Mimari** | Klasör yapısı ve isimlendirme kuralları |
-| **Test desenleri** | Test dosya konumları, isimlendirme, kapsama |
+| **提交约定** | 对提交消息进行正则匹配 (feat:, fix:, chore:) |
+| **文件协同更改** | 总是同时更改的文件 |
+| **工作流序列** | 重复的文件更改模式 |
+| **架构** | 文件夹结构和命名约定 |
+| **测试模式** | 测试文件位置、命名、覆盖率 |
 
-### Adım 3: SKILL.md Oluştur
+### 步骤 3：生成 SKILL.md
 
-Çıktı formatı:
+输出格式：
 
 ```markdown
 ---
 name: {repo-name}-patterns
-description: {repo-name}'den çıkarılan kodlama desenleri
+description: 从 {repo-name} 提取的编码模式
 version: 1.0.0
 source: local-git-analysis
 analyzed_commits: {count}
 ---
 
-# {Repo Name} Desenleri
+# {Repo Name} 模式
 
-## Commit Kuralları
-{tespit edilen commit mesaj desenleri}
+## 提交规范
+{detected commit message patterns}
 
-## Kod Mimarisi
-{tespit edilen klasör yapısı ve organizasyon}
+## 代码架构
+{detected folder structure and organization}
 
-## İş Akışları
-{tespit edilen tekrarlayan dosya değişim desenleri}
+## 工作流
+{detected repeating file change patterns}
 
-## Test Desenleri
-{tespit edilen test kuralları}
+## 测试模式
+{detected test conventions}
+
 ```
 
-### Adım 4: Instinct'ler Oluştur (--instincts varsa)
+### 步骤 4：生成 Instincts（如果使用 --instincts）
 
-continuous-learning-v2 entegrasyonu için:
+用于 continuous-learning-v2 集成：
 
 ```yaml
 ---
 id: {repo}-commit-convention
-trigger: "bir commit mesajı yazarken"
+trigger: "when writing a commit message"
 confidence: 0.8
 domain: git
 source: local-repo-analysis
 ---
 
-# Conventional Commits Kullan
+# Use Conventional Commits
 
-## Aksiyon
-Commit'leri şu öneklerle başlat: feat:, fix:, chore:, docs:, test:, refactor:
+## Action
+Prefix commits with: feat:, fix:, chore:, docs:, test:, refactor:
 
-## Kanıt
-- {n} commit analiz edildi
-- {percentage}% conventional commit formatını takip ediyor
+## Evidence
+- Analyzed {n} commits
+- {percentage}% follow conventional commit format
 ```
 
-## Örnek Çıktı
+## 示例输出
 
-Bir TypeScript projesinde `/skill-create` çalıştırmak şunları üretebilir:
+在 TypeScript 项目上运行 `/skill-create` 可能会产生：
 
 ```markdown
 ---
 name: my-app-patterns
-description: my-app repository'sinden kodlama desenleri
+description: Coding patterns from my-app repository
 version: 1.0.0
 source: local-git-analysis
 analyzed_commits: 150
 ---
 
-# My App Desenleri
+# My App 模式
 
-## Commit Kuralları
+## 提交约定
 
-Bu proje **conventional commits** kullanıyor:
-- `feat:` - Yeni özellikler
-- `fix:` - Hata düzeltmeleri
-- `chore:` - Bakım görevleri
-- `docs:` - Dokümantasyon güncellemeleri
+该项目使用 **约定式提交**：
+- `feat:` - 新功能
+- `fix:` - 错误修复
+- `chore:` - 维护任务
+- `docs:` - 文档更新
 
-## Kod Mimarisi
+## 代码架构
 
 ```
+
 src/
-├── components/     # React componentleri (PascalCase.tsx)
-├── hooks/          # Özel hook'lar (use*.ts)
-├── utils/          # Yardımcı fonksiyonlar
-├── types/          # TypeScript tip tanımları
-└── services/       # API ve harici servisler
+├── components/     # React 组件 (PascalCase.tsx)
+├── hooks/          # 自定义钩子 (use\*.ts)
+├── utils/          # 工具函数
+├── types/          # TypeScript 类型定义
+└── services/       # API 和外部服务
+
+```
+## 工作流
+
+### 添加新组件
+1. 创建 `src/components/ComponentName.tsx`
+2. 在 `src/components/__tests__/ComponentName.test.tsx` 中添加测试
+3. 从 `src/components/index.ts` 导出
+
+### 数据库迁移
+1. 修改 `src/db/schema.ts`
+2. 运行 `pnpm db:generate`
+3. 运行 `pnpm db:migrate`
+
+## 测试模式
+
+- 测试文件：`__tests__/` 目录或 `.test.ts` 后缀
+- 覆盖率目标：80%+
+- 框架：Vitest
 ```
 
-## İş Akışları
+## GitHub 应用集成
 
-### Yeni Bir Component Ekleme
-1. `src/components/ComponentName.tsx` oluştur
-2. `src/components/__tests__/ComponentName.test.tsx`'de testler ekle
-3. `src/components/index.ts`'den export et
+对于高级功能（10k+ 提交、团队共享、自动 PR），请使用 [Skill Creator GitHub 应用](https://github.com/apps/skill-creator)：
 
-### Database Migration
-1. `src/db/schema.ts`'yi değiştir
-2. `pnpm db:generate` çalıştır
-3. `pnpm db:migrate` çalıştır
+* 安装: [github.com/apps/skill-creator](https://github.com/apps/skill-creator)
+* 在任何议题上评论 `/skill-creator analyze`
+* 接收包含生成技能的 PR
 
-## Test Desenleri
+## 相关命令
 
-- Test dosyaları: `__tests__/` dizinleri veya `.test.ts` eki
-- Kapsama hedefi: 80%+
-- Framework: Vitest
-```
+* `/instinct-import` - 导入生成的 instincts
+* `/instinct-status` - 查看已学习的 instincts
+* `/evolve` - 将 instincts 聚类为技能/代理
 
-## GitHub App Entegrasyonu
+***
 
-Gelişmiş özellikler için (10k+ commit, ekip paylaşımı, otomatik PR'lar), [Skill Creator GitHub App](https://github.com/apps/skill-creator) kullanın:
-
-- Yükle: [github.com/apps/skill-creator](https://github.com/apps/skill-creator)
-- Herhangi bir issue'da `/skill-creator analyze` yorumu yap
-- Oluşturulan skill'lerle PR alın
-
-## İlgili Komutlar
-
-- `/instinct-import` - Oluşturulan instinct'leri import et
-- `/instinct-status` - Öğrenilen instinct'leri görüntüle
-- `/evolve` - Instinct'leri skill'ler/agent'lara kümelendir
-
----
-
-*[ECC](https://github.com/affaan-m/ECC)'un bir parçası*
+*属于 [ECC](https://github.com/affaan-m/ECC)*

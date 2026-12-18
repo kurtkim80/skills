@@ -1,62 +1,65 @@
-# Checkpoint Komutu
+# 检查点命令
 
-İş akışınızda bir checkpoint oluşturun veya doğrulayın.
+在你的工作流中创建或验证一个检查点。
 
-## Kullanım
+## 用法
 
-`/checkpoint [create|verify|list|clear] [isim]`
+`/checkpoint [create|verify|list] [name]`
 
-## Checkpoint Oluştur
+## 创建检查点
 
-Checkpoint oluştururken:
+创建检查点时：
 
-1. Mevcut durumun temiz olduğundan emin olmak için `/verify quick` çalıştır
-2. Checkpoint adıyla bir git stash veya commit oluştur
-3. Checkpoint'i `.claude/checkpoints.log`'a kaydet:
+1. 运行 `/verify quick` 以确保当前状态是干净的
+2. 使用检查点名称创建一个 git stash 或提交
+3. 将检查点记录到 `.claude/checkpoints.log`：
 
 ```bash
 echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
 ```
 
-4. Checkpoint oluşturulduğunu raporla
+4. 报告检查点已创建
 
-## Checkpoint'i Doğrula
+## 验证检查点
 
-Bir checkpoint'e karşı doğrularken:
+根据检查点进行验证时：
 
-1. Log'dan checkpoint'i oku
-2. Mevcut durumu checkpoint ile karşılaştır:
-   - Checkpoint'ten sonra eklenen dosyalar
-   - Checkpoint'ten sonra değiştirilen dosyalar
-   - Şimdiki vs o zamanki test başarı oranı
-   - Şimdiki vs o zamanki kapsama oranı
+1. 从日志中读取检查点
 
-3. Raporla:
+2. 将当前状态与检查点进行比较：
+   * 自检查点以来新增的文件
+   * 自检查点以来修改的文件
+   * 现在的测试通过率与当时对比
+   * 现在的覆盖率与当时对比
+
+3. 报告：
+
 ```
-CHECKPOINT KARŞILAŞTIRMASI: $NAME
+检查点对比：$NAME
 ============================
-Değişen dosyalar: X
-Testler: +Y geçti / -Z başarısız
-Kapsama: +X% / -Y%
-Build: [GEÇTİ/BAŞARISIZ]
+文件更改数：X
+测试结果：通过数 +Y / 失败数 -Z
+覆盖率：+X% / -Y%
+构建状态：[通过/失败]
 ```
 
-## Checkpoint'leri Listele
+## 列出检查点
 
-Tüm checkpoint'leri şunlarla göster:
-- Ad
-- Zaman damgası
-- Git SHA
-- Durum (mevcut, geride, ileride)
+显示所有检查点，包含：
 
-## İş Akışı
+* 名称
+* 时间戳
+* Git SHA
+* 状态（当前、落后、超前）
 
-Tipik checkpoint akışı:
+## 工作流
+
+典型的检查点流程：
 
 ```
-[Başlangıç] --> /checkpoint create "feature-start"
+[Start] --> /checkpoint create "feature-start"
    |
-[Uygula] --> /checkpoint create "core-done"
+[Implement] --> /checkpoint create "core-done"
    |
 [Test] --> /checkpoint verify "core-done"
    |
@@ -65,10 +68,11 @@ Tipik checkpoint akışı:
 [PR] --> /checkpoint verify "feature-start"
 ```
 
-## Argümanlar
+## 参数
 
 $ARGUMENTS:
-- `create <isim>` - İsimlendirilmiş checkpoint oluştur
-- `verify <isim>` - İsimlendirilmiş checkpoint'e karşı doğrula
-- `list` - Tüm checkpoint'leri göster
-- `clear` - Eski checkpoint'leri kaldır (son 5'i tutar)
+
+* `create <name>` - 创建指定名称的检查点
+* `verify <name>` - 根据指定名称的检查点进行验证
+* `list` - 显示所有检查点
+* `clear` - 删除旧的检查点（保留最后5个）

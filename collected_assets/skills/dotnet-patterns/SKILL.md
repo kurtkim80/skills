@@ -1,26 +1,25 @@
 ---
 name: dotnet-patterns
-description: Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications. Use when writing or reviewing C# / .NET code — DI, async, or general conventions.
-metadata:
-  origin: ECC
+description: 惯用的C#和.NET模式、约定、依赖注入、async/await以及构建健壮、可维护的.NET应用程序的最佳实践。
+origin: ECC
 ---
 
-# .NET Development Patterns
+# .NET 开发模式
 
-Idiomatic C# and .NET patterns for building robust, performant, and maintainable applications.
+用于构建健壮、高性能且可维护应用程序的惯用 C# 和 .NET 模式。
 
-## When to Activate
+## 何时激活
 
-- Writing new C# code
-- Reviewing C# code
-- Refactoring existing .NET applications
-- Designing service architectures with ASP.NET Core
+* 编写新的 C# 代码时
+* 审查 C# 代码时
+* 重构现有 .NET 应用程序时
+* 使用 ASP.NET Core 设计服务架构时
 
-## Core Principles
+## 核心原则
 
-### 1. Prefer Immutability
+### 1. 优先使用不可变性
 
-Use records and init-only properties for data models. Mutability should be an explicit, justified choice.
+对数据模型使用记录和仅初始化属性。可变性应作为明确且有理由的选择。
 
 ```csharp
 // Good: Immutable value object
@@ -41,9 +40,9 @@ public class Order
 }
 ```
 
-### 2. Explicit Over Implicit
+### 2. 显式优于隐式
 
-Be clear about nullability, access modifiers, and intent.
+明确表达可空性、访问修饰符和意图。
 
 ```csharp
 // Good: Explicit access modifiers and nullability
@@ -65,9 +64,9 @@ public sealed class UserService
 }
 ```
 
-### 3. Depend on Abstractions
+### 3. 依赖抽象
 
-Use interfaces for service boundaries. Register via DI container.
+对服务边界使用接口。通过依赖注入容器注册。
 
 ```csharp
 // Good: Interface-based dependency
@@ -82,9 +81,9 @@ public interface IOrderRepository
 builder.Services.AddScoped<IOrderRepository, SqlOrderRepository>();
 ```
 
-## Async/Await Patterns
+## 异步/等待模式
 
-### Proper Async Usage
+### 正确使用异步
 
 ```csharp
 // Good: Async all the way, with CancellationToken
@@ -108,7 +107,7 @@ public OrderSummary GetOrderSummary(Guid orderId)
 }
 ```
 
-### Parallel Async Operations
+### 并行异步操作
 
 ```csharp
 // Good: Concurrent independent operations
@@ -127,9 +126,9 @@ public async Task<DashboardData> LoadDashboardAsync(CancellationToken cancellati
 }
 ```
 
-## Options Pattern
+## 选项模式
 
-Bind configuration sections to strongly-typed objects.
+将配置节绑定到强类型对象。
 
 ```csharp
 public sealed class SmtpOptions
@@ -153,9 +152,9 @@ public class EmailService(IOptions<SmtpOptions> options)
 }
 ```
 
-## Result Pattern
+## 结果模式
 
-Return explicit success/failure instead of throwing for expected failures.
+对预期失败返回显式成功/失败，而非抛出异常。
 
 ```csharp
 public sealed record Result<T>
@@ -183,7 +182,7 @@ public async Task<Result<Order>> PlaceOrderAsync(CreateOrderRequest request)
 }
 ```
 
-## Repository Pattern with EF Core
+## 使用 EF Core 的仓储模式
 
 ```csharp
 public sealed class SqlOrderRepository : IOrderRepository
@@ -219,7 +218,7 @@ public sealed class SqlOrderRepository : IOrderRepository
 }
 ```
 
-## Middleware and Pipeline
+## 中间件与管道
 
 ```csharp
 // Custom middleware
@@ -255,7 +254,7 @@ public sealed class RequestTimingMiddleware
 }
 ```
 
-## Minimal API Patterns
+## 最小 API 模式
 
 ```csharp
 // Organized with route groups
@@ -286,7 +285,7 @@ orders.MapPost("/", async (
 });
 ```
 
-## Guard Clauses
+## 守卫子句
 
 ```csharp
 // Good: Early returns with clear validation
@@ -308,15 +307,15 @@ public async Task<ProcessResult> ProcessPaymentAsync(
 }
 ```
 
-## Anti-Patterns to Avoid
+## 应避免的反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修复方案 |
 |---|---|
-| `async void` methods | Return `Task` (except event handlers) |
-| `.Result` or `.Wait()` | Use `await` |
-| `catch (Exception) { }` | Handle or rethrow with context |
-| `new Service()` in constructors | Use constructor injection |
-| `public` fields | Use properties with appropriate accessors |
-| `dynamic` in business logic | Use generics or explicit types |
-| Mutable `static` state | Use DI scoping or `ConcurrentDictionary` |
-| `string.Format` in loops | Use `StringBuilder` or interpolated string handlers |
+| `async void` 方法 | 返回 `Task`（事件处理程序除外） |
+| `.Result` 或 `.Wait()` | 使用 `await` |
+| `catch (Exception) { }` | 处理或带上下文重新抛出 |
+| 构造函数中的 `new Service()` | 使用构造函数注入 |
+| `public` 字段 | 使用带适当访问器的属性 |
+| 业务逻辑中的 `dynamic` | 使用泛型或显式类型 |
+| 可变的 `static` 状态 | 使用依赖注入作用域或 `ConcurrentDictionary` |
+| 循环中的 `string.Format` | 使用 `StringBuilder` 或内插字符串处理程序 |

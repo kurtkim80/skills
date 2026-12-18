@@ -1,31 +1,31 @@
 ---
-description: Enforce TDD workflow for React. Write React Testing Library tests first (behavior-focused, accessibility-first), then implement components. Detects Vitest or Jest and verifies coverage targets.
+description: React の TDD ワークフローを強制します。まず React Testing Library のテストを書き（振る舞い重視、アクセシビリティファースト）、その後コンポーネントを実装します。Vitest か Jest を検出し、カバレッジ目標を検証します。
 ---
 
 # React TDD Command
 
-This command enforces test-driven development for React using React Testing Library plus Vitest or Jest, detected at runtime.
+このコマンドは、実行時に検出される Vitest か Jest とともに、React Testing Library を使った React のテスト駆動開発を強制します。
 
-## What This Command Does
+## このコマンドの機能
 
-1. **Define Component Signature**: Scaffold the component, prop type, and exports
-2. **Write Behavior Tests First**: RTL queries (role-first), `userEvent`, MSW for network — RED
-3. **Run Tests**: Verify they fail for the right reason
-4. **Implement Minimal Code**: Just enough to pass — GREEN
-5. **Refactor**: Improve while keeping tests green
-6. **Check Coverage**: Hit the targets in [rules/react/testing.md](../rules/react/testing.md)
+1. **コンポーネントのシグネチャを定義**: コンポーネント、props の型、エクスポートをスキャフォールド
+2. **まず振る舞いテストを書く**: RTL クエリ（role ファースト）、`userEvent`、ネットワークには MSW — RED
+3. **テストを実行**: 正しい理由で失敗することを確認
+4. **最小限のコードを実装**: 通すのに十分なだけ — GREEN
+5. **リファクタリング**: テストをグリーンに保ちながら改善
+6. **カバレッジを確認**: [rules/react/testing.md](../../../rules/react/testing.md) の目標を達成
 
-## When to Use
+## 使用するタイミング
 
-Use `/react-test` when:
+以下の場合に `/react-test` を使用します：
 
-- Implementing a new React component or custom hook
-- Adding test coverage to an untested component
-- Fixing a bug (write failing test first that reproduces it)
-- Building forms, state machines, or accessibility-critical UI
-- Onboarding to RTL + Vitest/Jest workflow
+- 新しい React コンポーネントやカスタムフックを実装する場合
+- テストされていないコンポーネントにテストカバレッジを追加する場合
+- バグを修正する場合（再現する失敗テストを先に書く）
+- フォーム、ステートマシン、アクセシビリティが重要な UI を構築する場合
+- RTL + Vitest/Jest ワークフローへのオンボーディング
 
-## TDD Cycle
+## TDD サイクル
 
 ```
 RED      -> Write failing test for the next behavior
@@ -34,16 +34,19 @@ REFACTOR -> Improve component, tests stay green
 REPEAT   -> Next behavior
 ```
 
-## Runner Detection
+## ランナーの検出
 
 ```bash
-test -f vitest.config.ts -o -f vitest.config.js -o -f vite.config.ts   # Vitest
-grep -l '"jest"' package.json                                          # Jest
+node -e 'console.log(JSON.stringify(require("./package.json").scripts || {}, null, 2))'
+# Inspect runner configuration in this package and its workspace root:
+find . -maxdepth 1 -type f \( -name 'vitest.config.*' -o -name 'jest.config.*' \) -print
 ```
 
-Prefer Vitest for new Vite-based projects; respect Jest for existing setups.
+テストスクリプトを参照先のワークスペースや設定ファイルまで追い、VitestかJestかを確認します。Viteの設定や依存パッケージ名だけではランナーを判定しません。両方が設定されている場合は対象テストを実行するスクリプトを選びます。
 
-## Example Session
+新しい Vite ベースのプロジェクトでは Vitest を優先し、既存のセットアップでは Jest を尊重します。
+
+## セッション例
 
 ````text
 User: /react-test I need a SearchInput component with debounced search
@@ -175,20 +178,20 @@ $ vitest run --coverage src/components/SearchInput.test.tsx
 ## TDD Complete!
 ````
 
-## Test Patterns
+## テストパターン
 
-### Behavior, not implementation
+### 実装ではなく振る舞い
 
-Use `getByRole`, `getByLabelText`, `getByText`. Avoid `container.querySelector` and asserting on component state.
+`getByRole`、`getByLabelText`、`getByText` を使います。`container.querySelector` やコンポーネントの状態へのアサーションは避けます。
 
-### `userEvent.setup()` per test
+### テストごとに `userEvent.setup()`
 
 ```tsx
 const user = userEvent.setup();
 await user.click(screen.getByRole("button", { name: /save/i }));
 ```
 
-### MSW for network
+### ネットワークには MSW
 
 ```tsx
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
@@ -198,7 +201,7 @@ afterAll(() => server.close());
 server.use(http.post("/api/users", () => HttpResponse.json({ id: "1" }, { status: 201 })));
 ```
 
-### Custom hooks
+### カスタムフック
 
 ```tsx
 const { result } = renderHook(() => useCounter(0));
@@ -206,16 +209,16 @@ act(() => result.current.increment());
 expect(result.current.count).toBe(1);
 ```
 
-### Accessibility
+### アクセシビリティ
 
 ```tsx
 import { axe } from "vitest-axe";
 expect(await axe(container)).toHaveNoViolations();
 ```
 
-## Coverage Targets
+## カバレッジ目標
 
-| Layer | Target |
+| レイヤー | 目標 |
 |---|---|
 | Pure utilities | >=90% |
 | Custom hooks | >=85% |
@@ -223,18 +226,18 @@ expect(await axe(container)).toHaveNoViolations();
 | Container components | >=70% |
 | Pages | E2E covered separately |
 
-Configure in `vitest.config.ts` / `jest.config.js` to enforce thresholds in CI.
+CI でしきい値を強制するよう `vitest.config.ts`／`jest.config.js` で設定します。
 
-## Anti-Patterns to Avoid
+## 避けるべきアンチパターン
 
-- `container.querySelector(...)` — bypasses accessibility queries
-- Asserting on render count
-- Mocking `react` itself (`jest.mock("react", ...)`)
-- Mocking child components by default (mock only when child has heavy side effects)
-- Ignoring `act()` warnings — they signal real bugs
-- Snapshot tests of rendered components (brittle, rubber-stamped) — use Playwright/Cypress visual diff instead
+- `container.querySelector(...)` — アクセシビリティクエリを迂回する
+- レンダリング回数へのアサーション
+- `react` 自体のモック（`jest.mock("react", ...)`）
+- 子コンポーネントのデフォルトでのモック（子に重い副作用がある場合のみモックする）
+- `act()` 警告の無視 — 実際のバグの兆候
+- レンダリングされたコンポーネントのスナップショットテスト（脆く、形骸化する） — 代わりに Playwright/Cypress のビジュアル差分を使う
 
-## Test Commands
+## テストコマンド
 
 ```bash
 # Vitest
@@ -252,13 +255,13 @@ jest path/to/file.test.tsx
 CI=true vitest run --coverage
 ```
 
-## Related Commands
+## 関連コマンド
 
-- `/react-build` — fix build errors before running tests
-- `/react-review` — review after implementation
-- `verification-loop` skill — full verification loop
+- `/react-build` — テスト実行前にビルドエラーを修正
+- `/react-review` — 実装後にレビュー
+- `verification-loop` スキル — 完全な検証ループ
 
-## Related
+## 関連
 
 - Skills: `skills/react-testing/`, `skills/tdd-workflow/`, `skills/accessibility/`, `skills/e2e-testing/`
 - Rules: `rules/react/testing.md`

@@ -1,148 +1,136 @@
 ---
 name: code-tour
-description: Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured "explain how this works" requests. Use when the user asks for a code tour, onboarding walkthrough, PR tour, or an explanation of how a subsystem works.
-metadata:
-  origin: ECC
+description: 创建 CodeTour `.tour` 文件——针对特定角色的、带有真实文件和行锚点的逐步演练。用于入职引导、架构演练、PR 演练、RCA 演练以及结构化的“解释其工作原理”请求。
+origin: ECC
 ---
 
-# Code Tour
+# 代码导览
 
-Create **CodeTour** `.tour` files for codebase walkthroughs that open directly to real files and line ranges. Tours live in `.tours/` and are meant for the CodeTour format, not ad hoc Markdown notes.
+创建 **CodeTour** `.tour` 文件，用于代码库导览，可直接打开真实文件并定位到指定行范围。导览文件存放在 `.tours/` 目录中，专为 CodeTour 格式设计，而非临时性的 Markdown 笔记。
 
-A good tour is a narrative for a specific reader:
-- what they are looking at
-- why it matters
-- what path they should follow next
+一个好的导览应针对特定读者讲述一个故事：
 
-Only create `.tour` JSON files. Do not modify source code as part of this skill.
+* 他们正在查看什么
+* 为什么重要
+* 接下来应该遵循什么路径
 
-## When to Use
+仅创建 `.tour` JSON 文件。不要在此技能范围内修改源代码。
 
-Use this skill when:
-- the user asks for a code tour, onboarding tour, architecture walkthrough, or PR tour
-- the user says "explain how X works" and wants a reusable guided artifact
-- the user wants a ramp-up path for a new engineer or reviewer
-- the task is better served by a guided sequence than a flat summary
+## 何时使用
 
-Examples:
-- onboarding a new maintainer
-- architecture tour for one service or package
-- PR-review walk-through anchored to changed files
-- RCA tour showing the failure path
-- security review tour of trust boundaries and key checks
+在以下情况下使用此技能：
 
-## When NOT to Use
+* 用户请求代码导览、入职导览、架构导览或 PR 导览
+* 用户说“解释 X 如何工作”，并希望获得可重用的引导式产物
+* 用户希望为新工程师或审阅者提供上手路径
+* 相比平铺直叙的摘要，引导式序列更适合该任务
 
-| Instead of code-tour | Use |
+示例：
+
+* 新维护者入职
+* 单个服务或包的架构导览
+* 锚定到变更文件的 PR 审查导览
+* 展示故障路径的根本原因分析导览
+* 信任边界和关键检查的安全审查导览
+
+## 何时不使用
+
+| 不使用代码导览的情况 | 使用 |
 | --- | --- |
-| A one-off explanation in chat is enough | answer directly |
-| The user wants prose docs, not a `.tour` artifact | `documentation-lookup` or repo docs editing |
-| The task is implementation or refactoring | do the implementation work |
-| The task is broad codebase onboarding without a tour artifact | `codebase-onboarding` |
+| 在聊天中一次性解释就足够了 | 直接回答 |
+| 用户想要散文式文档，而不是 `.tour` 产物 | `documentation-lookup` 或仓库文档编辑 |
+| 任务是实现或重构 | 执行实现工作 |
+| 任务是没有导览产物的广泛代码库入职 | `codebase-onboarding` |
 
-## Workflow
+## 工作流程
 
-### 1. Discover
+### 1. 探索
 
-Explore the repo before writing anything:
-- README and package/app entry points
-- folder structure
-- relevant config files
-- the changed files if the tour is PR-focused
+在编写任何内容之前探索仓库：
 
-Do not start writing steps before you understand the shape of the code.
+* README 和包/应用入口点
+* 文件夹结构
+* 相关配置文件
+* 如果导览聚焦于 PR，则查看变更的文件
 
-### 2. Infer the reader
+在理解代码结构之前，不要开始编写步骤。
 
-Decide the persona and depth from the request.
+### 2. 推断读者
 
-| Request shape | Persona | Suggested depth |
+根据请求确定角色和深度。
+
+| 请求形式 | 角色 | 建议深度 |
 | --- | --- | --- |
-| "onboarding", "new joiner" | `new-joiner` | 9-13 steps |
-| "quick tour", "vibe check" | `vibecoder` | 5-8 steps |
-| "architecture" | `architect` | 14-18 steps |
-| "tour this PR" | `pr-reviewer` | 7-11 steps |
-| "why did this break" | `rca-investigator` | 7-11 steps |
-| "security review" | `security-reviewer` | 7-11 steps |
-| "explain how this feature works" | `feature-explainer` | 7-11 steps |
-| "debug this path" | `bug-fixer` | 7-11 steps |
+| "入职"，"新成员" | `new-joiner` | 9-13 步 |
+| "快速导览"，"快速了解" | `vibecoder` | 5-8 步 |
+| "架构" | `architect` | 14-18 步 |
+| "导览此 PR" | `pr-reviewer` | 7-11 步 |
+| "为什么这个出错了" | `rca-investigator` | 7-11 步 |
+| "安全审查" | `security-reviewer` | 7-11 步 |
+| "解释此功能如何工作" | `feature-explainer` | 7-11 步 |
+| "调试此路径" | `bug-fixer` | 7-11 步 |
 
-### 3. Read and verify anchors
+### 3. 读取并验证锚点
 
-Every file path and line anchor must be real:
-- confirm the file exists
-- confirm the line numbers are in range
-- if using a selection, verify the exact block
-- if the file is volatile, prefer a pattern-based anchor
+每个文件路径和行锚点必须是真实的：
 
-Never guess line numbers.
+* 确认文件存在
+* 确认行号在范围内
+* 如果使用选区，验证确切的代码块
+* 如果文件易变，优先使用基于模式的锚点
 
-### 4. Write the `.tour`
+切勿猜测行号。
 
-Write to:
+### 4. 编写 `.tour`
+
+写入：
 
 ```text
 .tours/<persona>-<focus>.tour
 ```
 
-Keep the path deterministic and readable.
+保持路径确定且可读。
 
-### 5. Validate
+### 5. 验证
 
-Before finishing:
-- every referenced path exists
-- every line or selection is valid
-- the first step is anchored to a real file or directory
-- the `ref` points at a branch or commit that actually has every file the tour references (see below)
-- the tour tells a coherent story rather than listing files
+在完成之前：
 
-## The `ref` Field
+* 每个引用的路径都存在
+* 每行或每个选区都有效
+* 第一步锚定到真实文件或目录
+* 导览讲述连贯的故事，而非罗列文件
 
-`ref` ties the tour to a git branch or commit. It matters more than it looks: when `ref` is not the branch the reader has checked out, CodeTour opens each step's file from that revision in git, not from the files on disk. If a file is not in that revision, the step will not open — the reader sees *"The editor could not be opened because the file was not found"* even though the file is sitting right there. The tour and its comments still show, so the real cause is easy to miss.
+## 步骤类型
 
-Pick `ref` by tour type:
+### 内容
 
-| Tour type | Set `ref` to |
-| --- | --- |
-| PR tour | the PR branch — never the base branch |
-| Onboarding / architecture | the branch the reader will be on (often `main`), or leave it out |
-| Not sure | leave `ref` out, so CodeTour reads files straight from disk |
-
-The PR case is the common trap: a PR usually adds new files, and new files do not exist on the base branch yet. Point `ref` at the base (e.g. `develop`) and every step on a new file fails to open.
-
-Before finishing, confirm each step's file actually exists at the `ref` you chose.
-
-## Step Types
-
-### Content
-
-Use sparingly, usually only for a closing step:
+谨慎使用，通常仅用于结束步骤：
 
 ```json
 { "title": "Next Steps", "description": "You can now trace the request path end to end." }
 ```
 
-Do not make the first step content-only.
+不要将第一步设为纯内容。
 
-### Directory
+### 目录
 
-Use to orient the reader to a module:
+用于引导读者了解模块：
 
 ```json
 { "directory": "src/services", "title": "Service Layer", "description": "The core orchestration logic lives here." }
 ```
 
-### File + line
+### 文件 + 行
 
-This is the default step type:
+这是默认步骤类型：
 
 ```json
 { "file": "src/auth/middleware.ts", "line": 42, "title": "Auth Gate", "description": "Every protected request passes here first." }
 ```
 
-### Selection
+### 选区
 
-Use when one code block matters more than the whole file:
+当某个代码块比整个文件更重要时使用：
 
 ```json
 {
@@ -156,9 +144,9 @@ Use when one code block matters more than the whole file:
 }
 ```
 
-### Pattern
+### 模式
 
-Use when exact lines may drift:
+当精确行号可能发生变化时使用：
 
 ```json
 { "file": "src/app.ts", "pattern": "export default class App", "title": "Application Entry" }
@@ -166,34 +154,36 @@ Use when exact lines may drift:
 
 ### URI
 
-Use for PRs, issues, or docs when helpful:
+在需要时用于 PR、问题或文档：
 
 ```json
 { "uri": "https://github.com/org/repo/pull/456", "title": "The PR" }
 ```
 
-## Writing Rule: SMIG
+## 编写规则：SMIG
 
-Each description should answer:
-- **Situation**: what the reader is looking at
-- **Mechanism**: how it works
-- **Implication**: why it matters for this persona
-- **Gotcha**: what a smart reader might miss
+每个描述应回答：
 
-Keep descriptions compact, specific, and grounded in the actual code.
+* **情境**：读者正在查看什么
+* **机制**：它是如何工作的
+* **影响**：为什么对此角色重要
+* **陷阱**：聪明的读者可能会错过什么
 
-## Narrative Shape
+保持描述简洁、具体，并基于实际代码。
 
-Use this arc unless the task clearly needs something different:
-1. orientation
-2. module map
-3. core execution path
-4. edge case or gotcha
-5. closing / next move
+## 叙事结构
 
-The tour should feel like a path, not an inventory.
+除非任务明确需要不同结构，否则使用此弧线：
 
-## Example
+1. 定位
+2. 模块地图
+3. 核心执行路径
+4. 边缘情况或陷阱
+5. 结束 / 下一步
+
+导览应感觉像一条路径，而非清单。
+
+## 示例
 
 ```json
 {
@@ -227,28 +217,28 @@ The tour should feel like a path, not an inventory.
 }
 ```
 
-## Anti-Patterns
+## 反模式
 
-| Anti-pattern | Fix |
+| 反模式 | 修复 |
 | --- | --- |
-| Flat file listing | Tell a story with dependency between steps |
-| Generic descriptions | Name the concrete code path or pattern |
-| Guessed anchors | Verify every file and line first |
-| Too many steps for a quick tour | Cut aggressively |
-| First step is content-only | Anchor the first step to a real file or directory |
-| Persona mismatch | Write for the actual reader, not a generic engineer |
+| 平铺直叙的文件列表 | 讲述一个步骤间有依赖关系的故事 |
+| 通用描述 | 指明具体的代码路径或模式 |
+| 猜测的锚点 | 先验证每个文件和行 |
+| 快速导览步骤过多 | 果断精简 |
+| 第一步是纯内容 | 将第一步锚定到真实文件或目录 |
+| 角色不匹配 | 为实际读者编写，而非通用工程师 |
 
-## Best Practices
+## 最佳实践
 
-- keep step count proportional to repo size and persona depth
-- use directory steps for orientation, file steps for substance
-- for PR tours, cover changed files first
-- for monorepos, scope to the relevant packages instead of touring everything
-- close with what the reader can now do, not a recap
+* 步骤数量与仓库大小和角色深度成比例
+* 使用目录步骤进行定位，文件步骤用于实质内容
+* 对于 PR 导览，首先覆盖变更的文件
+* 对于单体仓库，将范围限定在相关包，而非导览所有内容
+* 以读者现在可以做什么来结束，而非总结
 
-## Related Skills
+## 相关技能
 
-- `codebase-onboarding`
-- `coding-standards`
-- `council`
-- official upstream format: `microsoft/codetour`
+* `codebase-onboarding`
+* `coding-standards`
+* `council`
+* 官方上游格式：`microsoft/codetour`

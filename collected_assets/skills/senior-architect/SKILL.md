@@ -1,9 +1,10 @@
 ---
 name: senior-architect
-description: "Plan and review system architecture using explicit requirements, tradeoffs and evidence; bundled scripts are incomplete stubs."
-risk: critical
-source: community
-date_added: "2026-02-27"
+description: Plan and review system architecture using explicit requirements, tradeoffs and evidence; bundled scripts are incomplete stubs.
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-02-27'
 ---
 
 # Senior Architect

@@ -1,15 +1,16 @@
 ---
-name: "effect-smol-vendored-assets"
-description: "Refresh Effect vendored assets with pinned sources, retained notices, deterministic generation and verified consumer impact."
-category: "development"
-risk: "critical"
-source: "https://github.com/sybil-solutions/local-studio/tree/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/.agents/skills/vendored-assets"
-source_repo: "sybil-solutions/local-studio"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/sybil-solutions/local-studio/blob/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/LICENSE"
-author: "Effectful Technologies Inc"
-date_added: "2026-11-19"
+name: effect-smol-vendored-assets
+description: Refresh Effect vendored assets with pinned sources, retained notices, deterministic generation and verified consumer impact.
+license: MIT
+metadata:
+  aas-category: development
+  aas-risk: critical
+  aas-source: https://github.com/sybil-solutions/local-studio/tree/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/.agents/skills/vendored-assets
+  aas-source-repo: sybil-solutions/local-studio
+  aas-source-type: community
+  aas-license-source: https://github.com/sybil-solutions/local-studio/blob/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/LICENSE
+  aas-author: Effectful Technologies Inc
+  aas-date-added: '2026-11-19'
 ---
 
 # Update Effect Vendored Assets

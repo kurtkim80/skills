@@ -1,100 +1,103 @@
 ---
-description: İdiomatic desenler, eşzamanlılık güvenliği, hata yönetimi ve güvenlik için kapsamlı Go kod incelemesi. go-reviewer agent'ını çağırır.
+description: 全面的Go代码审查，涵盖惯用模式、并发安全性、错误处理和安全性。调用go-reviewer代理。
 ---
 
-# Go Code Review
+# Go 代码审查
 
-Bu komut, Go'ya özel kapsamlı kod incelemesi için **go-reviewer** agent'ını çağırır.
+此命令调用 **go-reviewer** 代理进行全面的 Go 语言特定代码审查。
 
-## Bu Komut Ne Yapar
+## 此命令的作用
 
-1. **Go Değişikliklerini Tanımla**: `git diff` ile değiştirilmiş `.go` dosyalarını bul
-2. **Static Analiz Çalıştır**: `go vet`, `staticcheck` ve `golangci-lint` yürüt
-3. **Güvenlik Taraması**: SQL injection, command injection, race condition'ları kontrol et
-4. **Eşzamanlılık İncelemesi**: Goroutine güvenliğini, channel kullanımını, mutex desenlerini analiz et
-5. **İdiomatic Go Kontrolü**: Kodun Go kurallarına ve en iyi uygulamalara uyduğunu doğrula
-6. **Rapor Oluştur**: Sorunları önem derecesine göre kategorize et
+1. **识别 Go 变更**：通过 `git diff` 查找修改过的 `.go` 文件
+2. **运行静态分析**：执行 `go vet`、`staticcheck` 和 `golangci-lint`
+3. **安全扫描**：检查 SQL 注入、命令注入、竞态条件
+4. **并发性审查**：分析 goroutine 安全性、通道使用、互斥锁模式
+5. **惯用 Go 检查**：验证代码是否遵循 Go 约定和最佳实践
+6. **生成报告**：按严重程度分类问题
 
-## Ne Zaman Kullanılır
+## 使用时机
 
-`/go-review` komutunu şu durumlarda kullanın:
-- Go kodu yazdıktan veya değiştirdikten sonra
-- Go değişikliklerini commit etmeden önce
-- Go kodu içeren pull request'leri incelerken
-- Yeni bir Go kod tabanına adapte olurken
-- İdiomatic Go desenlerini öğrenirken
+在以下情况使用 `/go-review`：
 
-## İnceleme Kategorileri
+* 编写或修改 Go 代码之后
+* 提交 Go 变更之前
+* 审查包含 Go 代码的拉取请求时
+* 接手新的 Go 代码库时
+* 学习惯用 Go 模式时
 
-### KRİTİK (Düzeltilmeli)
-- SQL/Command injection açıklıkları
-- Senkronizasyon olmadan race condition'lar
-- Goroutine sızıntıları
-- Hardcode edilmiş kimlik bilgileri
-- Güvenli olmayan pointer kullanımı
-- Kritik yollarda göz ardı edilen hatalar
+## 审查类别
 
-### YÜKSEK (Düzeltilmeli)
-- Bağlamlı hata sarmalama eksikliği
-- Hata dönüşleri yerine panic
-- Context yayılmıyor
-- Deadlock'a neden olan buffersız channel'lar
-- Interface yerine getirilmeme hataları
-- Eksik mutex koruması
+### 严重（必须修复）
 
-### ORTA (Düşünün)
-- İdiomatic olmayan kod desenleri
-- Export edilen elementlerde eksik godoc yorumları
-- Verimsiz string birleştirme
-- Preallocate edilmemiş slice
-- Table-driven testler kullanılmamış
+* SQL/命令注入漏洞
+* 无同步的竞态条件
+* Goroutine 泄漏
+* 硬编码凭证
+* 不安全的指针使用
+* 关键路径中忽略的错误
 
-## Çalıştırılan Otomatik Kontroller
+### 高（应该修复）
+
+* 缺少带上下文的错误包装
+* 使用 panic 而非返回错误
+* 上下文未传播
+* 无缓冲通道导致死锁
+* 接口未满足错误
+* 缺少互斥锁保护
+
+### 中（考虑修复）
+
+* 非惯用代码模式
+* 导出项缺少 godoc 注释
+* 低效的字符串拼接
+* 切片未预分配
+* 未使用表格驱动测试
+
+## 运行的自动化检查
 
 ```bash
-# Static analiz
+# Static analysis
 go vet ./...
 
-# Gelişmiş kontroller (kuruluysa)
+# Advanced checks (if installed)
 staticcheck ./...
 golangci-lint run
 
-# Race tespiti
+# Race detection
 go build -race ./...
 
-# Güvenlik açıklıkları
+# Security vulnerabilities
 govulncheck ./...
 ```
 
-## Örnek Kullanım
+## 使用示例
 
-```text
-Kullanıcı: /go-review
+````text
+# Go 代码审查报告
 
-Agent:
-# Go Kod İnceleme Raporu
+## 已审查文件
+- internal/handler/user.go（已修改）
+- internal/service/auth.go（已修改）
 
-## İncelenen Dosyalar
-- internal/handler/user.go (değiştirildi)
-- internal/service/auth.go (değiştirildi)
+## 静态分析结果
+✓ go vet: 无问题
+✓ staticcheck: 无问题
 
-## Static Analiz Sonuçları
-✓ go vet: Sorun yok
-✓ staticcheck: Sorun yok
+## 发现的问题
 
-## Bulunan Sorunlar
-
-[KRİTİK] Race Condition
-Dosya: internal/service/auth.go:45
-Sorun: Paylaşılan map senkronizasyon olmadan erişiliyor
+[严重] 竞态条件
+文件: internal/service/auth.go:45
+问题: 共享映射访问未同步
 ```go
-var cache = map[string]*Session{}  // Eşzamanlı erişim!
+var cache = map[string]*Session{}  // 并发访问！
 
 func GetSession(id string) *Session {
-    return cache[id]  // Race condition
+    return cache[id]  // 竞态条件
 }
-```
-Düzeltme: sync.RWMutex veya sync.Map kullan
+````
+
+修复：使用 sync.RWMutex 或 sync.Map
+
 ```go
 var (
     cache   = map[string]*Session{}
@@ -108,41 +111,46 @@ func GetSession(id string) *Session {
 }
 ```
 
-[YÜKSEK] Eksik Hata Bağlamı
-Dosya: internal/handler/user.go:28
-Sorun: Hata bağlam olmadan döndürülüyor
+\[高] 缺少错误上下文
+文件：internal/handler/user.go:28
+问题：返回的错误缺少上下文
+
 ```go
-return err  // Bağlam yok
+return err  // No context
 ```
-Düzeltme: Bağlamla sarmala
+
+修复：使用上下文包装
+
 ```go
 return fmt.Errorf("get user %s: %w", userID, err)
 ```
 
-## Özet
-- KRİTİK: 1
-- YÜKSEK: 1
-- ORTA: 0
+## 摘要
 
-Öneri: FAIL: KRİTİK sorun düzeltilene kadar merge'i engelle
+* 严重：1
+* 高：1
+* 中：0
+
+建议：FAIL: 在严重问题修复前阻止合并
+
 ```
+## 批准标准
 
-## Onay Kriterleri
-
-| Durum | Koşul |
+| 状态 | 条件 |
 |--------|-----------|
-| PASS: Onayla | KRİTİK veya YÜKSEK sorun yok |
-| WARNING: Uyarı | Sadece ORTA sorunlar (dikkatle merge et) |
-| FAIL: Engelle | KRİTİK veya YÜKSEK sorun bulundu |
+| PASS: 批准 | 无 CRITICAL 或 HIGH 级别问题 |
+| WARNING: 警告 | 仅有 MEDIUM 级别问题 (谨慎合并) |
+| FAIL: 阻止 | 发现 CRITICAL 或 HIGH 级别问题 |
 
-## Diğer Komutlarla Entegrasyon
+## 与其他命令的集成
 
-- Testlerin geçtiğinden emin olmak için önce `/go-test` kullanın
-- Build hataları oluşursa `/go-build` kullanın
-- Commit etmeden önce `/go-review` kullanın
-- Go'ya özel olmayan endişeler için `/code-review` kullanın
+- 首先使用 `/go-test` 确保测试通过
+- 如果出现构建错误，请使用 `/go-build`
+- 提交前使用 `/go-review`
+- 对于非 Go 语言特定问题，请使用 `/code-review`
 
-## İlgili
+## 相关
 
 - Agent: `agents/go-reviewer.md`
 - Skills: `skills/golang-patterns/`, `skills/golang-testing/`
+```

@@ -1,15 +1,16 @@
 ---
-name: "design-how-ui-review"
-description: "Review a rendered screen or flow and rank reproducible usability, accessibility and responsive defects with evidence."
-category: "design"
-risk: "safe"
-source: "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/ui-review"
-source_repo: "arla6ka/design.how"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE"
-author: "Arlan Marat"
-date_added: "2026-11-19"
+name: design-how-ui-review
+description: Review a rendered screen or flow and rank reproducible usability, accessibility and responsive defects with evidence.
+license: MIT
+metadata:
+  aas-category: design
+  aas-risk: safe
+  aas-source: https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/ui-review
+  aas-source-repo: arla6ka/design.how
+  aas-source-type: community
+  aas-license-source: https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE
+  aas-author: Arlan Marat
+  aas-date-added: '2026-11-19'
 ---
 
 # Review a Design-System Screen

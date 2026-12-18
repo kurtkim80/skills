@@ -1,224 +1,234 @@
 ---
 name: click-path-audit
-description: "Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final state, or leave the UI in an inconsistent state. Use when: systematic debugging found no bugs but users report broken buttons, or after any major refactor touching shared state stores."
-metadata:
-  origin: community
+description: "追踪每个面向用户的按钮/触点的完整状态变化序列，以发现功能单独工作但相互抵消、产生错误最终状态或使UI处于不一致状态的错误。适用于：系统调试未发现错误但用户报告按钮失效，或在任何涉及共享状态存储的重大重构之后。"
+origin: community
 ---
 
-# /click-path-audit — Behavioural Flow Audit
+# /click-path-audit — 行为流审计
 
-Find bugs that static code reading misses: state interaction side effects, race conditions between sequential calls, and handlers that silently undo each other.
+发现静态代码审查遗漏的缺陷：状态交互副作用、顺序调用间的竞态条件，以及相互静默撤销的处理程序。
 
-## The Problem This Solves
+## 解决的问题
 
-Traditional debugging checks:
-- Does the function exist? (missing wiring)
-- Does it crash? (runtime errors)
-- Does it return the right type? (data flow)
+传统调试检查：
 
-But it does NOT check:
-- **Does the final UI state match what the button label promises?**
-- **Does function B silently undo what function A just did?**
-- **Does shared state (Zustand/Redux/context) have side effects that cancel the intended action?**
+* 函数是否存在？（缺少连接）
+* 是否崩溃？（运行时错误）
+* 是否返回正确类型？（数据流）
 
-Real example: A "New Email" button called `setComposeMode(true)` then `selectThread(null)`. Both worked individually. But `selectThread` had a side effect resetting `composeMode: false`. The button did nothing. 54 bugs were found by systematic debugging — this one was missed.
+但未检查：
 
----
+* **最终 UI 状态是否与按钮标签承诺一致？**
+* **函数 B 是否静默撤销了函数 A 刚刚执行的操作？**
+* **共享状态（Zustand/Redux/context）是否存在抵消预期操作的副作用？**
 
-## How It Works
+真实案例：一个"新邮件"按钮依次调用了 `setComposeMode(true)` 和 `selectThread(null)`。两者单独工作正常。但 `selectThread` 有一个副作用重置了 `composeMode: false`。按钮毫无反应。系统化调试发现了 54 个缺陷——这个被遗漏了。
 
-For EVERY interactive touchpoint in the target area:
+***
 
-```
-1. IDENTIFY the handler (onClick, onSubmit, onChange, etc.)
-2. TRACE every function call in the handler, IN ORDER
-3. For EACH function call:
-   a. What state does it READ?
-   b. What state does it WRITE?
-   c. Does it have SIDE EFFECTS on shared state?
-   d. Does it reset/clear any state as a side effect?
-4. CHECK: Does any later call UNDO a state change from an earlier call?
-5. CHECK: Is the FINAL state what the user expects from the button label?
-6. CHECK: Are there race conditions (async calls that resolve in wrong order)?
-```
+## 工作原理
 
----
-
-## Execution Steps
-
-### Step 1: Map State Stores
-
-Before auditing any touchpoint, build a side-effect map of every state store action:
+针对目标区域内的每个交互触点：
 
 ```
-For each Zustand store / React context in scope:
-  For each action/setter:
-    - What fields does it set?
-    - Does it RESET other fields as a side effect?
-    - Document: actionName → {sets: [...], resets: [...]}
+1. 识别处理函数（onClick、onSubmit、onChange 等）
+2. 按顺序追踪处理函数中的每个函数调用
+3. 对于每个函数调用：
+   a. 它读取了哪些状态？
+   b. 它写入了哪些状态？
+   c. 它是否对共享状态产生了副作用？
+   d. 它是否作为副作用重置/清除了任何状态？
+4. 检查：后续调用是否会撤销前面调用的状态变更？
+5. 检查：最终状态是否符合用户对按钮标签的预期？
+6. 检查：是否存在竞态条件（异步调用以错误顺序解析）？
 ```
 
-This is the critical reference. The "New Email" bug was invisible without knowing that `selectThread` resets `composeMode`.
+***
 
-**Output format:**
+## 执行步骤
+
+### 步骤 1：映射状态存储
+
+在审计任何触点之前，构建每个状态存储操作的副作用映射：
+
+```
+对于作用域内的每个 Zustand 存储 / React 上下文：
+  对于每个操作/设置器：
+    - 它设置了哪些字段？
+    - 它是否作为副作用重置了其他字段？
+    - 文档：actionName → {sets: [...], resets: [...]}
+```
+
+这是关键参考。"新邮件"缺陷在不知道 `selectThread` 重置了 `composeMode` 的情况下是不可见的。
+
+**输出格式：**
+
 ```
 STORE: emailStore
-  setComposeMode(bool) → sets: {composeMode}
-  selectThread(thread|null) → sets: {selectedThread, selectedThreadId, messages, drafts, selectedDraft, summary} RESETS: {composeMode: false, composeData: null, redraftOpen: false}
-  setDraftGenerating(bool) → sets: {draftGenerating}
+  setComposeMode(bool) → 设置: {composeMode}
+  selectThread(thread|null) → 设置: {selectedThread, selectedThreadId, messages, drafts, selectedDraft, summary} 重置: {composeMode: false, composeData: null, redraftOpen: false}
+  setDraftGenerating(bool) → 设置: {draftGenerating}
   ...
 
-DANGEROUS RESETS (actions that clear state they don't own):
-  selectThread → resets composeMode (owned by setComposeMode)
-  reset → resets everything
+危险的重置（清除不属于自身状态的操作）：
+  selectThread → 重置 composeMode（由 setComposeMode 拥有）
+  reset → 重置所有内容
 ```
 
-### Step 2: Audit Each Touchpoint
+### 步骤 2：审计每个触点
 
-For each button/toggle/form submit in the target area:
+针对目标区域内的每个按钮/开关/表单提交：
 
 ```
-TOUCHPOINT: [Button label] in [Component:line]
+TOUCHPOINT: [按钮标签] 在 [组件:行]
   HANDLER: onClick → {
-    call 1: functionA() → sets {X: true}
-    call 2: functionB() → sets {Y: null} RESETS {X: false}  ← CONFLICT
+    调用 1: functionA() → 设置 {X: true}
+    调用 2: functionB() → 设置 {Y: null} 重置 {X: false}  ← 冲突
   }
-  EXPECTED: User sees [description of what button label promises]
-  ACTUAL: X is false because functionB reset it
-  VERDICT: BUG — [description]
+  EXPECTED: 用户看到 [按钮标签所承诺的描述]
+  ACTUAL: X 为 false，因为 functionB 重置了它
+  VERDICT: BUG — [描述]
 ```
 
-**Check each of these bug patterns:**
+**检查以下每种缺陷模式：**
 
-#### Pattern 1: Sequential Undo
+#### 模式 1：顺序撤销
+
 ```
 handler() {
-  setState_A(true)     // sets X = true
-  setState_B(null)     // side effect: resets X = false
+  setState_A(true)     // 设置 X = true
+  setState_B(null)     // 副作用：重置 X = false
 }
-// Result: X is false. First call was pointless.
+// 结果：X 为 false。第一次调用毫无意义。
 ```
 
-#### Pattern 2: Async Race
+#### 模式 2：异步竞态
+
 ```
 handler() {
   fetchA().then(() => setState({ loading: false }))
   fetchB().then(() => setState({ loading: true }))
 }
-// Result: final loading state depends on which resolves first
+// 结果：最终的 loading 状态取决于哪个先完成
 ```
 
-#### Pattern 3: Stale Closure
+#### 模式 3：过期闭包
+
 ```
 const [count, setCount] = useState(0)
 const handler = useCallback(() => {
-  setCount(count + 1)  // captures stale count
-  setCount(count + 1)  // same stale count — increments by 1, not 2
+  setCount(count + 1)  // 捕获了过时的 count
+  setCount(count + 1)  // 同样的过时 count — 只增加 1，而不是 2
 }, [count])
 ```
 
-#### Pattern 4: Missing State Transition
+#### 模式 4：缺失状态转换
+
 ```
-// Button says "Save" but handler only validates, never actually saves
-// Button says "Delete" but handler sets a flag without calling the API
-// Button says "Send" but the API endpoint is removed/broken
+// 按钮显示"保存"，但处理程序仅验证，从未实际保存
+// 按钮显示"删除"，但处理程序设置了一个标志而未调用API
+// 按钮显示"发送"，但API端点已被移除/损坏
 ```
 
-#### Pattern 5: Conditional Dead Path
+#### 模式 5：条件死路径
+
 ```
 handler() {
-  if (someState) {        // someState is ALWAYS false at this point
-    doTheActualThing()    // never reached
+  if (someState) {        // 此时 someState 始终为 false
+    doTheActualThing()    // 永远不会执行到
   }
 }
 ```
 
-#### Pattern 6: useEffect Interference
-```
-// Button sets stateX = true
-// A useEffect watches stateX and resets it to false
-// User sees nothing happen
-```
-
-### Step 3: Report
-
-For each bug found:
+#### 模式 6：useEffect 干扰
 
 ```
-CLICK-PATH-NNN: [severity: CRITICAL/HIGH/MEDIUM/LOW]
-  Touchpoint: [Button label] in [file:line]
-  Pattern: [Sequential Undo / Async Race / Stale Closure / Missing Transition / Dead Path / useEffect Interference]
-  Handler: [function name or inline]
-  Trace:
-    1. [call] → sets {field: value}
-    2. [call] → RESETS {field: value}  ← CONFLICT
-  Expected: [what user expects]
-  Actual: [what actually happens]
-  Fix: [specific fix]
+// Button 设置 stateX = true
+// useEffect 监听 stateX 并将其重置为 false
+// 用户看不到任何变化
 ```
 
----
+### 步骤 3：报告
 
-## Scope Control
-
-This audit is expensive. Scope it appropriately:
-
-- **Full app audit:** Use when launching or after major refactor. Launch parallel agents per page.
-- **Single page audit:** Use after building a new page or after a user reports a broken button.
-- **Store-focused audit:** Use after modifying a Zustand store — audit all consumers of the changed actions.
-
-### Recommended agent split for full app:
+针对发现的每个缺陷：
 
 ```
-Agent 1: Map ALL state stores (Step 1) — this is shared context for all other agents
-Agent 2: Dashboard (Tasks, Notes, Journal, Ideas)
-Agent 3: Chat (DanteChatColumn, JustChatPage)
-Agent 4: Emails (ThreadList, DraftArea, EmailsPage)
-Agent 5: Projects (ProjectsPage, ProjectOverviewTab, NewProjectWizard)
-Agent 6: CRM (all sub-tabs)
-Agent 7: Profile, Settings, Vault, Notifications
-Agent 8: Management Suite (all pages)
+CLICK-PATH-NNN: [严重性: 严重/高/中/低]
+  触点: [按钮标签] 位于 [文件:行号]
+  模式: [顺序撤销 / 异步竞态 / 过期闭包 / 缺失过渡 / 死路径 / useEffect 干扰]
+  处理函数: [函数名或内联]
+  追踪:
+    1. [调用] → 设置 {字段: 值}
+    2. [调用] → 重置 {字段: 值}  ← 冲突
+  预期: [用户期望的结果]
+  实际: [实际发生的结果]
+  修复: [具体修复方案]
 ```
 
-Agent 1 MUST complete first. Its output is input for all other agents.
+***
 
----
+## 范围控制
 
-## When to Use
+此审计成本较高。请适当限定范围：
 
-- After systematic debugging finds "no bugs" but users report broken UI
-- After modifying any Zustand store action (check all callers)
-- After any refactor that touches shared state
-- Before release, on critical user flows
-- When a button "does nothing" — this is THE tool for that
+* **全应用审计：** 在发布或重大重构后使用。按页面启动并行代理。
+* **单页面审计：** 在构建新页面或用户报告按钮失效后使用。
+* **存储聚焦审计：** 在修改 Zustand 存储后使用——审计所有使用已更改操作的消费者。
 
-## When NOT to Use
+### 全应用推荐的代理拆分：
 
-- For API-level bugs (wrong response shape, missing endpoint) — use systematic-debugging
-- For styling/layout issues — visual inspection
-- For performance issues — profiling tools
+```
+Agent 1：映射所有状态存储（步骤 1）——这是所有其他代理的共享上下文
+Agent 2：仪表盘（任务、笔记、日志、想法）
+Agent 3：聊天（DanteChatColumn、JustChatPage）
+Agent 4：邮件（ThreadList、DraftArea、EmailsPage）
+Agent 5：项目（ProjectsPage、ProjectOverviewTab、NewProjectWizard）
+Agent 6：CRM（所有子标签页）
+Agent 7：个人资料、设置、保险库、通知
+Agent 8：管理套件（所有页面）
+```
 
----
+代理 1 必须首先完成。其输出是所有其他代理的输入。
 
-## Integration with Other Skills
+***
 
-- Run AFTER `/superpowers:systematic-debugging` (which finds the other 54 bug types)
-- Run BEFORE `/superpowers:verification-before-completion` (which verifies fixes work)
-- Feeds into `/superpowers:test-driven-development` — every bug found here should get a test
+## 何时使用
 
----
+* 系统化调试发现"无缺陷"但用户报告 UI 失效后
+* 修改任何 Zustand 存储操作后（检查所有调用者）
+* 任何涉及共享状态的重构后
+* 发布前，针对关键用户流程
+* 当按钮"无反应"时——这是解决该问题的工具
 
-## Example: The Bug That Inspired This Skill
+## 何时不使用
 
-**ThreadList.tsx "New Email" button:**
+* 针对 API 级别缺陷（错误的响应结构、缺失端点）——使用系统化调试
+* 针对样式/布局问题——视觉检查
+* 针对性能问题——性能分析工具
+
+***
+
+## 与其他技能的集成
+
+* 在 `/superpowers:systematic-debugging`（发现其他 54 种缺陷类型）之后运行
+* 在 `/superpowers:verification-before-completion`（验证修复是否有效）之前运行
+* 反馈至 `/superpowers:test-driven-development`——此处发现的每个缺陷都应添加测试
+
+***
+
+## 示例：启发此技能的缺陷
+
+**ThreadList.tsx "新邮件"按钮：**
+
 ```
 onClick={() => {
-  useEmailStore.getState().setComposeMode(true)   // ✓ sets composeMode = true
-  useEmailStore.getState().selectThread(null)      // ✗ RESETS composeMode = false
+  useEmailStore.getState().setComposeMode(true)   // ✓ 设置 composeMode = true
+  useEmailStore.getState().selectThread(null)      // ✗ 重置 composeMode = false
 }}
 ```
 
-Store definition:
+存储定义：
+
 ```
 selectThread: (thread) => set({
   selectedThread: thread,
@@ -227,19 +237,21 @@ selectThread: (thread) => set({
   drafts: [],
   selectedDraft: null,
   summary: null,
-  composeMode: false,     // ← THIS silent reset killed the button
+  composeMode: false,     // ← 这个静默重置导致按钮失效
   composeData: null,
   redraftOpen: false,
 })
 ```
 
-**Systematic debugging missed it** because:
-- The button has an onClick handler (not dead)
-- Both functions exist (no missing wiring)
-- Neither function crashes (no runtime error)
-- The data types are correct (no type mismatch)
+**系统化调试遗漏了它**，因为：
 
-**Click-path audit catches it** because:
-- Step 1 maps `selectThread` resets `composeMode`
-- Step 2 traces the handler: call 1 sets true, call 2 resets false
-- Verdict: Sequential Undo — final state contradicts button intent
+* 按钮有 onClick 处理程序（未失效）
+* 两个函数都存在（无缺失连接）
+* 两个函数均未崩溃（无运行时错误）
+* 数据类型正确（无类型不匹配）
+
+**点击路径审计捕获了它**，因为：
+
+* 步骤 1 映射出 `selectThread` 重置了 `composeMode`
+* 步骤 2 追踪处理程序：调用 1 设置为 true，调用 2 重置为 false
+* 判定：顺序撤销——最终状态与按钮意图矛盾

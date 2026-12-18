@@ -1,83 +1,85 @@
 ---
 name: design-system
-description: "Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom properties with DESIGN.md rationale and an interactive HTML preview, score the UI across 10 dimensions, and flag AI-slop patterns. Use when starting a design system, auditing visual consistency before a redesign, or reviewing a PR that touches styling."
-metadata:
-  origin: ECC
+description: 使用此技能生成或审计设计系统，检查视觉一致性，并审查涉及样式的PR。
+origin: ECC
 ---
 
-# Design System — Generate & Audit Visual Systems
+# 设计系统 — 生成与审查视觉系统
 
-## When to Use
+## 使用场景
 
-- Starting a new project that needs a design system
-- Auditing an existing codebase for visual consistency
-- Before a redesign — understand what you have
-- When the UI looks "off" but you can't pinpoint why
-- Reviewing PRs that touch styling
+* 启动需要设计系统的新项目
+* 审查现有代码库的视觉一致性
+* 在重新设计前——了解现有状况
+* 当界面看起来"不对劲"但无法定位原因时
+* 审查涉及样式修改的PR
 
-## How It Works
+## 工作原理
 
-### Mode 1: Generate Design System
+### 模式1：生成设计系统
 
-Analyzes your codebase and generates a cohesive design system:
-
-```
-1. Scan CSS/Tailwind/styled-components for existing patterns
-2. Extract: colors, typography, spacing, border-radius, shadows, breakpoints
-3. Research 3 competitor sites for inspiration (via browser MCP)
-4. Propose a design token set (JSON + CSS custom properties)
-5. Generate DESIGN.md with rationale for each decision
-6. Create an interactive HTML preview page (self-contained, no deps)
-```
-
-Output: `DESIGN.md` + `design-tokens.json` + `design-preview.html`
-
-### Mode 2: Visual Audit
-
-Scores your UI across 10 dimensions (0-10 each):
+分析代码库并生成统一的设计系统：
 
 ```
-1. Color consistency — are you using your palette or random hex values?
-2. Typography hierarchy — clear h1 > h2 > h3 > body > caption?
-3. Spacing rhythm — consistent scale (4px/8px/16px) or arbitrary?
-4. Component consistency — do similar elements look similar?
-5. Responsive behavior — fluid or broken at breakpoints?
-6. Dark mode — complete or half-done?
-7. Animation — purposeful or gratuitous?
-8. Accessibility — contrast ratios, focus states, touch targets
-9. Information density — cluttered or clean?
-10. Polish — hover states, transitions, loading states, empty states
+1. 扫描 CSS/Tailwind/styled-components 以查找现有模式
+2. 提取：颜色、排版、间距、边框圆角、阴影、断点
+3. 研究 3 个竞品网站以获取灵感（通过浏览器 MCP）
+4. 提出一套设计令牌（JSON + CSS 自定义属性）
+5. 生成 DESIGN.md，说明每个决策的理由
+6. 创建一个交互式 HTML 预览页面（自包含，无依赖）
 ```
 
-Each dimension gets a score, specific examples, and a fix with exact file:line.
+输出：`DESIGN.md` + `design-tokens.json` + `design-preview.html`
 
-### Mode 3: AI Slop Detection
+### 模式2：视觉审查
 
-Identifies generic AI-generated design patterns:
+从10个维度对界面进行评分（每项0-10分）：
 
 ```
-- Gratuitous gradients on everything
-- Purple-to-blue defaults
-- "Glass morphism" cards with no purpose
-- Rounded corners on things that shouldn't be rounded
-- Excessive animations on scroll
-- Generic hero with centered text over stock gradient
-- Sans-serif font stack with no personality
+1. 色彩一致性 — 你使用的是自己的调色板还是随机的十六进制值？
+2. 排版层级 — 清晰的 h1 > h2 > h3 > 正文 > 说明文字？
+3. 间距节奏 — 一致的尺度（4px/8px/16px）还是随意设置？
+4. 组件一致性 — 相似的元素看起来是否相似？
+5. 响应式行为 — 在断点处流畅还是混乱？
+6. 深色模式 — 完整实现还是半途而废？
+7. 动画 — 有目的性还是多余？
+8. 无障碍性 — 对比度、焦点状态、触摸目标
+9. 信息密度 — 杂乱还是整洁？
+10. 细节打磨 — 悬停状态、过渡效果、加载状态、空状态
 ```
 
-## Examples
+每个维度都会获得评分、具体示例以及包含精确文件:行号的修复方案。
 
-**Generate for a SaaS app:**
+### 模式3：AI生成内容检测
+
+识别通用的AI生成设计模式：
+
+```
+- 到处滥用渐变效果
+- 默认采用紫蓝配色
+- 毫无意义的"玻璃拟态"卡片
+- 不该圆角的地方强行圆角
+- 滚动时过度动画效果
+- 居中文字搭配默认渐变的通用英雄区
+- 毫无个性的无衬线字体堆叠
+```
+
+## 示例
+
+**为SaaS应用生成设计系统：**
+
 ```
 /design-system generate --style minimal --palette earth-tones
 ```
 
-**Audit existing UI:**
+**审查现有界面：**
+
 ```
 /design-system audit --url http://localhost:3000 --pages / /pricing /docs
 ```
 
-**Check for AI slop:**
+**检测AI生成内容：**
+
 ```
 /design-system slop-check
 ```

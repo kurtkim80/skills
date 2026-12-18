@@ -1,15 +1,16 @@
 ---
-name: "design-how-make-motion"
-description: "Turn an approved product story into a short motion video with a timing sheet, review cuts and measured export checks."
-category: "design"
-risk: "critical"
-source: "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-motion"
-source_repo: "arla6ka/design.how"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE"
-author: "Arlan Marat"
-date_added: "2026-11-19"
+name: design-how-make-motion
+description: Turn an approved product story into a short motion video with a timing sheet, review cuts and measured export checks.
+license: MIT
+metadata:
+  aas-category: design
+  aas-risk: critical
+  aas-source: https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-motion
+  aas-source-repo: arla6ka/design.how
+  aas-source-type: community
+  aas-license-source: https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE
+  aas-author: Arlan Marat
+  aas-date-added: '2026-11-19'
 ---
 
 # Make a Product Motion Video

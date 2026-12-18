@@ -1,60 +1,61 @@
 ---
-description: Playwright ile end-to-end testler oluştur ve çalıştır. Test yolculukları oluşturur, testleri çalıştırır, ekran görüntüleri/videolar/izlemeler yakalar ve artifact'ları yükler.
+description: 使用 Playwright 生成并运行端到端测试。创建测试旅程、运行测试、捕获截图/视频/跟踪，并上传工件。
 ---
 
-# E2E Komutu
+# E2E 命令
 
-Bu komut, Playwright kullanarak end-to-end testleri oluşturmak, sürdürmek ve yürütmek için **e2e-runner** agent'ını çağırır.
+此命令调用 **e2e-runner** 代理来使用 Playwright 生成、维护和执行端到端测试。
 
-## Bu Komut Ne Yapar
+## 此命令的作用
 
-1. **Test Yolculukları Oluştur** - Kullanıcı akışları için Playwright testleri oluştur
-2. **E2E Testlerini Çalıştır** - Testleri tarayıcılar arasında yürüt
-3. **Artifact'ları Yakala** - Hatalarda ekran görüntüleri, videolar, izlemeler
-4. **Sonuçları Yükle** - HTML raporları ve JUnit XML
-5. **Dengesiz Testleri Tanımla** - Kararsız testleri karantinaya al
+1. **生成测试旅程** - 为用户流程创建 Playwright 测试
+2. **运行 E2E 测试** - 跨浏览器执行测试
+3. **捕获工件** - 失败时的截图、视频、跟踪
+4. **上传结果** - HTML 报告和 JUnit XML
+5. **识别不稳定测试** - 隔离不稳定的测试
 
-## Ne Zaman Kullanılır
+## 何时使用
 
-`/e2e` komutunu şu durumlarda kullanın:
-- Kritik kullanıcı yolculuklarını test ederken (giriş, ticaret, ödemeler)
-- Çok adımlı akışların uçtan uca çalıştığını doğrularken
-- UI etkileşimlerini ve navigasyonu test ederken
-- Frontend ve backend arasındaki entegrasyonu doğrularken
-- Üretime dağıtım için hazırlanırken
+在以下情况使用 `/e2e`：
 
-## Nasıl Çalışır
+* 测试关键用户旅程（登录、交易、支付）
+* 验证多步骤流程端到端工作
+* 测试 UI 交互和导航
+* 验证前端和后端之间的集成
+* 为生产部署做准备
 
-e2e-runner agent'ı şunları yapacaktır:
+## 工作原理
 
-1. **Kullanıcı akışını analiz edecek** ve test senaryolarını tanımlayacak
-2. Page Object Model deseni kullanarak **Playwright testi oluşturacak**
-3. **Testleri çalıştıracak** (Chrome, Firefox, Safari)
-4. Ekran görüntüleri, videolar ve izlemelerle **hataları yakalayacak**
-5. Sonuçlar ve artifact'larla **rapor oluşturacak**
-6. **Dengesiz testleri tanımlayacak** ve düzeltme önerilerinde bulunacak
+e2e-runner 代理将：
 
-## Örnek Kullanım
+1. **分析用户流程**并识别测试场景
+2. **使用页面对象模型模式生成 Playwright 测试**
+3. **跨多个浏览器（Chrome、Firefox、Safari）运行测试**
+4. **捕获失败**，包括截图、视频和跟踪
+5. **生成包含结果和工件的报告**
+6. **识别不稳定测试**并推荐修复方法
 
-```
-Kullanıcı: /e2e Piyasa arama ve görüntüleme akışını test et
+## 使用示例
 
-Agent (e2e-runner):
-# E2E Test Oluşturma: Piyasa Arama ve Görüntüleme Akışı
+````
+用户：/e2e 测试市场搜索和查看流程
 
-## Tanımlanan Test Senaryosu
+代理（e2e-runner）：
+# E2E 测试生成：市场搜索和查看流程
 
-**Kullanıcı Yolculuğu:** Piyasa Arama → Sonuçları Görüntüle → Piyasaya Tıkla → Detayları Görüntüle
+## 已识别测试场景
 
-**Test Kapsamı:**
-1. Piyasalar sayfasına git
-2. Semantik arama yap
-3. Arama sonuçlarını doğrula
-4. İlk sonuca tıkla
-5. Piyasa detay sayfasının yüklendiğini doğrula
-6. Grafiğin render olduğunu doğrula
+**用户旅程：** 市场搜索 → 查看结果 → 点击市场 → 查看详情
 
-## Oluşturulan Test Kodu
+**测试覆盖范围：**
+1. 导航至市场页面
+2. 执行语义搜索
+3. 验证搜索结果
+4. 点击第一个结果
+5. 验证市场详情页面加载
+6. 验证图表渲染
+
+## 生成的测试代码
 
 ```typescript
 // tests/e2e/markets/search-and-view.spec.ts
@@ -63,64 +64,64 @@ import { MarketsPage } from '../../pages/MarketsPage'
 import { MarketDetailsPage } from '../../pages/MarketDetailsPage'
 
 test.describe('Market Search and View Flow', () => {
-  test('kullanıcı piyasaları arayabilir ve detayları görüntüleyebilir', async ({ page }) => {
-    // 1. Piyasalar sayfasına git
+  test('user can search markets and view details', async ({ page }) => {
+    // 1. Navigate to markets page
     const marketsPage = new MarketsPage(page)
     await marketsPage.goto()
 
-    // Sayfanın yüklendiğini doğrula
+    // Verify page loaded
     await expect(page).toHaveTitle(/Markets/)
     await expect(page.locator('h1')).toContainText('Markets')
 
-    // 2. Semantik arama yap
+    // 2. Perform semantic search
     await marketsPage.searchMarkets('election')
 
-    // API yanıtını bekle
+    // Wait for API response
     await page.waitForResponse(resp =>
       resp.url().includes('/api/markets/search') && resp.status() === 200
     )
 
-    // 3. Arama sonuçlarını doğrula
+    // 3. Verify search results
     const marketCards = marketsPage.marketCards
     await expect(marketCards.first()).toBeVisible()
     const resultCount = await marketCards.count()
     expect(resultCount).toBeGreaterThan(0)
 
-    // Arama sonuçlarının ekran görüntüsünü al
+    // Take screenshot of search results
     await page.screenshot({ path: 'artifacts/search-results.png' })
 
-    // 4. İlk sonuca tıkla
+    // 4. Click on first result
     const firstMarketTitle = await marketCards.first().textContent()
     await marketCards.first().click()
 
-    // 5. Piyasa detay sayfasının yüklendiğini doğrula
+    // 5. Verify market details page loads
     await expect(page).toHaveURL(/\/markets\/[a-z0-9-]+/)
 
     const detailsPage = new MarketDetailsPage(page)
     await expect(detailsPage.marketName).toBeVisible()
     await expect(detailsPage.marketDescription).toBeVisible()
 
-    // 6. Grafiğin render olduğunu doğrula
+    // 6. Verify chart renders
     await expect(detailsPage.priceChart).toBeVisible()
 
-    // Piyasa adının eşleştiğini doğrula
+    // Verify market name matches
     const detailsTitle = await detailsPage.marketName.textContent()
     expect(detailsTitle?.toLowerCase()).toContain(
       firstMarketTitle?.toLowerCase().substring(0, 20) || ''
     )
 
-    // Piyasa detaylarının ekran görüntüsünü al
+    // Take screenshot of market details
     await page.screenshot({ path: 'artifacts/market-details.png' })
   })
 
-  test('sonuç olmayan arama boş durumu göstermeli', async ({ page }) => {
+  test('search with no results shows empty state', async ({ page }) => {
     const marketsPage = new MarketsPage(page)
     await marketsPage.goto()
 
-    // Var olmayan piyasayı ara
+    // Search for non-existent market
     await marketsPage.searchMarkets('xyznonexistentmarket123456')
 
-    // Boş durumu doğrula
+    // Verify empty state
     await expect(page.locator('[data-testid="no-results"]')).toBeVisible()
     await expect(page.locator('[data-testid="no-results"]')).toContainText(
       /no.*results|no.*markets/i
@@ -130,39 +131,40 @@ test.describe('Market Search and View Flow', () => {
     expect(marketCount).toBe(0)
   })
 
-  test('aramayı temizleyebilir ve tüm piyasaları tekrar görebilir', async ({ page }) => {
+  test('can clear search and see all markets again', async ({ page }) => {
     const marketsPage = new MarketsPage(page)
     await marketsPage.goto()
 
-    // İlk piyasa sayısı
+    // Initial market count
     const initialCount = await marketsPage.marketCards.count()
 
-    // Arama yap
+    // Perform search
     await marketsPage.searchMarkets('trump')
     await page.waitForLoadState('networkidle')
 
-    // Filtrelenmiş sonuçları doğrula
+    // Verify filtered results
     const filteredCount = await marketsPage.marketCards.count()
     expect(filteredCount).toBeLessThan(initialCount)
 
-    // Aramayı temizle
+    // Clear search
     await marketsPage.searchInput.clear()
     await page.waitForLoadState('networkidle')
 
-    // Tüm piyasaların tekrar gösterildiğini doğrula
+    // Verify all markets shown again
     const finalCount = await marketsPage.marketCards.count()
     expect(finalCount).toBe(initialCount)
   })
 })
-```
 
-## Testleri Çalıştırma
+````
+
+## 运行测试
 
 ```bash
-# Oluşturulan testi çalıştır
+# Run the generated test
 npx playwright test tests/e2e/markets/search-and-view.spec.ts
 
-3 worker kullanarak 3 test çalıştırılıyor
+Running 3 tests using 3 workers
 
   ✓  [chromium] › search-and-view.spec.ts:5:3 › user can search markets and view details (4.2s)
   ✓  [chromium] › search-and-view.spec.ts:52:3 › search with no results shows empty state (1.8s)
@@ -170,100 +172,102 @@ npx playwright test tests/e2e/markets/search-and-view.spec.ts
 
   3 passed (9.1s)
 
-Oluşturulan artifact'lar:
+Artifacts generated:
 - artifacts/search-results.png
 - artifacts/market-details.png
 - playwright-report/index.html
 ```
 
-## Test Raporu
+## 测试报告
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║                    E2E Test Sonuçları                        ║
+║                    E2E 测试结果                          ║
 ╠══════════════════════════════════════════════════════════════╣
-║ Durum:      PASS: TÜM TESTLER GEÇTİ                             ║
-║ Toplam:     3 test                                           ║
-║ Geçti:      3 (%100)                                         ║
-║ Başarısız:  0                                                ║
-║ Dengesiz:   0                                                ║
-║ Süre:       9.1s                                             ║
+║ 状态：     PASS: 所有测试通过                              ║
+║ 总计：      3 项测试                                          ║
+║ 通过：     3 (100%)                                         ║
+║ 失败：     0                                                ║
+║ 不稳定：    0                                                ║
+║ 耗时：   9.1s                                             ║
 ╚══════════════════════════════════════════════════════════════╝
 
-Artifact'lar:
- Ekran Görüntüleri: 2 dosya
- Videolar: 0 dosya (sadece hatada)
- İzlemeler: 0 dosya (sadece hatada)
- HTML Rapor: playwright-report/index.html
+产物：
+ 截图： 2 个文件
+ 视频： 0 个文件（仅在失败时生成）
+ 追踪文件： 0 个文件（仅在失败时生成）
+ HTML 报告： playwright-report/index.html
 
-Raporu görüntüle: npx playwright show-report
+查看报告： npx playwright show-report
 ```
 
-PASS: E2E test paketi CI/CD entegrasyonuna hazır!
-```
+PASS: E2E 测试套件已准备好进行 CI/CD 集成！
 
-## Test Artifact'ları
+````
+## 测试产物
 
-Testler çalıştığında, şu artifact'lar yakalanır:
+当测试运行时，会捕获以下产物：
 
-**Tüm Testlerde:**
-- Zaman çizelgesi ve sonuçlarla HTML Rapor
-- CI entegrasyonu için JUnit XML
+**所有测试：**
+- 包含时间线和结果的 HTML 报告
+- 用于 CI 集成的 JUnit XML 文件
 
-**Sadece Hatada:**
-- Başarısız durumun ekran görüntüsü
-- Testin video kaydı
-- Hata ayıklama için izleme dosyası (adım adım tekrar)
-- Network logları
-- Console logları
+**仅在失败时：**
+- 失败状态的截图
+- 测试的视频录制
+- 用于调试的追踪文件（逐步重放）
+- 网络日志
+- 控制台日志
 
-## Artifact'ları Görüntüleme
+## 查看产物
 
 ```bash
-# HTML raporunu tarayıcıda görüntüle
+# 在浏览器中查看 HTML 报告
 npx playwright show-report
 
-# Belirli izleme dosyasını görüntüle
+# 查看特定的追踪文件
 npx playwright show-trace artifacts/trace-abc123.zip
 
-# Ekran görüntüleri artifacts/ dizinine kaydedilir
+# 截图保存在 artifacts/ 目录中
 open artifacts/search-results.png
+
+````
+
+## 不稳定测试检测
+
+如果测试间歇性失败：
+
+```
+WARNING:  FLAKY TEST DETECTED: tests/e2e/markets/trade.spec.ts
+
+测试通过了 7/10 次运行 (70% 通过率)
+
+常见失败原因:
+"等待元素 '[data-testid="confirm-btn"]' 超时"
+
+推荐修复方法:
+1. 添加显式等待: await page.waitForSelector('[data-testid="confirm-btn"]')
+2. 增加超时时间: { timeout: 10000 }
+3. 检查组件中的竞争条件
+4. 确认元素未被动画遮挡
+
+隔离建议: 在修复前标记为 test.fixme()
 ```
 
-## Dengesiz Test Tespiti
+## 浏览器配置
 
-Bir test aralıklı olarak başarısız olursa:
+默认情况下，测试在多个浏览器上运行：
 
-```
-WARNING:  DENGESİZ TEST TESPİT EDİLDİ: tests/e2e/markets/trade.spec.ts
+* PASS: Chromium（桌面版 Chrome）
+* PASS: Firefox（桌面版）
+* PASS: WebKit（桌面版 Safari）
+* PASS: 移动版 Chrome（可选）
 
-Test 10 çalıştırmadan 7'sinde geçti (%70 geçme oranı)
+在 `playwright.config.ts` 中配置以调整浏览器。
 
-Yaygın başarısızlık:
-"'[data-testid="confirm-btn"]' elementi için timeout"
+## CI/CD 集成
 
-Önerilen düzeltmeler:
-1. Açık bekleme ekle: await page.waitForSelector('[data-testid="confirm-btn"]')
-2. Timeout'u artır: { timeout: 10000 }
-3. Component'te yarış koşullarını kontrol et
-4. Elementin animasyon tarafından gizlenmediğini doğrula
-
-Karantina önerisi: Düzeltilene kadar test.fixme() olarak işaretle
-```
-
-## Tarayıcı Yapılandırması
-
-Testler varsayılan olarak birden fazla tarayıcıda çalışır:
-- PASS: Chromium (Desktop Chrome)
-- PASS: Firefox (Desktop)
-- PASS: WebKit (Desktop Safari)
-- PASS: Mobile Chrome (opsiyonel)
-
-Tarayıcıları ayarlamak için `playwright.config.ts`'yi yapılandırın.
-
-## CI/CD Entegrasyonu
-
-CI pipeline'ınıza ekleyin:
+添加到您的 CI 流水线：
 
 ```yaml
 # .github/workflows/e2e.yml
@@ -281,85 +285,90 @@ CI pipeline'ınıza ekleyin:
     path: playwright-report/
 ```
 
-## PMX'e Özgü Kritik Akışlar
+## PMX 特定的关键流程
 
-PMX için bu E2E testlerine öncelik verin:
+对于 PMX，请优先考虑以下 E2E 测试：
 
-**KRİTİK (Her Zaman Geçmeli):**
-1. Kullanıcı cüzdan bağlayabilir
-2. Kullanıcı piyasalara göz atabilir
-3. Kullanıcı piyasa arayabilir (semantik arama)
-4. Kullanıcı piyasa detaylarını görüntüleyebilir
-5. Kullanıcı işlem yapabilir (test fonlarıyla)
-6. Piyasa doğru çözülür
-7. Kullanıcı fon çekebilir
+**关键（必须始终通过）：**
 
-**ÖNEMLİ:**
-1. Piyasa oluşturma akışı
-2. Kullanıcı profil güncellemeleri
-3. Gerçek zamanlı fiyat güncellemeleri
-4. Grafik render'ı
-5. Piyasaları filtreleme ve sıralama
-6. Mobil responsive layout
+1. 用户可以连接钱包
+2. 用户可以浏览市场
+3. 用户可以搜索市场（语义搜索）
+4. 用户可以查看市场详情
+5. 用户可以下交易单（使用测试资金）
+6. 市场正确结算
+7. 用户可以提取资金
 
-## En İyi Uygulamalar
+**重要：**
 
-**YAPIN:**
-- PASS: Sürdürülebilirlik için Page Object Model kullanın
-- PASS: Selector'lar için data-testid nitelikleri kullanın
-- PASS: Rastgele timeout'lar değil, API yanıtlarını bekleyin
-- PASS: Kritik kullanıcı yolculuklarını uçtan uca test edin
-- PASS: Main'e merge etmeden önce testleri çalıştırın
-- PASS: Testler başarısız olduğunda artifact'ları inceleyin
+1. 市场创建流程
+2. 用户资料更新
+3. 实时价格更新
+4. 图表渲染
+5. 过滤和排序市场
+6. 移动端响应式布局
 
-**YAPMAYIN:**
-- FAIL: Kırılgan selector'lar kullanmayın (CSS sınıfları değişebilir)
-- FAIL: Uygulama detaylarını test etmeyin
-- FAIL: Production'a karşı testler çalıştırmayın
-- FAIL: Dengesiz testleri görmezden gelmeyin
-- FAIL: Başarısızlıklarda artifact incelemesini atlamayın
-- FAIL: Her edge case'i E2E ile test etmeyin (unit testler kullanın)
+## 最佳实践
 
-## Önemli Notlar
+**应该：**
 
-**PMX için KRİTİK:**
-- Gerçek para içeren E2E testleri SADECE testnet/staging'de çalışmalıdır
-- Asla production'a karşı ticaret testleri çalıştırmayın
-- Finansal testler için `test.skip(process.env.NODE_ENV === 'production')` ayarlayın
-- Sadece küçük test fonlarıyla test cüzdanları kullanın
+* PASS: 使用页面对象模型以提高可维护性
+* PASS: 使用 data-testid 属性作为选择器
+* PASS: 等待 API 响应，而不是使用任意超时
+* PASS: 测试关键用户旅程的端到端
+* PASS: 在合并到主分支前运行测试
+* PASS: 在测试失败时审查工件
 
-## Diğer Komutlarla Entegrasyon
+**不应该：**
 
-- Test edilecek kritik yolculukları tanımlamak için `/plan` kullanın
-- Unit testler için `/tdd` kullanın (daha hızlı, daha ayrıntılı)
-- Entegrasyon ve kullanıcı yolculuk testleri için `/e2e` kullanın
-- Test kalitesini doğrulamak için `/code-review` kullanın
+* FAIL: 使用不稳定的选择器（CSS 类可能会改变）
+* FAIL: 测试实现细节
+* FAIL: 针对生产环境运行测试
+* FAIL: 忽略不稳定测试
+* FAIL: 在失败时跳过工件审查
+* FAIL: 使用 E2E 测试每个边缘情况（使用单元测试）
 
-## İlgili Agent'lar
+## 重要注意事项
 
-Bu komut, ECC tarafından sağlanan `e2e-runner` agent'ını çağırır.
+**对 PMX 至关重要：**
 
-Manuel kurulumlar için, kaynak dosya şurada bulunur:
+* 涉及真实资金的 E2E 测试**必须**仅在测试网/暂存环境中运行
+* 切勿针对生产环境运行交易测试
+* 为金融测试设置 `test.skip(process.env.NODE_ENV === 'production')`
+* 仅使用带有少量测试资金的测试钱包
+
+## 与其他命令的集成
+
+* 使用 `/plan` 来识别要测试的关键旅程
+* 使用 `/tdd` 进行单元测试（更快、更细粒度）
+* 使用 `/e2e` 进行集成和用户旅程测试
+* 使用 `/code-review` 来验证测试质量
+
+## 相关代理
+
+此命令调用由 ECC 提供的 `e2e-runner` 代理。
+
+对于手动安装，源文件位于：
 `agents/e2e-runner.md`
 
-## Hızlı Komutlar
+## 快速命令
 
 ```bash
-# Tüm E2E testlerini çalıştır
+# Run all E2E tests
 npx playwright test
 
-# Belirli test dosyasını çalıştır
+# Run specific test file
 npx playwright test tests/e2e/markets/search.spec.ts
 
-# Headed modda çalıştır (tarayıcıyı gör)
+# Run in headed mode (see browser)
 npx playwright test --headed
 
-# Testi debug et
+# Debug test
 npx playwright test --debug
 
-# Test kodu oluştur
+# Generate test code
 npx playwright codegen http://localhost:3000
 
-# Raporu görüntüle
+# View report
 npx playwright show-report
 ```

@@ -1,15 +1,16 @@
 ---
-name: "design-how-make-logo"
-description: "Develop original mark and wordmark directions from a brief, compare legibility and similarity, and prepare a reviewed asset package."
-category: "design"
-risk: "critical"
-source: "https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-logo"
-source_repo: "arla6ka/design.how"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE"
-author: "Arlan Marat"
-date_added: "2026-11-19"
+name: design-how-make-logo
+description: Develop original mark and wordmark directions from a brief, compare legibility and similarity, and prepare a reviewed asset package.
+license: MIT
+metadata:
+  aas-category: design
+  aas-risk: critical
+  aas-source: https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd/skills/make-logo
+  aas-source-repo: arla6ka/design.how
+  aas-source-type: community
+  aas-license-source: https://github.com/arla6ka/design.how/blob/1ce5304466db2ba47a7a7524603e86df77c702bd/LICENSE
+  aas-author: Arlan Marat
+  aas-date-added: '2026-11-19'
 ---
 
 # Make an Original Logo

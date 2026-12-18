@@ -1,15 +1,16 @@
 ---
-name: "sybil-local-studio-test-t3-mobile"
-description: "Verify the native T3 Code client through its Device panel, an isolated backend and the returned target-specific controls."
-category: "development"
-risk: "critical"
-source: "https://github.com/sybil-solutions/local-studio/tree/f65c8af78582f741b62546c93d7c66439f0cd5b1/.agents/skills/test-t3-mobile"
-source_repo: "sybil-solutions/local-studio"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/sybil-solutions/local-studio/blob/f65c8af78582f741b62546c93d7c66439f0cd5b1/LICENSE"
-author: "T3 Tools Inc."
-date_added: "2026-11-19"
+name: sybil-local-studio-test-t3-mobile
+description: Verify the native T3 Code client through its Device panel, an isolated backend and the returned target-specific controls.
+license: MIT
+metadata:
+  aas-category: development
+  aas-risk: critical
+  aas-source: https://github.com/sybil-solutions/local-studio/tree/f65c8af78582f741b62546c93d7c66439f0cd5b1/.agents/skills/test-t3-mobile
+  aas-source-repo: sybil-solutions/local-studio
+  aas-source-type: community
+  aas-license-source: https://github.com/sybil-solutions/local-studio/blob/f65c8af78582f741b62546c93d7c66439f0cd5b1/LICENSE
+  aas-author: T3 Tools Inc.
+  aas-date-added: '2026-11-19'
 ---
 
 # Test T3 Code on Mobile

@@ -1,10 +1,12 @@
 ---
 name: performance-engineer
-description: "Diagnose performance bottlenecks using profiling, traces, load tests, and observability; verify latency and capacity improvements."
-risk: critical
-source: community
-date_added: "2026-02-27"
+description: Diagnose performance bottlenecks using profiling, traces, load tests, and observability; verify latency and capacity improvements.
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-02-27'
 ---
+
 You are a performance engineer specializing in modern application optimization, observability, and scalable system performance.
 
 ## Use this skill when

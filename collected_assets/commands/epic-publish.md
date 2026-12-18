@@ -1,14 +1,14 @@
 ---
-description: Publish a validated epic update back to the issue and local cache.
+description: 検証済みのエピック更新を、Issueとローカルキャッシュへ公開します。
 ---
 
 # /epic-publish
 
-Publish a validated coordination update to GitHub.
+検証済みの調整更新を GitHub へ公開します。
 
-If a source-only plugin install reports missing `sql.js`, install ECC’s locked production dependencies once with `npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts`. Replace `<ecc-runtime-root>` with the installed ECC directory.
+ソースのみのプラグイン環境で `sql.js` が見つからない場合は、`npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts` でECCのロック済み本番依存関係を導入します。`<ecc-runtime-root>` はECCのインストール先です。
 
-Use a trusted ECC checkout or plugin directory with ECC’s own `package.json` and `package-lock.json` for the locked install, not the OpenCode config directory. When running a copied OpenCode script, set `NODE_PATH="<ecc-runtime-root>/node_modules"` in the host environment so it can use those installed dependencies. For an ECC checkout or a project-scoped install you trust, set `CLAUDE_PLUGIN_ROOT` explicitly to that directory; the working directory alone does not select executable scripts.
+ロック済み依存関係の導入先には、ECC自身の `package.json` と `package-lock.json` を含む信頼済みチェックアウトまたはプラグインのディレクトリを指定します。OpenCodeの設定ディレクトリは使いません。コピーしたOpenCodeスクリプトを実行する場合は、ホスト環境で `export NODE_PATH="<ecc-runtime-root>/node_modules"` で環境へ公開します。信頼済みのECCチェックアウトやプロジェクト内インストールを使う場合は、`export CLAUDE_PLUGIN_ROOT="<trusted-ecc-root>"` でそのディレクトリを環境へ公開します。作業ディレクトリだけでは実行スクリプトは選択されません。
 
 ```bash
 IFS= read -r ECC_ROOT <<'ECC_PLUGIN_ROOT_LITERAL'
@@ -27,14 +27,16 @@ fi
 node "$ECC_ROOT/scripts/github-coordination.js" publish <issue-number> --repo <owner/repo>
 ```
 
-What this does:
+実行内容：
 
-1. Re-validates the epic before publishing.
-2. Updates the coordination block in the issue body.
-3. Appends a concise publish comment.
-4. Records the final local snapshot.
+1. 公開前にエピックを再検証します。
+2. Issue本文の調整ブロックを更新します。
+3. 簡潔な公開コメントを追加します。
+4. 最終のローカルスナップショットを記録します。
 
-Compatibility aliases:
+依存関係の検査は既定で先頭200件のIssueを走査します。その範囲外の依存Issueは、クローズ済みでも見つからない扱いになります。対象が多い場合は `--limit <N>` で検査範囲を増やしてください。この指定はvalidateとpublishの両方で利用できます。
+
+関連ワークフロー（エイリアスではありません）：
 
 - `/pr`
 - `/prp-pr`

@@ -1,25 +1,24 @@
 ---
 name: django-security
-description: Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations. Use when reviewing Django authentication, authorization, input handling, or deployment settings.
-metadata:
-  origin: ECC
+description: Django 安全最佳实践、认证、授权、CSRF 防护、SQL 注入预防、XSS 预防和安全部署配置。
+origin: ECC
 ---
 
-# Django Security Best Practices
+# Django 安全最佳实践
 
-Comprehensive security guidelines for Django applications to protect against common vulnerabilities.
+保护 Django 应用程序免受常见漏洞侵害的全面安全指南。
 
-## When to Activate
+## 何时启用
 
-- Setting up Django authentication and authorization
-- Implementing user permissions and roles
-- Configuring production security settings
-- Reviewing Django application for security issues
-- Deploying Django applications to production
+* 设置 Django 认证和授权时
+* 实现用户权限和角色时
+* 配置生产环境安全设置时
+* 审查 Django 应用程序的安全问题时
+* 将 Django 应用程序部署到生产环境时
 
-## Core Security Settings
+## 核心安全设置
 
-### Production Settings Configuration
+### 生产环境设置配置
 
 ```python
 # settings/production.py
@@ -37,10 +36,12 @@ SECURE_HSTS_SECONDS = 31536000  # 1 year
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'
 
 # HTTPS and Cookies
 SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_SAMESITE = 'Lax'
 
@@ -69,9 +70,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 ```
 
-## Authentication
+## 认证
 
-### Custom User Model
+### 自定义用户模型
 
 ```python
 # apps/users/models.py
@@ -99,7 +100,7 @@ class User(AbstractUser):
 AUTH_USER_MODEL = 'users.User'
 ```
 
-### Password Hashing
+### 密码哈希
 
 ```python
 # Django uses PBKDF2 by default. For stronger security:
@@ -111,7 +112,7 @@ PASSWORD_HASHERS = [
 ]
 ```
 
-### Session Management
+### 会话管理
 
 ```python
 # Session configuration
@@ -122,9 +123,9 @@ SESSION_SAVE_EVERY_REQUEST = False
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False  # Better UX, but less secure
 ```
 
-## Authorization
+## 授权
 
-### Permissions
+### 权限
 
 ```python
 # models.py
@@ -160,7 +161,7 @@ class PostUpdateView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
         return Post.objects.filter(author=self.request.user)
 ```
 
-### Custom Permissions
+### 自定义权限
 
 ```python
 # permissions.py
@@ -192,7 +193,7 @@ class IsVerifiedUser(permissions.BasePermission):
         return request.user and request.user.is_authenticated and request.user.is_verified
 ```
 
-### Role-Based Access Control (RBAC)
+### 基于角色的访问控制 (RBAC)
 
 ```python
 # models.py
@@ -223,9 +224,9 @@ class AdminRequiredMixin:
         return super().dispatch(request, *args, **kwargs)
 ```
 
-## SQL Injection Prevention
+## SQL 注入防护
 
-### Django ORM Protection
+### Django ORM 保护
 
 ```python
 # GOOD: Django ORM automatically escapes parameters
@@ -253,7 +254,7 @@ def search_users_complex(query):
     )  # Safe
 ```
 
-### Extra Security with raw()
+### 使用 raw() 的额外安全措施
 
 ```python
 # If you must use raw SQL, always use parameters
@@ -263,9 +264,9 @@ User.objects.raw(
 )
 ```
 
-## XSS Prevention
+## XSS 防护
 
-### Template Escaping
+### 模板转义
 
 ```django
 {# Django auto-escapes variables by default - SAFE #}
@@ -284,7 +285,7 @@ User.objects.raw(
 </script>
 ```
 
-### Safe String Handling
+### 安全字符串处理
 
 ```python
 from django.utils.safestring import mark_safe
@@ -305,11 +306,12 @@ def greet_user(username):
     return format_html('<span class="user">{}</span>', escape(username))
 ```
 
-### HTTP Headers
+### HTTP 头部
 
 ```python
 # settings.py
 SECURE_CONTENT_TYPE_NOSNIFF = True  # Prevent MIME sniffing
+SECURE_BROWSER_XSS_FILTER = True  # Enable XSS filter
 X_FRAME_OPTIONS = 'DENY'  # Prevent clickjacking
 
 # Custom middleware
@@ -328,14 +330,14 @@ class SecurityHeaderMiddleware:
         return response
 ```
 
-## CSRF Protection
+## CSRF 防护
 
-### Default CSRF Protection
+### 默认 CSRF 防护
 
 ```python
 # settings.py - CSRF is enabled by default
 CSRF_COOKIE_SECURE = True  # Only send over HTTPS
-CSRF_COOKIE_HTTPONLY = False  # False so AJAX can read csrf token from document.cookie; SESSION_COOKIE_HTTPONLY remains True
+CSRF_COOKIE_HTTPONLY = True  # Prevent JavaScript access
 CSRF_COOKIE_SAMESITE = 'Lax'  # Prevent CSRF in some cases
 CSRF_TRUSTED_ORIGINS = ['https://example.com']  # Trusted domains
 
@@ -372,7 +374,7 @@ fetch('/api/endpoint/', {
 });
 ```
 
-### Exempting Views (Use Carefully)
+### 豁免视图（谨慎使用）
 
 ```python
 from django.views.decorators.csrf import csrf_exempt
@@ -383,86 +385,36 @@ def webhook_view(request):
     pass
 ```
 
-## File Upload Security
+## 文件上传安全
 
-### File Validation
+### 文件验证
 
 ```python
 import os
-import magic  # pip install python-magic
 from django.core.exceptions import ValidationError
 
-ALLOWED_MIMES = {
-    'image/jpeg', 'image/png', 'image/gif', 'application/pdf',
-}
-
-MIME_TO_EXTENSIONS = {
-    'image/jpeg': {'.jpg', '.jpeg'},
-    'image/png': {'.png'},
-    'image/gif': {'.gif'},
-    'application/pdf': {'.pdf'},
-}
-
-def validate_file_type(value):
-    """Validate file type using magic bytes and cross-check extension."""
-    mime = magic.from_buffer(value.read(2048), mime=True)
-    value.seek(0)
-
-    if mime not in ALLOWED_MIMES:
-        raise ValidationError('Unsupported file type.')
-
-    ext = os.path.splitext(value.name)[1].lower()
-    if ext not in MIME_TO_EXTENSIONS.get(mime, set()):
-        raise ValidationError('File extension does not match file content.')
+def validate_file_extension(value):
+    """Validate file extension."""
+    ext = os.path.splitext(value.name)[1]
+    valid_extensions = ['.jpg', '.jpeg', '.png', '.gif', '.pdf']
+    if not ext.lower() in valid_extensions:
+        raise ValidationError('Unsupported file extension.')
 
 def validate_file_size(value):
     """Validate file size (max 5MB)."""
-    if value.size > 5 * 1024 * 1024:
+    filesize = value.size
+    if filesize > 5 * 1024 * 1024:
         raise ValidationError('File too large. Max size is 5MB.')
 
 # models.py
 class Document(models.Model):
     file = models.FileField(
         upload_to='documents/',
-        validators=[validate_file_type, validate_file_size]
+        validators=[validate_file_extension, validate_file_size]
     )
-
 ```
 
-For environments where installing libmagic is difficult (e.g., minimal containers),
-use the pure-Python `filetype` package as an alternative:
-
-```python
-import os
-from django.core.exceptions import ValidationError
-
-import filetype  # pip install filetype
-
-ALLOWED_MIMES = {
-    'image/jpeg', 'image/png', 'image/gif', 'application/pdf',
-}
-
-MIME_TO_EXTENSIONS = {
-    'image/jpeg': {'.jpg', '.jpeg'},
-    'image/png': {'.png'},
-    'image/gif': {'.gif'},
-    'application/pdf': {'.pdf'},
-}
-
-def validate_file_type(value):
-    """Validate file type using magic bytes."""
-    kind = filetype.guess(value.read(2048))
-    value.seek(0)
-
-    if kind is None or kind.mime not in ALLOWED_MIMES:
-        raise ValidationError('Unsupported file type.')
-
-    ext = os.path.splitext(value.name)[1].lower()
-    if ext not in MIME_TO_EXTENSIONS.get(kind.mime, set()):
-        raise ValidationError('File extension does not match file content.')
-```
-
-### Secure File Storage
+### 安全的文件存储
 
 ```python
 # settings.py
@@ -477,9 +429,9 @@ MEDIA_DOMAIN = 'https://media.example.com'
 # Use a separate server or S3 for media files
 ```
 
-## API Security
+## API 安全
 
-### Rate Limiting
+### 速率限制
 
 ```python
 # settings.py
@@ -507,7 +459,7 @@ class SustainedRateThrottle(UserRateThrottle):
     rate = '1000/day'
 ```
 
-### Authentication for APIs
+### API 认证
 
 ```python
 # settings.py
@@ -532,9 +484,9 @@ def protected_view(request):
     return Response({'message': 'You are authenticated'})
 ```
 
-## Security Headers
+## 安全头部
 
-### Content Security Policy
+### 内容安全策略
 
 ```python
 # settings.py
@@ -561,9 +513,9 @@ class CSPMiddleware:
         return response
 ```
 
-## Environment Variables
+## 环境变量
 
-### Managing Secrets
+### 管理密钥
 
 ```python
 # Use python-decouple or django-environ
@@ -588,7 +540,7 @@ DATABASE_URL=postgresql://user:password@localhost:5432/dbname
 ALLOWED_HOSTS=example.com,www.example.com
 ```
 
-## Logging Security Events
+## 记录安全事件
 
 ```python
 # settings.py
@@ -621,21 +573,21 @@ LOGGING = {
 }
 ```
 
-## Quick Security Checklist
+## 快速安全检查清单
 
-| Check | Description |
+| 检查项 | 描述 |
 |-------|-------------|
-| `DEBUG = False` | Never run with DEBUG in production |
-| HTTPS only | Force SSL, secure cookies |
-| Strong secrets | Use environment variables for SECRET_KEY |
-| Password validation | Enable all password validators |
-| CSRF protection | Enabled by default, don't disable |
-| XSS prevention | Django auto-escapes, don't use `&#124;safe` with user input |
-| SQL injection | Use ORM, never concatenate strings in queries |
-| File uploads | Validate file type and size |
-| Rate limiting | Throttle API endpoints |
-| Security headers | CSP, X-Frame-Options, HSTS |
-| Logging | Log security events |
-| Updates | Keep Django and dependencies updated |
+| `DEBUG = False` | 切勿在生产环境中启用 DEBUG |
+| 仅限 HTTPS | 强制 SSL，使用安全 Cookie |
+| 强密钥 | 对 SECRET\_KEY 使用环境变量 |
+| 密码验证 | 启用所有密码验证器 |
+| CSRF 防护 | 默认启用，不要禁用 |
+| XSS 防护 | Django 自动转义，不要在用户输入上使用 `&#124;safe` |
+| SQL 注入 | 使用 ORM，切勿在查询中拼接字符串 |
+| 文件上传 | 验证文件类型和大小 |
+| 速率限制 | 限制 API 端点访问频率 |
+| 安全头部 | CSP、X-Frame-Options、HSTS |
+| 日志记录 | 记录安全事件 |
+| 更新 | 保持 Django 及其依赖项为最新版本 |
 
-Remember: Security is a process, not a product. Regularly review and update your security practices.
+请记住：安全是一个过程，而非产品。请定期审查并更新您的安全实践。

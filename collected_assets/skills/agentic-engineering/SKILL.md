@@ -1,141 +1,66 @@
 ---
 name: agentic-engineering
-description: Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing. Use when planning or executing engineering work that agents will carry out end to end.
-metadata:
-  origin: ECC
+description: 作为代理工程师，采用评估优先执行、分解和成本感知模型路由进行操作。
+origin: ECC
 ---
 
-# Agentic Engineering
+# 智能体工程
 
-Use this skill for engineering workflows where AI agents perform most implementation work and humans enforce quality and risk controls.
+在 AI 智能体执行大部分实施工作、而人类负责质量与风险控制的工程工作流中使用此技能。
 
-## Operating Principles
+## 操作原则
 
-1. Define completion criteria before execution.
-2. Decompose work into agent-sized units.
-3. Route model tiers by task complexity.
-4. Measure with evals and regression checks.
+1. 在执行前定义完成标准。
+2. 将工作分解为智能体可处理的单元。
+3. 根据任务复杂度路由模型层级。
+4. 使用评估和回归检查进行度量。
 
-## Eval-First Loop
+## 评估优先循环
 
-1. Define capability eval and regression eval.
-2. Run baseline and capture failure signatures.
-3. Execute implementation.
-4. Re-run evals and compare deltas.
+1. 定义能力评估和回归评估。
+2. 运行基线并捕获失败特征。
+3. 执行实施。
+4. 重新运行评估并比较差异。
 
-## Task Decomposition
+## 任务分解
 
-Apply the 15-minute unit rule:
-- each unit should be independently verifiable
-- each unit should have a single dominant risk
-- each unit should expose a clear done condition
+应用 15 分钟单元规则：
 
-## Model Routing
+* 每个单元应可独立验证
+* 每个单元应有一个主要风险
+* 每个单元应暴露一个清晰的完成条件
 
-- Haiku: classification, boilerplate transforms, narrow edits
-- Sonnet: implementation and refactors
-- Opus: architecture, root-cause analysis, multi-file invariants
+## 模型路由
 
-## Session Strategy
+* Haiku：分类、样板转换、狭窄编辑
+* Sonnet：实施和重构
+* Opus：架构、根因分析、多文件不变量
 
-- Continue session for closely-coupled units.
-- Start fresh session after major phase transitions.
-- Compact after milestone completion, not during active debugging.
+## 会话策略
 
-## Review Focus for AI-Generated Code
+* 对于紧密耦合的单元，继续使用同一会话。
+* 在主要阶段转换后，启动新的会话。
+* 在里程碑完成后进行压缩，而不是在主动调试期间。
 
-Prioritize:
-- invariants and edge cases
-- error boundaries
-- security and auth assumptions
-- hidden coupling and rollout risk
+## AI 生成代码的审查重点
 
-Do not waste review cycles on style-only disagreements when automated format/lint already enforce style.
+优先审查：
 
-## Interpret Tool Results Before Comparing Data
+* 不变量和边界情况
+* 错误边界
+* 安全性和身份验证假设
+* 隐藏的耦合和上线风险
 
-For document reads and processing loops, check three boundaries in order:
+当自动化格式化/代码检查工具已强制执行代码风格时，不要在仅涉及风格分歧的审查上浪费周期。
 
-1. Check the tool/transport envelope for an error or an indeterminate outcome.
-2. Decode the response and check operation status using that tool's documented
-   contract. An outer success flag or a present payload does not establish that
-   the requested operation succeeded. Status may live in structured content,
-   decoded text, or another documented field; `result.ok` is not a universal MCP
-   field. Missing or unrecognized status stays unknown.
-3. Only after confirmed operation success, validate the document shape and compare
-   its fields. An operation failure is not a document identity mismatch.
+## 成本纪律
 
-Keep the operation name, request/correlation ID when available, relevant status
-and error details, and the original response needed for diagnosis. Redact secrets
-and private document data before logging or sharing. Do not reconstruct missing
-responses from a later response's shape.
+按任务跟踪：
 
-### Portable Classification Example
+* 模型
+* 令牌估算
+* 重试次数
+* 实际用时
+* 成功/失败
 
-The adapter below uses an **illustrative read-tool contract**, not an MCP schema:
-`isError` is a required boolean; when false, `result.ok` is a required operation
-status. A successful read returns `result.document` with a string `id`; a failed
-read may carry `result.error`. Replace this adapter with the actual tool's
-contract, including its documented decoding and document validation rules.
-
-```javascript
-function decodeRead(response) {
-  if (!response || typeof response.isError !== 'boolean') {
-    return { kind: 'unknown_response' };
-  }
-  if (response.isError) return { kind: 'tool_error' };
-
-  const result = response.result;
-  if (result?.ok === false) {
-    return { kind: 'operation_error', error: result.error };
-  }
-  if (result?.ok !== true) return { kind: 'unknown_response' };
-
-  const document = result.document;
-  if (!document || typeof document.id !== 'string') {
-    return { kind: 'invalid_document' };
-  }
-  return { kind: 'document', document };
-}
-
-function inspectRead(response, expectedId, decode = decodeRead) {
-  const outcome = decode(response);
-  if (outcome.kind !== 'document') return outcome;
-
-  return outcome.document.id === expectedId
-    ? { kind: 'match', document: outcome.document }
-    : { kind: 'field_mismatch', actualId: outcome.document.id, expectedId };
-}
-```
-
-Synthetic evaluation cases (not a reproduction of any historical incident):
-
-| Input under this illustrative contract | Expected classification |
-| --- | --- |
-| `isError: true` | `tool_error`; no field comparison |
-| `isError: false`, `result.ok: false`, maintenance error, no document | `operation_error`; preserve maintenance details, no mismatch |
-| `isError: false`, missing operation status | `unknown_response`; no field comparison |
-| Confirmed success, missing document or non-string ID | `invalid_document`; no field comparison |
-| Confirmed success, valid document with expected ID | `match` |
-| Confirmed success, valid document with a different ID | `field_mismatch` |
-
-Classification does not authorize a write or retry. Temporary maintenance remains
-an operation failure with its own evidence; follow the tool's documented recovery
-policy. A documented service-wide maintenance failure should stop a batch rather
-than trigger the same request for every row; a lone authorization error does not
-establish service-wide maintenance. If a write times out or its outcome is unknown,
-preserve that uncertainty
-and reconcile using a documented status/read-back mechanism before considering a
-retry. Never infer that a write failed, repeat it, or overwrite a document solely
-because a read failed or a returned field differs.
-
-## Cost Discipline
-
-Track per task:
-- model
-- token estimate
-- retries
-- wall-clock time
-- success/failure
-
-Escalate model tier only when lower tier fails with a clear reasoning gap.
+仅当较低层级的模型失败且存在清晰的推理差距时，才升级模型层级。

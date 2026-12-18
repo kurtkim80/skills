@@ -1,79 +1,78 @@
 ---
 name: api-connector-builder
-description: Build a new API connector or provider by matching the target repo's existing integration pattern exactly. Use when adding one more integration without inventing a second architecture.
-metadata:
-  version: "1.0.0"
-  origin: ECC direct-port adaptation
+description: 通过匹配目标仓库现有的集成模式，构建一个新的API连接器或提供者。适用于在不发明第二种架构的情况下添加一个集成。
+origin: ECC direct-port adaptation
+version: "1.0.0"
 ---
 
-# API Connector Builder
+# API 连接器构建器
 
-Use this when the job is to add a repo-native integration surface, not just a generic HTTP client.
+当任务需要添加仓库原生的集成接口，而非仅通用 HTTP 客户端时使用此工具。
 
-The point is to match the host repository's pattern:
+关键在于匹配宿主仓库的模式：
 
-- connector layout
-- config schema
-- auth model
-- error handling
-- test style
-- registration/discovery wiring
+* 连接器布局
+* 配置模式
+* 认证模型
+* 错误处理
+* 测试风格
+* 注册/发现机制
 
-## When to Use
+## 使用时机
 
-- "Build a Jira connector for this project"
-- "Add a Slack provider following the existing pattern"
-- "Create a new integration for this API"
-- "Build a plugin that matches the repo's connector style"
+* "为此项目构建 Jira 连接器"
+* "按照现有模式添加 Slack 提供商"
+* "为此 API 创建新集成"
+* "构建符合仓库连接器风格的插件"
 
-## Guardrails
+## 约束条件
 
-- do not invent a new integration architecture when the repo already has one
-- do not start from vendor docs alone; start from existing in-repo connectors first
-- do not stop at transport code if the repo expects registry wiring, tests, and docs
-- do not cargo-cult old connectors if the repo has a newer current pattern
+* 若仓库已有集成架构，不得自行发明新架构
+* 不得仅从供应商文档入手；应优先参考仓库内现有连接器
+* 若仓库需要注册机制、测试和文档，不得仅停留在传输代码层面
+* 若仓库有更新的当前模式，不得盲目复制旧连接器
 
-## Workflow
+## 工作流程
 
-### 1. Learn the house style
+### 1. 学习内部风格
 
-Inspect at least 2 existing connectors/providers and map:
+检查至少 2 个现有连接器/提供商，并映射：
 
-- file layout
-- abstraction boundaries
-- config model
-- retry / pagination conventions
-- registry hooks
-- test fixtures and naming
+* 文件布局
+* 抽象边界
+* 配置模型
+* 重试/分页约定
+* 注册钩子
+* 测试夹具和命名规范
 
-### 2. Narrow the target integration
+### 2. 缩小目标集成范围
 
-Define only the surface the repo actually needs:
+仅定义仓库实际需要的接口：
 
-- auth flow
-- key entities
-- core read/write operations
-- pagination and rate limits
-- webhook or polling model
+* 认证流程
+* 关键实体
+* 核心读写操作
+* 分页和速率限制
+* Webhook 或轮询模型
 
-### 3. Build in repo-native layers
+### 3. 按仓库原生层次构建
 
-Typical slices:
+典型分层：
 
-- config/schema
-- client/transport
-- mapping layer
-- connector/provider entrypoint
-- registration
-- tests
+* 配置/模式
+* 客户端/传输层
+* 映射层
+* 连接器/提供商入口
+* 注册机制
+* 测试
 
-### 4. Validate against the source pattern
+### 4. 对照源模式验证
 
-The new connector should look obvious in the codebase, not imported from a different ecosystem.
+新连接器应在代码库中显得自然，而非从不同生态导入。
 
-## Reference Shapes
+## 参考模板
 
-### Provider-style
+### 提供商风格
 
 ```text
 providers/
@@ -83,7 +82,7 @@ providers/
     config.py
 ```
 
-### Connector-style
+### 连接器风格
 
 ```text
 integrations/
@@ -93,7 +92,7 @@ integrations/
     connector.py
 ```
 
-### TypeScript plugin-style
+### TypeScript 插件风格
 
 ```text
 src/integrations/
@@ -104,18 +103,18 @@ src/integrations/
     test.ts
 ```
 
-## Quality Checklist
+## 质量检查清单
 
-- [ ] matches an existing in-repo integration pattern
-- [ ] config validation exists
-- [ ] auth and error handling are explicit
-- [ ] pagination/retry behavior follows repo norms
-- [ ] registry/discovery wiring is complete
-- [ ] tests mirror the host repo's style
-- [ ] docs/examples are updated if expected by the repo
+* \[ ] 匹配仓库内现有集成模式
+* \[ ] 存在配置验证
+* \[ ] 认证和错误处理明确
+* \[ ] 分页/重试行为遵循仓库规范
+* \[ ] 注册/发现机制完整
+* \[ ] 测试镜像宿主仓库风格
+* \[ ] 若仓库要求，更新文档/示例
 
-## Related Skills
+## 相关技能
 
-- `backend-patterns`
-- `mcp-server-patterns`
-- `github-ops`
+* `backend-patterns`
+* `mcp-server-patterns`
+* `github-ops`

@@ -1,9 +1,10 @@
 ---
 name: documentation-generation-doc-generate
-description: "Generate API, architecture or user documentation from current code and tests; validate examples and label gaps without inventing behavior or deploying a site."
-risk: safe
-source: community
-date_added: "2026-02-27"
+description: Generate API, architecture or user documentation from current code and tests; validate examples and label gaps without inventing behavior or deploying a site.
+metadata:
+  aas-risk: safe
+  aas-source: community
+  aas-date-added: '2026-02-27'
 ---
 
 ## Compatibility and maintenance

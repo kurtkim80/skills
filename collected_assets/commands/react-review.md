@@ -1,82 +1,82 @@
 ---
-description: Comprehensive React/JSX code review for hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Invokes the react-reviewer agent (and typescript-reviewer alongside on TSX/JSX changes).
+description: フックの正確さ、レンダリング性能、サーバー／クライアントコンポーネント境界、アクセシビリティ、React 固有のセキュリティに関する包括的な React/JSX コードレビュー。react-reviewer エージェントを呼び出します（TSX/JSX の変更では typescript-reviewer も併せて実行）。
 ---
 
 # React Code Review
 
-This command invokes the **react-reviewer** agent for React-specific code review. For pull requests touching `.tsx`/`.jsx` files, both `react-reviewer` and `typescript-reviewer` should run — each owns a distinct lane.
+このコマンドは、React 固有のコードレビューのために **react-reviewer** エージェントを呼び出します。`.tsx`／`.jsx` ファイルに触れるプルリクエストでは、`react-reviewer` と `typescript-reviewer` の両方を実行すべきです — それぞれが異なるレーンを担当します。
 
-## What This Command Does
+## このコマンドの機能
 
-1. **Identify React Changes**: Find modified `.tsx`/`.jsx` files (and React-containing `.ts`/`.js` files) via `git diff`
-2. **Run Lint**: Execute `eslint` with `eslint-plugin-react-hooks` and `eslint-plugin-jsx-a11y`
-3. **Typecheck**: Run `tsc --noEmit` or the project's canonical typecheck command
-4. **Review React Lanes Only**: Hook rules, RSC boundaries, accessibility, render performance, React-specific security
-5. **Generate Report**: Categorize issues by severity (CRITICAL / HIGH / MEDIUM)
+1. **React の変更を識別**: `git diff` で変更された `.tsx`／`.jsx` ファイル（と React を含む `.ts`／`.js` ファイル）を探す
+2. **Lint の実行**: `eslint-plugin-react-hooks` と `eslint-plugin-jsx-a11y` とともに `eslint` を実行
+3. **型チェック**: `npx --no-install tsc --noEmit` またはプロジェクトの正本の型チェックコマンドを実行
+4. **React のレーンのみをレビュー**: フックのルール、RSC 境界、アクセシビリティ、レンダリング性能、React 固有のセキュリティ
+5. **レポートの生成**: 問題を重大度別に分類（CRITICAL／HIGH／MEDIUM）
 
-## When to Use
+## 使用するタイミング
 
-Use `/react-review` when:
+以下の場合に `/react-review` を使用します：
 
-- A PR or commit touches `.tsx`/`.jsx` files
-- After writing or modifying React components, custom hooks, or pages
-- Before merging React code
-- Auditing accessibility on UI components
-- Reviewing a new hook for rules-of-hooks and dependency correctness
-- Auditing a Next.js App Router server/client component boundary
+- PR やコミットが `.tsx`／`.jsx` ファイルに触れる場合
+- React コンポーネント、カスタムフック、ページを書いたり変更したりした後
+- React コードをマージする前
+- UI コンポーネントのアクセシビリティ監査
+- 新しいフックのフックルールと依存関係の正確さのレビュー
+- Next.js App Router のサーバー／クライアントコンポーネント境界の監査
 
-For pure `.ts`/`.js` changes with no React imports, use `/code-review` (general) or invoke `typescript-reviewer` directly.
+React のインポートがない純粋な `.ts`／`.js` の変更には、`/code-review`（汎用）を使うか、`typescript-reviewer` を直接呼び出します。
 
-## Scope vs `/code-review` and TypeScript Review
+## `/code-review` および TypeScript レビューとのスコープの違い
 
-| Tool | Scope |
+| ツール | スコープ |
 |---|---|
-| `react-reviewer` (this command) | Hooks rules, JSX, RSC, a11y, React-specific security, render perf |
-| `typescript-reviewer` | Generic TS/JS — `any` abuse, async correctness, Node security |
-| `security-reviewer` | Project-wide security audit |
-| `/code-review` | Generic uncommitted-changes or PR review |
+| `react-reviewer`（このコマンド） | フックのルール、JSX、RSC、a11y、React 固有のセキュリティ、レンダリング性能 |
+| `typescript-reviewer` | 汎用 TS/JS — `any` の乱用、非同期の正確さ、Node のセキュリティ |
+| `security-reviewer` | プロジェクト全体のセキュリティ監査 |
+| `/code-review` | 汎用のコミットされていない変更や PR のレビュー |
 
-On a TSX/JSX PR, invoke both `react-reviewer` and `typescript-reviewer`. Findings from each are non-overlapping by design.
+TSX/JSX の PR では、`react-reviewer` と `typescript-reviewer` の両方を呼び出します。それぞれの指摘は設計上重なりません。
 
-## Review Categories
+## レビューカテゴリ
 
-### CRITICAL (Must Fix)
+### CRITICAL（必須修正）
 
-- `dangerouslySetInnerHTML` with unsanitized input
-- `href`/`src` with unvalidated user URLs (`javascript:`, `data:`)
-- Server Action without input validation
-- Secret in client bundle (`NEXT_PUBLIC_*`, `VITE_*`, `REACT_APP_*`)
-- `localStorage`/`sessionStorage` for session tokens
-- Conditional hook calls (violates Rules of Hooks)
-- Direct state mutation
-- Hook called outside a component or custom hook
+- サニタイズされていない入力での `dangerouslySetInnerHTML`
+- 検証されていないユーザー URL での `href`／`src`（`javascript:`、`data:`）
+- 入力検証のない Server Action
+- クライアントバンドル内の秘密情報（`NEXT_PUBLIC_*`、`VITE_*`、`REACT_APP_*`）
+- セッショントークンへの `localStorage`／`sessionStorage`
+- 条件付きのフック呼び出し（フックのルール違反）
+- 状態の直接変更
+- コンポーネントやカスタムフックの外でのフック呼び出し
 
-### HIGH (Should Fix)
+### HIGH（修正すべき）
 
-- Missing `useEffect`/`useMemo`/`useCallback` deps (disabled `exhaustive-deps` without justification)
-- Effect for derived state
-- Effect missing cleanup
-- Stale closures in handlers/intervals
-- Server-only imports in Client Components
-- Sensitive data leaked via props to Client Components
-- Server Actions without auth checks
-- Accessibility violations (missing labels, non-semantic interactive elements, ARIA misuse)
-- `key={index}` in dynamic lists
-- Duplicated state, useEffect chains
+- `useEffect`／`useMemo`／`useCallback` の依存関係の欠落（正当化なしに `exhaustive-deps` を無効化）
+- 派生状態のための Effect
+- クリーンアップの欠けた Effect
+- ハンドラー／インターバルでの古いクロージャ
+- クライアントコンポーネントでのサーバー専用インポート
+- props 経由でクライアントコンポーネントへ漏れる機微データ
+- 認証・認可チェックのない Server Action
+- アクセシビリティ違反（ラベルの欠落、意味を持たない対話要素、ARIA の誤用）
+- 動的リストでの `key={index}`
+- 状態の重複、useEffect の連鎖
 
-### MEDIUM (Consider)
+### MEDIUM（検討）
 
-- Over-memoization without measured win
-- Inline new object/function as prop to memoized child
-- Suspense at route root only (no progressive reveal)
-- Long lists without virtualization
-- High-frequency value via `useContext`
-- Roll-your-own validation in non-trivial forms
-- Prop drilling beyond 3 levels
-- Component over 200 lines
-- Class components in new code
+- 測定された効果のない過剰なメモ化
+- メモ化された子への props としてのインラインの新しいオブジェクト／関数
+- ルートルートのみの Suspense（段階的な表示なし）
+- 仮想化のない長いリスト
+- `useContext` 経由の高頻度の値
+- 自前の自作検証（自明でないフォームで）
+- 3レベルを超える props のバケツリレー
+- 200行を超えるコンポーネント
+- 新しいコードでのクラスコンポーネント
 
-## Automated Checks Run
+## 実行される自動チェック
 
 ```bash
 # Lint (required for any meaningful review)
@@ -84,7 +84,7 @@ npx eslint . --ext .tsx,.jsx,.ts,.js
 
 # Typecheck (skip cleanly for JS-only projects)
 npm run typecheck --if-present
-[ -f tsconfig.json ] && tsc --noEmit -p tsconfig.json
+[ -f tsconfig.json ] && npx --no-install tsc --noEmit -p tsconfig.json
 
 # Targeted a11y rules
 npx eslint . --rule 'jsx-a11y/alt-text: error' \
@@ -95,9 +95,9 @@ npx eslint . --rule 'jsx-a11y/alt-text: error' \
 npm audit
 ```
 
-If `eslint-plugin-react-hooks` or `eslint-plugin-jsx-a11y` is not configured, the review will flag the gap as a HIGH config issue and continue.
+`eslint-plugin-react-hooks` や `eslint-plugin-jsx-a11y` が設定されていない場合、レビューはそのギャップを HIGH の設定問題として指摘し、続行します。
 
-## Example Usage
+## 使用例
 
 ````text
 User: /react-review
@@ -133,8 +133,14 @@ Fix: Add AbortController and cleanup:
 useEffect(() => {
   const ac = new AbortController();
   fetch(`/api/users/${id}`, { signal: ac.signal })
-    .then(r => r.json())
-    .then(setUser);
+    .then(r => {
+      if (!r.ok) throw new Error(`Request failed: ${r.status}`);
+      return r.json();
+    })
+    .then(setUser)
+    .catch(error => {
+      if (error.name !== "AbortError") console.error("Failed to load user", error);
+    });
   return () => ac.abort();
 }, [id]);
 ```
@@ -147,22 +153,22 @@ useEffect(() => {
 Recommendation: FAIL: Block merge until CRITICAL issue is fixed
 ````
 
-## Approval Criteria
+## 承認基準
 
-| Status | Condition |
+| ステータス | 条件 |
 |---|---|
-| PASS: Approve | No CRITICAL or HIGH issues |
-| WARNING: Warning | Only MEDIUM issues (merge with caution) |
-| FAIL: Block | CRITICAL or HIGH issues found |
+| PASS: Approve | CRITICAL や HIGH の問題がない |
+| WARNING: Warning | MEDIUM の問題のみ（注意してマージ） |
+| FAIL: Block | CRITICAL または HIGH の問題が見つかった |
 
-## Integration with Other Commands
+## 他のコマンドとの統合
 
-- Run `/react-build` first if the build is broken
-- Run `/react-test` to ensure component tests pass
-- Run `/react-review` before merging
-- Use `/code-review` for non-React-specific concerns on the same PR
+- ビルドが壊れている場合は先に `/react-build` を実行
+- `/react-test` を実行してコンポーネントテストが通ることを確認
+- マージ前に `/react-review` を実行
+- 同じ PR の React 固有でない関心事には `/code-review` を使用
 
-## Related
+## 関連
 
 - Agent: `agents/react-reviewer.md`
 - Companion agent: `agents/typescript-reviewer.md` (run alongside for TSX/JSX PRs)

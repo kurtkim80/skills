@@ -1,30 +1,29 @@
 ---
 name: kotlin-exposed-patterns
-description: JetBrains Exposed ORM patterns including DSL queries, DAO pattern, transactions, HikariCP connection pooling, Flyway migrations, and repository pattern. Use when working with the Exposed ORM — DSL or DAO queries, transactions, pooling, or migrations.
-metadata:
-  origin: ECC
+description: JetBrains Exposed ORM 模式，包括 DSL 查询、DAO 模式、事务、HikariCP 连接池、Flyway 迁移和仓库模式。
+origin: ECC
 ---
 
-# Kotlin Exposed Patterns
+# Kotlin Exposed 模式
 
-Comprehensive patterns for database access with JetBrains Exposed ORM, including DSL queries, DAO, transactions, and production-ready configuration.
+使用 JetBrains Exposed ORM 进行数据库访问的全面模式，包括 DSL 查询、DAO、事务以及生产就绪的配置。
 
-## When to Use
+## 何时使用
 
-- Setting up database access with Exposed
-- Writing SQL queries using Exposed DSL or DAO
-- Configuring connection pooling with HikariCP
-- Creating database migrations with Flyway
-- Implementing the repository pattern with Exposed
-- Handling JSON columns and complex queries
+* 使用 Exposed 设置数据库访问
+* 使用 Exposed DSL 或 DAO 编写 SQL 查询
+* 使用 HikariCP 配置连接池
+* 使用 Flyway 创建数据库迁移
+* 使用 Exposed 实现仓储模式
+* 处理 JSON 列和复杂查询
 
-## How It Works
+## 工作原理
 
-Exposed provides two query styles: DSL for direct SQL-like expressions and DAO for entity lifecycle management. HikariCP manages a pool of reusable database connections configured via `HikariConfig`. Flyway runs versioned SQL migration scripts at startup to keep the schema in sync. All database operations run inside `newSuspendedTransaction` blocks for coroutine safety and atomicity. The repository pattern wraps Exposed queries behind an interface so business logic stays decoupled from the data layer and tests can use an in-memory H2 database.
+Exposed 提供两种查询风格：用于直接类似 SQL 表达式的 DSL 和用于实体生命周期管理的 DAO。HikariCP 通过 `HikariConfig` 配置来管理可重用的数据库连接池。Flyway 在启动时运行版本化的 SQL 迁移脚本以保持模式同步。所有数据库操作都在 `newSuspendedTransaction` 块内运行，以确保协程安全和原子性。仓储模式将 Exposed 查询包装在接口之后，使业务逻辑与数据层解耦，并且测试可以使用内存中的 H2 数据库。
 
-## Examples
+## 示例
 
-### DSL Query
+### DSL 查询
 
 ```kotlin
 suspend fun findUserById(id: UUID): UserRow? =
@@ -36,7 +35,7 @@ suspend fun findUserById(id: UUID): UserRow? =
     }
 ```
 
-### DAO Entity Usage
+### DAO 实体用法
 
 ```kotlin
 suspend fun createUser(request: CreateUserRequest): User =
@@ -49,7 +48,7 @@ suspend fun createUser(request: CreateUserRequest): User =
     }
 ```
 
-### HikariCP Configuration
+### HikariCP 配置
 
 ```kotlin
 val hikariConfig = HikariConfig().apply {
@@ -64,9 +63,9 @@ val hikariConfig = HikariConfig().apply {
 }
 ```
 
-## Database Setup
+## 数据库设置
 
-### HikariCP Connection Pooling
+### HikariCP 连接池
 
 ```kotlin
 // DatabaseFactory.kt
@@ -96,7 +95,7 @@ data class DatabaseConfig(
 )
 ```
 
-### Flyway Migrations
+### Flyway 迁移
 
 ```kotlin
 // FlywayMigration.kt
@@ -122,7 +121,7 @@ fun Application.module() {
 }
 ```
 
-### Migration Files
+### 迁移文件
 
 ```sql
 -- src/main/resources/db/migration/V1__create_users.sql
@@ -140,9 +139,9 @@ CREATE INDEX idx_users_email ON users(email);
 CREATE INDEX idx_users_role ON users(role);
 ```
 
-## Table Definitions
+## 表定义
 
-### DSL Style Tables
+### DSL 风格表
 
 ```kotlin
 // tables/UsersTable.kt
@@ -171,7 +170,7 @@ object OrderItemsTable : UUIDTable("order_items") {
 }
 ```
 
-### Composite Tables
+### 复合表
 
 ```kotlin
 object UserRolesTable : Table("user_roles") {
@@ -181,9 +180,9 @@ object UserRolesTable : Table("user_roles") {
 }
 ```
 
-## DSL Queries
+## DSL 查询
 
-### Basic CRUD
+### 基本 CRUD
 
 ```kotlin
 // Insert
@@ -241,7 +240,7 @@ private fun ResultRow.toUser() = UserRow(
 )
 ```
 
-### Advanced Queries
+### 高级查询
 
 ```kotlin
 // Join queries
@@ -299,7 +298,7 @@ suspend fun searchUsers(query: String): List<UserRow> =
     }
 ```
 
-### Pagination
+### 分页
 
 ```kotlin
 data class Page<T>(
@@ -326,7 +325,7 @@ suspend fun findUsersPaginated(page: Int, limit: Int): Page<UserRow> =
     }
 ```
 
-### Batch Operations
+### 批量操作
 
 ```kotlin
 // Batch insert
@@ -352,9 +351,9 @@ suspend fun upsertUser(id: UUID, name: String, email: String) {
 }
 ```
 
-## DAO Pattern
+## DAO 模式
 
-### Entity Definitions
+### 实体定义
 
 ```kotlin
 // entities/UserEntity.kt
@@ -394,7 +393,7 @@ class OrderEntity(id: EntityID<UUID>) : UUIDEntity(id) {
 }
 ```
 
-### DAO Operations
+### DAO 操作
 
 ```kotlin
 suspend fun findUserByEmail(email: String): User? =
@@ -423,9 +422,9 @@ suspend fun updateUser(id: UUID, request: UpdateUserRequest): User? =
     }
 ```
 
-## Transactions
+## 事务
 
-### Suspend Transaction Support
+### 挂起事务支持
 
 ```kotlin
 // Good: Use newSuspendedTransaction for coroutine support
@@ -457,7 +456,7 @@ suspend fun transferFunds(fromId: UUID, toId: UUID, amount: Long) {
 }
 ```
 
-### Transaction Isolation
+### 事务隔离级别
 
 ```kotlin
 suspend fun readCommittedQuery(): List<User> =
@@ -472,9 +471,9 @@ suspend fun serializableOperation() {
 }
 ```
 
-## Repository Pattern
+## 仓储模式
 
-### Interface Definition
+### 接口定义
 
 ```kotlin
 interface UserRepository {
@@ -489,7 +488,7 @@ interface UserRepository {
 }
 ```
 
-### Exposed Implementation
+### Exposed 实现
 
 ```kotlin
 class ExposedUserRepository(
@@ -576,9 +575,9 @@ class ExposedUserRepository(
 }
 ```
 
-## JSON Columns
+## JSON 列
 
-### JSONB with kotlinx.serialization
+### 使用 kotlinx.serialization 的 JSONB
 
 ```kotlin
 // Custom column type for JSONB
@@ -617,9 +616,9 @@ object UsersTable : UUIDTable("users") {
 }
 ```
 
-## Testing with Exposed
+## 使用 Exposed 进行测试
 
-### In-Memory Database for Tests
+### 用于测试的内存数据库
 
 ```kotlin
 class UserRepositoryTest : FunSpec({
@@ -675,7 +674,7 @@ class UserRepositoryTest : FunSpec({
 })
 ```
 
-## Gradle Dependencies
+## Gradle 依赖项
 
 ```kotlin
 // build.gradle.kts
@@ -702,19 +701,19 @@ dependencies {
 }
 ```
 
-## Quick Reference: Exposed Patterns
+## 快速参考：Exposed 模式
 
-| Pattern | Description |
+| 模式 | 描述 |
 |---------|-------------|
-| `object Table : UUIDTable("name")` | Define table with UUID primary key |
-| `newSuspendedTransaction { }` | Coroutine-safe transaction block |
-| `Table.selectAll().where { }` | Query with conditions |
-| `Table.insertAndGetId { }` | Insert and return generated ID |
-| `Table.update({ condition }) { }` | Update matching rows |
-| `Table.deleteWhere { }` | Delete matching rows |
-| `Table.batchInsert(items) { }` | Efficient bulk insert |
-| `innerJoin` / `leftJoin` | Join tables |
-| `orderBy` / `limit` / `offset` | Sort and paginate |
-| `count()` / `sum()` / `avg()` | Aggregation functions |
+| `object Table : UUIDTable("name")` | 定义具有 UUID 主键的表 |
+| `newSuspendedTransaction { }` | 协程安全的事务块 |
+| `Table.selectAll().where { }` | 带条件的查询 |
+| `Table.insertAndGetId { }` | 插入并返回生成的 ID |
+| `Table.update({ condition }) { }` | 更新匹配的行 |
+| `Table.deleteWhere { }` | 删除匹配的行 |
+| `Table.batchInsert(items) { }` | 高效的批量插入 |
+| `innerJoin` / `leftJoin` | 连接表 |
+| `orderBy` / `limit` / `offset` | 排序和分页 |
+| `count()` / `sum()` / `avg()` | 聚合函数 |
 
-**Remember**: Use the DSL style for simple queries and the DAO style when you need entity lifecycle management. Always use `newSuspendedTransaction` for coroutine support, and wrap database operations behind a repository interface for testability.
+**记住**：对于简单查询使用 DSL 风格，当需要实体生命周期管理时使用 DAO 风格。始终使用 `newSuspendedTransaction` 以获得协程支持，并将数据库操作包装在仓储接口之后以提高可测试性。

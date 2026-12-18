@@ -1,10 +1,11 @@
 ---
 name: typescript-expert
 description: TypeScript and JavaScript expert. Use when diagnosing TypeScript compiler errors or slow type checks, migrating JavaScript to TypeScript, enabling strict mode, setting up monorepo project references, or configuring TypeScript tooling.
-category: framework
-risk: critical
-source: community
-date_added: '2026-02-27'
+metadata:
+  aas-category: framework
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-02-27'
 ---
 
 # TypeScript Expert

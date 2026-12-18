@@ -1,59 +1,58 @@
 ---
 name: accessibility
-description: Design, implement, and audit accessible UI to WCAG 2.2 Level AA across Web, iOS, and Android — semantic ARIA roles and labels, accessibility traits and hints, focus management, contrast, target size, and screen-reader support. Use when building or auditing UI for accessibility compliance, keyboard navigation, or screen-reader support.
-metadata:
-  origin: ECC
+description: 使用 WCAG 2.2 Level AA 标准设计、实施和审计包容性数字产品。运用此技能为 Web 生成语义 ARIA，并为 Web 和原生平台（iOS/Android）生成无障碍特性。
+origin: ECC
 ---
 
-# Accessibility (WCAG 2.2)
+# 无障碍性（WCAG 2.2）
 
-This skill ensures that digital interfaces are Perceivable, Operable, Understandable, and Robust (POUR) for all users, including those using screen readers, switch controls, or keyboard navigation. It focuses on the technical implementation of WCAG 2.2 success criteria.
+本技能确保数字界面对于所有用户（包括使用屏幕阅读器、开关控制或键盘导航的用户）具有可感知性、可操作性、可理解性和健壮性（POUR）。它专注于 WCAG 2.2 成功标准的技术实现。
 
-## When to Use
+## 使用时机
 
-- Defining UI component specifications for Web, iOS, or Android.
-- Auditing existing code for accessibility barriers or compliance gaps.
-- Implementing new WCAG 2.2 standards like Target Size (Minimum) and Focus Appearance.
-- Mapping high-level design requirements to technical attributes (ARIA roles, traits, hints).
+* 定义 Web、iOS 或 Android 的 UI 组件规范。
+* 审计现有代码中的无障碍性障碍或合规性差距。
+* 实现新的 WCAG 2.2 标准，如目标尺寸（最小）和焦点外观。
+* 将高层设计需求映射到技术属性（ARIA 角色、特性、提示）。
 
-## Core Concepts
+## 核心概念
 
-- **POUR Principles**: The foundation of WCAG (Perceivable, Operable, Understandable, Robust).
-- **Semantic Mapping**: Using native elements over generic containers to provide built-in accessibility.
-- **Accessibility Tree**: The representation of the UI that assistive technologies actually "read."
-- **Focus Management**: Controlling the order and visibility of the keyboard/screen reader cursor.
-- **Labeling & Hints**: Providing context through `aria-label`, `accessibilityLabel`, and `contentDescription`.
+* **POUR 原则**：WCAG 的基础（可感知、可操作、可理解、健壮）。
+* **语义映射**：使用原生元素而非通用容器，以提供内置的无障碍性。
+* **无障碍树**：辅助技术实际“读取”的 UI 表示。
+* **焦点管理**：控制键盘/屏幕阅读器光标的顺序和可见性。
+* **标签与提示**：通过 `aria-label`、`accessibilityLabel` 和 `contentDescription` 提供上下文。
 
-## How It Works
+## 工作原理
 
-### Step 1: Identify the Component Role
+### 步骤 1：识别组件角色
 
-Determine the functional purpose (e.g., Is this a button, a link, or a tab?). Use the most semantic native element available before resorting to custom roles.
+确定功能目的（例如，这是按钮、链接还是标签页？）。在诉诸自定义角色之前，优先使用最语义化的原生元素。
 
-### Step 2: Define Perceivable Attributes
+### 步骤 2：定义可感知属性
 
-- Ensure text contrast meets **4.5:1** (normal) or **3:1** (large/UI).
-- Add text alternatives for non-text content (images, icons).
-- Implement responsive reflow (up to 400% zoom without loss of function).
+* 确保文本对比度达到 **4.5:1**（正常文本）或 **3:1**（大文本/UI 组件）。
+* 为非文本内容（图像、图标）添加文本替代方案。
+* 实现响应式重排（放大至 400% 时功能不丢失）。
 
-### Step 3: Implement Operable Controls
+### 步骤 3：实现可操作控件
 
-- Ensure a minimum **24x24 CSS pixel** target size (WCAG 2.2 SC 2.5.8).
-- Verify all interactive elements are reachable via keyboard and have a visible focus indicator (SC 2.4.11).
-- Provide single-pointer alternatives for dragging movements.
+* 确保最小 **24x24 CSS 像素** 的目标尺寸（WCAG 2.2 SC 2.5.8）。
+* 验证所有交互元素可通过键盘访问，并具有可见的焦点指示器（SC 2.4.11）。
+* 为拖拽操作提供单指针替代方案。
 
-### Step 4: Ensure Understandable Logic
+### 步骤 4：确保可理解逻辑
 
-- Use consistent navigation patterns.
-- Provide descriptive error messages and suggestions for correction (SC 3.3.3).
-- Implement "Redundant Entry" (SC 3.3.7) to prevent asking for the same data twice.
+* 使用一致的导航模式。
+* 提供描述性错误消息和更正建议（SC 3.3.3）。
+* 实现“冗余输入”（SC 3.3.7），避免重复询问相同数据。
 
-### Step 5: Verify Robust Compatibility
+### 步骤 5：验证健壮兼容性
 
-- Use correct `Name, Role, Value` patterns.
-- Implement `aria-live` or live regions for dynamic status updates.
+* 使用正确的 `Name, Role, Value` 模式。
+* 为动态状态更新实现 `aria-live` 或活动区域。
 
-## Accessibility Architecture Diagram
+## 无障碍架构图
 
 ```mermaid
 flowchart TD
@@ -67,18 +66,18 @@ flowchart TD
   Compose --> AT
 ```
 
-## Cross-Platform Mapping
+## 跨平台映射
 
-| Feature            | Web (HTML/ARIA)          | iOS (SwiftUI)                        | Android (Compose)                                           |
-| :----------------- | :----------------------- | :----------------------------------- | :---------------------------------------------------------- |
-| **Primary Label**  | `aria-label` / `<label>` | `.accessibilityLabel()`              | `contentDescription`                                        |
-| **Secondary Hint** | `aria-describedby`       | `.accessibilityHint()`               | `Modifier.semantics { stateDescription = ... }`             |
-| **Action Role**    | `role="button"`          | `.accessibilityAddTraits(.isButton)` | `Modifier.semantics { role = Role.Button }`                 |
-| **Live Updates**   | `aria-live="polite"`     | `AccessibilityNotification.Announcement(...).post()` (iOS 17+, `.low` priority) | `Modifier.semantics { liveRegion = LiveRegionMode.Polite }` |
+| 特性             | Web (HTML/ARIA)          | iOS (SwiftUI)                        | Android (Compose)                                           |
+| :--------------- | :----------------------- | :----------------------------------- | :---------------------------------------------------------- |
+| **主标签**       | `aria-label` / `<label>` | `.accessibilityLabel()`              | `contentDescription`                                        |
+| **辅助提示**     | `aria-describedby`       | `.accessibilityHint()`               | `Modifier.semantics { stateDescription = ... }`             |
+| **操作角色**     | `role="button"`          | `.accessibilityAddTraits(.isButton)` | `Modifier.semantics { role = Role.Button }`                 |
+| **实时更新**     | `aria-live="polite"`     | `AccessibilityNotification.Announcement(...).post()` (iOS 17 及更高版本，优先级为 `.low`) | `Modifier.semantics { liveRegion = LiveRegionMode.Polite }` |
 
-## Examples
+## 示例
 
-### Web: Accessible Search
+### Web：无障碍搜索
 
 ```html
 <form role="search">
@@ -90,7 +89,7 @@ flowchart TD
 </form>
 ```
 
-### iOS: Accessible Action Button
+### iOS：无障碍操作按钮
 
 ```swift
 Button(action: deleteItem) {
@@ -101,9 +100,9 @@ Button(action: deleteItem) {
 .accessibilityAddTraits(.isButton)
 ```
 
-### iOS 17+: Announce a Status Update
+### iOS 17 及更高版本：播报状态更新
 
-Keep the status visible in the UI. After a save succeeds, post one low-priority announcement from the completion handler so VoiceOver can read it after its current speech without moving focus.
+在界面上保留可见的状态提示。保存成功后，在完成处理程序中发送一次低优先级通知。VoiceOver 可以在当前朗读结束后播报新状态，无需移动焦点。
 
 ```swift
 import Accessibility
@@ -117,7 +116,7 @@ func announceSaveCompleted() {
 }
 ```
 
-### Android: Accessible Toggle
+### Android：无障碍切换开关
 
 ```kotlin
 Switch(
@@ -129,34 +128,34 @@ Switch(
 )
 ```
 
-## Anti-Patterns to Avoid
+## 应避免的反模式
 
-- **Div-Buttons**: Using a `<div>` or `<span>` for a click event without adding a role and keyboard support.
-- **Color-Only Meaning**: Indicating an error or status _only_ with a color change (e.g., turning a border red).
-- **Uncontained Modal Focus**: Modals that don't trap focus, allowing keyboard users to navigate background content while the modal is open. Focus must be contained _and_ escapable via the `Escape` key or an explicit close button (WCAG SC 2.1.2).
-- **Redundant Alt Text**: Using "Image of..." or "Picture of..." in alt text (screen readers already announce the role "Image").
+* **Div 按钮**：使用 `<div>` 或 `<span>` 处理点击事件，但未添加角色和键盘支持。
+* **仅用颜色传达含义**：仅通过颜色变化（例如，将边框变为红色）来指示错误或状态。
+* **未限制的模态焦点**：模态框未限制焦点，导致键盘用户在模态框打开时仍可导航背景内容。焦点必须被限制，并且可通过 `Escape` 键或显式关闭按钮退出（WCAG SC 2.1.2）。
+* **冗余替代文本**：在替代文本中使用“图像...”或“图片...”（屏幕阅读器已宣布“图像”角色）。
 
-## Best Practices Checklist
+## 最佳实践检查清单
 
-- [ ] Interactive elements meet the **24x24px** (Web) or **44x44pt** (Native) target size.
-- [ ] Focus indicators are clearly visible and high-contrast.
-- [ ] Modals **contain focus** while open, and release it cleanly on close (`Escape` key or close button).
-- [ ] Dropdowns and menus restore focus to the trigger element on close.
-- [ ] Forms provide text-based error suggestions.
-- [ ] All icon-only buttons have a descriptive text label.
-- [ ] Content reflows properly when text is scaled.
+* \[ ] 交互元素满足 **24x24px**（Web）或 **44x44pt**（原生）的目标尺寸。
+* \[ ] 焦点指示器清晰可见且高对比度。
+* \[ ] 模态框在打开时**限制焦点**，并在关闭时干净地释放焦点（`Escape` 键或关闭按钮）。
+* \[ ] 下拉菜单和菜单在关闭时将焦点恢复到触发元素。
+* \[ ] 表单提供基于文本的错误建议。
+* \[ ] 所有仅图标按钮都有描述性文本标签。
+* \[ ] 文本缩放时内容正确重排。
 
-## References
+## 参考
 
-- [WCAG 2.2 Guidelines](https://www.w3.org/TR/WCAG22/)
-- [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-aria-practices/)
-- [iOS Accessibility Programming Guide](https://developer.apple.com/documentation/accessibility)
-- [iOS Human Interface Guidelines - Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
-- [Android Accessibility Developer Guide](https://developer.android.com/guide/topics/ui/accessibility)
+* [WCAG 2.2 指南](https://www.w3.org/TR/WCAG22/)
+* [WAI-ARIA 创作实践](https://www.w3.org/TR/wai-aria-practices/)
+* [iOS 无障碍编程指南](https://developer.apple.com/documentation/accessibility)
+* [iOS 人机界面指南 - 无障碍](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+* [Android 无障碍开发者指南](https://developer.android.com/guide/topics/ui/accessibility)
 
-## Related Skills
+## 相关技能
 
-- `frontend-patterns`
-- `design-system`
-- `liquid-glass-design`
-- `swiftui-patterns`
+* `frontend-patterns`
+* `design-system`
+* `liquid-glass-design`
+* `swiftui-patterns`

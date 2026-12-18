@@ -1,15 +1,16 @@
 ---
-name: "effect-smol-migration-guidance"
-description: "Keep Effect v3-to-v4 migration annotations and generated guidance aligned with verified public API replacements."
-category: "development"
-risk: "critical"
-source: "https://github.com/sybil-solutions/local-studio/tree/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/.agents/skills/migration-guidance"
-source_repo: "sybil-solutions/local-studio"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/sybil-solutions/local-studio/blob/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/LICENSE"
-author: "Effectful Technologies Inc"
-date_added: "2026-11-19"
+name: effect-smol-migration-guidance
+description: Keep Effect v3-to-v4 migration annotations and generated guidance aligned with verified public API replacements.
+license: MIT
+metadata:
+  aas-category: development
+  aas-risk: critical
+  aas-source: https://github.com/sybil-solutions/local-studio/tree/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/.agents/skills/migration-guidance
+  aas-source-repo: sybil-solutions/local-studio
+  aas-source-type: community
+  aas-license-source: https://github.com/sybil-solutions/local-studio/blob/f65c8af78582f741b62546c93d7c66439f0cd5b1/.repos/effect-smol/LICENSE
+  aas-author: Effectful Technologies Inc
+  aas-date-added: '2026-11-19'
 ---
 
 # Maintain Effect v3 to v4 Migration Guidance

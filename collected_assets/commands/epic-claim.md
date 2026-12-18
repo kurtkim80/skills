@@ -1,16 +1,16 @@
 ---
-description: Claim an epic issue, stamp coordination state, and sync local ownership.
+description: エピックIssueをクレームし、調整ステートに記録して、ローカルの担当状態を同期します。
 ---
 
 # /epic-claim
 
-Claim one epic issue as the source of truth for a unit of work.
+1つの作業単位の正本として、エピックIssueをクレームします。
 
-Use the coordination script:
+調整スクリプトを使います：
 
-If a source-only plugin install reports missing `sql.js`, install ECC’s locked production dependencies once with `npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts`. Replace `<ecc-runtime-root>` with the installed ECC directory.
+ソースのみのプラグイン環境で `sql.js` が見つからない場合は、`npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts` でECCのロック済み本番依存関係を導入します。`<ecc-runtime-root>` はECCのインストール先です。
 
-Use a trusted ECC checkout or plugin directory with ECC’s own `package.json` and `package-lock.json` for the locked install, not the OpenCode config directory. When running a copied OpenCode script, set `NODE_PATH="<ecc-runtime-root>/node_modules"` in the host environment so it can use those installed dependencies. For an ECC checkout or a project-scoped install you trust, set `CLAUDE_PLUGIN_ROOT` explicitly to that directory; the working directory alone does not select executable scripts.
+ロック済み依存関係の導入先には、ECC自身の `package.json` と `package-lock.json` を含む信頼済みチェックアウトまたはプラグインのディレクトリを指定します。OpenCodeの設定ディレクトリは使いません。コピーしたOpenCodeスクリプトを実行する場合は、ホスト環境で `export NODE_PATH="<ecc-runtime-root>/node_modules"` で環境へ公開します。信頼済みのECCチェックアウトやプロジェクト内インストールを使う場合は、`export CLAUDE_PLUGIN_ROOT="<trusted-ecc-root>"` でそのディレクトリを環境へ公開します。作業ディレクトリだけでは実行スクリプトは選択されません。
 
 ```bash
 IFS= read -r ECC_ROOT <<'ECC_PLUGIN_ROOT_LITERAL'
@@ -29,14 +29,14 @@ fi
 node "$ECC_ROOT/scripts/github-coordination.js" claim <issue-number> --repo <owner/repo> --actor <login>
 ```
 
-What this does:
+実行内容：
 
-1. Loads the issue body and coordination block.
-2. Marks the epic as claimed in GitHub issue state.
-3. Updates labels and the local SQLite cache.
-4. Appends an audit comment for the claim.
+1. Issue本文と調整ブロックを読み込みます。
+2. GitHub の Issue ステートでエピックをクレーム済みにします。
+3. ラベルとローカルの SQLite キャッシュを更新します。
+4. クレームの監査コメントを追加します。
 
-Compatibility aliases:
+関連ワークフロー（エイリアスではありません）：
 
 - `/orch-add-feature`
 - `/orch-change-feature`

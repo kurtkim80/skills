@@ -1,14 +1,14 @@
 ---
-description: Mark epic review requested, approved, or changes requested.
+description: エピックのレビュー状態（依頼済み／承認済み／変更依頼）を記録します。
 ---
 
 # /epic-review
 
-Coordinate review state for an epic issue.
+エピックIssueのレビュー状態を調整します。
 
-If a source-only plugin install reports missing `sql.js`, install ECC’s locked production dependencies once with `npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts`. Replace `<ecc-runtime-root>` with the installed ECC directory.
+ソースのみのプラグイン環境で `sql.js` が見つからない場合は、`npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts` でECCのロック済み本番依存関係を導入します。`<ecc-runtime-root>` はECCのインストール先です。
 
-Use a trusted ECC checkout or plugin directory with ECC’s own `package.json` and `package-lock.json` for the locked install, not the OpenCode config directory. When running a copied OpenCode script, set `NODE_PATH="<ecc-runtime-root>/node_modules"` in the host environment so it can use those installed dependencies. For an ECC checkout or a project-scoped install you trust, set `CLAUDE_PLUGIN_ROOT` explicitly to that directory; the working directory alone does not select executable scripts.
+ロック済み依存関係の導入先には、ECC自身の `package.json` と `package-lock.json` を含む信頼済みチェックアウトまたはプラグインのディレクトリを指定します。OpenCodeの設定ディレクトリは使いません。コピーしたOpenCodeスクリプトを実行する場合は、ホスト環境で `export NODE_PATH="<ecc-runtime-root>/node_modules"` で環境へ公開します。信頼済みのECCチェックアウトやプロジェクト内インストールを使う場合は、`export CLAUDE_PLUGIN_ROOT="<trusted-ecc-root>"` でそのディレクトリを環境へ公開します。作業ディレクトリだけでは実行スクリプトは選択されません。
 
 ```bash
 IFS= read -r ECC_ROOT <<'ECC_PLUGIN_ROOT_LITERAL'
@@ -27,14 +27,14 @@ fi
 node "$ECC_ROOT/scripts/github-coordination.js" review <issue-number> --repo <owner/repo> --review approved
 ```
 
-What this does:
+実行内容：
 
-1. Updates the review state in the coordination block.
-2. Syncs review labels to GitHub.
-3. Records the review outcome in an audit comment.
-4. Keeps the local cache aligned with the issue body.
+1. 調整ブロックのレビュー状態を更新します。
+2. レビューラベルを GitHub へ同期します。
+3. レビュー結果を監査コメントに記録します。
+4. ローカルキャッシュを Issue本文と一致させます。
 
-Compatibility aliases:
+関連ワークフロー（エイリアスではありません）：
 
 - `/review-pr`
 - `/code-review`

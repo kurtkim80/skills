@@ -1,59 +1,57 @@
 ---
 name: instinct-status
-description: Öğrenilen içgüdüleri (proje + global) güven seviyesiyle göster
+description: 展示已学习的本能（项目+全局）并充满信心
 command: true
 ---
 
-# Instinct Status Komutu
+# 本能状态命令
 
-Mevcut proje için öğrenilen içgüdüleri ve global içgüdüleri, domain'e göre gruplandırılmış şekilde gösterir.
+显示当前项目学习到的本能以及全局本能，按领域分组。
 
-## Uygulama
+## 实现
 
-`hooks/hooks.json` ve diğer slash komutlarının (`/sessions`, `/skill-health`)
-kullandığı çözümleyiciyle (env var → standart kurulum → bilinen plugin
-kökleri → plugin önbelleği → fallback) instinct CLI'ı çalıştır.
-Bu, `CLAUDE_PLUGIN_ROOT` ayarlanmamışken eski bir
-`~/.claude/skills/continuous-learning-v2/` dizini hâlâ varsa oluşan
-yol sapmasını önler (#2037).
+以与 `hooks/hooks.json` 和其他斜杠命令（`/sessions`、`/skill-health`）
+相同的解析器运行本能 CLI——环境变量 → 标准安装 → 已知插件根 → 插件缓存 → 回退。
+这样可以避免当 `CLAUDE_PLUGIN_ROOT` 未设置而旧的
+`~/.claude/skills/continuous-learning-v2/` 目录仍然存在时发生的路径分歧 (#2037)。
 
 ```bash
 ECC_ROOT="$(node -e "var r=(function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})();console.log(r)")" &&
 python3 "$ECC_ROOT/skills/continuous-learning-v2/scripts/instinct-cli.py" status
 ```
 
-## Kullanım
+## 用法
 
 ```
 /instinct-status
 ```
 
-## Yapılacaklar
+## 操作步骤
 
-1. Mevcut proje bağlamını tespit et (git remote/path hash)
-2. `~/.claude/homunculus/projects/<project-id>/instincts/` konumundan proje içgüdülerini oku
-3. `~/.claude/homunculus/instincts/` konumundan global içgüdüleri oku
-4. Öncelik kurallarıyla birleştir (ID çakışmasında proje global'i geçersiz kılar)
-5. Domain'e göre gruplandırılmış, güven çubukları ve gözlem istatistikleriyle göster
+1. 检测当前项目上下文（git remote/路径哈希）
+2. 从 `~/.claude/homunculus/projects/<project-id>/instincts/` 读取项目本能
+3. 从 `~/.claude/homunculus/instincts/` 读取全局本能
+4. 合并并应用优先级规则（当ID冲突时，项目本能覆盖全局本能）
+5. 按领域分组显示，包含置信度条和观察统计数据
 
-## Çıktı Formatı
+## 输出格式
 
 ```
 ============================================================
-  INSTINCT STATUS - 12 total
+  INSTINCT 状态 - 总计 12
 ============================================================
 
-  Project: my-app (a1b2c3d4e5f6)
-  Project instincts: 8
-  Global instincts:  4
+  项目: my-app (a1b2c3d4e5f6)
+  项目 instincts: 8
+  全局 instincts:  4
 
-## PROJECT-SCOPED (my-app)
-  ### WORKFLOW (3)
+## 项目范围内 (my-app)
+  ### 工作流 (3)
     ███████░░░  70%  grep-before-edit [project]
-              trigger: when modifying code
+              触发条件: 当修改代码时
 
-## GLOBAL (apply to all projects)
-  ### SECURITY (2)
+## 全局 (适用于所有项目)
+  ### 安全 (2)
     █████████░  85%  validate-user-input [global]
-              trigger: when handling user input
+              触发条件: 当处理用户输入时
 ```

@@ -1,4 +1,7 @@
 interface:
-  display_name: "Itô Compute"
-  short_description: "GPU inventory, RFQs, status, quote acceptance, and revocation"
-  default_prompt: "Use $ito-compute to request a live GPU RFQ, inspect status, accept a quote, or revoke this device safely."
+  display_name: "ECC Skill Contribution Review"
+  short_description: "Prepare evidence-aware ECC skill review packets"
+  brand_color: "#0EA5E9"
+  default_prompt: "Use $ecc-contribution-review to prepare an ECC skill contribution review packet from current observations and evidence."
+policy:
+  allow_implicit_invocation: true

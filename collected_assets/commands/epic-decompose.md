@@ -1,14 +1,14 @@
 ---
-description: Break an epic into task children without creating task branches.
+description: タスクブランチを作らずに、エピックをタスクの子項目へ分解します。
 ---
 
 # /epic-decompose
 
-Reconcile the task breakdown for one epic issue.
+1件のエピックIssueについて、タスク分解を調整します。
 
-If a source-only plugin install reports missing `sql.js`, install ECC’s locked production dependencies once with `npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts`. Replace `<ecc-runtime-root>` with the installed ECC directory.
+ソースのみのプラグイン環境で `sql.js` が見つからない場合は、`npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts` でECCのロック済み本番依存関係を導入します。`<ecc-runtime-root>` はECCのインストール先です。
 
-Use a trusted ECC checkout or plugin directory with ECC’s own `package.json` and `package-lock.json` for the locked install, not the OpenCode config directory. When running a copied OpenCode script, set `NODE_PATH="<ecc-runtime-root>/node_modules"` in the host environment so it can use those installed dependencies. For an ECC checkout or a project-scoped install you trust, set `CLAUDE_PLUGIN_ROOT` explicitly to that directory; the working directory alone does not select executable scripts.
+ロック済み依存関係の導入先には、ECC自身の `package.json` と `package-lock.json` を含む信頼済みチェックアウトまたはプラグインのディレクトリを指定します。OpenCodeの設定ディレクトリは使いません。コピーしたOpenCodeスクリプトを実行する場合は、ホスト環境で `export NODE_PATH="<ecc-runtime-root>/node_modules"` で環境へ公開します。信頼済みのECCチェックアウトやプロジェクト内インストールを使う場合は、`export CLAUDE_PLUGIN_ROOT="<trusted-ecc-root>"` でそのディレクトリを環境へ公開します。作業ディレクトリだけでは実行スクリプトは選択されません。
 
 ```bash
 IFS= read -r ECC_ROOT <<'ECC_PLUGIN_ROOT_LITERAL'
@@ -27,14 +27,14 @@ fi
 node "$ECC_ROOT/scripts/github-coordination.js" decompose <issue-number> --repo <owner/repo>
 ```
 
-What this does:
+実行内容：
 
-1. Reads the epic issue body for task checklists and dependency references.
-2. Stores the decomposition in the coordination block.
-3. Leaves task branches out of the workflow.
-4. Appends a concise audit comment.
+1. エピックIssue本文から、タスクのチェックリストと依存関係への参照を読み取ります。
+2. 分解結果を調整ブロックに保存します。
+3. タスクブランチはワークフローの対象外のままにします。
+4. 簡潔な監査コメントを追加します。
 
-Compatibility aliases:
+関連ワークフロー（エイリアスではありません）：
 
 - `/plan`
 - `/prp-plan`

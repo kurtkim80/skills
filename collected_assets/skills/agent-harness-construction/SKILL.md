@@ -1,100 +1,77 @@
 ---
 name: agent-harness-construction
-description: Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates. Use when defining or revising an agent's tool set, action space, or observation format.
-metadata:
-  origin: ECC
+description: 设计和优化AI代理的动作空间、工具定义和观察格式，以提高完成率。
+origin: ECC
 ---
 
-# Agent Harness Construction
+# 智能体框架构建
 
-Use this skill when you are improving how an agent plans, calls tools, recovers from errors, and converges on completion.
+当你在改进智能体的规划、调用工具、从错误中恢复以及收敛到完成状态的方式时，使用此技能。
 
-## Core Model
+## 核心模型
 
-Agent output quality is constrained by:
-1. Action space quality
-2. Observation quality
-3. Recovery quality
-4. Context budget quality
+智能体输出质量受限于：
 
-## Action Space Design
+1. 行动空间质量
+2. 观察质量
+3. 恢复质量
+4. 上下文预算质量
 
-1. Use stable, explicit tool names.
-2. Keep inputs schema-first and narrow.
-3. Return deterministic output shapes.
-4. Avoid catch-all tools unless isolation is impossible.
+## 行动空间设计
 
-## Granularity Rules
+1. 使用稳定、明确的工具名称。
+2. 保持输入模式优先且范围狭窄。
+3. 返回确定性的输出形状。
+4. 除非无法隔离，否则避免使用全能型工具。
 
-- Use micro-tools for high-risk operations (deploy, migration, permissions).
-- Use medium tools for common edit/read/search loops.
-- Use macro-tools only when round-trip overhead is the dominant cost.
+## 粒度规则
 
-## Observation Design
+* 对高风险操作（部署、迁移、权限）使用微工具。
+* 对常见的编辑/读取/搜索循环使用中等工具。
+* 仅当往返开销是主要成本时使用宏工具。
 
-Every tool response should include:
-- `status`: success|warning|error
-- `summary`: one-line result
-- `next_actions`: actionable follow-ups
-- `artifacts`: file paths / IDs
+## 观察设计
 
-## Error Recovery Contract
+每个工具响应都应包括：
 
-For every error path, include:
-- root cause hint
-- safe retry instruction
-- explicit stop condition
+* `status`: success|warning|error
+* `summary`: 一行结果
+* `next_actions`: 可执行的后续步骤
+* `artifacts`: 文件路径 / ID
 
-## Context Budgeting
+## 错误恢复契约
 
-1. Keep system prompt minimal and invariant.
-2. Move large guidance into skills loaded on demand.
-3. Prefer references to files over inlining long documents.
-4. Compact at phase boundaries, not arbitrary token thresholds.
+对于每个错误路径，应包括：
 
-## Architecture Pattern Guidance
+* 根本原因提示
+* 安全重试指令
+* 明确的停止条件
 
-- ReAct: best for exploratory tasks with uncertain path.
-- Function-calling: best for structured deterministic flows.
-- Hybrid (recommended): ReAct planning + typed tool execution.
+## 上下文预算管理
 
-## Benchmarking
+1. 保持系统提示词最少且不变。
+2. 将大量指导信息移至按需加载的技能中。
+3. 优先引用文件，而不是内联长文档。
+4. 在阶段边界处进行压缩，而不是任意的令牌阈值。
 
-Track:
-- completion rate
-- retries per task
-- pass@1 and pass@3
-- cost per successful task
+## 架构模式指导
 
-## Verify The Work Product
+* ReAct：最适合路径不确定的探索性任务。
+* 函数调用：最适合结构化的确定性流程。
+* 混合模式（推荐）：ReAct 规划 + 类型化工具执行。
 
-Define a narrow completion check before the worker starts. Keep queue selection,
-session hosting, action selection, and result validation separate so different
-tools and models can share the same contract.
+## 基准测试
 
-ECC's opt-in [verified work-item flow](https://github.com/affaan-m/ECC/blob/main/docs/architecture/verified-work-item-outcomes.md)
-registers a deterministic artifact check and records failed and successful
-attempts. Start with the `harness-adapter-documentation/v1` validator for adapter
-matrix documentation. Repair the artifact after a failed check, then verify it
-again. A manual `done` status is not evidence that a validator passed.
+跟踪：
 
-From an ECC checkout, set `ECC_SESSION_ID` to an existing session ID in the same
-state database, then use a new work-item ID:
+* 完成率
+* 每项任务的重试次数
+* pass@1 和 pass@3
+* 每个成功任务的成本
 
-```bash
-node scripts/work-items.js upsert adapter-docs --title 'Check adapter matrix' \
-  --repo-root "$PWD" --verify harness-adapter-documentation/v1 \
-  --artifact docs/architecture/harness-adapter-compliance.md
-node scripts/work-items.js claim adapter-docs --owner docs-worker --as agent --session-id "$ECC_SESSION_ID"
-node scripts/work-items.js verify adapter-docs --json
-```
+## 反模式
 
-Compact models can eventually choose or repair tool calls through these same
-interfaces; the current flow does not train models or automate those repairs.
-
-## Anti-Patterns
-
-- Too many tools with overlapping semantics.
-- Opaque tool output with no recovery hints.
-- Error-only output without next steps.
-- Context overloading with irrelevant references.
+* 太多语义重叠的工具。
+* 不透明的工具输出，没有恢复提示。
+* 仅输出错误而没有后续步骤。
+* 上下文过载，包含不相关的引用。

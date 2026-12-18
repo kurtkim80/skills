@@ -1,35 +1,35 @@
 ---
-description: Fix React build failures (Vite, webpack, Next.js, CRA, Parcel, esbuild, Bun) incrementally — JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types. Invokes the react-build-resolver agent for minimal, surgical fixes.
+description: React のビルド失敗（Vite、webpack、Next.js、CRA、Parcel、esbuild、Bun）を段階的に修正します — JSX/TSX のコンパイルエラー、ハイドレーションの不一致、サーバー／クライアントコンポーネント境界の失敗、型の欠落。最小限の外科的修正のために react-build-resolver エージェントを呼び出します。
 ---
 
 # React Build and Fix
 
-This command invokes the **react-build-resolver** agent to incrementally fix React build errors with minimal changes.
+このコマンドは **react-build-resolver** エージェントを呼び出し、最小限の変更で React ビルドエラーを段階的に修正します。
 
-## What This Command Does
+## このコマンドの機能
 
-1. **Detect Build System**: Identify Vite, webpack, Next.js, CRA, Parcel, esbuild, or Bun
-2. **Run Build**: Execute the project's build script
-3. **Parse Errors**: Group by layer (TypeScript / bundler config / runtime / hydration)
-4. **Fix Incrementally**: One error at a time, re-running build after each change
-5. **Report Summary**: Show what was fixed and what remains
+1. **ビルドシステムの検出**: Vite、webpack、Next.js、CRA、Parcel、esbuild、Bun を識別
+2. **ビルドの実行**: プロジェクトのビルドスクリプトを実行
+3. **エラーの解析**: レイヤー別にグループ化（TypeScript／バンドラー設定／ランタイム／ハイドレーション）
+4. **段階的修正**: 一度に1つのエラー、各変更後にビルドを再実行
+5. **サマリーのレポート**: 修正されたものと残っているものを表示
 
-## When to Use
+## 使用するタイミング
 
-Use `/react-build` when:
+以下の場合に `/react-build` を使用します：
 
-- `npm run build` (or pnpm/yarn/bun equivalent) fails
-- JSX/TSX compile errors after a TypeScript or React upgrade
-- Next.js hydration mismatch errors at runtime
-- Server/Client Component boundary errors in App Router
-- After installing or upgrading `react`, `react-dom`, `@types/react`, or a bundler
-- Missing types or "module not found" errors involving React
+- `npm run build`（または pnpm/yarn/bun の同等コマンド）が失敗する場合
+- TypeScript や React のアップグレード後の JSX/TSX コンパイルエラー
+- ランタイムでの Next.js ハイドレーション不一致エラー
+- App Router でのサーバー／クライアントコンポーネント境界エラー
+- `react`、`react-dom`、`@types/react`、バンドラーのインストールやアップグレード後
+- React に関する型の欠落や「module not found」エラー
 
-## Scope
+## スコープ
 
-This command owns **React build/bundler/runtime hydration** failures. For pure TypeScript type errors with no React involvement, use `/build-fix` (generic) instead.
+このコマンドは **React のビルド／バンドラー／ランタイムのハイドレーション** の失敗を担当します。React が関与しない純粋な TypeScript の型エラーには、代わりに `/build-fix`（汎用）を使用します。
 
-## Diagnostic Commands Run
+## 実行される診断コマンド
 
 ```bash
 # Project build script (preferred)
@@ -51,7 +51,7 @@ parcel build src/index.html         # Parcel
 bun build ./src/index.tsx --outdir=dist
 ```
 
-## Example Session
+## セッション例
 
 ````text
 User: /react-build
@@ -142,45 +142,45 @@ $ npm test
 Build Status: PASS: SUCCESS
 ````
 
-## Common Errors Fixed
+## 修正される一般的なエラー
 
-| Error | Typical Fix |
+| エラー | 典型的な修正 |
 |---|---|
-| `'React' is not defined` | Set `"jsx": "react-jsx"` in tsconfig (React 17+) |
-| Missing `@types/react` | `npm i -D @types/react @types/react-dom` |
-| `Unexpected token '<'` | Add `@vitejs/plugin-react` / `babel-loader` |
-| `You're importing a component that needs useState` (Next.js) | Add `"use client"` or move hook to a Client Component child |
-| `Module not found: Can't resolve 'fs'` (Next.js) | Remove `fs` import or move logic into Server Component / API route |
-| `Hydration failed because the initial UI does not match` | Move `Date.now()`/`Math.random()`/`window.*` to `useEffect` |
-| `Invalid hook call` | Multiple React copies — dedupe via `resolutions`/`overrides` |
-| `Element type is invalid` | Default vs named import mismatch |
+| `'React' is not defined` | tsconfig で `"jsx": "react-jsx"` を設定（React 17+） |
+| `@types/react` の欠落 | `npm i -D @types/react @types/react-dom` |
+| `Unexpected token '<'` | `@vitejs/plugin-react`／`babel-loader` を追加 |
+| `You're importing a component that needs useState`（Next.js） | `"use client"` を追加するか、フックをクライアントコンポーネントの子へ移動 |
+| `Module not found: Can't resolve 'fs'`（Next.js） | `fs` のインポートを削除するか、ロジックをサーバーコンポーネント／API ルートへ移動 |
+| `Hydration failed because the initial UI does not match` | `Date.now()`／`Math.random()`／`window.*` を `useEffect` へ移動 |
+| `Invalid hook call` | React のコピーが複数 — `resolutions`／`overrides` で重複を排除 |
+| `Element type is invalid` | デフォルトインポートと名前付きインポートの不一致 |
 
-## Fix Strategy
+## 修正戦略
 
-1. **Compile errors first** — code must build
-2. **Hydration errors second** — affects production correctness
-3. **Bundler config third** — restore plugin/loader correctness
-4. **One fix at a time** — verify each change
-5. **Minimal changes** — never `// @ts-ignore` without explanation
-6. **Re-run after each fix** — surface new errors immediately
+1. **まずコンパイルエラー** — コードがビルドできなければならない
+2. **次にハイドレーションエラー** — 本番の正確さに影響する
+3. **3番目にバンドラー設定** — プラグイン／ローダーの正しさを回復
+4. **一度に1つの修正** — 各変更を検証
+5. **最小限の変更** — 説明なしに `// @ts-ignore` を決して使わない
+6. **各修正後に再実行** — 新しいエラーを即座に表面化
 
-## Stop Conditions
+## 停止条件
 
-The agent will stop and report if:
+以下の場合、エージェントは停止してレポートします：
 
-- Same error persists after 3 attempts
-- Fix introduces more errors than it resolves
-- Requires architectural change beyond build resolution (e.g., redesigning the RSC boundary)
-- Bundler version no longer supports the installed React major
+- 同じエラーが3回の試行後も持続する場合
+- 修正が、解決するより多くのエラーを導入する場合
+- ビルド解決を超えるアーキテクチャの変更が必要な場合（例：RSC 境界の再設計）
+- バンドラーのバージョンが、インストール済みの React メジャーをサポートしなくなった場合
 
-## Related Commands
+## 関連コマンド
 
-- `/react-test` — run tests after the build is green
-- `/react-review` — review code quality after the build succeeds
-- `/build-fix` — generic build fixer (non-React)
-- `verification-loop` skill — full verification loop
+- `/react-test` — ビルドがグリーンになった後にテストを実行
+- `/react-review` — ビルド成功後にコード品質をレビュー
+- `/build-fix` — 汎用のビルド修正（React 以外）
+- `verification-loop` スキル — 完全な検証ループ
 
-## Related
+## 関連
 
 - Agent: `agents/react-build-resolver.md`
 - Skills: `skills/react-patterns/`, `skills/frontend-patterns/`

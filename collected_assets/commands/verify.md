@@ -1,59 +1,60 @@
-# Verification Komutu
+# 验证命令
 
-Mevcut kod tabanı durumu üzerinde kapsamlı doğrulama çalıştır.
+对当前代码库状态执行全面验证。
 
-## Talimatlar
+## 说明
 
-Doğrulamayı tam olarak bu sırayla yürüt:
+请严格按照以下顺序执行验证：
 
-1. **Build Kontrolü**
-   - Bu proje için build komutunu çalıştır
-   - Başarısız olursa, hataları raporla ve DUR
+1. **构建检查**
+   * 运行此项目的构建命令
+   * 如果失败，报告错误并**停止**
 
-2. **Tip Kontrolü**
-   - TypeScript/tip denetleyicisini çalıştır
-   - Tüm hataları dosya:satır ile raporla
+2. **类型检查**
+   * 运行 TypeScript/类型检查器
+   * 报告所有错误，包含文件:行号
 
-3. **Lint Kontrolü**
-   - Linter'ı çalıştır
-   - Uyarıları ve hataları raporla
+3. **代码检查**
+   * 运行代码检查器
+   * 报告警告和错误
 
-4. **Test Paketi**
-   - Tüm testleri çalıştır
-   - Geçti/başarısız sayısını raporla
-   - Kapsama yüzdesini raporla
+4. **测试套件**
+   * 运行所有测试
+   * 报告通过/失败数量
+   * 报告覆盖率百分比
 
-5. **Console.log Denetimi**
-   - Kaynak dosyalarda console.log ara
-   - Konumları raporla
+5. **Console.log 审计**
+   * 在源文件中搜索 console.log
+   * 报告位置
 
-6. **Git Durumu**
-   - Commit edilmemiş değişiklikleri göster
-   - Son commit'ten beri değiştirilen dosyaları göster
+6. **Git 状态**
+   * 显示未提交的更改
+   * 显示自上次提交以来修改的文件
 
-## Çıktı
+## 输出
 
-Özet bir doğrulama raporu üret:
+生成一份简洁的验证报告：
 
 ```
-DOĞRULAMA: [GEÇTİ/BAŞARISIZ]
+验证： [通过/失败]
 
-Build:    [TAMAM/BAŞARISIZ]
-Tipler:   [TAMAM/X hata]
-Lint:     [TAMAM/X sorun]
-Testler:  [X/Y geçti, Z% kapsama]
-Gizli:    [TAMAM/X bulundu]
-Loglar:   [TAMAM/X console.log]
+构建：    [成功/失败]
+类型：    [成功/X 错误]
+代码检查： [成功/X 问题]
+测试：    [X/Y 通过，Z% 覆盖率]
+密钥检查： [成功/X 发现]
+日志：     [成功/X console.logs]
 
-PR için Hazır: [EVET/HAYIR]
+准备提交 PR： [是/否]
 ```
 
-Herhangi bir kritik sorun varsa, düzeltme önerileriyle listele.
+如果存在任何关键问题，列出它们并提供修复建议。
 
-## Argümanlar
+## 参数
 
-$ARGUMENTS şunlar olabilir:
-- `quick` - Sadece build + tipler
-- `full` - Tüm kontroller (varsayılan)
-- `pre-commit` - Commit'ler için ilgili kontroller
-- `pre-pr` - Güvenlik taraması artı tam kontroller
+$ARGUMENTS 可以是：
+
+* `quick` - 仅构建 + 类型检查
+* `full` - 所有检查（默认）
+* `pre-commit` - 与提交相关的检查
+* `pre-pr` - 完整检查加安全扫描

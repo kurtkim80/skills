@@ -1,160 +1,170 @@
 ---
-description: Multi-agent iş akışları için sıralı ve tmux/worktree orkestrasyon rehberi.
+description: 针对多智能体工作流程的顺序和tmux/worktree编排指南。
 ---
 
-# Orchestrate Komutu
+# 编排命令
 
-Karmaşık görevler için sıralı agent iş akışı.
+用于复杂任务的顺序代理工作流。
 
-## Kullanım
+## 使用
 
 `/orchestrate [workflow-type] [task-description]`
 
-## Workflow Tipleri
+## 工作流类型
 
 ### feature
-Tam özellik implementasyon iş akışı:
+
+完整功能实现工作流：
+
 ```
-planner -> tdd-guide -> code-reviewer -> security-reviewer
+规划者 -> 测试驱动开发指南 -> 代码审查员 -> 安全审查员
 ```
 
 ### bugfix
-Bug araştırma ve düzeltme iş akışı:
+
+错误调查与修复工作流：
+
 ```
 planner -> tdd-guide -> code-reviewer
 ```
 
 ### refactor
-Güvenli refactoring iş akışı:
+
+安全重构工作流：
+
 ```
-architect -> code-reviewer -> tdd-guide
+架构师 -> 代码审查员 -> 测试驱动开发指南
 ```
 
 ### security
-Güvenlik odaklı review:
+
+安全审查工作流：
+
 ```
 security-reviewer -> code-reviewer -> architect
 ```
 
-## Execution Pattern
+## 执行模式
 
-İş akışındaki her agent için:
+针对工作流中的每个代理：
 
-1. **Agent'ı çağır** önceki agent'tan gelen context ile
-2. **Çıktıyı topla** yapılandırılmış handoff dokümanı olarak
-3. **Sonraki agent'a geçir** zincirde
-4. **Sonuçları topla** nihai rapora
+1. 使用来自上一个代理的上下文**调用代理**
+2. 将输出收集为结构化的交接文档
+3. 将文档**传递给链中的下一个代理**
+4. 将结果**汇总**到最终报告中
 
-## Handoff Doküman Formatı
+## 交接文档格式
 
-Agent'lar arasında, handoff dokümanı oluştur:
+在代理之间，创建交接文档：
 
 ```markdown
-## HANDOFF: [previous-agent] -> [next-agent]
+## 交接：[前一位代理人] -> [下一位代理人]
 
-### Context
-[Yapılanların özeti]
+### 背景
+[已完成工作的总结]
 
-### Findings
-[Anahtar keşifler veya kararlar]
+### 发现
+[关键发现或决定]
 
-### Files Modified
-[Dokunulan dosyaların listesi]
+### 已修改的文件
+[已触及的文件列表]
 
-### Open Questions
-[Sonraki agent için çözülmemiş öğeler]
+### 待解决的问题
+[留给下一位代理人的未决事项]
 
-### Recommendations
-[Önerilen sonraki adımlar]
+### 建议
+[建议的后续步骤]
+
 ```
 
-## Örnek: Feature Workflow
+## 示例：功能工作流
 
 ```
 /orchestrate feature "Add user authentication"
 ```
 
-Çalıştırır:
+执行：
 
-1. **Planner Agent**
-   - Requirement'ları analiz eder
-   - Implementation planı oluşturur
-   - Bağımlılıkları tanımlar
-   - Çıktı: `HANDOFF: planner -> tdd-guide`
+1. **规划代理**
+   * 分析需求
+   * 创建实施计划
+   * 识别依赖项
+   * 输出：`HANDOFF: planner -> tdd-guide`
 
-2. **TDD Guide Agent**
-   - Planner handoff'unu okur
-   - Önce test'leri yazar
-   - Test'leri geçirmek için implement eder
-   - Çıktı: `HANDOFF: tdd-guide -> code-reviewer`
+2. **TDD 指导代理**
+   * 读取规划交接文档
+   * 先编写测试
+   * 实施代码以通过测试
+   * 输出：`HANDOFF: tdd-guide -> code-reviewer`
 
-3. **Code Reviewer Agent**
-   - Implementation'ı gözden geçirir
-   - Sorunları kontrol eder
-   - İyileştirmeler önerir
-   - Çıktı: `HANDOFF: code-reviewer -> security-reviewer`
+3. **代码审查代理**
+   * 审查实现
+   * 检查问题
+   * 提出改进建议
+   * 输出：`HANDOFF: code-reviewer -> security-reviewer`
 
-4. **Security Reviewer Agent**
-   - Güvenlik denetimi
-   - Güvenlik açığı kontrolü
-   - Nihai onay
-   - Çıktı: Final Report
+4. **安全审查代理**
+   * 安全审计
+   * 漏洞检查
+   * 最终批准
+   * 输出：最终报告
 
-## Nihai Rapor Formatı
+## 最终报告格式
 
 ```
-ORCHESTRATION REPORT
+编排报告
 ====================
-Workflow: feature
-Task: Add user authentication
-Agents: planner -> tdd-guide -> code-reviewer -> security-reviewer
+工作流：功能
+任务：添加用户认证
+智能体：规划者 -> TDD指南 -> 代码审查员 -> 安全审查员
 
-SUMMARY
+概要
 -------
-[Bir paragraf özet]
+[一段总结]
 
-AGENT OUTPUTS
+智能体输出
 -------------
-Planner: [özet]
-TDD Guide: [özet]
-Code Reviewer: [özet]
-Security Reviewer: [özet]
+规划者：[总结]
+TDD指南：[总结]
+代码审查员：[总结]
+安全审查员：[总结]
 
-FILES CHANGED
+已更改文件
 -------------
-[Değiştirilen tüm dosyaların listesi]
+[列出所有修改的文件]
 
-TEST RESULTS
+测试结果
 ------------
-[Test geçti/başarısız özeti]
+[测试通过/失败总结]
 
-SECURITY STATUS
+安全状态
 ---------------
-[Güvenlik bulguları]
+[安全发现]
 
-RECOMMENDATION
+建议
 --------------
-[SHIP / NEEDS WORK / BLOCKED]
+[可发布 / 需要改进 / 已阻止]
 ```
 
-## Parallel Execution
+## 并行执行
 
-Bağımsız kontroller için, agent'ları parallel çalıştır:
+对于独立的检查，并行运行代理：
 
 ```markdown
-### Parallel Phase
-Eş zamanlı çalıştır:
-- code-reviewer (kalite)
-- security-reviewer (güvenlik)
-- architect (tasarım)
+### 并行阶段
+同时运行：
+- code-reviewer（质量）
+- security-reviewer（安全）
+- architect（设计）
 
-### Merge Results
-Çıktıları tek rapora birleştir
+### 合并结果
+将输出合并为单一报告
+
 ```
 
-Ayrı git worktree'leri olan harici tmux-pane worker'ları için, `node scripts/orchestrate-worktrees.js plan.json --execute` kullan. Built-in orkestrasyon pattern'i in-process kalır; helper uzun süren veya cross-harness session'lar için.
+对于使用独立 git worktree 的外部 tmux-pane 工作器，请使用 `node scripts/orchestrate-worktrees.js plan.json --execute`。内置的编排模式保持进程内运行；此辅助工具适用于长时间运行或跨测试框架的会话。
 
-Worker'ların ana checkout'tan kirli veya izlenmeyen yerel dosyaları görmesi gerektiğinde, plan dosyasına `seedPaths` ekle. ECC sadece seçilen bu yolları `git worktree add`'den sonra her worker worktree'sine overlay eder; bu branch'ı izole tutarken devam eden yerel script'leri, planları veya dokümanları gösterir.
+当工作器需要查看主检出目录中的脏文件或未跟踪的本地文件时，请在计划文件中添加 `seedPaths`。ECC 仅在 `git worktree add` 之后，将那些选定的路径覆盖到每个工作器的工作树中，这既能保持分支隔离，又能暴露正在处理的本地脚本、计划或文档。
 
 ```json
 {
@@ -165,67 +175,68 @@ Worker'ların ana checkout'tan kirli veya izlenmeyen yerel dosyaları görmesi g
     ".claude/plan/workflow-e2e-test.json"
   ],
   "workers": [
-    { "name": "docs", "task": "Orkestrasyon dokümanlarını güncelle." }
+    { "name": "docs", "task": "Update orchestration docs." }
   ]
 }
 ```
 
-Canlı bir tmux/worktree session için kontrol düzlemi snapshot'ı dışa aktarmak için şunu çalıştır:
+要导出实时 tmux/worktree 会话的控制平面快照，请运行：
 
 ```bash
 node scripts/orchestration-status.js .claude/plan/workflow-visual-proof.json
 ```
 
-Snapshot session aktivitesi, tmux pane metadata'sı, worker state'leri, hedefleri, seed overlay'leri ve son handoff özetlerini JSON formatında içerir.
+快照包含会话活动、tmux 窗格元数据、工作器状态、目标、已播种的覆盖层以及最近的交接摘要，均以 JSON 格式保存。
 
-## Operatör Command-Center Handoff
+## 操作员指挥中心交接
 
-İş akışı birden fazla session, worktree veya tmux pane'e yayıldığında, nihai handoff'a bir kontrol düzlemi bloğu ekle:
+当工作流跨越多个会话、工作树或 tmux 窗格时，请在最终交接内容中附加一个控制平面块：
 
 ```markdown
-CONTROL PLANE
+控制平面
 -------------
-Sessions:
-- aktif session ID veya alias
-- her aktif worker için branch + worktree yolu
-- uygulanabilir durumlarda tmux pane veya detached session adı
+会话：
+- 活动会话 ID 或别名
+- 每个活动工作线程的分支 + 工作树路径
+- 适用时的 tmux 窗格或分离会话名称
 
-Diffs:
-- git status özeti
-- dokunulan dosyalar için git diff --stat
-- merge/çakışma risk notları
+差异：
+- git 状态摘要
+- 已修改文件的 git diff --stat
+- 合并/冲突风险说明
 
-Approvals:
-- bekleyen kullanıcı onayları
-- onay bekleyen bloke adımlar
+审批：
+- 待处理的用户审批
+- 等待确认的受阻步骤
 
-Telemetry:
-- son aktivite timestamp'i veya idle sinyali
-- tahmini token veya cost drift
-- hook'lar veya reviewer'lar tarafından bildirilen policy olayları
+遥测：
+- 最后活动时间戳或空闲信号
+- 预估的令牌或成本漂移
+- 由钩子或审查器引发的策略事件
 ```
 
-Bu planner, implementer, reviewer ve loop worker'larını operatör yüzeyinden anlaşılır tutar.
+这使得规划者、实施者、审查者和循环工作器在操作员界面上保持清晰可辨。
 
-## Argümanlar
+## 参数
 
 $ARGUMENTS:
-- `feature <description>` - Tam özellik iş akışı
-- `bugfix <description>` - Bug düzeltme iş akışı
-- `refactor <description>` - Refactoring iş akışı
-- `security <description>` - Güvenlik review iş akışı
-- `custom <agents> <description>` - Özel agent dizisi
 
-## Özel Workflow Örneği
+* `feature <description>` - 完整功能工作流
+* `bugfix <description>` - 错误修复工作流
+* `refactor <description>` - 重构工作流
+* `security <description>` - 安全审查工作流
+* `custom <agents> <description>` - 自定义代理序列
+
+## 自定义工作流示例
 
 ```
-/orchestrate custom "architect,tdd-guide,code-reviewer" "Caching katmanını yeniden tasarla"
+/orchestrate 自定义 "architect,tdd-guide,code-reviewer" "重新设计缓存层"
 ```
 
-## İpuçları
+## 提示
 
-1. **Karmaşık özellikler için planner ile başla**
-2. **Merge'den önce her zaman code-reviewer dahil et**
-3. **Auth/ödeme/PII için security-reviewer kullan**
-4. **Handoff'ları kısa tut** - sonraki agent'ın ihtiyaç duyduğu şeye odaklan
-5. **Gerekirse agent'lar arasında doğrulama çalıştır**
+1. **从规划代理开始**处理复杂功能
+2. **始终在合并前包含代码审查代理**
+3. 处理认证/支付/个人身份信息时**使用安全审查代理**
+4. **保持交接文档简洁** - 关注下一个代理需要什么
+5. 如有需要，**在代理之间运行验证**

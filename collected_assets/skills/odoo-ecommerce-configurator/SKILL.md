@@ -1,9 +1,10 @@
 ---
 name: odoo-ecommerce-configurator
-description: "Expert guide for Odoo eCommerce and Website: product catalog, payment providers, shipping methods, SEO, and order-to-fulfillment workflow."
-risk: critical
-source: "self"
-date_added: "2026-03-04"
+description: 'Expert guide for Odoo eCommerce and Website: product catalog, payment providers, shipping methods, SEO, and order-to-fulfillment workflow.'
+metadata:
+  aas-risk: critical
+  aas-source: self
+  aas-date-added: '2026-03-04'
 ---
 
 # Odoo eCommerce Configurator

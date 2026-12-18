@@ -1,9 +1,10 @@
 ---
 name: pr-writer
-description: "Create pull requests following Sentry's engineering practices."
-risk: critical
-source: community
-date_added: "2026-01-30"
+description: Create pull requests following Sentry's engineering practices.
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-01-30'
 ---
 
 # PR Writer

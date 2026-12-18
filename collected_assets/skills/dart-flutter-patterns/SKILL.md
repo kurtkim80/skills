@@ -1,36 +1,37 @@
 ---
 name: dart-flutter-patterns
-description: Production-ready Dart and Flutter patterns covering null safety, immutable state with Freezed, async composition, widget architecture, state management (BLoC, Riverpod, Provider), GoRouter navigation with auth guards, Dio networking, error handling, and testing. Use when writing or reviewing Dart and Flutter code — state, widgets, navigation, networking, or architecture.
-metadata:
-  origin: ECC
+description: 生产就绪的 Dart 和 Flutter 模式，涵盖空安全、不可变状态、异步组合、Widget 架构、流行的状态管理框架（BLoC、Riverpod、Provider）、GoRouter 导航、Dio 网络请求、Freezed 代码生成和整洁架构。
+origin: ECC
 ---
 
-# Dart/Flutter Patterns
+# Dart/Flutter 模式
 
-## When to Use
+## 使用场景
 
-Use this skill when:
-- Starting a new Flutter feature and need idiomatic patterns for state management, navigation, or data access
-- Reviewing or writing Dart code and need guidance on null safety, sealed types, or async composition
-- Setting up a new Flutter project and choosing between BLoC, Riverpod, or Provider
-- Implementing secure HTTP clients, WebView integration, or local storage
-- Writing tests for Flutter widgets, Cubits, or Riverpod providers
-- Wiring up GoRouter with authentication guards
+在以下情况使用此技能：
 
-## How It Works
+* 开始新的 Flutter 功能，需要状态管理、导航或数据访问的惯用模式
+* 审查或编写 Dart 代码，需要空安全、密封类型或异步组合的指导
+* 搭建新的 Flutter 项目，在 BLoC、Riverpod 或 Provider 之间做选择
+* 实现安全的 HTTP 客户端、WebView 集成或本地存储
+* 为 Flutter 组件、Cubit 或 Riverpod 提供者编写测试
+* 使用认证守卫配置 GoRouter
 
-This skill provides copy-paste-ready Dart/Flutter code patterns organized by concern:
-1. **Null safety** — avoid `!`, prefer `?.`/`??`/pattern matching
-2. **Immutable state** — sealed classes, `freezed`, `copyWith`
-3. **Async composition** — concurrent `Future.wait`, safe `BuildContext` after `await`
-4. **Widget architecture** — extract to classes (not methods), `const` propagation, scoped rebuilds
-5. **State management** — BLoC/Cubit events, Riverpod notifiers and derived providers
-6. **Navigation** — GoRouter with reactive auth guards via `refreshListenable`
-7. **Networking** — Dio with interceptors, token refresh with one-time retry guard
-8. **Error handling** — global capture, `ErrorWidget.builder`, crashlytics wiring
-9. **Testing** — unit (BLoC test), widget (ProviderScope overrides), fakes over mocks
+## 工作原理
 
-## Examples
+此技能提供按关注点组织的、可直接复制粘贴的 Dart/Flutter 代码模式：
+
+1. **空安全** — 避免 `!`，优先使用 `?.`/`??`/模式匹配
+2. **不可变状态** — 密封类、`freezed`、`copyWith`
+3. **异步组合** — 并发 `Future.wait`、`BuildContext` 后安全使用 `await`
+4. **组件架构** — 提取为类（而非方法）、`const` 传播、作用域重建
+5. **状态管理** — BLoC/Cubit 事件、Riverpod 通知器和派生提供者
+6. **导航** — 通过 `refreshListenable` 实现带响应式认证守卫的 GoRouter
+7. **网络请求** — 带拦截器的 Dio、带一次性重试守卫的令牌刷新
+8. **错误处理** — 全局捕获、`ErrorWidget.builder`、Crashlytics 集成
+9. **测试** — 单元测试（BLoC 测试）、组件测试（ProviderScope 覆盖）、使用假对象而非模拟对象
+
+## 示例
 
 ```dart
 // Sealed state — prevents impossible states
@@ -62,15 +63,15 @@ double cartTotal(Ref ref) {
 }
 ```
 
----
+***
 
-Practical, production-ready patterns for Dart and Flutter applications. Library-agnostic where possible, with explicit coverage of the most common ecosystem packages.
+适用于 Dart 和 Flutter 应用程序的实用、生产就绪模式。尽可能保持库无关性，并明确覆盖最常见的生态系统包。
 
----
+***
 
-## 1. Null Safety Fundamentals
+## 1. 空安全基础
 
-### Prefer Patterns Over Bang Operator
+### 优先使用模式而非感叹号操作符
 
 ```dart
 // BAD — crashes at runtime if null
@@ -92,7 +93,7 @@ String getUserName(User? user) {
 }
 ```
 
-### Avoid `late` Overuse
+### 避免过度使用 `late`
 
 ```dart
 // BAD — defers null error to runtime
@@ -112,11 +113,11 @@ void initState() {
 }
 ```
 
----
+***
 
-## 2. Immutable State
+## 2. 不可变状态
 
-### Sealed Classes for State Hierarchies
+### 状态层次结构的密封类
 
 ```dart
 sealed class UserState {}
@@ -144,7 +145,7 @@ Widget buildFrom(UserState state) => switch (state) {
 };
 ```
 
-### Freezed for Boilerplate-Free Immutability
+### 使用 Freezed 实现无模板代码的不可变性
 
 ```dart
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -171,11 +172,11 @@ final json = user.toJson();
 final fromJson = User.fromJson(json);
 ```
 
----
+***
 
-## 3. Async Composition
+## 3. 异步组合
 
-### Structured Concurrency with Future.wait
+### 使用 Future.wait 的结构化并发
 
 ```dart
 Future<DashboardData> loadDashboard(UserRepository users, OrderRepository orders) async {
@@ -189,7 +190,7 @@ Future<DashboardData> loadDashboard(UserRepository users, OrderRepository orders
 }
 ```
 
-### Stream Patterns
+### 流模式
 
 ```dart
 // Repository exposes reactive streams for live data
@@ -210,7 +211,7 @@ StreamBuilder<List<Item>>(
 )
 ```
 
-### BuildContext After Await
+### Await 后的 BuildContext
 
 ```dart
 // CRITICAL — always check mounted after any await in StatefulWidget
@@ -229,11 +230,11 @@ Future<void> _handleSubmit() async {
 }
 ```
 
----
+***
 
-## 4. Widget Architecture
+## 4. 组件架构
 
-### Extract to Classes, Not Methods
+### 提取为类，而非方法
 
 ```dart
 // BAD — private method returning widget, prevents optimization
@@ -259,7 +260,7 @@ class _PageHeader extends StatelessWidget {
 }
 ```
 
-### const Propagation
+### const 传播
 
 ```dart
 // BAD — new instances every rebuild
@@ -275,7 +276,7 @@ child: const Padding(
 )
 ```
 
-### Scoped Rebuilds
+### 作用域重建
 
 ```dart
 // BAD — entire page rebuilds on every counter change
@@ -320,9 +321,9 @@ class _CounterDisplay extends ConsumerWidget {
 }
 ```
 
----
+***
 
-## 5. State Management: BLoC/Cubit
+## 5. 状态管理：BLoC/Cubit
 
 ```dart
 // Cubit — synchronous or simple async state
@@ -357,9 +358,9 @@ BlocBuilder<AuthCubit, AuthState>(
 )
 ```
 
----
+***
 
-## 6. State Management: Riverpod
+## 6. 状态管理：Riverpod
 
 ```dart
 // Auto-dispose async provider
@@ -410,9 +411,9 @@ double cartTotal(Ref ref) {
 }
 ```
 
----
+***
 
-## 7. Navigation with GoRouter
+## 7. 使用 GoRouter 的导航
 
 ```dart
 final router = GoRouter(
@@ -443,9 +444,9 @@ final router = GoRouter(
 );
 ```
 
----
+***
 
-## 8. HTTP with Dio
+## 8. 使用 Dio 的 HTTP 请求
 
 ```dart
 final dio = Dio(BaseOptions(
@@ -488,9 +489,9 @@ class UserApiDataSource {
 }
 ```
 
----
+***
 
-## 9. Error Handling Architecture
+## 9. 错误处理架构
 
 ```dart
 // Global error capture — set up in main()
@@ -518,9 +519,9 @@ class App extends StatelessWidget {
 }
 ```
 
----
+***
 
-## 10. Testing Quick Reference
+## 10. 测试快速参考
 
 ```dart
 // Unit test — use case
@@ -550,15 +551,15 @@ testWidgets('CartBadge shows item count', (tester) async {
 });
 ```
 
----
+***
 
-## References
+## 参考
 
-- [Effective Dart: Design](https://dart.dev/effective-dart/design)
-- [Flutter Performance Best Practices](https://docs.flutter.dev/perf/best-practices)
-- [Riverpod Documentation](https://riverpod.dev/)
-- [BLoC Library](https://bloclibrary.dev/)
-- [GoRouter](https://pub.dev/packages/go_router)
-- [Freezed](https://pub.dev/packages/freezed)
-- Skill: `flutter-dart-code-review` — comprehensive review checklist
-- Rules: `rules/dart/` — coding style, patterns, security, testing, hooks
+* [Effective Dart: 设计](https://dart.dev/effective-dart/design)
+* [Flutter 性能最佳实践](https://docs.flutter.dev/perf/best-practices)
+* [Riverpod 文档](https://riverpod.dev/)
+* [BLoC 库](https://bloclibrary.dev/)
+* [GoRouter](https://pub.dev/packages/go_router)
+* [Freezed](https://pub.dev/packages/freezed)
+* 技能：`flutter-dart-code-review` — 全面审查清单
+* 规则：`rules/dart/` — 编码风格、模式、安全性、测试、钩子

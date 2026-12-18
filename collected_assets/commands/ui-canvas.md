@@ -1,35 +1,24 @@
 ---
-description: Preview a UI component mockup in the browser UI Canvas where the user hand-edits it (move, resize, text, delete, restyle), tests it across viewports, chats with you, and clicks Save and Finish; you then build the exported design for real. Thin entrypoint over the ui-canvas skill.
+description: UI コンポーネントのモックアップをブラウザの UI Canvas でプレビューし、ユーザーが直接編集（移動、リサイズ、テキスト、削除、再スタイル）し、ビューポートをまたいでテストし、あなたとチャットし、Save and Finish をクリックします。その後、エクスポートされたデザインを実際に構築します。ui-canvas スキルに対する薄いエントリーポイント。
 argument-hint: "[path/to/component.html] [--viewport mobile|desktop|WxH]"
 ---
 
 # UI Canvas Command
 
-Opens a self-contained HTML mockup in the UI Canvas, ECC's browser preview
-surface, where the user adjusts the component directly, switches between
-desktop, mobile, and exact dimensions, chats with you, and finishes with the
-edited design exported for you to implement.
+自己完結した HTML モックアップを UI Canvas — ECC のブラウザプレビュー画面 — で開きます。ユーザーはコンポーネントを直接調整し、デスクトップ、モバイル、正確な寸法を切り替え、あなたとチャットし、編集済みデザインをエクスポートして仕上げます。それをあなたが実装します。
 
-This command is a thin entry point over the `ui-canvas` skill. Follow that
-skill for the mockup rules, the feedback JSON, and what to do with the
-export.
+このコマンドは `ui-canvas` スキルに対する薄いエントリーポイントです。モックアップのルール、フィードバック JSON、エクスポートの扱いはそのスキルに従ってください。
 
-## What This Command Does
+## このコマンドの動作
 
-1. Resolve the mockup: the given path, else write one for the component the
-   user is discussing (`.claude/previews/<name>.html`, real brand tokens,
-   realistic copy), else ask what to preview.
-2. `ecc-ui-canvas open <file> [--viewport …] [--title …]` opens the browser.
-3. `ecc-ui-canvas await <file>` blocks (run it in the background) until the
-   user chats, clicks Apply to file, clicks Save and Finish, or ends.
-4. On `chat`: signal `typing --state thinking`, edit the mockup file (the
-   preview live-reloads and keeps their pending edits), answer with
-   `await <file> --reply "…"`, repeat.
-5. On `edits`: rewrite the mockup from `exportPath`, then acknowledge its feedback ID with `await <file> --ack fb-123 --reply "…"` and keep listening. Acknowledge only batches actually incorporated; unrelated saves retain queued edits.
-6. On `finish`: read `exportPath` and `editsPath`, implement that exact
-   design in the real component, commit per repo rules, report in chat.
+1. モックアップを解決します：指定されたパス、なければユーザーが議論しているコンポーネント用に1つ書きます（`.claude/previews/<name>.html`、実在のブランドトークン、現実的なコピー）、なければ何をプレビューするか尋ねます。
+2. `ecc-ui-canvas open <file> [--viewport …] [--title …]` でブラウザを開きます。
+3. `ecc-ui-canvas await <file>` は、ユーザーがチャットするか、Apply to file をクリックするか、Save and Finish をクリックするか、終了するまでブロックします（バックグラウンドで実行します）。
+4. `chat` の場合：`typing --state thinking` を合図し、モックアップファイルを編集し（プレビューはライブリロードし、保留中の編集を保持します）、`await <file> --reply "…"` で返答し、繰り返します。
+5. `edits` の場合：`exportPath` からモックアップを書き直し、そのフィードバック ID を `await <file> --ack fb-123 --reply "…"` で確認応答し、待機を続けます。実際に取り込んだバッチだけを確認応答します。無関係な保存ではキューに入った編集が保持されます。
+6. `finish` の場合：`exportPath` と `editsPath` を読み、その正確なデザインを実際のコンポーネントに実装し、リポジトリのルールに従ってコミットし、チャットで報告します。
 
-## Example
+## 例
 
 ```
 User: /ui-canvas .claude/previews/pricing-card.html --viewport mobile
@@ -41,9 +30,9 @@ Assistant: (typing → edits background to var(--gray-800) → replies in-canvas
 Assistant: Pricing card approved in the canvas: 5 hand edits plus the gray background. Porting the exported design into PricingCard.tsx now.
 ```
 
-## Related
+## 関連
 
-- `ui-canvas` skill: mockup rules, feedback JSON shapes, export handling
-- `/plan-canvas`: the document review counterpart (same server)
-- `frontend-design-direction`, `artifact-design`: visual guidance for the mockup
-- Source: `scripts/ui-canvas.js`, `scripts/lib/ui-canvas/`
+- `ui-canvas` スキル：モックアップのルール、フィードバック JSON の形状、エクスポートの処理
+- `/plan-canvas`：ドキュメントレビューの対向コマンド（同じサーバー）
+- `frontend-design-direction`、`artifact-design`：モックアップの視覚ガイダンス
+- ソース：`scripts/ui-canvas.js`、`scripts/lib/ui-canvas/`

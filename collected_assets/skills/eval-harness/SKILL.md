@@ -1,270 +1,304 @@
 ---
 name: eval-harness
-description: Eval-driven development (EDD) ilkelerini uygulayan Claude Code oturumları için formal değerlendirme çerçevesi
+description: 克劳德代码会话的正式评估框架，实施评估驱动开发（EDD）原则
 origin: ECC
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
-# Eval Harness Skill
+# Eval Harness 技能
 
-Claude Code oturumları için eval-driven development (EDD) ilkelerini uygulayan formal değerlendirme çerçevesi.
+一个用于 Claude Code 会话的正式评估框架，实现了评估驱动开发 (EDD) 原则。
 
-## Ne Zaman Aktifleştirmeli
+## 何时激活
 
-- AI destekli iş akışları için eval-driven development (EDD) kurarken
-- Claude Code görev tamamlama için geçti/kaldı kriterleri tanımlarken
-- pass@k metrikleriyle agent güvenilirliğini ölçerken
-- Prompt veya agent değişiklikleri için regresyon test paketleri oluştururken
-- Model versiyonları arasında agent performansını benchmark ederken
+* 为 AI 辅助工作流程设置评估驱动开发 (EDD)
+* 定义 Claude Code 任务完成的标准（通过/失败）
+* 使用 pass@k 指标衡量代理可靠性
+* 为提示或代理变更创建回归测试套件
+* 跨模型版本对代理性能进行基准测试
 
-## Felsefe
+## 理念
 
-Eval-Driven Development, eval'ları "AI geliştirmenin birim testleri" olarak ele alır:
-- İmplementasyondan ÖNCE beklenen davranışı tanımla
-- Geliştirme sırasında eval'ları sürekli çalıştır
-- Her değişiklikle regresyonları izle
-- Güvenilirlik ölçümü için pass@k metriklerini kullan
+评估驱动开发将评估视为 "AI 开发的单元测试"：
 
-## Eval Tipleri
+* 在实现 **之前** 定义预期行为
+* 在开发过程中持续运行评估
+* 跟踪每次更改的回归情况
+* 使用 pass@k 指标来衡量可靠性
 
-### Capability Eval'ları
-Claude'un daha önce yapamadığı bir şeyi yapıp yapamadığını test et:
+## 评估类型
+
+### 能力评估
+
+测试 Claude 是否能完成之前无法完成的事情：
+
 ```markdown
-[CAPABILITY EVAL: feature-name]
-Görev: Claude'un başarması gereken şeyin açıklaması
-Başarı Kriterleri:
-  - [ ] Kriter 1
-  - [ ] Kriter 2
-  - [ ] Kriter 3
-Beklenen Çıktı: Beklenen sonucun açıklaması
+[能力评估：功能名称]
+任务：描述 Claude 应完成的工作
+成功标准：
+  - [ ] 标准 1
+  - [ ] 标准 2
+  - [ ] 标准 标准 3
+预期输出：对预期结果的描述
+
 ```
 
-### Regression Eval'ları
-Değişikliklerin mevcut fonksiyonaliteyi bozmadığından emin ol:
+### 回归评估
+
+确保更改不会破坏现有功能：
+
 ```markdown
-[REGRESSION EVAL: feature-name]
-Baseline: SHA veya checkpoint adı
-Testler:
-  - existing-test-1: PASS/FAIL
-  - existing-test-2: PASS/FAIL
-  - existing-test-3: PASS/FAIL
-Sonuç: X/Y geçti (önceden Y/Y)
+[回归评估：功能名称]
+基线：SHA 或检查点名称
+测试：
+  - 现有测试-1：通过/失败
+  - 现有测试-2：通过/失败
+  - 现有测试-3：通过/失败
+结果：X/Y 通过（之前为 Y/Y）
+
 ```
 
-## Grader Tipleri
+## 评分器类型
 
-### 1. Code-Based Grader
-Kod kullanarak deterministik kontroller:
+### 1. 基于代码的评分器
+
+使用代码进行确定性检查：
+
 ```bash
-# Dosyanın beklenen pattern içerip içermediğini kontrol et
+# Check if file contains expected pattern
 grep -q "export function handleAuth" src/auth.ts && echo "PASS" || echo "FAIL"
 
-# Testlerin geçip geçmediğini kontrol et
+# Check if tests pass
 npm test -- --testPathPattern="auth" && echo "PASS" || echo "FAIL"
 
-# Build'in başarılı olup olmadığını kontrol et
+# Check if build succeeds
 npm run build && echo "PASS" || echo "FAIL"
 ```
 
-### 2. Model-Based Grader
-Açık uçlu çıktıları değerlendirmek için Claude kullan:
+### 2. 基于模型的评分器
+
+使用 Claude 来评估开放式输出：
+
 ```markdown
 [MODEL GRADER PROMPT]
-Aşağıdaki kod değişikliğini değerlendir:
-1. Belirtilen sorunu çözüyor mu?
-2. İyi yapılandırılmış mı?
-3. Edge case'ler işleniyor mu?
-4. Hata işleme uygun mu?
+评估以下代码变更：
+1. 它是否解决了所述问题？
+2. 它的结构是否良好？
+3. 是否处理了边界情况？
+4. 错误处理是否恰当？
 
-Puan: 1-5 (1=kötü, 5=mükemmel)
-Gerekçe: [açıklama]
+评分：1-5 (1=差，5=优秀)
+推理：[解释]
+
 ```
 
-### 3. Human Grader
-Manuel inceleme için işaretle:
+### 3. 人工评分器
+
+标记为需要手动审查：
+
 ```markdown
 [HUMAN REVIEW REQUIRED]
-Değişiklik: Neyin değiştiğinin açıklaması
-Sebep: Neden insan incelemesi gerekli
-Risk Seviyesi: DÜŞÜK/ORTA/YÜKSEK
+变更：对更改内容的描述
+原因：为何需要人工审核
+风险等级：低/中/高
+
 ```
 
-## Metrikler
+## 指标
 
 ### pass@k
-"k denemede en az bir başarı"
-- pass@1: İlk deneme başarı oranı
-- pass@3: 3 denemede başarı
-- Tipik hedef: pass@3 > %90
+
+"k 次尝试中至少成功一次"
+
+* pass@1：首次尝试成功率
+* pass@3：3 次尝试内成功率
+* 典型目标：pass@3 > 90%
 
 ### pass^k
-"Tüm k denemeler başarılı"
-- Güvenilirlik için daha yüksek çıta
-- pass^3: Ardışık 3 başarı
-- Kritik yollar için kullan
 
-## Eval İş Akışı
+"所有 k 次试验都成功"
 
-### 1. Tanımla (Kodlamadan Önce)
+* 更高的可靠性门槛
+* pass^3：连续 3 次成功
+* 用于关键路径
+
+## 评估工作流程
+
+### 1. 定义（编码前）
+
 ```markdown
-## EVAL DEFINITION: feature-xyz
+## 评估定义：功能-xyz
 
-### Capability Eval'ları
-1. Yeni kullanıcı hesabı oluşturabilir
-2. Email formatını doğrulayabilir
-3. Şifreyi güvenli şekilde hash'leyebilir
+### 能力评估
+1. 可以创建新用户账户
+2. 可以验证电子邮件格式
+3. 可以安全地哈希密码
 
-### Regression Eval'ları
-1. Mevcut login hala çalışıyor
-2. Oturum yönetimi değişmedi
-3. Logout akışı sağlam
+### 回归评估
+1. 现有登录功能仍然有效
+2. 会话管理未改变
+3. 注销流程完整
 
-### Başarı Metrikleri
-- capability eval'lar için pass@3 > %90
-- regression eval'lar için pass^3 = %100
+### 成功指标
+- 能力评估的 pass@3 > 90%
+- 回归评估的 pass^3 = 100%
+
 ```
 
-### 2. Uygula
-Tanımlanan eval'ları geçmek için kod yaz.
+### 2. 实现
 
-### 3. Değerlendir
+编写代码以通过已定义的评估。
+
+### 3. 评估
+
 ```bash
-# Capability eval'ları çalıştır
-[Her capability eval'ı çalıştır, PASS/FAIL kaydet]
+# Run capability evals
+[Run each capability eval, record PASS/FAIL]
 
-# Regression eval'ları çalıştır
+# Run regression evals
 npm test -- --testPathPattern="existing"
 
-# Rapor oluştur
+# Generate report
 ```
 
-### 4. Rapor
+### 4. 报告
+
 ```markdown
-EVAL REPORT: feature-xyz
+评估报告：功能-xyz
 ========================
 
-Capability Eval'ları:
-  create-user:     PASS (pass@1)
-  validate-email:  PASS (pass@2)
-  hash-password:   PASS (pass@1)
-  Genel:           3/3 geçti
+能力评估：
+  创建用户：    通过（通过@1）
+  验证邮箱：    通过（通过@2）
+  哈希密码：    通过（通过@1）
+  总计：         3/3 通过
 
-Regression Eval'ları:
-  login-flow:      PASS
-  session-mgmt:    PASS
-  logout-flow:     PASS
-  Genel:           3/3 geçti
+回归评估：
+  登录流程：     通过
+  会话管理：     通过
+  登出流程：     通过
+  总计：         3/3 通过
 
-Metrikler:
-  pass@1: %67 (2/3)
-  pass@3: %100 (3/3)
+指标：
+  通过@1： 67% (2/3)
+  通过@3： 100% (3/3)
 
-Durum: İNCELEMEYE HAZIR
+状态：准备就绪，待审核
+
 ```
 
-## Entegrasyon Kalıpları
+## 集成模式
 
-### İmplementasyondan Önce
+### 实施前
+
 ```
 /eval define feature-name
 ```
-`.claude/evals/feature-name.md` konumunda eval tanım dosyası oluşturur
 
-### İmplementasyon Sırasında
+在 `.claude/evals/feature-name.md` 处创建评估定义文件
+
+### 实施过程中
+
 ```
 /eval check feature-name
 ```
-Mevcut eval'ları çalıştırır ve durumu raporlar
 
-### İmplementasyondan Sonra
+运行当前评估并报告状态
+
+### 实施后
+
 ```
-/eval report feature-name
+/eval 报告 功能名称
 ```
-Tam eval raporu oluşturur
 
-## Eval Depolama
+生成完整的评估报告
 
-Eval'ları projede sakla:
+## 评估存储
+
+将评估存储在项目中：
+
 ```
 .claude/
   evals/
-    feature-xyz.md      # Eval tanımı
-    feature-xyz.log     # Eval çalıştırma geçmişi
-    baseline.json       # Regression baseline'ları
+    feature-xyz.md      # Eval定义
+    feature-xyz.log     # Eval运行历史
+    baseline.json       # 回归基线
 ```
 
-## En İyi Uygulamalar
+## 最佳实践
 
-1. **Kodlamadan ÖNCE eval'ları tanımla** - Başarı kriterleri hakkında net düşünmeyi zorlar
-2. **Eval'ları sık çalıştır** - Regresyonları erken yakala
-3. **pass@k'yı zaman içinde izle** - Güvenilirlik trendlerini gözle
-4. **Mümkün olduğunda code grader kullan** - Deterministik > olasılıksal
-5. **Güvenlik için insan incelemesi** - Güvenlik kontrollerini asla tam otomatikleştirme
-6. **Eval'ları hızlı tut** - Yavaş eval'lar çalıştırılmaz
-7. **Eval'ları kodla versiyonla** - Eval'lar birinci sınıf artifact'lardır
+1. **在编码前定义评估** - 强制清晰地思考成功标准
+2. **频繁运行评估** - 及早发现回归问题
+3. **随时间跟踪 pass@k** - 监控可靠性趋势
+4. **尽可能使用代码评分器** - 确定性 > 概率性
+5. **对安全性进行人工审查** - 永远不要完全自动化安全检查
+6. **保持评估快速** - 缓慢的评估不会被运行
+7. **评估与代码版本化** - 评估是一等工件
 
-## Örnek: Kimlik Doğrulama Ekleme
+## 示例：添加身份验证
 
 ```markdown
-## EVAL: add-authentication
+## EVAL：添加身份验证
 
-### Faz 1: Tanımla (10 dk)
-Capability Eval'ları:
-- [ ] Kullanıcı email/şifre ile kayıt olabilir
-- [ ] Kullanıcı geçerli kimlik bilgileriyle giriş yapabilir
-- [ ] Geçersiz kimlik bilgileri uygun hatayla reddedilir
-- [ ] Oturumlar sayfa yeniden yüklemelerinde kalıcıdır
-- [ ] Logout oturumu temizler
+### 第 1 阶段：定义 (10 分钟)
+能力评估：
+- [ ] 用户可以使用邮箱/密码注册
+- [ ] 用户可以使用有效凭证登录
+- [ ] 无效凭证被拒绝并显示适当的错误
+- [ ] 会话在页面重新加载后保持
+- [ ] 登出操作清除会话
 
-Regression Eval'ları:
-- [ ] Halka açık rotalar hala erişilebilir
-- [ ] API yanıtları değişmedi
-- [ ] Veritabanı şeması uyumlu
+回归评估：
+- [ ] 公共路由仍可访问
+- [ ] API 响应未改变
+- [ ] 数据库模式兼容
 
-### Faz 2: Uygula (değişir)
-[Kod yaz]
+### 第 2 阶段：实施 (时间不定)
+[编写代码]
 
-### Faz 3: Değerlendir
-Çalıştır: /eval check add-authentication
+### 第 3 阶段：评估
+运行：/eval check add-authentication
 
-### Faz 4: Raporla
-EVAL REPORT: add-authentication
+### 第 4 阶段：报告
+评估报告：添加身份验证
 ==============================
-Capability: 5/5 geçti (pass@3: %100)
-Regression: 3/3 geçti (pass^3: %100)
-Durum: YAYINLA
+能力：5/5 通过 (pass@3: 100%)
+回归：3/3 通过 (pass^3: 100%)
+状态：可以发布
+
 ```
 
-## Product Eval'ları (v1.8)
+## 产品评估 (v1.8)
 
-Davranış kalitesi sadece birim testlerle yakalanamadığında product eval'ları kullan.
+当单元测试无法单独捕获行为质量时，使用产品评估。
 
-### Grader Tipleri
+### 评分器类型
 
-1. Code grader (deterministik assertion'lar)
-2. Rule grader (regex/şema kısıtlamaları)
-3. Model grader (LLM-as-judge rubric)
-4. Human grader (belirsiz çıktılar için manuel karar)
+1. 代码评分器（确定性断言）
+2. 规则评分器（正则表达式/模式约束）
+3. 模型评分器（LLM 作为评判者的评估准则）
+4. 人工评分器（针对模糊输出的人工裁定）
 
-### pass@k Kılavuzu
+### pass@k 指南
 
-- `pass@1`: doğrudan güvenilirlik
-- `pass@3`: kontrollü yeniden denemeler altında pratik güvenilirlik
-- `pass^3`: kararlılık testi (3 çalıştırmanın tümü geçmeli)
+* `pass@1`：直接可靠性
+* `pass@3`：受控重试下的实际可靠性
+* `pass^3`：稳定性测试（所有 3 次运行必须通过）
 
-Önerilen eşikler:
-- Capability eval'ları: pass@3 >= 0.90
-- Regression eval'ları: yayın-kritik yollar için pass^3 = 1.00
+推荐阈值：
 
-### Eval Anti-Kalıpları
+* 能力评估：pass@3 >= 0.90
+* 回归评估：对于发布关键路径，pass^3 = 1.00
 
-- Prompt'ları bilinen eval örneklerine overfitting yapmak
-- Sadece mutlu-yol çıktılarını ölçmek
-- Geçme oranlarını kovalamken maliyet ve gecikme kaymasını görmezden gelmek
-- Yayın kapılarında kararsız grader'lara izin vermek
+### 评估反模式
 
-### Minimal Eval Artifact Düzeni
+* 将提示过度拟合到已知的评估示例
+* 仅测量正常路径输出
+* 在追求通过率时忽略成本和延迟漂移
+* 在发布关卡中允许不稳定的评分器
 
-- `.claude/evals/<feature>.md` tanımı
-- `.claude/evals/<feature>.log` çalıştırma geçmişi
-- `docs/releases/<version>/eval-summary.md` yayın snapshot'ı
+### 最小评估工件布局
+
+* `.claude/evals/<feature>.md` 定义
+* `.claude/evals/<feature>.log` 运行历史
+* `docs/releases/<version>/eval-summary.md` 发布快照

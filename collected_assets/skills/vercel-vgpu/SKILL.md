@@ -1,15 +1,16 @@
 ---
-name: "vercel-vgpu"
-description: "Build and profile WGSL shaders and WebGPU passes using the installed vgpu package and version-matched documentation."
-category: "development"
-risk: "critical"
-source: "https://github.com/vercel-labs/vgpu/tree/61779b7d15cc40a0058e4ade0457b8dbf717319e/skills/vgpu"
-source_repo: "vercel-labs/vgpu"
-source_type: "community"
-license: "MIT"
-license_source: "https://github.com/vercel-labs/vgpu/blob/61779b7d15cc40a0058e4ade0457b8dbf717319e/LICENSE"
-author: "Vercel, Inc."
-date_added: "2026-11-19"
+name: vercel-vgpu
+description: Build and profile WGSL shaders and WebGPU passes using the installed vgpu package and version-matched documentation.
+license: MIT
+metadata:
+  aas-category: development
+  aas-risk: critical
+  aas-source: https://github.com/vercel-labs/vgpu/tree/61779b7d15cc40a0058e4ade0457b8dbf717319e/skills/vgpu
+  aas-source-repo: vercel-labs/vgpu
+  aas-source-type: community
+  aas-license-source: https://github.com/vercel-labs/vgpu/blob/61779b7d15cc40a0058e4ade0457b8dbf717319e/LICENSE
+  aas-author: Vercel, Inc.
+  aas-date-added: '2026-11-19'
 ---
 
 # Build and Profile vgpu WebGPU Apps

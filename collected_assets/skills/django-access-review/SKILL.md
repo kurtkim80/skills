@@ -1,11 +1,11 @@
 ---
 name: django-access-review
-description: "Use when reviewing Django or DRF access control: trace authorization flows, IDOR risks, object permissions, query scoping and tenant isolation before proposing a verified fix."
-risk: critical
-source: community
-date_added: "2026-03-06"
+description: 'Use when reviewing Django or DRF access control: trace authorization flows, IDOR risks, object permissions, query scoping and tenant isolation before proposing a verified fix.'
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-03-06'
 ---
-
 
 <!--
 Reference material based on OWASP Cheat Sheet Series (CC BY-SA 4.0)

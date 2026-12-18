@@ -1,14 +1,14 @@
 ---
-description: Sweep blocked epic issues and reopen anything whose dependencies are closed.
+description: ブロックされたエピックIssueを走査し、依存関係が完了したものの調整ステートをreadyへ移します。GitHub Issue自体は再オープンしません。
 ---
 
 # /epic-unblock
 
-Sweep blocked epics whose declared dependencies are complete.
+宣言された依存関係が完了した、ブロック中のエピックを走査します。
 
-If a source-only plugin install reports missing `sql.js`, install ECC’s locked production dependencies once with `npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts`. Replace `<ecc-runtime-root>` with the installed ECC directory.
+ソースのみのプラグイン環境で `sql.js` が見つからない場合は、`npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts` でECCのロック済み本番依存関係を導入します。`<ecc-runtime-root>` はECCのインストール先です。
 
-Use a trusted ECC checkout or plugin directory with ECC’s own `package.json` and `package-lock.json` for the locked install, not the OpenCode config directory. When running a copied OpenCode script, set `NODE_PATH="<ecc-runtime-root>/node_modules"` in the host environment so it can use those installed dependencies. For an ECC checkout or a project-scoped install you trust, set `CLAUDE_PLUGIN_ROOT` explicitly to that directory; the working directory alone does not select executable scripts.
+ロック済み依存関係の導入先には、ECC自身の `package.json` と `package-lock.json` を含む信頼済みチェックアウトまたはプラグインのディレクトリを指定します。OpenCodeの設定ディレクトリは使いません。コピーしたOpenCodeスクリプトを実行する場合は、ホスト環境で `export NODE_PATH="<ecc-runtime-root>/node_modules"` で環境へ公開します。信頼済みのECCチェックアウトやプロジェクト内インストールを使う場合は、`export CLAUDE_PLUGIN_ROOT="<trusted-ecc-root>"` でそのディレクトリを環境へ公開します。作業ディレクトリだけでは実行スクリプトは選択されません。
 
 ```bash
 IFS= read -r ECC_ROOT <<'ECC_PLUGIN_ROOT_LITERAL'
@@ -27,13 +27,17 @@ fi
 node "$ECC_ROOT/scripts/github-coordination.js" unblock --repo <owner/repo>
 ```
 
-What this does:
+実行内容：
 
-1. Scans epic issues in the repository.
-2. Checks each blocked epic's dependency list.
-3. Moves fully unblocked epics to ready.
-4. Updates labels, comments, and local snapshots.
+1. リポジトリ内のエピックIssueを走査します。
+2. ブロック中のエピックごとに依存リストを確認します。
+3. 依存関係の検査を満たしたエピックの調整ステートを ready へ移します。
+4. ラベル・コメント・ローカルスナップショットを更新します。
 
-Compatibility aliases:
+既定の走査上限はクエリごとに100件です。対象が多い場合は `--limit <N>` を指定してください。全件同期や全依存関係の発見は保証されません。
+
+依存関係が空のblockedエピックも、ブロック理由に関係なくreadyへ移ります。レビューのchanges-requested状態は解除されません。readyだけで承認済みと判断しないでください。
+
+関連ワークフロー（エイリアスではありません）：
 
 - `/loop-status`

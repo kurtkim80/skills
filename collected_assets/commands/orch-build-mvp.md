@@ -1,36 +1,30 @@
 ---
-description: Orchestrate bootstrapping a working MVP from a design/spec doc — ingest, slice, scaffold, TDD, review, gated commit (reuses the GAN harness). Wrapper for the orch-build-mvp skill.
+description: 設計／仕様ドキュメントから動作する MVP をブートストラップするオーケストレーション — 取り込み、スライス、スキャフォールド、TDD、レビュー、ゲート付きコミット（GAN ハーネスを再利用）。orch-build-mvp スキルのラッパー。
 ---
 
 # /orch-build-mvp
 
-Manually launch the **orch-build-mvp** orchestrator: turn an SDD/PRD/system-design
-document into a running vertical slice.
+**orch-build-mvp** オーケストレーターを手動で起動します：SDD／PRD／システム設計ドキュメントを、動作する垂直スライスに変換します。
 
-## Usage
+## 使い方
 
 ```
 /orch-build-mvp <path to design/spec doc>
 ```
 
-Examples:
+使用例：
 
 ```
 /orch-build-mvp civicpulse/docs/SDD-v0.6.md
 ```
 
-## What It Does
+## このコマンドの動作
 
-Invoke the `orch-build-mvp` skill with `$ARGUMENTS` as the doc path. The skill
-(via the shared `orch-pipeline` engine, full pipeline incl. Scaffold) will:
+`orch-build-mvp` スキルを、`$ARGUMENTS` をドキュメントのパスとして呼び出します。スキルは（共有の `orch-pipeline` エンジン経由、スキャフォールドを含むフルパイプラインで）以下を行います：
 
-1. Read the spec; extract scope, locked decisions, and a feature list ordered as
-**thin vertical slices** (one end-to-end path first). → **GATE 1** (approve slice plan).
-2. Scaffold the first end-to-end slice.
-3. Reuse the GAN harness: translate the SDD into `gan-harness/spec.md` +
-   `eval-rubric.md`, then drive `/gan-build "<brief>" --skip-planner`
-   (generator → evaluator loop) until the score passes or plateaus.
-4. `code-reviewer` (+ `security-reviewer` on any security-trigger slice), then
-   commit the scaffold and each slice as separate `feat:` commits. → **GATE 2**.
+1. 仕様を読み、スコープ、確定済みの決定、**細い垂直スライス**（まず1本のエンドツーエンド経路）の順に並べた機能リストを抽出します。→ **ゲート1**（スライス計画を承認）。
+2. 最初のエンドツーエンドスライスをスキャフォールドします。
+3. GAN ハーネスを再利用します：SDD を `gan-harness/spec.md` ＋ `eval-rubric.md` に変換し、スコアが合格するか頭打ちになるまで `/gan-build "<brief>" --skip-planner`（ジェネレーター → 評価者のループ）を駆動します。
+4. `code-reviewer`（＋セキュリティトリガーのスライスでは `security-reviewer`）にかけ、スキャフォールドと各スライスを別々の `feat:` コミットとしてコミットします。→ **ゲート2**。
 
-If `$ARGUMENTS` is empty, ask the user for the path to the design/spec doc.
+`$ARGUMENTS` が空の場合は、設計／仕様ドキュメントのパスをユーザーに尋ねます。

@@ -1,108 +1,107 @@
 ---
-description: Go build hatalarını, go vet uyarılarını ve linter sorunlarını aşamalı olarak düzelt. Minimal, cerrahi düzeltmeler için go-build-resolver agent'ını çağırır.
+description: 逐步修复Go构建错误、go vet警告和linter问题。调用go-build-resolver代理进行最小化、精确的修复。
 ---
 
-# Go Build and Fix
+# Go 构建与修复
 
-Bu komut, minimal değişikliklerle Go build hatalarını aşamalı olarak düzeltmek için **go-build-resolver** agent'ını çağırır.
+此命令调用 **go-build-resolver** 代理，以最小的更改增量修复 Go 构建错误。
 
-## Bu Komut Ne Yapar
+## 此命令的作用
 
-1. **Diagnostics Çalıştır**: `go build`, `go vet`, `staticcheck` yürüt
-2. **Hataları Parse Et**: Dosyaya göre grupla ve önem derecesine göre sırala
-3. **Aşamalı Düzelt**: Bir seferde bir hata
-4. **Her Düzeltmeyi Doğrula**: Her değişiklikten sonra build'i yeniden çalıştır
-5. **Özet Raporla**: Neyin düzeltildiğini ve neyin kaldığını göster
+1. **运行诊断**：执行 `go build`、`go vet`、`staticcheck`
+2. **解析错误**：按文件分组并按严重性排序
+3. **增量修复**：一次修复一个错误
+4. **验证每次修复**：每次更改后重新运行构建
+5. **报告摘要**：显示已修复的内容和剩余问题
 
-## Ne Zaman Kullanılır
+## 何时使用
 
-`/go-build` komutunu şu durumlarda kullanın:
-- `go build ./...` hatalarla başarısız olduğunda
-- `go vet ./...` sorunlar raporladığında
-- `golangci-lint run` uyarılar gösterdiğinde
-- Modül bağımlılıkları bozulduğunda
-- Build'i bozan değişiklikleri pull ettikten sonra
+在以下情况使用 `/go-build`：
 
-## Çalıştırılan Diagnostic Komutları
+* `go build ./...` 因错误而失败
+* `go vet ./...` 报告问题
+* `golangci-lint run` 显示警告
+* 模块依赖关系损坏
+* 拉取更改后导致构建失败
+
+## 运行的诊断命令
 
 ```bash
-# Birincil build kontrolü
+# Primary build check
 go build ./...
 
-# Static analiz
+# Static analysis
 go vet ./...
 
-# Genişletilmiş linting (mevcutsa)
+# Extended linting (if available)
 staticcheck ./...
 golangci-lint run
 
-# Modül sorunları
+# Module issues
 go mod verify
 go mod tidy -v
 ```
 
-## Örnek Oturum
+## 示例会话
 
-```text
-Kullanıcı: /go-build
+````text
+# Go Build 解析
 
-Agent:
-# Go Build Çözümü
-
-## İlk Diagnostics
+## 初始诊断
 
 ```bash
 $ go build ./...
 internal/service/user.go:25:15: undefined: UserRepository
 internal/handler/api.go:42:9: cannot use x (type string) as type int
 internal/handler/api.go:58:2: missing return at end of function
-```
 
-Bulunan hatalar: 3
+````
 
-## Düzeltme 1: Tanımsız Tanımlayıcı
+发现错误：3
 
-Dosya: internal/service/user.go:25
-Hata: undefined: UserRepository
-Neden: Eksik import
+## 修复 1：未定义的标识符
+
+文件：internal/service/user.go:25
+错误：undefined: UserRepository
+原因：缺少导入
 
 ```go
-// Import eklendi
+// Added import
 import "project/internal/repository"
 
-// Değiştirildi
+// Changed
 var repo UserRepository
-// Şuna
+// To
 var repo repository.UserRepository
 ```
 
 ```bash
 $ go build ./...
-# 2 hata kaldı
+# 2 errors remaining
 ```
 
-## Düzeltme 2: Tip Uyuşmazlığı
+## 修复 2：类型不匹配
 
-Dosya: internal/handler/api.go:42
-Hata: cannot use x (type string) as type int
+文件：internal/handler/api.go:42
+错误：cannot use x (type string) as type int
 
 ```go
-// Değiştirildi
+// Changed
 count := params.Get("count")
-// Şuna
+// To
 countStr := params.Get("count")
 count, _ := strconv.Atoi(countStr)
 ```
 
 ```bash
 $ go build ./...
-# 1 hata kaldı
+# 1 error remaining
 ```
 
-## Düzeltme 3: Eksik Return
+## 修复 3：缺少返回
 
-Dosya: internal/handler/api.go:58
-Hata: missing return at end of function
+文件：internal/handler/api.go:58
+错误：missing return at end of function
 
 ```go
 func GetUser(id string) (*User, error) {
@@ -110,74 +109,75 @@ func GetUser(id string) (*User, error) {
         return nil, ErrInvalidID
     }
     user := findUser(id)
-    // Eksik return eklendi
+    // Added missing return
     return user, nil
 }
 ```
 
 ```bash
 $ go build ./...
-# Build başarılı!
+# Build successful!
 ```
 
-## Son Doğrulama
+## 最终验证
 
 ```bash
 $ go vet ./...
-# Sorun yok
+# No issues
 
 $ go test ./...
 ok      project/internal/service   0.015s
 ok      project/internal/handler   0.023s
 ```
 
-## Özet
+## 摘要
 
-| Metrik | Sayı |
+| 指标 | 数量 |
 |--------|-------|
-| Düzeltilen build hataları | 3 |
-| Düzeltilen vet uyarıları | 0 |
-| Değiştirilen dosyalar | 2 |
-| Kalan sorunlar | 0 |
+| 已修复的构建错误 | 3 |
+| 已修复的 Vet 警告 | 0 |
+| 已修改的文件 | 2 |
+| 剩余问题 | 0 |
 
-Build Durumu: PASS: BAŞARILI
+构建状态：PASS: 成功
+
 ```
+## 常见错误修复
 
-## Düzeltilen Yaygın Hatalar
-
-| Hata | Tipik Düzeltme |
+| 错误 | 典型修复 |
 |-------|-------------|
-| `undefined: X` | Import ekle veya yazım hatasını düzelt |
-| `cannot use X as Y` | Tip dönüşümü veya atamayı düzelt |
-| `missing return` | Return ifadesi ekle |
-| `X does not implement Y` | Eksik metod ekle |
-| `import cycle` | Paketleri yeniden yapılandır |
-| `declared but not used` | Değişkeni kaldır veya kullan |
-| `cannot find package` | `go get` veya `go mod tidy` |
+| `undefined: X` | 添加导入或修正拼写错误 |
+| `cannot use X as Y` | 类型转换或修正赋值 |
+| `missing return` | 添加返回语句 |
+| `X does not implement Y` | 添加缺失的方法 |
+| `import cycle` | 重构包结构 |
+| `declared but not used` | 移除或使用变量 |
+| `cannot find package` | `go get` 或 `go mod tidy` |
 
-## Düzeltme Stratejisi
+## 修复策略
 
-1. **Önce build hataları** - Kodun compile edilmesi gerekli
-2. **İkinci olarak vet uyarıları** - Şüpheli yapıları düzelt
-3. **Üçüncü olarak lint uyarıları** - Stil ve en iyi uygulamalar
-4. **Bir seferde bir düzeltme** - Her değişikliği doğrula
-5. **Minimal değişiklikler** - Refactor etme, sadece düzelt
+1. **优先处理构建错误** - 代码必须能够编译
+2. **其次处理 vet 警告** - 修复可疑结构
+3. **再次处理 lint 警告** - 风格和最佳实践
+4. **一次修复一个问题** - 验证每个更改
+5. **最小化更改** - 不要重构，只修复
 
-## Durdurma Koşulları
+## 停止条件
 
-Agent şu durumlarda durur ve raporlar:
-- Aynı hata 3 denemeden sonra devam ederse
-- Düzeltme daha fazla hata oluşturursa
-- Mimari değişiklikler gerektirirse
-- Harici bağımlılıklar eksikse
+在以下情况下，代理将停止并报告：
+- 相同错误经过 3 次尝试后仍然存在
+- 修复引入了更多错误
+- 需要架构性更改
+- 缺少外部依赖
 
-## İlgili Komutlar
+## 相关命令
 
-- `/go-test` - Build başarılı olduktan sonra testleri çalıştır
-- `/go-review` - Kod kalitesini incele
-- `/verify` - Tam doğrulama döngüsü
+- `/go-test` - 构建成功后运行测试
+- `/go-review` - 审查代码质量
+- `/verify` - 完整验证循环
 
-## İlgili
+## 相关
 
-- Agent: `agents/go-build-resolver.md`
-- Skill: `skills/golang-patterns/`
+- 代理: `agents/go-build-resolver.md`
+- 技能: `skills/golang-patterns/`
+```

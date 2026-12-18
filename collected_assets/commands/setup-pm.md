@@ -1,42 +1,43 @@
 ---
-description: Tercih ettiğiniz paket yöneticisini yapılandırın (npm/pnpm/yarn/bun)
+description: 配置您首选的包管理器（npm/pnpm/yarn/bun）
 disable-model-invocation: true
 ---
 
-# Paket Yöneticisi Kurulumu
+# 包管理器设置
 
-Bu proje veya global olarak tercih ettiğiniz paket yöneticisini yapılandırın.
+配置您为此项目或全局偏好的包管理器。
 
-## Kullanım
+## 使用方式
 
 ```bash
-# Mevcut paket yöneticisini tespit et
+# Detect current package manager
 node scripts/setup-package-manager.js --detect
 
-# Global tercihi ayarla
+# Set global preference
 node scripts/setup-package-manager.js --global pnpm
 
-# Proje tercihini ayarla
+# Set project preference
 node scripts/setup-package-manager.js --project bun
 
-# Mevcut paket yöneticilerini listele
+# List available package managers
 node scripts/setup-package-manager.js --list
 ```
 
-## Tespit Önceliği
+## 检测优先级
 
-Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol edilir:
+在确定使用哪个包管理器时，会按以下顺序检查：
 
-1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Proje config**: `.claude/package-manager.json`
-3. **package.json**: `packageManager` alanı
-4. **Lock dosyası**: package-lock.json, yarn.lock, pnpm-lock.yaml veya bun.lockb varlığı
-5. **Global config**: `~/.claude/package-manager.json`
-6. **Fallback**: İlk mevcut paket yöneticisi (pnpm > bun > yarn > npm)
+1. **环境变量**：`CLAUDE_PACKAGE_MANAGER`
+2. **项目配置**：`.claude/package-manager.json`
+3. **package.json**：`packageManager` 字段
+4. **锁文件**：package-lock.json、yarn.lock、pnpm-lock.yaml 或 bun.lockb 的存在
+5. **全局配置**：`~/.claude/package-manager.json`
+6. **回退方案**：第一个可用的包管理器 (pnpm > bun > yarn > npm)
 
-## Yapılandırma Dosyaları
+## 配置文件
 
-### Global Yapılandırma
+### 全局配置
+
 ```json
 // ~/.claude/package-manager.json
 {
@@ -44,7 +45,8 @@ Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol ed
 }
 ```
 
-### Proje Yapılandırması
+### 项目配置
+
 ```json
 // .claude/package-manager.json
 {
@@ -53,15 +55,16 @@ Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol ed
 ```
 
 ### package.json
+
 ```json
 {
   "packageManager": "pnpm@8.6.0"
 }
 ```
 
-## Environment Variable
+## 环境变量
 
-Tüm diğer tespit yöntemlerini geçersiz kılmak için `CLAUDE_PACKAGE_MANAGER` ayarlayın:
+设置 `CLAUDE_PACKAGE_MANAGER` 以覆盖所有其他检测方法：
 
 ```bash
 # Windows (PowerShell)
@@ -71,9 +74,9 @@ $env:CLAUDE_PACKAGE_MANAGER = "pnpm"
 export CLAUDE_PACKAGE_MANAGER=pnpm
 ```
 
-## Tespiti Çalıştır
+## 运行检测
 
-Mevcut paket yöneticisi tespit sonuçlarını görmek için şunu çalıştırın:
+要查看当前包管理器检测结果，请运行：
 
 ```bash
 node scripts/setup-package-manager.js --detect

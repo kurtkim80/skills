@@ -1,70 +1,70 @@
-# /learn - Yeniden Kullanılabilir Desenleri Çıkar
+# /learn - 提取可重用模式
 
-Mevcut oturumu analiz et ve skill olarak kaydetmeye değer desenleri çıkar.
+分析当前会话，提取值得保存为技能的任何模式。
 
-## Tetikleyici
+## 触发时机
 
-Önemsiz olmayan bir sorunu çözdüğünüzde, oturum sırasında herhangi bir noktada `/learn` komutunu çalıştırın.
+在会话期间的任何时刻，当你解决了一个非平凡问题时，运行 `/learn`。
 
-## Ne Çıkarılmalı
+## 提取内容
 
-Şunları arayın:
+寻找：
 
-1. **Hata Çözüm Desenleri**
-   - Hangi hata oluştu?
-   - Kök neden neydi?
-   - Onu ne düzeltti?
-   - Bu benzer hatalar için yeniden kullanılabilir mi?
+1. **错误解决模式**
+   * 出现了什么错误？
+   * 根本原因是什么？
+   * 什么方法修复了它？
+   * 这对解决类似错误是否可重用？
 
-2. **Hata Ayıklama Teknikleri**
-   - Bariz olmayan hata ayıklama adımları
-   - İşe yarayan araç kombinasyonları
-   - Tanılama desenleri
+2. **调试技术**
+   * 不明显的调试步骤
+   * 有效的工具组合
+   * 诊断模式
 
-3. **Geçici Çözümler**
-   - Kütüphane gariplikleri
-   - API sınırlamaları
-   - Versiyona özel düzeltmeler
+3. **变通方法**
+   * 库的怪癖
+   * API 限制
+   * 特定版本的修复
 
-4. **Projeye Özgü Desenler**
-   - Keşfedilen kod tabanı kuralları
-   - Verilen mimari kararlar
-   - Entegrasyon desenleri
+4. **项目特定模式**
+   * 发现的代码库约定
+   * 做出的架构决策
+   * 集成模式
 
-## Çıktı Formatı
+## 输出格式
 
-`~/.claude/skills/learned/[desen-adi].md` konumunda bir skill dosyası oluştur:
+在 `~/.claude/skills/learned/[pattern-name].md` 创建一个技能文件：
 
 ```markdown
-# [Açıklayıcı Desen Adı]
+# [Descriptive Pattern Name]
 
-**Çıkarıldı:** [Tarih]
-**Bağlam:** [Bunun ne zaman geçerli olduğunun kısa açıklaması]
+**Extracted:** [Date]
+**Context:** [Brief description of when this applies]
 
-## Sorun
-[Bunun çözdüğü sorun - spesifik olun]
+## Problem
+[What problem this solves - be specific]
 
-## Çözüm
-[Desen/teknik/geçici çözüm]
+## Solution
+[The pattern/technique/workaround]
 
-## Örnek
-[Uygulanabilirse kod örneği]
+## Example
+[Code example if applicable]
 
-## Ne Zaman Kullanılır
-[Tetikleyici koşullar - bu skill'i neyin etkinleştirmesi gerektiği]
+## When to Use
+[Trigger conditions - what should activate this skill]
 ```
 
-## Süreç
+## 流程
 
-1. Çıkarılabilir desenler için oturumu incele
-2. En değerli/yeniden kullanılabilir içgörüyü tanımla
-3. Skill dosyasını taslak olarak hazırla
-4. Kaydetmeden önce kullanıcıdan onay iste
-5. `~/.claude/skills/learned/` konumuna kaydet
+1. 回顾会话，寻找可提取的模式
+2. 识别最有价值/可重用的见解
+3. 起草技能文件
+4. 在保存前请用户确认
+5. 保存到 `~/.claude/skills/learned/`
 
-## Notlar
+## 注意事项
 
-- Önemsiz düzeltmeleri çıkarmayın (yazım hataları, basit sözdizimi hataları)
-- Tek seferlik sorunları çıkarmayın (belirli API kesintileri, vb.)
-- Gelecekteki oturumlarda zaman kazandıracak desenlere odaklanın
-- Skill'leri odaklı tutun - skill başına bir desen
+* 不要提取琐碎的修复（拼写错误、简单的语法错误）
+* 不要提取一次性问题（特定的 API 中断等）
+* 专注于那些将在未来会话中节省时间的模式
+* 保持技能的专注性 - 一个技能对应一个模式

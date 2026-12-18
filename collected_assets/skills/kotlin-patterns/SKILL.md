@@ -1,29 +1,29 @@
 ---
 name: kotlin-patterns
-description: Idiomatic Kotlin patterns, best practices, and conventions for building robust, efficient, and maintainable Kotlin applications with coroutines, null safety, and DSL builders. Use when writing or reviewing Kotlin code and idiomatic structure or null safety is in question.
-metadata:
-  origin: ECC
+description: 惯用的Kotlin模式、最佳实践和约定，用于构建健壮、高效且可维护的Kotlin应用程序，包括协程、空安全和DSL构建器。
+origin: ECC
 ---
 
-# Kotlin Development Patterns
+# Kotlin 开发模式
 
-Idiomatic Kotlin patterns and best practices for building robust, efficient, and maintainable applications.
+适用于构建健壮、高效、可维护应用程序的惯用 Kotlin 模式与最佳实践。
 
-## When to Use
+## 使用时机
 
-- Writing new Kotlin code
-- Reviewing Kotlin code
-- Refactoring existing Kotlin code
-- Designing Kotlin modules or libraries
-- Configuring Gradle Kotlin DSL builds
+* 编写新的 Kotlin 代码
+* 审查 Kotlin 代码
+* 重构现有的 Kotlin 代码
+* 设计 Kotlin 模块或库
+* 配置 Gradle Kotlin DSL 构建
 
-## How It Works
+## 工作原理
 
-This skill enforces idiomatic Kotlin conventions across seven key areas: null safety using the type system and safe-call operators, immutability via `val` and `copy()` on data classes, sealed classes and interfaces for exhaustive type hierarchies, structured concurrency with coroutines and `Flow`, extension functions for adding behaviour without inheritance, type-safe DSL builders using `@DslMarker` and lambda receivers, and Gradle Kotlin DSL for build configuration.
+本技能在七个关键领域强制执行惯用的 Kotlin 约定：使用类型系统和安全调用运算符实现空安全；通过数据类的 `val` 和 `copy()` 实现不可变性；使用密封类和接口实现穷举类型层次结构；使用协程和 `Flow` 实现结构化并发；使用扩展函数在不使用继承的情况下添加行为；使用 `@DslMarker` 和 lambda 接收器构建类型安全的 DSL；以及使用 Gradle Kotlin DSL 进行构建配置。
 
-## Examples
+## 示例
 
-**Null safety with Elvis operator:**
+**使用 Elvis 运算符实现空安全：**
+
 ```kotlin
 fun getUserEmail(userId: String): String {
     val user = userRepository.findById(userId)
@@ -31,7 +31,8 @@ fun getUserEmail(userId: String): String {
 }
 ```
 
-**Sealed class for exhaustive results:**
+**使用密封类处理穷举结果：**
+
 ```kotlin
 sealed class Result<out T> {
     data class Success<T>(val data: T) : Result<T>()
@@ -40,7 +41,8 @@ sealed class Result<out T> {
 }
 ```
 
-**Structured concurrency with async/await:**
+**使用 async/await 实现结构化并发：**
+
 ```kotlin
 suspend fun fetchUserWithPosts(userId: String): UserProfile =
     coroutineScope {
@@ -50,11 +52,11 @@ suspend fun fetchUserWithPosts(userId: String): UserProfile =
     }
 ```
 
-## Core Principles
+## 核心原则
 
-### 1. Null Safety
+### 1. 空安全
 
-Kotlin's type system distinguishes nullable and non-nullable types. Leverage it fully.
+Kotlin 的类型系统区分可空和不可空类型。充分利用它。
 
 ```kotlin
 // Good: Use non-nullable types by default
@@ -76,9 +78,9 @@ fun getUserEmail(userId: String): String {
 }
 ```
 
-### 2. Immutability by Default
+### 2. 默认不可变性
 
-Prefer `val` over `var`, immutable collections over mutable ones.
+优先使用 `val` 而非 `var`，优先使用不可变集合而非可变集合。
 
 ```kotlin
 // Good: Immutable data
@@ -101,9 +103,9 @@ var currentUser: User? = null // Avoid mutable global state
 val mutableUsers = mutableListOf<User>() // Avoid unless truly needed
 ```
 
-### 3. Expression Bodies and Single-Expression Functions
+### 3. 表达式体和单表达式函数
 
-Use expression bodies for concise, readable functions.
+使用表达式体编写简洁、可读的函数。
 
 ```kotlin
 // Good: Expression body
@@ -129,9 +131,9 @@ fun isAdult(age: Int): Boolean {
 }
 ```
 
-### 4. Data Classes for Value Objects
+### 4. 数据类用于值对象
 
-Use data classes for types that primarily hold data.
+使用数据类表示主要包含数据的类型。
 
 ```kotlin
 // Good: Data class with copy, equals, hashCode, toString
@@ -159,9 +161,9 @@ value class Email(val value: String) {
 fun getUser(id: UserId): User = userRepository.findById(id)
 ```
 
-## Sealed Classes and Interfaces
+## 密封类和接口
 
-### Modeling Restricted Hierarchies
+### 建模受限的层次结构
 
 ```kotlin
 // Good: Sealed class for exhaustive when
@@ -184,7 +186,7 @@ fun <T> Result<T>.getOrThrow(): T = when (this) {
 }
 ```
 
-### Sealed Interfaces for API Responses
+### 用于 API 响应的密封接口
 
 ```kotlin
 sealed interface ApiError {
@@ -210,9 +212,9 @@ fun ApiError.toStatusCode(): Int = when (this) {
 }
 ```
 
-## Scope Functions
+## 作用域函数
 
-### When to Use Each
+### 何时使用各个函数
 
 ```kotlin
 // let: Transform nullable or scoped result
@@ -241,7 +243,7 @@ val csv = with(StringBuilder()) {
 }
 ```
 
-### Anti-Patterns
+### 反模式
 
 ```kotlin
 // Bad: Nesting scope functions
@@ -258,9 +260,9 @@ val city = user?.address?.city
 city?.let { println(it) }
 ```
 
-## Extension Functions
+## 扩展函数
 
-### Adding Functionality Without Inheritance
+### 在不使用继承的情况下添加功能
 
 ```kotlin
 // Good: Domain-specific extensions
@@ -287,9 +289,9 @@ class UserService {
 }
 ```
 
-## Coroutines
+## 协程
 
-### Structured Concurrency
+### 结构化并发
 
 ```kotlin
 // Good: Structured concurrency with coroutineScope
@@ -331,7 +333,7 @@ suspend fun fetchDashboard(userId: String): Dashboard =
     }
 ```
 
-### Flow for Reactive Streams
+### Flow 用于响应式流
 
 ```kotlin
 // Good: Cold flow with proper error handling
@@ -356,7 +358,7 @@ fun searchUsers(query: Flow<String>): Flow<List<User>> =
         .catch { emit(emptyList()) }
 ```
 
-### Cancellation and Cleanup
+### 取消与清理
 
 ```kotlin
 // Good: Respect cancellation
@@ -380,9 +382,9 @@ suspend fun acquireAndProcess() {
 }
 ```
 
-## Delegation
+## 委托
 
-### Property Delegation
+### 属性委托
 
 ```kotlin
 // Lazy initialization
@@ -405,7 +407,7 @@ class Config(private val map: Map<String, Any?>) {
 val config = Config(mapOf("host" to "localhost", "port" to 8080, "debug" to true))
 ```
 
-### Interface Delegation
+### 接口委托
 
 ```kotlin
 // Good: Delegate interface implementation
@@ -423,9 +425,9 @@ class LoggingUserRepository(
 }
 ```
 
-## DSL Builders
+## DSL 构建器
 
-### Type-Safe Builders
+### 类型安全构建器
 
 ```kotlin
 // Good: DSL with @DslMarker
@@ -459,7 +461,7 @@ val page = html {
 }
 ```
 
-### Configuration DSL
+### 配置 DSL
 
 ```kotlin
 data class ServerConfig(
@@ -501,7 +503,7 @@ val config = serverConfig {
 }
 ```
 
-## Sequences for Lazy Evaluation
+## 用于惰性求值的序列
 
 ```kotlin
 // Good: Use sequences for large collections with multiple operations
@@ -529,7 +531,7 @@ val first20 = fibonacci.take(20).toList()
 
 ## Gradle Kotlin DSL
 
-### build.gradle.kts Configuration
+### build.gradle.kts 配置
 
 ```kotlin
 // Check for latest versions: https://kotlinlang.org/docs/releases.html
@@ -586,9 +588,9 @@ detekt {
 }
 ```
 
-## Error Handling Patterns
+## 错误处理模式
 
-### Result Type for Domain Operations
+### 用于领域操作的 Result 类型
 
 ```kotlin
 // Good: Use Kotlin's Result or a custom sealed class
@@ -623,9 +625,9 @@ fun withdraw(account: Account, amount: Money): Account {
 }
 ```
 
-## Collection Operations
+## 集合操作
 
-### Idiomatic Collection Processing
+### 惯用的集合处理
 
 ```kotlin
 // Good: Chained operations
@@ -647,27 +649,27 @@ val usersById: Map<UserId, User> = users.associateBy { it.id }
 val (active, inactive) = users.partition { it.isActive }
 ```
 
-## Quick Reference: Kotlin Idioms
+## 快速参考：Kotlin 惯用法
 
-| Idiom | Description |
+| 惯用法 | 描述 |
 |-------|-------------|
-| `val` over `var` | Prefer immutable variables |
-| `data class` | For value objects with equals/hashCode/copy |
-| `sealed class/interface` | For restricted type hierarchies |
-| `value class` | For type-safe wrappers with zero overhead |
-| Expression `when` | Exhaustive pattern matching |
-| Safe call `?.` | Null-safe member access |
-| Elvis `?:` | Default value for nullables |
-| `let`/`apply`/`also`/`run`/`with` | Scope functions for clean code |
-| Extension functions | Add behavior without inheritance |
-| `copy()` | Immutable updates on data classes |
-| `require`/`check` | Precondition assertions |
-| Coroutine `async`/`await` | Structured concurrent execution |
-| `Flow` | Cold reactive streams |
-| `sequence` | Lazy evaluation |
-| Delegation `by` | Reuse implementation without inheritance |
+| `val` 优于 `var` | 优先使用不可变变量 |
+| `data class` | 用于具有 equals/hashCode/copy 的值对象 |
+| `sealed class/interface` | 用于受限的类型层次结构 |
+| `value class` | 用于零开销的类型安全包装器 |
+| 表达式 `when` | 穷举模式匹配 |
+| 安全调用 `?.` | 空安全的成员访问 |
+| Elvis `?:` | 为可空类型提供默认值 |
+| `let`/`apply`/`also`/`run`/`with` | 用于编写简洁代码的作用域函数 |
+| 扩展函数 | 在不使用继承的情况下添加行为 |
+| `copy()` | 数据类上的不可变更新 |
+| `require`/`check` | 前置条件断言 |
+| 协程 `async`/`await` | 结构化并发执行 |
+| `Flow` | 冷响应式流 |
+| `sequence` | 惰性求值 |
+| 委托 `by` | 在不使用继承的情况下重用实现 |
 
-## Anti-Patterns to Avoid
+## 应避免的反模式
 
 ```kotlin
 // Bad: Force-unwrapping nullable types
@@ -709,4 +711,4 @@ user?.let { u ->
 user?.address?.city?.let { process(it) }
 ```
 
-**Remember**: Kotlin code should be concise but readable. Leverage the type system for safety, prefer immutability, and use coroutines for concurrency. When in doubt, let the compiler help you.
+**请记住**：Kotlin 代码应简洁但可读。利用类型系统确保安全，优先使用不可变性，并使用协程处理并发。如有疑问，让编译器帮助你。

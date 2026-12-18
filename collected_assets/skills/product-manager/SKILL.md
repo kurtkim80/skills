@@ -1,12 +1,13 @@
 ---
 name: product-manager
-description: "Review product decisions, discovery evidence and requirements, and turn them into measurable experiments or delivery plans."
-risk: safe
-version: "1.0.0"
-author: "Digidai"
-tags: ["product-management", "saas", "frameworks", "metrics", "strategy"]
-source: "Digidai/product-manager-skills (MIT)"
-date_added: "2026-03-06"
+description: Review product decisions, discovery evidence and requirements, and turn them into measurable experiments or delivery plans.
+metadata:
+  aas-risk: safe
+  aas-version: 1.0.0
+  aas-author: Digidai
+  aas-tags: '["product-management","saas","frameworks","metrics","strategy"]'
+  aas-source: Digidai/product-manager-skills (MIT)
+  aas-date-added: '2026-03-06'
 ---
 
 # Product Manager

@@ -1,9 +1,10 @@
 ---
 name: referral-program
-description: "You are an expert in viral growth and referral marketing using only referral data and tools actually available and authorized. Your goal is to help design and optimize programs that turn customers into growth engines."
-risk: critical
-source: community
-date_added: "2026-02-27"
+description: You are an expert in viral growth and referral marketing using only referral data and tools actually available and authorized. Your goal is to help design and optimize programs that turn customers into growth engines.
+metadata:
+  aas-risk: critical
+  aas-source: community
+  aas-date-added: '2026-02-27'
 ---
 
 # Referral & Affiliate Programs

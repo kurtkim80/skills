@@ -1,23 +1,22 @@
 ---
 name: springboot-verification
-description: Run the full Spring Boot verification loop — Maven or Gradle build, SpotBugs, PMD, and Checkstyle static analysis, unit and Testcontainers integration tests with JaCoCo coverage, OWASP dependency and secret scans, and diff review — producing a pass/fail readiness report. Use when preparing a Spring Boot pull request, validating coverage thresholds, or running pre-deploy verification.
-metadata:
-  origin: ECC
+description: "Spring Boot项目验证循环：构建、静态分析、测试覆盖、安全扫描，以及发布或PR前的差异审查。"
+origin: ECC
 ---
 
-# Spring Boot Verification Loop
+# Spring Boot 验证循环
 
-Run before PRs, after major changes, and pre-deploy.
+在提交 PR 前、重大变更后以及部署前运行。
 
-## When to Activate
+## 何时激活
 
-- Before opening a pull request for a Spring Boot service
-- After major refactoring or dependency upgrades
-- Pre-deployment verification for staging or production
-- Running full build → lint → test → security scan pipeline
-- Validating test coverage meets thresholds
+* 为 Spring Boot 服务开启拉取请求之前
+* 在重大重构或依赖项升级之后
+* 用于暂存或生产环境的部署前验证
+* 运行完整的构建 → 代码检查 → 测试 → 安全扫描流水线
+* 验证测试覆盖率是否满足阈值
 
-## Phase 1: Build
+## 阶段 1：构建
 
 ```bash
 mvn -T 4 clean verify -DskipTests
@@ -25,21 +24,23 @@ mvn -T 4 clean verify -DskipTests
 ./gradlew clean assemble -x test
 ```
 
-If build fails, stop and fix.
+如果构建失败，停止并修复。
 
-## Phase 2: Static Analysis
+## 阶段 2：静态分析
 
-Maven (common plugins):
+Maven（常用插件）：
+
 ```bash
 mvn -T 4 spotbugs:check pmd:check checkstyle:check
 ```
 
-Gradle (if configured):
+Gradle（如果已配置）：
+
 ```bash
 ./gradlew checkstyleMain pmdMain spotbugsMain
 ```
 
-## Phase 3: Tests + Coverage
+## 阶段 3：测试 + 覆盖率
 
 ```bash
 mvn -T 4 test
@@ -48,44 +49,14 @@ mvn jacoco:report   # verify 80%+ coverage
 ./gradlew test jacocoTestReport
 ```
 
-Report the number of passed, failed, and skipped tests and the line and branch
-coverage.
+报告：
 
-### Required Integration Tests in Gradle
+* 总测试数，通过/失败
+* 覆盖率百分比（行/分支）
 
-Identify the modules, tasks, and suites that the project requires for
-readiness. Run each required integration test task, including any separate task
-such as `integrationTest`.
+### 单元测试
 
-With `@Testcontainers(disabledWithoutDocker = true)`, a Gradle build can succeed
-after skipping integration tests when Docker is unavailable. A later run can
-restore those skipped results from the build cache.
-
-Confirm Docker is available to Testcontainers and verify that each required
-integration test task executed in the current run. If Gradle reports
-`FROM-CACHE` or `UP-TO-DATE`, clean that task's outputs and rerun it with the
-build cache disabled. Use this command for the default `test` task.
-
-```bash
-./gradlew cleanTest test jacocoTestReport --no-build-cache
-```
-
-For a separate integration test task, use its matching clean task and module
-path.
-
-```bash
-./gradlew :app:cleanIntegrationTest :app:integrationTest :app:jacocoTestReport --no-build-cache
-```
-
-Inspect this run's JUnit XML. Gradle writes these reports to
-`build/test-results/<task>/` in each module by default. Verify that the reports
-contain a result for every required test. Mark the test phase `FAIL` and the
-overall result `NOT READY` if any required result is missing, skipped, failed,
-or errored. Report optional skips allowed by the project separately.
-
-### Unit Tests
-
-Test service logic in isolation with mocked dependencies:
+使用模拟的依赖项来隔离测试服务逻辑：
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -117,9 +88,9 @@ class UserServiceTest {
 }
 ```
 
-### Integration Tests with Testcontainers
+### 使用 Testcontainers 进行集成测试
 
-Test against a real database instead of H2:
+针对真实数据库（而非 H2）进行测试：
 
 ```java
 @SpringBootTest
@@ -151,9 +122,9 @@ class UserRepositoryIntegrationTest {
 }
 ```
 
-### API Tests with MockMvc
+### 使用 MockMvc 进行 API 测试
 
-Test controller layer with full Spring context:
+在完整的 Spring 上下文中测试控制器层：
 
 ```java
 @WebMvcTest(UserController.class)
@@ -188,7 +159,7 @@ class UserControllerTest {
 }
 ```
 
-## Phase 4: Security Scan
+## 阶段 4：安全扫描
 
 ```bash
 # Dependency CVEs
@@ -204,60 +175,61 @@ grep -rn "sk-\|api_key\|secret" src/ --include="*.java" --include="*.yml"
 git secrets --scan  # if configured
 ```
 
-### Common Security Findings
+### 常见安全发现
 
 ```
-# Check for System.out.println (use logger instead)
+# 检查 System.out.println（应使用日志记录器）
 grep -rn "System\.out\.print" src/main/ --include="*.java"
 
-# Check for raw exception messages in responses
+# 检查响应中的原始异常消息
 grep -rn "e\.getMessage()" src/main/ --include="*.java"
 
-# Check for wildcard CORS
+# 检查通配符 CORS 配置
 grep -rn "allowedOrigins.*\*" src/main/ --include="*.java"
 ```
 
-## Phase 5: Lint/Format (optional gate)
+## 阶段 5：代码检查/格式化（可选关卡）
 
 ```bash
 mvn spotless:apply   # if using Spotless plugin
 ./gradlew spotlessApply
 ```
 
-## Phase 6: Diff Review
+## 阶段 6：差异审查
 
 ```bash
 git diff --stat
 git diff
 ```
 
-Checklist:
-- No debugging logs left (`System.out`, `log.debug` without guards)
-- Meaningful errors and HTTP statuses
-- Transactions and validation present where needed
-- Config changes documented
+检查清单：
 
-## Output Template
+* 没有遗留调试日志（`System.out`、`log.debug` 没有防护）
+* 有意义的错误信息和 HTTP 状态码
+* 在需要的地方有事务和验证
+* 配置变更已记录
+
+## 输出模板
 
 ```
-VERIFICATION REPORT
+验证报告
 ===================
-Build:     [PASS/FAIL]
-Static:    [PASS/FAIL] (spotbugs/pmd/checkstyle)
-Tests:     [PASS/FAIL] (X passed, Y failed, R required skips, O optional skips, L% line coverage, B% branch coverage)
-Security:  [PASS/FAIL] (CVE findings: N)
-Diff:      [X files changed]
+构建:     [通过/失败]
+静态分析:    [通过/失败] (spotbugs/pmd/checkstyle)
+测试:     [通过/失败] (X/Y 通过, Z% 覆盖率)
+安全性:  [通过/失败] (CVE 发现数: N)
+差异:      [X 个文件变更]
 
-Overall:   [READY / NOT READY]
+总体:   [就绪 / 未就绪]
 
-Issues to Fix:
+待修复问题:
 1. ...
 2. ...
 ```
 
-## Continuous Mode
+## 持续模式
 
-- Re-run phases on significant changes or every 30–60 minutes in long sessions
-- Keep a short loop: `mvn -T 4 test` + spotbugs for quick feedback
+* 在重大变更时或长时间会话中每 30–60 分钟重新运行各阶段
+* 保持短循环：`mvn -T 4 test` + spotbugs 以获取快速反馈
 
-**Remember**: Fast feedback beats late surprises. Keep the gate strict—treat warnings as defects in production systems.
+**记住**：快速反馈胜过意外惊喜。保持关卡严格——将警告视为生产系统中的缺陷。

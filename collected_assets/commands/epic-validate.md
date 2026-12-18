@@ -1,14 +1,14 @@
 ---
-description: Validate epic readiness, dependencies, and coordination policy.
+description: エピックの依存関係を確認し、結果を調整ステートへ記録します。
 ---
 
 # /epic-validate
 
-Validate a single epic issue before publishing or review handoff.
+公開やレビュー引き継ぎの前に、1件のエピックIssueを検証します。
 
-If a source-only plugin install reports missing `sql.js`, install ECC’s locked production dependencies once with `npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts`. Replace `<ecc-runtime-root>` with the installed ECC directory.
+ソースのみのプラグイン環境で `sql.js` が見つからない場合は、`npm --prefix "<ecc-runtime-root>" ci --omit=dev --ignore-scripts` でECCのロック済み本番依存関係を導入します。`<ecc-runtime-root>` はECCのインストール先です。
 
-Use a trusted ECC checkout or plugin directory with ECC’s own `package.json` and `package-lock.json` for the locked install, not the OpenCode config directory. When running a copied OpenCode script, set `NODE_PATH="<ecc-runtime-root>/node_modules"` in the host environment so it can use those installed dependencies. For an ECC checkout or a project-scoped install you trust, set `CLAUDE_PLUGIN_ROOT` explicitly to that directory; the working directory alone does not select executable scripts.
+ロック済み依存関係の導入先には、ECC自身の `package.json` と `package-lock.json` を含む信頼済みチェックアウトまたはプラグインのディレクトリを指定します。OpenCodeの設定ディレクトリは使いません。コピーしたOpenCodeスクリプトを実行する場合は、ホスト環境で `export NODE_PATH="<ecc-runtime-root>/node_modules"` で環境へ公開します。信頼済みのECCチェックアウトやプロジェクト内インストールを使う場合は、`export CLAUDE_PLUGIN_ROOT="<trusted-ecc-root>"` でそのディレクトリを環境へ公開します。作業ディレクトリだけでは実行スクリプトは選択されません。
 
 ```bash
 IFS= read -r ECC_ROOT <<'ECC_PLUGIN_ROOT_LITERAL'
@@ -27,13 +27,14 @@ fi
 node "$ECC_ROOT/scripts/github-coordination.js" validate <issue-number> --repo <owner/repo>
 ```
 
-What this checks:
+確認内容：
 
-1. Coordination state exists and is parseable.
-2. Validation state is satisfied by policy.
-3. Declared dependencies are closed.
-4. The epic is ready for the next workflow stage.
+- 宣言された依存関係がクローズ済みかを確認し、結果を調整ステートへ記録します。
+- 調整ブロックが存在しない場合や不正な場合は既定値にフォールバックします。パースの成功を保証する検査ではありません。
+- `policy.validation` やCIの成功は検証しません。既存の検証ステートも結果で上書きされ得ます。リリースやレビューの承認ゲートとして単独で使用しないでください。
 
-Compatibility aliases:
+依存関係の検査は既定で先頭200件のIssueを走査します。その範囲外の依存Issueは、クローズ済みでも見つからない扱いになります。対象が多い場合は `--limit <N>` で検査範囲を増やしてください。この指定はvalidateとpublishの両方で利用できます。
+
+関連ワークフロー（エイリアスではありません）：
 
 - `/quality-gate`

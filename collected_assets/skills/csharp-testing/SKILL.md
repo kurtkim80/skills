@@ -1,35 +1,34 @@
 ---
 name: csharp-testing
-description: C# and .NET testing patterns with xUnit, FluentAssertions, mocking, integration tests, and test organization best practices. Use when writing or reviewing xUnit tests, mocks, or integration tests in a C# / .NET project.
-metadata:
-  origin: ECC
+description: 使用 xUnit、FluentAssertions、模拟、集成测试和测试组织最佳实践的 C# 和 .NET 测试模式。
+origin: ECC
 ---
 
-# C# Testing Patterns
+# C# 测试模式
 
-Comprehensive testing patterns for .NET applications using xUnit, FluentAssertions, and modern testing practices.
+使用 xUnit、FluentAssertions 和现代测试实践为 .NET 应用程序提供的全面测试模式。
 
-## When to Activate
+## 何时使用
 
-- Writing new tests for C# code
-- Reviewing test quality and coverage
-- Setting up test infrastructure for .NET projects
-- Debugging flaky or slow tests
+* 为 C# 代码编写新测试
+* 审查测试质量和覆盖率
+* 为 .NET 项目搭建测试基础设施
+* 调试不稳定或缓慢的测试
 
-## Test Framework Stack
+## 测试框架栈
 
-| Tool | Purpose |
+| 工具 | 用途 |
 |---|---|
-| **xUnit** | Test framework (preferred for .NET) |
-| **FluentAssertions** | Readable assertion syntax |
-| **NSubstitute** or **Moq** | Mocking dependencies |
-| **Testcontainers** | Real infrastructure in integration tests |
-| **WebApplicationFactory** | ASP.NET Core integration tests |
-| **Bogus** | Realistic test data generation |
+| **xUnit** | 测试框架（.NET 首选） |
+| **FluentAssertions** | 可读的断言语法 |
+| **NSubstitute** 或 **Moq** | 模拟依赖项 |
+| **Testcontainers** | 集成测试中的真实基础设施 |
+| **WebApplicationFactory** | ASP.NET Core 集成测试 |
+| **Bogus** | 生成逼真的测试数据 |
 
-## Unit Test Structure
+## 单元测试结构
 
-### Arrange-Act-Assert
+### 安排-操作-断言
 
 ```csharp
 public sealed class OrderServiceTests
@@ -82,7 +81,7 @@ public sealed class OrderServiceTests
 }
 ```
 
-### Parameterized Tests with Theory
+### 使用 Theory 的参数化测试
 
 ```csharp
 [Theory]
@@ -114,7 +113,7 @@ public static TheoryData<CreateOrderRequest, string> InvalidOrderCases => new()
 };
 ```
 
-## Mocking with NSubstitute
+## 使用 NSubstitute 进行模拟
 
 ```csharp
 [Fact]
@@ -148,9 +147,9 @@ public async Task PlaceOrderAsync_PersistsOrder()
 }
 ```
 
-## ASP.NET Core Integration Tests
+## ASP.NET Core 集成测试
 
-### WebApplicationFactory Setup
+### WebApplicationFactory 设置
 
 ```csharp
 public sealed class OrderApiTests : IClassFixture<WebApplicationFactory<Program>>
@@ -196,7 +195,7 @@ public sealed class OrderApiTests : IClassFixture<WebApplicationFactory<Program>
 }
 ```
 
-### Testing with Testcontainers
+### 使用 Testcontainers 进行测试
 
 ```csharp
 public sealed class PostgresOrderRepositoryTests : IAsyncLifetime
@@ -238,7 +237,7 @@ public sealed class PostgresOrderRepositoryTests : IAsyncLifetime
 }
 ```
 
-## Test Organization
+## 测试组织
 
 ```
 tests/
@@ -260,7 +259,7 @@ tests/
       DatabaseFixture.cs
 ```
 
-## Test Data Builders
+## 测试数据构建器
 
 ```csharp
 public sealed class OrderBuilder
@@ -290,19 +289,19 @@ var order = new OrderBuilder()
     .Build();
 ```
 
-## Common Anti-Patterns
+## 常见反模式
 
-| Anti-Pattern | Fix |
+| 反模式 | 修复方法 |
 |---|---|
-| Testing implementation details | Test behavior and outcomes |
-| Shared mutable test state | Fresh instance per test (xUnit does this via constructors) |
-| `Thread.Sleep` in async tests | Use `Task.Delay` with timeout, or polling helpers |
-| Asserting on `ToString()` output | Assert on typed properties |
-| One giant assertion per test | One logical assertion per test |
-| Test names describing implementation | Name by behavior: `Method_ExpectedResult_WhenCondition` |
-| Ignoring `CancellationToken` | Always pass and verify cancellation |
+| 测试实现细节 | 测试行为和结果 |
+| 共享的可变测试状态 | 每个测试使用新实例（xUnit 通过构造函数实现） |
+| 在异步测试中使用 `Thread.Sleep` | 使用带超时的 `Task.Delay` 或轮询辅助方法 |
+| 对 `ToString()` 输出进行断言 | 对类型化属性进行断言 |
+| 每个测试一个巨型断言 | 每个测试一个逻辑断言 |
+| 测试名称描述实现 | 按行为命名：`Method_ExpectedResult_WhenCondition` |
+| 忽略 `CancellationToken` | 始终传递并验证取消 |
 
-## Running Tests
+## 运行测试
 
 ```bash
 # Run all tests
