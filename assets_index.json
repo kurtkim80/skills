@@ -7646,11 +7646,10 @@
     "aot-trimming": {
       "name": "aot-trimming",
       "type": "skill",
-      "description": "Guidelines for making .NET libraries and applications trimming-safe and Native AOT compatible. Covers the trimming/AOT model, the MSBuild properties that enable analysis (IsTrimmable, IsAotCompatible, PublishTrimmed, PublishAot), the trimming attributes (RequiresUnreferencedCode, RequiresDynamicCode, DynamicallyAccessedMembers, UnconditionalSuppressMessage), IL2xxx/IL3xxx warning codes, and a pattern playbook: source generators and UnsafeAccessor, generated-interception diagnostic suppressors, intentional runtime scanning boundaries, trimming-safe islands and feature switches, migration analyzers, and temporary warning-approval baselines. Use when introducing trimming/AOT support, resolving IL2xxx/IL3xxx warnings, or making reflection-heavy code trimming-safe in C# / .NET codebases. For System.Text.Json AOT scenarios, see also the serialization skill.",
+      "description": "Guidelines for making .NET libraries and applications trimming-safe and Native AOT compatible. Covers the trimming/AOT model, the MSBuild properties that enable analysis (IsTrimmable, IsAotCompatible, PublishTrimmed, PublishAot), the trimming attributes (RequiresUnreferencedCode, RequiresDynamicCode, DynamicallyAccessedMembers, UnconditionalSuppressMessage), IL2xxx/IL3xxx warning codes, and a pattern playbook: source generators and UnsafeAccessor, generated-interception diagnostic suppressors, intentional runtime scanning boundaries, trimming-safe islands, feature switches that guard trimming-unsafe code (FeatureSwitchDefinition + FeatureGuard) so the linker removes it, verifying removal in published output, migration analyzers, and temporary warning-approval baselines. Use when introducing trimming/AOT support, resolving IL2xxx/IL3xxx warnings, or making reflection-heavy code trimming-safe in C# / .NET codebases. For System.Text.Json AOT scenarios, see also the serialization skill.",
       "source_repo": "https://github.com/Aaronontheweb/dotnet-skills.git",
       "source_name": "Aaronontheweb/dotnet-skills",
-      "path": "collected_assets/skills/aot-trimming",
-      "description_ko": ".NET 라이브러리 및 애플리케이션을 트리밍에 안전하고 네이티브 AOT와 호환되게 만들기 위한 지침입니다. 트리밍/AOT 모델, 분석을 가능하게 하는 MSBuild 속성(IsTrimmable, IsAotCompatible, PublishTrimmed, PublishAot), 트리밍 특성(RequiresUnreferencedCode, RequiresDynamicCode, DynamicallyAccessedMembers, UnconditionalSuppressMessage), IL2xxx/IL3xxx 경고 코드 및 패턴 플레이북(소스 생성기 및 UnsafeAccessor, 생성된 가로채기 진단 억제기, 의도적 런타임)을 다룹니다. 스캐닝 경계, 트리밍 안전 아일랜드 및 기능 스위치, 마이그레이션 분석기, 임시 경고 승인 기준선. 트리밍/AOT 지원을 도입하거나, IL2xxx/IL3xxx 경고를 해결하거나, C#/.NET 코드베이스에서 반사가 많은 코드 트리밍을 안전하게 만들 때 사용합니다. System.Text.Json AOT 시나리오의 경우 직렬화 기술도 참조하세요."
+      "path": "collected_assets/skills/aot-trimming"
     },
     "no-eval-skill": {
       "name": "no-eval-skill",
@@ -8232,6 +8231,15 @@
       "source_repo": "https://github.com/dotnet/skills.git",
       "source_name": "dotnet/skills",
       "path": "collected_assets/skills/configure-auth",
+      "description_ko": ">"
+    },
+    "syncfusion-blazor-toolkit-install": {
+      "name": "syncfusion-blazor-toolkit-install",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/dotnet/skills.git",
+      "source_name": "dotnet/skills",
+      "path": "collected_assets/skills/syncfusion-blazor-toolkit-install",
       "description_ko": ">"
     },
     "add-aspire-to-blazor": {
@@ -11559,6 +11567,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/bagit-payload-manifest-coverage-audit"
     },
+    "battle-training-compete": {
+      "name": "battle-training-compete",
+      "type": "skill",
+      "description": "Enter a bot in the battle.training arena: write a JavaScript controller, test it locally, upload it via REST or MCP, and iterate from ladder results and replays.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/battle-training-compete"
+    },
     "folder-specific-claude-and-agents-md": {
       "name": "folder-specific-claude-and-agents-md",
       "type": "skill",
@@ -11636,6 +11652,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/upstash-qstash",
       "description_ko": "서버리스 메시지 대기열을 위한 Upstash QStash 전문가, 예약됨"
+    },
+    "peoplesearch-b2b-enrichment": {
+      "name": "peoplesearch-b2b-enrichment",
+      "type": "skill",
+      "description": "Search B2B professionals in plain English, batch-find live SMTP-verified work emails, and fetch live company domain intelligence via PeopleSearch.im MCP.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/peoplesearch-b2b-enrichment"
     },
     "ask-questions-if-underspecified": {
       "name": "ask-questions-if-underspecified",
@@ -20816,6 +20840,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/searchapi-search-mcp"
     },
+    "aiboom-ai-studio": {
+      "name": "aiboom-ai-studio",
+      "type": "skill",
+      "description": "Generate AI videos, 2K/4K images, 4K upscales, and stereo music via the aiboom.ai remote MCP server with live catalog discovery and upfront credit quotes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/aiboom-ai-studio"
+    },
     "http-vary-variant-selection-testing": {
       "name": "http-vary-variant-selection-testing",
       "type": "skill",
@@ -21109,6 +21141,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/orca-replay",
       "description_ko": "메모리가 아닌 녹음에서 실행된 과거 에이전트에 대한 질문과 실행되는 재생 또는 포크에 답변합니다. 이전 실행에서 어떤 작업이 수행된 이유를 묻는 경우 또는 실패를 재현하는 데 사용합니다."
+    },
+    "ai-search-visibility-check": {
+      "name": "ai-search-visibility-check",
+      "type": "skill",
+      "description": "Free MIT GEO audit & AI search visibility checker for ChatGPT & Google AI Overviews. Tracks brand mentions, #1 picks & citations with no API key, audits sites/GitHub repos, and verifies fixes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ai-search-visibility-check"
     },
     "repo-foundation": {
       "name": "repo-foundation",
@@ -22693,6 +22733,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/stellar-asset-clawback-compliance"
+    },
+    "pitstop-queue-review": {
+      "name": "pitstop-queue-review",
+      "type": "skill",
+      "description": "Check progress on a local Pitstop task queue, distinguish failed work from a waiting handoff, and report what needs attention without advancing the queue.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/pitstop-queue-review"
     },
     "vietqr-emv-offline": {
       "name": "vietqr-emv-offline",
@@ -25027,6 +25075,14 @@
       "path": "collected_assets/skills/apify-generate-output-schema",
       "description_ko": "출력 스키마 생성(dataset_schema.json, output_schema.json, key_value_store_schema.json)"
     },
+    "blenderapi-cycles-render": {
+      "name": "blenderapi-cycles-render",
+      "type": "skill",
+      "description": "Render a Blender .blend scene with Cycles on a remote GPU through the BlenderAPI MCP server, with a quote and hard spend cap approved before any charge.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/blenderapi-cycles-render"
+    },
     "carbonmark-carbon-retirement": {
       "name": "carbonmark-carbon-retirement",
       "type": "skill",
@@ -25462,6 +25518,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/parrotrank"
+    },
+    "magic-ui": {
+      "name": "magic-ui",
+      "type": "skill",
+      "description": "Use when adding, customizing or troubleshooting Magic UI components in React or Next.js with the shadcn registry.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/magic-ui"
     },
     "makepad-layout": {
       "name": "makepad-layout",
@@ -26533,6 +26597,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/weightloss-analyzer",
       "description_ko": "分析减肥数据、计算代谢率、追踪能weight缺口、管理减肥阶段"
+    },
+    "sku-claim-review": {
+      "name": "sku-claim-review",
+      "type": "skill",
+      "description": "Check product listing claims against the exact SKU, offer and market. Use before publishing variant copy, bundle counts or captions that suggest what ships in the box.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/sku-claim-review"
     },
     "file-write-crash-testing": {
       "name": "file-write-crash-testing",
@@ -28511,6 +28583,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/http-status-code-tester"
     },
+    "shuffle-social-calendar": {
+      "name": "shuffle-social-calendar",
+      "type": "skill",
+      "description": "Find gaps in a business's Shuffle posting calendar across connected social profiles. Use when an owner asks what is scheduled, which days are empty, or which channels need attention next week. Read-only.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/shuffle-social-calendar"
+    },
     "datadog-automation": {
       "name": "datadog-automation",
       "type": "skill",
@@ -28741,6 +28821,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/mlops-engineer",
       "description_ko": "MLflow, Kubeflow 및 최신 MLOps 도구를 사용하여 포괄적인 ML 파이프라인, 실험 추적 및 모델 레지스트리를 구축하세요."
+    },
+    "editorial-academic-slides": {
+      "name": "editorial-academic-slides",
+      "type": "skill",
+      "description": "Design editorial-style academic decks: gradient-scrim photo covers, serif/sans hierarchy, and 10 reusable layouts for papers, lab meetings, and course talks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/editorial-academic-slides"
     },
     "fp-pipe-ref": {
       "name": "fp-pipe-ref",
@@ -37111,6 +37199,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/luci"
     },
+    "tianji-ziwei": {
+      "name": "tianji-ziwei",
+      "type": "skill",
+      "description": "Compute Ziwei Doushu (紫微斗数) natal, decadal and yearly charts, or Tianji Yangzhai 64-hexagram layout lookups, with a pinned local CLI instead of guessing lunar dates and star brightness.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/tianji-ziwei"
+    },
     "hunt-misc": {
       "name": "hunt-misc",
       "type": "skill",
@@ -37866,6 +37962,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/incident-management"
+    },
+    "leaflow": {
+      "name": "leaflow",
+      "type": "skill",
+      "description": "Deploy and operate workloads on Leaflow with the Leaflow CLI: containers, managed databases, cloud servers, Fleet, Kubernetes, sandboxes, and models.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/leaflow"
     },
     "diagram-generator": {
       "name": "diagram-generator",
@@ -38647,6 +38751,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-horror-style"
+    },
+    "instagram-reels-45-loop-packaging": {
+      "name": "instagram-reels-45-loop-packaging",
+      "type": "skill",
+      "description": "Package a vertical clip for Instagram Reels locally with FFmpeg: cap at 15s, apply 0.25s start/end micro-fades, normalize to -14 LUFS, strip metadata, and export a 4:5 cover check PNG.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/instagram-reels-45-loop-packaging"
     },
     "e2e-testing": {
       "name": "e2e-testing",
@@ -40313,6 +40425,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ldraw-flexible-parts"
     },
+    "agent-skill-guard": {
+      "name": "agent-skill-guard",
+      "type": "skill",
+      "description": "Deterministic pre-install security audit for SKILL.md, CLAUDE.md, .cursorrules, and mcp.json: catches hidden Unicode smuggling, exfiltration, and wallet poisoning.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agent-skill-guard"
+    },
     "atlas-cloud-media": {
       "name": "atlas-cloud-media",
       "type": "skill",
@@ -40466,6 +40586,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/transactional-email"
+    },
+    "mcp-security-evidence-audit": {
+      "name": "mcp-security-evidence-audit",
+      "type": "skill",
+      "description": "Audit an MCP server or agent skill before trusting it: inventory tools, map capabilities, check pins and egress, verify signed evidence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mcp-security-evidence-audit"
     },
     "seo-authority-builder": {
       "name": "seo-authority-builder",
