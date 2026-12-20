@@ -17030,6 +17030,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/data-privacy-controls"
     },
+    "bridge-asset-identity": {
+      "name": "bridge-asset-identity",
+      "type": "skill",
+      "description": "Check an EVM token contract on each side of a proposed bridge. Use when two assets share a ticker or a destination address may have been copied from the source.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bridge-asset-identity"
+    },
     "weather-model-run-discovery": {
       "name": "weather-model-run-discovery",
       "type": "skill",
@@ -21623,6 +21631,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/title-meta-length-counter"
     },
+    "ignav-flight-search": {
+      "name": "ignav-flight-search",
+      "type": "skill",
+      "description": "Search live flight fares, 31-day cheapest-date calendars, IATA airports, and airline booking links via the Ignav REST API or hosted MCP server, or migrate retired Amadeus Self-Service calls.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ignav-flight-search"
+    },
     "render-automation": {
       "name": "render-automation",
       "type": "skill",
@@ -24172,6 +24188,14 @@
       "path": "collected_assets/skills/identity-access-management",
       "description_ko": "다음을 사용하여 스타트업 팀을 위한 SSO, SCIM 프로비저닝 및 MFA를 설정하고 관리합니다."
     },
+    "code-review-gate": {
+      "name": "code-review-gate",
+      "type": "skill",
+      "description": "Run an evidence-based pull request review gate with a P0-P3 severity rubric, DB migration and flaky-test checks, and an APPROVE or REQUEST_CHANGES verdict.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/code-review-gate"
+    },
     "health-wellness": {
       "name": "health-wellness",
       "type": "skill",
@@ -26641,6 +26665,14 @@
       "path": "collected_assets/skills/rust-pro",
       "description_ko": "현대적인 비동기 패턴, 고급 유형 시스템 기능 및 생산 준비 시스템 프로그래밍을 갖춘 Rust 1.75+를 마스터하세요."
     },
+    "inspo-to-design": {
+      "name": "inspo-to-design",
+      "type": "skill",
+      "description": "Turn a product description plus optional inspo images and color/theme preferences into structured DESIGN.web.md and/or DESIGN.mobile.md files without MCP.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/inspo-to-design"
+    },
     "wikivectors": {
       "name": "wikivectors",
       "type": "skill",
@@ -27236,6 +27268,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/copilot-delegate",
       "description_ko": "다음과 같은 경우에만 코딩 작업을 GitHub Copilot CLI('copilot')에 위임하세요."
+    },
+    "transcriptfetch": {
+      "name": "transcriptfetch",
+      "type": "skill",
+      "description": "Fetch transcripts of YouTube, TikTok and Instagram videos and media file URLs (captions, or AI transcription when none), and find YouTube videos by search, channel or playlist.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/transcriptfetch"
     },
     "prompt-engineering": {
       "name": "prompt-engineering",
@@ -28182,6 +28222,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/petty-cash-management"
     },
+    "diypets-creator": {
+      "name": "diypets-creator",
+      "type": "skill",
+      "description": "Create, rig and animate SVG desktop mascots through the DIYPets MCP server; use when a user wants a custom desktop pet.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/diypets-creator"
+    },
     "xlsx-formula-cache-verification": {
       "name": "xlsx-formula-cache-verification",
       "type": "skill",
@@ -28963,7 +29011,7 @@
     "lusor-phone": {
       "name": "lusor-phone",
       "type": "skill",
-      "description": "Pick the right Lusor MCP tool to read app data from, run agent tasks on, or tap and type on the user's iPhone or Android.",
+      "description": "Pick the right Lusor MCP tool to read app data, search videos, run agent tasks, check a phone connection, or tap and fill on the user's iPhone or Android.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/lusor-phone"
@@ -31720,6 +31768,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blender-dream-weirdcore-style"
+    },
+    "rexphone": {
+      "name": "rexphone",
+      "type": "skill",
+      "description": "Open, view, screenshot, focus, and close live Android, iPhone, Emulator, Simulator, and Lusor Cloud phone panes inside Superlogical Rex on macOS with the rexphone CLI.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/rexphone"
     },
     "hunt-captcha-bypass": {
       "name": "hunt-captcha-bypass",
@@ -39591,6 +39647,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ai-sre-incident-response"
     },
+    "vibecode-launch-audit": {
+      "name": "vibecode-launch-audit",
+      "type": "skill",
+      "description": "Audit Next.js, Vite, React, Lovable, Bolt, or Supabase repos offline for secrets, missing RLS, security headers, OG/llms.txt, and JSX bugs.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/vibecode-launch-audit"
+    },
     "photo-slideshow": {
       "name": "photo-slideshow",
       "type": "skill",
@@ -41647,6 +41711,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/blockchain-developer",
       "description_ko": "프로덕션에 즉시 사용 가능한 Web3 애플리케이션, 스마트 계약 및 분산형 시스템을 구축하세요. DeFi 프로토콜, NFT 플랫폼, DAO 및 엔터프라이즈 블록체인 통합을 구현합니다."
+    },
+    "x-phoenix-native-video-packager": {
+      "name": "x-phoenix-native-video-packager",
+      "type": "skill",
+      "description": "Package a local video with FFmpeg for X native upload: H.264 High 4.1, yuv420p, 30 fps, Lanczos downscale, -14 LUFS, +faststart, ffprobe 512 MB check, and -n writes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/x-phoenix-native-video-packager"
     },
     "api-rate-limit-handler": {
       "name": "api-rate-limit-handler",
