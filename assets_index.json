@@ -11245,6 +11245,14 @@
       "path": "collected_assets/skills/social-metadata-hardening",
       "description_ko": "URL이 Facebook, LinkedIn, X/Twitter, WhatsApp, Telegram 등에서 리치 카드로 렌더링되도록 소셜 공유 미리 보기를 수정합니다. OG 태그, Twitter 카드, 절대 이미지 URL 및 디버깅을 다룹니다."
     },
+    "claude-motion-mcp": {
+      "name": "claude-motion-mcp",
+      "type": "skill",
+      "description": "Plan 60fps code-rendered motion graphics storyboards and HTML/CSS/JS snippets via the zero-auth NENE Video Remote MCP server before exporting 4K/1080p MP4 or VP9 Alpha WebM.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/claude-motion-mcp"
+    },
     "azure-ai-voicelive-ts": {
       "name": "azure-ai-voicelive-ts",
       "type": "skill",
@@ -14228,6 +14236,14 @@
       "path": "collected_assets/skills/antigravity-workflows",
       "description_ko": "SaaS MVP 출시, 애플리케이션 보안 감사, AI 에이전트 구축, 브라우저 QA 실행, 여러 기술과 검증된 체크포인트가 포함된 도메인 모델 설계 등을 요청받을 때 사용하세요."
     },
+    "sea-legal-citation-research": {
+      "name": "sea-legal-citation-research",
+      "type": "skill",
+      "description": "Verify statutes, exact article citations, amendment status, and court decisions across Indonesia, Singapore, Malaysia, Brunei, and Sri Lanka using primary-source legal MCP readers.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/sea-legal-citation-research"
+    },
     "x-apikey": {
       "name": "x-apikey",
       "type": "skill",
@@ -15397,6 +15413,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/faq-generator"
+    },
+    "mocktrap": {
+      "name": "mocktrap",
+      "type": "skill",
+      "description": "Stop AI coding agents from faking green tests. Diff-scoped Rust Tree-sitter AST gate plus an opt-in sandboxed --mutate check across Python, TypeScript/JS, Go and Rust.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mocktrap"
     },
     "autom-mcp": {
       "name": "autom-mcp",
@@ -17331,6 +17355,14 @@
       "path": "collected_assets/skills/graphql-schema",
       "description_ko": "GraphQL 쿼리, 변형 및 코드 생성 패턴. GraphQL 작업을 생성하거나 Apollo Client로 작업하거나 유형을 생성할 때 사용합니다."
     },
+    "local-video-multilang-dub-sync": {
+      "name": "local-video-multilang-dub-sync",
+      "type": "skill",
+      "description": "Align dubbed voiceover segments to the original video timeline locally with FFmpeg atempo time-fitting (0.85x-1.25x), adelay cue placement, ducked-bed mixing, and A/V drift and loudness checks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/local-video-multilang-dub-sync"
+    },
     "hugging-face-cli": {
       "name": "hugging-face-cli",
       "type": "skill",
@@ -18348,6 +18380,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/credit-cycle-analysis"
     },
+    "ios-build-and-test": {
+      "name": "ios-build-and-test",
+      "type": "skill",
+      "description": "Build, test, launch and screenshot an iOS app on a Mac with Xcode, and report the evidence. Use for builds, Simulator tests, crash checks or PR proof.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ios-build-and-test"
+    },
     "figma": {
       "name": "figma",
       "type": "skill",
@@ -19142,6 +19182,14 @@
       "path": "collected_assets/skills/azure-storage-blob-rust",
       "description_ko": "Rust용 Azure Blob Storage SDK. Blob 및 컨테이너를 업로드, 다운로드 및 관리하는 데 사용합니다."
     },
+    "defend-and-log": {
+      "name": "defend-and-log",
+      "type": "skill",
+      "description": "Audit IaC and backend code read-only for off-by-default cloud audit logs, defense gaps, and log spend across GCP, AWS, Azure, Cloudflare, and K8s.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/defend-and-log"
+    },
     "hunt-forgot-password": {
       "name": "hunt-forgot-password",
       "type": "skill",
@@ -19325,6 +19373,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/rust-tokio-notify-waiter-registration"
+    },
+    "textured-gradients": {
+      "name": "textured-gradients",
+      "type": "skill",
+      "description": "Choose one of Damir's 20 textured gradients for a product brand identity and translate it into color tokens, texture settings, placement and legibility checks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/textured-gradients"
     },
     "browser-act": {
       "name": "browser-act",
@@ -21925,6 +21981,14 @@
       "path": "collected_assets/skills/dotnet-architect",
       "description_ko": "C#, ASP.NET Core, Entity Framework, Dapper 및 엔터프라이즈 애플리케이션 패턴을 전문으로 하는 전문 .NET 백엔드 설계자입니다."
     },
+    "assembly-instructions": {
+      "name": "assembly-instructions",
+      "type": "skill",
+      "description": "Plan and verify illustrated furniture assembly instructions from a parts list and model. Turn connections into a numbered sequence with inventory checks and explicit stops for missing hardware.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/assembly-instructions"
+    },
     "shopify-firebase-app": {
       "name": "shopify-firebase-app",
       "type": "skill",
@@ -22709,6 +22773,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/sfxmint"
+    },
+    "ikea-style-manual": {
+      "name": "ikea-style-manual",
+      "type": "skill",
+      "description": "Create a printable IKEA-style visual booklet from an approved how-to using offline HTML, inline SVG, large step numbers and paired correct and incorrect examples.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ikea-style-manual"
     },
     "make-ugc": {
       "name": "make-ugc",
@@ -28238,6 +28310,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/xlsx-formula-cache-verification"
     },
+    "smart-voice": {
+      "name": "smart-voice",
+      "type": "skill",
+      "description": "Use for replies the user will hear through text-to-speech: brief, no filler, one-word confirmations, words spelled so they're pronounced right, and silence while the user thinks aloud.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/smart-voice"
+    },
     "vibe-code-cleanup": {
       "name": "vibe-code-cleanup",
       "type": "skill",
@@ -30468,7 +30548,7 @@
     "drawio-diagrams": {
       "name": "drawio-diagrams",
       "type": "skill",
-      "description": "Use when creating, validating, or re-exporting editable .drawio architecture, DFD, sequence, and slide diagrams with non-crossing orthogonal routing and native CLI export.",
+      "description": "Use when creating, validating, or re-exporting editable .drawio C4, DFD, UML sequence, ER/SQL DDL, and slide diagrams with non-crossing routing and native CLI export.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/drawio-diagrams"
@@ -30481,6 +30561,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/reverse-proxy",
       "description_ko": "nginx 및 Traefik을 역방향 프록시로 구성합니다. SSL 종료 구현"
+    },
+    "paper-research": {
+      "name": "paper-research",
+      "type": "skill",
+      "description": "Zero-dependency academic literature review, novelty checking, BibTeX/RIS/PRISMA 2020 export, and mechanical draft citation auditing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/paper-research"
     },
     "brand-vibes": {
       "name": "brand-vibes",
@@ -32121,6 +32209,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/opentype-name-platform-record-audit"
     },
+    "anyapp-to-personalagents": {
+      "name": "anyapp-to-personalagents",
+      "type": "skill",
+      "description": "Rebuild what an app is for as a personal agent loop for one person, run by hand: a language course, a podcast, a training log. Use when someone names an app and wants their own version.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/anyapp-to-personalagents"
+    },
     "aws-cost-optimization": {
       "name": "aws-cost-optimization",
       "type": "skill",
@@ -32535,6 +32631,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/performance-management"
     },
+    "pc-parts-sold-prices": {
+      "name": "pc-parts-sold-prices",
+      "type": "skill",
+      "description": "Look up what used PC parts (GPU, CPU, RAM, motherboard, PSU) actually sell for from real eBay sold prices in 7 markets via the read-only pcprice.watch MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/pc-parts-sold-prices"
+    },
     "hunt-ssrf": {
       "name": "hunt-ssrf",
       "type": "skill",
@@ -32755,6 +32859,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/rust-flate2-gzip-members"
+    },
+    "mapshroom": {
+      "name": "mapshroom",
+      "type": "skill",
+      "description": "Plan and verify Mapshroom projection mapping from a photo, select masks or depth for the effect, and preview a shader before sending it to a paired workspace.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mapshroom"
     },
     "robots-txt-validator": {
       "name": "robots-txt-validator",
@@ -33342,6 +33454,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/smartui-skill",
       "description_ko": "TestMu AI 클라우드에서 스크린샷 비교를 위한 SmartUI 시각적 회귀 테스트 구성을 생성합니다. 프레임워크에 구애받지 않음 — Playwright, Selenium, Cypress, Puppeteer와 함께 작동합니다. 사용자가 \\\"SmartUI\\\", \\\"시각적 회귀\\\", \\\"스크린샷 비교\\\", \\\"시각적 테스트\\\"를 언급할 때 사용합니다."
+    },
+    "staticbox": {
+      "name": "staticbox",
+      "type": "skill",
+      "description": "Use StaticBox's persistent cloud Chrome over MCP, REST, or ticket-based CDP for authorized page QA, screenshots, and live browser handoffs across sessions.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/staticbox"
     },
     "gh-review-requests": {
       "name": "gh-review-requests",
@@ -35045,6 +35165,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/chrome-extension-developer",
       "description_ko": "Manifest V3를 사용하여 Chrome 확장 프로그램을 구축하는 전문가입니다. 백그라운드 스크립트, 서비스 워커, 콘텐츠 스크립트 및 컨텍스트 간 통신을 다룹니다."
+    },
+    "stir-check": {
+      "name": "stir-check",
+      "type": "skill",
+      "description": "Review a built web page for what makes it look AI-made: ranked findings, each with its place, its evidence (measured, seen or to check) and the exact fix.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/stir-check"
     },
     "agenttrace-session-audit": {
       "name": "agenttrace-session-audit",
@@ -38222,6 +38350,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/salary-wage-accounting"
     },
+    "partspec": {
+      "name": "partspec",
+      "type": "skill",
+      "description": "Find, generate, verify, and place mechanical and electronic CAD STEP models via the PartSpec MCP server or REST API for build123d, CadQuery, FreeCAD, and SolidCraft.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/partspec"
+    },
     "freshservice-automation": {
       "name": "freshservice-automation",
       "type": "skill",
@@ -40642,6 +40778,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/us-property-data",
       "description_ko": "작업에 실제 미국 주거용 부동산 데이터(평가, 목록, 가격 또는 세금 내역, 학교 또는 zillow.com URL)가 필요할 때 사용하세요."
+    },
+    "gh-prloop": {
+      "name": "gh-prloop",
+      "type": "skill",
+      "description": "Triage bot-filtered GitHub PRs, diagnose flaky vs. real CI failures, protect APPROVED_CI_FAIL PRs, and pack compact follow-up context using gh prloop.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gh-prloop"
     },
     "transactional-email": {
       "name": "transactional-email",
@@ -43806,6 +43950,14 @@
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/copilot-usage-metrics",
       "description_ko": "GitHub CLI 및 REST API를 사용하여 조직 및 기업의 GitHub Copilot 사용 지표를 검색하고 표시합니다."
+    },
+    "3d-printing": {
+      "name": "3d-printing",
+      "type": "skill",
+      "description": "Design 3D-printable parts and assemblies, and model them in FreeCAD, Blender, SketchUp, SOLIDWORKS, Autodesk Inventor, Rhino, OpenSCAD, or other CAD software. Use when asked to model a part for printing; size clearances for parts that assemble or move right off the print bed; add clearance holes, tapped or printed threads, heat-set inserts, nut traps, or screw bosses for UNC, UNF, or ISO metric fasteners; export STL, 3MF, or STEP; check a mesh; slice one or more models into a print-ready G-code file with a slicer command line; set up, reach, or upload to a print host such as OctoPrint, or Klipper with Moonraker, Mainsail, or Fluidd; or choose a printer, slicer, material, or process (FDM, resin, SLS, metal). Also covers molded plastic part features (nominal wall, ribs, gussets, bosses, snap fits, doghouses, locators, clip towers) and taking printed prototypes to injection molding, metal, or ceramic production. Bundles STL models of common molded features from consumer products and electronics.",
+      "source_repo": "https://github.com/github/awesome-copilot.git",
+      "source_name": "github/awesome-copilot",
+      "path": "collected_assets/skills/3d-printing"
     },
     "ai-ready": {
       "name": "ai-ready",
