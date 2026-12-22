@@ -1481,15 +1481,6 @@
       "path": "collected_assets/skills/python-testing-patterns",
       "description_ko": "pytest, 픽스처, 모의 및 테스트 기반 개발을 통해 포괄적인 테스트 전략을 구현합니다. Python 테스트를 작성하거나 테스트 도구 모음을 설정하거나 테스트 모범 사례를 구현할 때 사용합니다."
     },
-    "brand-landingpage": {
-      "name": "brand-landingpage",
-      "type": "skill",
-      "description": ">",
-      "source_repo": "https://github.com/wshobson/agents.git",
-      "source_name": "wshobson/agents",
-      "path": "collected_assets/skills/brand-landingpage",
-      "description_ko": ">"
-    },
     "grpo-rlvr-training": {
       "name": "grpo-rlvr-training",
       "type": "skill",
@@ -12674,6 +12665,14 @@
       "path": "collected_assets/skills/antigravity-design-expert",
       "description_ko": "GSAP 및 3D CSS를 사용하여 고도의 대화형, 공간적, 무중력 및 유리 형태 기반 웹 인터페이스를 구축하기 위한 핵심 UI/UX 엔지니어링 기술입니다."
     },
+    "outdated-advice-check": {
+      "name": "outdated-advice-check",
+      "type": "skill",
+      "description": "Check a marketing, design, product or engineering plan for advice that has gone out of date, using dated specialist sources. Use before acting on a plan or publishing a draft.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/outdated-advice-check"
+    },
     "geopackage-header-conformance-audit": {
       "name": "geopackage-header-conformance-audit",
       "type": "skill",
@@ -13806,6 +13805,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/xdg-dbus-activation-identity-audit"
+    },
+    "compare-ai-chats": {
+      "name": "compare-ai-chats",
+      "type": "skill",
+      "description": "Compare the same prompt and files across signed-in AI web chats with OpenCLI, or check saved answers offline. Use for browser-level comparisons, not direct model API benchmarks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/compare-ai-chats"
     },
     "python-zip-resource-lifetimes": {
       "name": "python-zip-resource-lifetimes",
@@ -15253,6 +15260,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/domain-migration"
     },
+    "bebee-jobs-salaries": {
+      "name": "bebee-jobs-salaries",
+      "type": "skill",
+      "description": "Query read-only salary benchmarks, city purchasing power, skill premiums, take-home models, and job links across 99 countries via beBee remote MCP",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bebee-jobs-salaries"
+    },
     "crossframe-dialogue": {
       "name": "crossframe-dialogue",
       "type": "skill",
@@ -16134,6 +16149,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/00-andruia-consultant"
+    },
+    "siever-ci": {
+      "name": "siever-ci",
+      "type": "skill",
+      "description": "Periodic GitHub Actions CI and test-trustworthiness audit combining objective job/step snapshots, actionlint/zizmor static checks, fake-green test triage, and 3x Red-Green fault-injection hardening.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/siever-ci"
     },
     "presentation-video": {
       "name": "presentation-video",
@@ -17875,6 +17898,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cross-chain-relayer-audit"
+    },
+    "soloknuckle": {
+      "name": "soloknuckle",
+      "type": "skill",
+      "description": "Run Soloknuckle hygiene checks to find leaked secrets, risky code patterns, and missing quality gates in staged changes before push.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/soloknuckle"
     },
     "cocomem": {
       "name": "cocomem",
@@ -20068,6 +20099,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/trust-calibrator"
+    },
+    "portable-writing-profile": {
+      "name": "portable-writing-profile",
+      "type": "skill",
+      "description": "Turn your own samples into a short, reusable style guide. Test it in a fresh chat so a joke, a date or someone else’s experience stays in its original context.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/portable-writing-profile"
     },
     "eu-einvoicing-en16931-compliance": {
       "name": "eu-einvoicing-en16931-compliance",
@@ -23280,6 +23319,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/phaser-arcade-physics"
     },
+    "pressplot": {
+      "name": "pressplot",
+      "type": "skill",
+      "description": "Create deterministic SVG charts and multi-chart HTML reports (17 chart types x 9 themes) with the zero-dependency PressPlot CLI, MCP server, or plugin.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/pressplot"
+    },
     "javascript-animation": {
       "name": "javascript-animation",
       "type": "skill",
@@ -23662,6 +23709,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/reel-zach-3d-films"
+    },
+    "humanless-wait-contract": {
+      "name": "humanless-wait-contract",
+      "type": "skill",
+      "description": "Diagnose intermittent Humanless email test timeouts by checking wait ordering, millisecond timestamps and message reuse against an offline fixture.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/humanless-wait-contract"
     },
     "browser-harness": {
       "name": "browser-harness",
@@ -25996,6 +26051,14 @@
       "path": "collected_assets/skills/azure-vms",
       "description_ko": "Azure Virtual Machines 및 확장 집합을 관리합니다. 가용성 구성"
     },
+    "didyouread": {
+      "name": "didyouread",
+      "type": "skill",
+      "description": "Use when the user types 'didyouread' or asks to set up or refresh a START HERE file so the AI reads and follows all project context every session.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/didyouread"
+    },
     "lambda-lang": {
       "name": "lambda-lang",
       "type": "skill",
@@ -26896,6 +26959,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/reddit-serp"
+    },
+    "pg-incident": {
+      "name": "pg-incident",
+      "type": "skill",
+      "description": "Diagnose a PostgreSQL database that is slow, blocked or out of connections right now: find the root session and the action for a person to take. Needs a PostgreSQL MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/pg-incident"
     },
     "traderspy-position-check": {
       "name": "traderspy-position-check",
@@ -31411,6 +31482,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/break-ui"
     },
+    "riglint": {
+      "name": "riglint",
+      "type": "skill",
+      "description": "Audit AI coding agent rigs (CLAUDE.md, AGENTS.md, Cursor, Gemini, MCP configs, SKILL.md) for Context Tax, EN+CJK trigger collisions, rule contradictions, dead refs, and cross-agent drift.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/riglint"
+    },
     "muapi-media": {
       "name": "muapi-media",
       "type": "skill",
@@ -33307,6 +33386,14 @@
       "path": "collected_assets/skills/web-security-testing",
       "description_ko": "삽입, XSS, 인증 결함 및 액세스 제어 문제를 포함한 OWASP 상위 10개 취약점에 대한 웹 애플리케이션 보안 테스트 워크플로입니다."
     },
+    "agent-reach": {
+      "name": "agent-reach",
+      "type": "skill",
+      "description": "Read-only CLI and MCP skill for searching and reading YouTube transcripts, Reddit threads, GitHub issues, X/Twitter posts, podcasts, and web pages.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agent-reach"
+    },
     "threat-modeling": {
       "name": "threat-modeling",
       "type": "skill",
@@ -34674,6 +34761,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/xvary-stock-research",
       "description_ko": "공개 SEC EDGAR 및 시장 데이터를 바탕으로 한 논문 기반 주식 분석 번들 Python 도구(Claude Code, Cursor, Codex)를 사용한 /analyze, /score, /compare 워크플로."
+    },
+    "ffmpeg-screen-recording-zoom-polish": {
+      "name": "ffmpeg-screen-recording-zoom-polish",
+      "type": "skill",
+      "description": "Polish raw OBS or QuickTime screen recordings locally with FFmpeg: slate framing, timed 1.35x UI zoom punch-ins, silence detection, -14 LUFS audio, 16:9 and 9:16 exports, and -n writes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ffmpeg-screen-recording-zoom-polish"
     },
     "molykit": {
       "name": "molykit",
@@ -52977,6 +53072,51 @@
       "path": "collected_assets/skills/design-docs",
       "description_ko": "작성자 및 구조 설계 문서 — 아키텍처 파일, 경계/계약/상태/워크플로 문서, 다이어그램, 배치, 범위 지정 및 연결. 아키텍처 문서 트리 아래에서 파일을 생성하거나 편집할 때, 산문, 표, 다이어그램, 공식 중에서 선택할 때, 양식에 대한 설계 문서를 검토할 때 사용합니다."
     },
+    "ccm-recommendations": {
+      "name": "ccm-recommendations",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/ccm-recommendations",
+      "description_ko": ">-"
+    },
+    "ccm-business-value-review": {
+      "name": "ccm-business-value-review",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/ccm-business-value-review",
+      "description_ko": ">-"
+    },
+    "ccm-anomaly-investigation": {
+      "name": "ccm-anomaly-investigation",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/ccm-anomaly-investigation",
+      "description_ko": ">-"
+    },
+    "ccm-views": {
+      "name": "ccm-views",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/ccm-views",
+      "description_ko": ">-"
+    },
+    "ccm-cost-categories": {
+      "name": "ccm-cost-categories",
+      "type": "skill",
+      "description": ">-",
+      "source_repo": "https://github.com/harness/harness-skills.git",
+      "source_name": "harness/harness-skills",
+      "path": "collected_assets/skills/ccm-cost-categories",
+      "description_ko": ">-"
+    },
     "create-agent-template": {
       "name": "create-agent-template",
       "type": "skill",
@@ -56725,7 +56865,7 @@
     "approve-review": {
       "name": "approve-review",
       "type": "command",
-      "description": "Open a review-action approval window by creating the ./.review-approved flag file. Takes an optional reason string that is recorded in the flag file and an unsigned approval log.",
+      "description": "Open or close a review-action approval window. The plugin's UserPromptExpansion hook writes the approval outside the project when the user types this command. Takes an optional reason, or close.",
       "source_repo": "https://github.com/wshobson/agents.git",
       "source_name": "wshobson/agents",
       "path": "collected_assets/commands/approve-review.md"
