@@ -1,36 +1,34 @@
 ---
 name: security-review
-description: 在添加身份验证、处理用户输入、处理机密信息、创建API端点或实现支付/敏感功能时使用此技能。提供全面的安全检查清单和模式。
-origin: ECC
+description: Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing payment and sensitive features.
+license: MIT
 ---
 
-# 安全审查技能
+# Security Review Skill
 
-此技能确保所有代码遵循安全最佳实践，并识别潜在漏洞。
+This skill ensures all code follows security best practices and identifies potential vulnerabilities.
 
-## 何时激活
+## When to Activate
 
-* 实现身份验证或授权时
-* 处理用户输入或文件上传时
-* 创建新的 API 端点时
-* 处理密钥或凭据时
-* 实现支付功能时
-* 存储或传输敏感数据时
-* 集成第三方 API 时
+- Implementing authentication or authorization
+- Handling user input or file uploads
+- Creating new API endpoints
+- Working with secrets or credentials
+- Implementing payment features
+- Storing or transmitting sensitive data
+- Integrating third-party APIs
 
-## 安全检查清单
+## Security Checklist
 
-### 1. 密钥管理
+### 1. Secrets Management
 
-#### FAIL: 绝对不要这样做
-
+#### FAIL: NEVER Do This
 ```typescript
 const apiKey = "sk-proj-xxxxx"  // Hardcoded secret
 const dbPassword = "password123" // In source code
 ```
 
-#### PASS: 始终这样做
-
+#### PASS: ALWAYS Do This
 ```typescript
 const apiKey = process.env.OPENAI_API_KEY
 const dbUrl = process.env.DATABASE_URL
@@ -41,18 +39,16 @@ if (!apiKey) {
 }
 ```
 
-#### 验证步骤
+#### Verification Steps
+- [ ] No hardcoded API keys, tokens, or passwords
+- [ ] All secrets in environment variables
+- [ ] `.env.local` in .gitignore
+- [ ] No secrets in git history (if one was committed, rotate it: rewriting history alone does not revoke it)
+- [ ] Production secrets in hosting platform (Vercel, Railway)
 
-* \[ ] 没有硬编码的 API 密钥、令牌或密码
-* \[ ] 所有密钥都存储在环境变量中
-* \[ ] `.env` 文件在 .gitignore 中
-* \[ ] git 历史记录中没有密钥
-* \[ ] 生产环境密钥存储在托管平台中（Vercel, Railway）
+### 2. Input Validation
 
-### 2. 输入验证
-
-#### 始终验证用户输入
-
+#### Always Validate User Input
 ```typescript
 import { z } from 'zod'
 
@@ -70,60 +66,81 @@ export async function createUser(input: unknown) {
     return await db.users.create(validated)
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { success: false, errors: error.errors }
+      return { success: false, errors: error.issues }
     }
     throw error
   }
 }
 ```
 
-#### 文件上传验证
+#### File Upload Validation
+
+The browser-reported MIME type (`file.type`) and file name are chosen by the
+client and trivially spoofed. Use them only as a UX pre-check; the authoritative
+check runs on the server against the file content.
 
 ```typescript
-function validateFileUpload(file: File) {
-  // Size check (5MB max)
-  const maxSize = 5 * 1024 * 1024
-  if (file.size > maxSize) {
+// Server side, after receiving the upload
+import { fileTypeFromBuffer } from 'file-type'
+import sharp from 'sharp'
+
+const MAX_SIZE = 5 * 1024 * 1024 // 5MB
+const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/gif'])
+
+async function validateFileUpload(buf: Buffer): Promise<{ ext: string; data: Buffer }> {
+  if (buf.length > MAX_SIZE) {
     throw new Error('File too large (max 5MB)')
   }
 
-  // Type check
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/gif']
-  if (!allowedTypes.includes(file.type)) {
+  // Detect the real type from the content (magic bytes), not from the client
+  const detected = await fileTypeFromBuffer(buf)
+  if (!detected || !ALLOWED_MIME.has(detected.mime)) {
     throw new Error('Invalid file type')
   }
 
-  // Extension check
-  const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif']
-  const extension = file.name.toLowerCase().match(/\.[^.]+$/)?.[0]
-  if (!extension || !allowedExtensions.includes(extension)) {
-    throw new Error('Invalid file extension')
-  }
+  // Magic bytes are only a first filter: a non-image with a valid signature
+  // passes. Decode the whole image (sharp throws on invalid data; metadata()
+  // reads only the header) and re-encode it, which also drops metadata and
+  // trailing bytes. Store the re-encoded buffer, never the original upload.
+  // limitInputPixels rejects images whose header declares huge dimensions
+  // (pixel flood: a small file that decodes to gigabytes of memory).
+  // animated: true keeps every GIF frame (by default only the first is read);
+  // the pixel limit then applies to all frames together.
+  // autoOrient() applies the EXIF orientation before re-encoding drops the tag.
+  const format = detected.mime.slice('image/'.length) as 'jpeg' | 'png' | 'gif'
+  const data = await sharp(buf, { limitInputPixels: 4096 * 4096, animated: true })
+    .autoOrient()
+    .toFormat(format)
+    .toBuffer()
 
-  return true
+  // Store under a server-generated name with this extension;
+  // never reuse the client-supplied file name or extension
+  return { ext: detected.ext, data }
 }
 ```
 
-#### 验证步骤
+Also enforce the size limit at the proxy/framework body limit, so oversized
+uploads are rejected before they are buffered. Store uploads outside the web
+root (or serve them from a separate domain), and serve them with the
+`Content-Type` of the detected type and `X-Content-Type-Options: nosniff`.
 
-* \[ ] 所有用户输入都使用模式进行了验证
-* \[ ] 文件上传受到限制（大小、类型、扩展名）
-* \[ ] 查询中没有直接使用用户输入
-* \[ ] 使用白名单验证（而非黑名单）
-* \[ ] 错误消息不会泄露敏感信息
+#### Verification Steps
+- [ ] All user inputs validated with schemas
+- [ ] File uploads restricted server-side (size, type detected from content, images decoded and re-encoded)
+- [ ] No direct use of user input in queries
+- [ ] Whitelist validation (not blacklist)
+- [ ] Error messages don't leak sensitive info
 
-### 3. SQL 注入防护
+### 3. SQL Injection Prevention
 
-#### FAIL: 绝对不要拼接 SQL
-
+#### FAIL: NEVER Concatenate SQL
 ```typescript
 // DANGEROUS - SQL Injection vulnerability
 const query = `SELECT * FROM users WHERE email = '${userEmail}'`
 await db.query(query)
 ```
 
-#### PASS: 始终使用参数化查询
-
+#### PASS: ALWAYS Use Parameterized Queries
 ```typescript
 // Safe - parameterized query
 const { data } = await supabase
@@ -131,35 +148,39 @@ const { data } = await supabase
   .select('*')
   .eq('email', userEmail)
 
-// Or with raw SQL
+// Or with raw SQL -- the value goes in the params array, never in the
+// string. Use your driver's placeholder syntax (Postgres numbers its
+// placeholders, MySQL uses "?").
 await db.query(
-  'SELECT * FROM users WHERE email = $1',
+  'SELECT * FROM users WHERE email = ?',
   [userEmail]
 )
 ```
 
-#### 验证步骤
+<!-- Do not write a literal dollar-sign-N placeholder anywhere in this file.
+     Invoking this skill with arguments substitutes it away, and the example
+     above then renders as concatenated SQL -- the exact anti-pattern this
+     section warns against. Use "?" and name the Postgres form in prose. -->
 
-* \[ ] 所有数据库查询都使用参数化查询
-* \[ ] SQL 中没有字符串拼接
-* \[ ] 正确使用 ORM/查询构建器
-* \[ ] Supabase 查询已正确清理
+#### Verification Steps
+- [ ] All database queries use parameterized queries
+- [ ] No string concatenation in SQL
+- [ ] ORM/query builder used correctly
+- [ ] Supabase queries properly sanitized
 
-### 4. 身份验证与授权
+### 4. Authentication & Authorization
 
-#### JWT 令牌处理
-
+#### JWT Token Handling
 ```typescript
 // FAIL: WRONG: localStorage (vulnerable to XSS)
 localStorage.setItem('token', token)
 
 // PASS: CORRECT: httpOnly cookies
 res.setHeader('Set-Cookie',
-  `token=${token}; HttpOnly; Secure; SameSite=Strict; Max-Age=3600`)
+  `token=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600`)
 ```
 
-#### 授权检查
-
+#### Authorization Checks
 ```typescript
 export async function deleteUser(userId: string, requesterId: string) {
   // ALWAYS verify authorization first
@@ -167,9 +188,9 @@ export async function deleteUser(userId: string, requesterId: string) {
     where: { id: requesterId }
   })
 
-  if (requester.role !== 'admin') {
+  if (!requester || requester.role !== 'admin') {
     return NextResponse.json(
-      { error: 'Unauthorized' },
+      { error: 'Forbidden' },
       { status: 403 }
     )
   }
@@ -179,8 +200,7 @@ export async function deleteUser(userId: string, requesterId: string) {
 }
 ```
 
-#### 行级安全（Supabase）
-
+#### Row Level Security (Supabase)
 ```sql
 -- Enable RLS on all tables
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
@@ -194,20 +214,32 @@ CREATE POLICY "Users view own data"
 CREATE POLICY "Users update own data"
   ON users FOR UPDATE
   USING (auth.uid() = id);
+
+-- RLS limits rows, not columns. Grant updates only on safe profile columns
+-- so users cannot change role/is_admin on their own row. Include PUBLIC and
+-- inherited grants in the effective-privilege check.
+REVOKE UPDATE ON TABLE users FROM PUBLIC, anon, authenticated;
+GRANT UPDATE (display_name, avatar_url) ON TABLE users TO authenticated;
+
+-- Keep profile creation on a trusted server path that sets authorization fields.
+-- Do not grant INSERT to clients unless its policy enforces the same restriction.
+REVOKE INSERT ON TABLE users FROM PUBLIC, anon, authenticated;
 ```
 
-#### 验证步骤
+Prefer keeping roles in a separate table with RLS enabled and no policy for
+`anon` or `authenticated`; see Supabase's
+[RBAC guide](https://supabase.com/docs/guides/database/postgres/custom-claims-and-role-based-access-control-rbac).
 
-* \[ ] 令牌存储在 httpOnly cookie 中（而非 localStorage）
-* \[ ] 执行敏感操作前进行授权检查
-* \[ ] Supabase 中启用了行级安全
-* \[ ] 实现了基于角色的访问控制
-* \[ ] 会话管理安全
+#### Verification Steps
+- [ ] Tokens stored in httpOnly cookies (not localStorage)
+- [ ] Authorization checks before sensitive operations
+- [ ] Row Level Security enabled in Supabase
+- [ ] Role-based access control implemented
+- [ ] Session management secure
 
-### 5. XSS 防护
+### 5. XSS Prevention
 
-#### 清理 HTML
-
+#### Sanitize HTML
 ```typescript
 import DOMPurify from 'isomorphic-dompurify'
 
@@ -221,7 +253,11 @@ function renderUserContent(html: string) {
 }
 ```
 
-#### 内容安全策略
+#### Content Security Policy
+
+Start strict and loosen only with a documented removal plan. Do not default to
+`'unsafe-inline'` or `'unsafe-eval'`; they neutralize much of CSP's protection
+and should be treated as temporary compatibility debt.
 
 ```typescript
 // next.config.js
@@ -230,8 +266,11 @@ const securityHeaders = [
     key: 'Content-Security-Policy',
     value: `
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline';
-      style-src 'self' 'unsafe-inline';
+      base-uri 'self';
+      object-src 'none';
+      frame-ancestors 'none';
+      script-src 'self';
+      style-src 'self';
       img-src 'self' data: https:;
       font-src 'self';
       connect-src 'self' https://api.example.com;
@@ -240,24 +279,25 @@ const securityHeaders = [
 ]
 ```
 
-#### 验证步骤
+#### Verification Steps
+- [ ] User-provided HTML sanitized
+- [ ] CSP headers configured
+- [ ] No unvalidated dynamic content rendering
+- [ ] React's built-in XSS protection used
 
-* \[ ] 用户提供的 HTML 已被清理
-* \[ ] 已配置 CSP 头部
-* \[ ] 没有渲染未经验证的动态内容
-* \[ ] 使用了 React 内置的 XSS 防护
+### 6. CSRF Protection
 
-### 6. CSRF 防护
-
-#### CSRF 令牌
-
+#### CSRF Tokens
 ```typescript
-import { csrf } from '@/lib/csrf'
+import { csrf } from '@/lib/csrf'           // your app's module (illustrative), not an npm package
+import { getSession } from '@/lib/session'  // your app's server-side session lookup
 
 export async function POST(request: Request) {
+  const session = await getSession(request)
   const token = request.headers.get('X-CSRF-Token')
 
-  if (!csrf.verify(token)) {
+  // Check the token against the one bound to this session, not only its format
+  if (!session || !csrf.verify(token, session.id)) {
     return NextResponse.json(
       { error: 'Invalid CSRF token' },
       { status: 403 }
@@ -268,23 +308,38 @@ export async function POST(request: Request) {
 }
 ```
 
-#### SameSite Cookie
-
+#### SameSite Cookies
 ```typescript
 res.setHeader('Set-Cookie',
-  `session=${sessionId}; HttpOnly; Secure; SameSite=Strict`)
+  `session=${sessionId}; HttpOnly; Secure; SameSite=Lax; Path=/`)
 ```
 
-#### 验证步骤
+`SameSite=Lax` is the sound default for session cookies. `Strict` also drops the
+cookie on top-level navigation from other sites (users arrive logged out from
+links in e-mail or other sites, and some SSO return flows break), so use it only
+where that is acceptable. `SameSite=None` requires `Secure`. Whatever the
+SameSite value, cookie-authenticated state-changing requests need one of the
+CSRF defenses below (a sibling subdomain is same-site, so `Lax` does not stop
+its requests). SameSite is defense in depth, not a replacement for a CSRF
+defense (synchronizer token, signed double-submit cookie bound to the session,
+or Fetch Metadata `Sec-Fetch-Site` checks with a fallback
+to `Origin`/`Referer` verification for clients that do not send it). A Fetch
+Metadata check that rejects only `cross-site` lets sibling subdomains through,
+because their requests arrive as `same-site`: accept state-changing requests
+only with `same-origin` (and `none` for user-initiated navigations), and
+`same-site` only if every sibling subdomain is trusted. An endpoint that must
+accept cross-site requests (an embedded or federated flow with `SameSite=None`)
+cannot use this Fetch Metadata policy, which would reject its legitimate
+requests: protect it with a session-bound token.
 
-* \[ ] 状态变更操作上使用了 CSRF 令牌
-* \[ ] 所有 Cookie 都设置了 SameSite=Strict
-* \[ ] 实现了双重提交 Cookie 模式
+#### Verification Steps
+- [ ] CSRF protection on state-changing operations (synchronizer token, signed double-submit cookie bound to the session, or Fetch Metadata checks accepting only `Sec-Fetch-Site: same-origin`/`none`, `same-site` only if sibling subdomains are trusted, with an `Origin`/`Referer` fallback that rejects requests sending none of these headers)
+- [ ] Session cookies `SameSite=Lax` (or `Strict` where cross-site entry is not needed)
+- [ ] No state changes on `GET` requests
 
-### 7. 速率限制
+### 7. Rate Limiting
 
-#### API 速率限制
-
+#### API Rate Limiting
 ```typescript
 import rateLimit from 'express-rate-limit'
 
@@ -298,8 +353,7 @@ const limiter = rateLimit({
 app.use('/api/', limiter)
 ```
 
-#### 昂贵操作
-
+#### Expensive Operations
 ```typescript
 // Aggressive rate limiting for searches
 const searchLimiter = rateLimit({
@@ -311,17 +365,15 @@ const searchLimiter = rateLimit({
 app.use('/api/search', searchLimiter)
 ```
 
-#### 验证步骤
+#### Verification Steps
+- [ ] Rate limiting on all API endpoints
+- [ ] Stricter limits on expensive operations
+- [ ] IP-based rate limiting
+- [ ] User-based rate limiting (authenticated)
 
-* \[ ] 所有 API 端点都实施了速率限制
-* \[ ] 对昂贵操作有更严格的限制
-* \[ ] 基于 IP 的速率限制
-* \[ ] 基于用户的速率限制（已认证）
+### 8. Sensitive Data Exposure
 
-### 8. 敏感数据泄露
-
-#### 日志记录
-
+#### Logging
 ```typescript
 // FAIL: WRONG: Logging sensitive data
 console.log('User login:', { email, password })
@@ -332,8 +384,7 @@ console.log('User login:', { email, userId })
 console.log('Payment:', { last4: card.last4, userId })
 ```
 
-#### 错误消息
-
+#### Error Messages
 ```typescript
 // FAIL: WRONG: Exposing internal details
 catch (error) {
@@ -353,73 +404,119 @@ catch (error) {
 }
 ```
 
-#### 验证步骤
+#### Verification Steps
+- [ ] No passwords, tokens, or secrets in logs
+- [ ] Error messages generic for users
+- [ ] Detailed errors only in server logs
+- [ ] No stack traces exposed to users
 
-* \[ ] 日志中没有密码、令牌或密钥
-* \[ ] 对用户显示通用错误消息
-* \[ ] 详细错误信息仅在服务器日志中
-* \[ ] 没有向用户暴露堆栈跟踪
+### 9. Blockchain Security (Solana)
 
-### 9. 区块链安全（Solana）
+#### Wallet Verification
 
-#### 钱包验证
+`@solana/web3.js` does not export a signature `verify` function, and Solana
+public keys are base58 strings, not base64. Verify the Ed25519 signature with a
+dedicated library such as `tweetnacl`:
 
 ```typescript
-import { verify } from '@solana/web3.js'
+import { PublicKey } from '@solana/web3.js'
+import nacl from 'tweetnacl'
 
-async function verifyWalletOwnership(
-  publicKey: string,
-  signature: string,
-  message: string
-) {
+function verifyWalletOwnership(
+  publicKey: string,   // base58 wallet address
+  signature: string,   // base64-encoded signature sent by the client
+  message: string      // server-issued message with a nonce that is unexpired
+                       // and single-use (compare and delete the stored nonce
+                       // before accepting the signature)
+): boolean {
   try {
-    const isValid = verify(
-      Buffer.from(message),
+    return nacl.sign.detached.verify(
+      new TextEncoder().encode(message),
       Buffer.from(signature, 'base64'),
-      Buffer.from(publicKey, 'base64')
+      new PublicKey(publicKey).toBytes()
     )
-    return isValid
-  } catch (error) {
+  } catch {
     return false
   }
 }
 ```
 
-#### 交易验证
+#### Transaction Verification
+
+Verify an incoming payment against the finalized transaction on chain, never
+against a recipient or amount reported by the client:
 
 ```typescript
-async function verifyTransaction(transaction: Transaction) {
-  // Verify recipient
-  if (transaction.to !== expectedRecipient) {
-    throw new Error('Invalid recipient')
-  }
+import { Connection, PublicKey, SystemProgram } from '@solana/web3.js'
 
-  // Verify amount
-  if (transaction.amount > maxAmount) {
-    throw new Error('Amount exceeds limit')
-  }
+async function verifyIncomingPayment(
+  connection: Connection,
+  signature: string,           // transaction signature sent by the client
+  expectedRecipient: PublicKey,
+  expectedLamports: bigint,
+  reference: PublicKey         // generated by the server for this order
+): Promise<boolean> {
+  // Reject replays: each signature may pay for one order only
+  if (await isSignatureUsed(signature)) return false
 
-  // Verify user has sufficient balance
-  const balance = await getBalance(transaction.from)
-  if (balance < transaction.amount) {
-    throw new Error('Insufficient balance')
-  }
+  // Unparsed form: a parsed transfer does not list the instruction's extra
+  // accounts, where the reference is. Version 1 also returns legacy and v0.
+  const tx = await connection.getTransaction(signature, {
+    commitment: 'finalized',
+    maxSupportedTransactionVersion: 1,
+  })
+  if (!tx || !tx.meta || tx.meta.err) return false  // missing, not final, or failed
 
-  return true
+  const message = tx.transaction.message
+  const keys = message.getAccountKeys({
+    accountKeysFromLookups: tx.meta.loadedAddresses,  // v0 lookup tables
+  })
+
+  // Top-level System Program transfer to the expected recipient that carries
+  // the order's reference key among its own accounts (from, to, reference...),
+  // so the amount and the reference come from the same instruction.
+  // (Alternatively, check the payer, accounts[0], against a wallet already
+  // verified for this user.) After this, store the signature under a unique
+  // constraint in the same database transaction that marks the order paid, so
+  // a concurrent replay fails.
+  return message.compiledInstructions.some((ix) => {
+    const data = Buffer.from(ix.data)
+    const accounts = ix.accountKeyIndexes.map((i) => keys.get(i))
+    return (
+      keys.get(ix.programIdIndex)?.equals(SystemProgram.programId) === true &&
+      data.length === 12 &&
+      data.readUInt32LE(0) === 2 &&  // SystemInstruction::Transfer
+      data.readBigUInt64LE(4) === expectedLamports &&
+      accounts[1]?.equals(expectedRecipient) === true &&
+      accounts.slice(2).some((k) => k?.equals(reference) === true)
+    )
+  })
 }
 ```
 
-#### 验证步骤
+`isSignatureUsed` is your own lookup. Generate `reference` when the order is
+created (32 random bytes, e.g.
+`new PublicKey(crypto.getRandomValues(new Uint8Array(32)))`), store it with the
+order, and have the payer's wallet add it as a read-only, non-signer account of the
+transfer instruction, as the `reference` field of Solana Pay does. Otherwise a
+client can submit someone else's transfer of the same amount for its own order.
+This uses the `Connection` API of `@solana/web3.js` 1.x (also present in v3);
+decoding v1 transactions (SIMD-0385, active on mainnet) needs 1.99 or later.
+With `@solana/kit` the same RPC call is
+`rpc.getTransaction(signature, { encoding: 'json', maxSupportedTransactionVersion: 1, ... }).send()`.
+For SPL token payments check the token program's `transfer`/`transferChecked`
+instruction instead (mint, destination token account, amount).
 
-* \[ ] 已验证钱包签名
-* \[ ] 已验证交易详情
-* \[ ] 交易前检查余额
-* \[ ] 没有盲签名交易
+#### Verification Steps
+- [ ] Wallet signatures verified
+- [ ] Incoming payments verified on the finalized on-chain transaction (recipient, amount, signature not already used)
+- [ ] Payment bound to the order (reference key or verified payer)
+- [ ] Outgoing transfers validated server-side (recipient, amount limit, balance)
+- [ ] No blind transaction signing
 
-### 10. 依赖项安全
+### 10. Dependency Security
 
-#### 定期更新
-
+#### Regular Updates
 ```bash
 # Check for vulnerabilities
 npm audit
@@ -434,8 +531,7 @@ npm update
 npm outdated
 ```
 
-#### 锁定文件
-
+#### Lock Files
 ```bash
 # ALWAYS commit lock files
 git add package-lock.json
@@ -444,18 +540,16 @@ git add package-lock.json
 npm ci  # Instead of npm install
 ```
 
-#### 验证步骤
+#### Verification Steps
+- [ ] Dependencies up to date
+- [ ] No known vulnerabilities (npm audit clean)
+- [ ] Lock files committed
+- [ ] Dependabot enabled on GitHub
+- [ ] Regular security updates
 
-* \[ ] 依赖项是最新的
-* \[ ] 没有已知漏洞（npm audit 检查通过）
-* \[ ] 提交了锁定文件
-* \[ ] GitHub 上启用了 Dependabot
-* \[ ] 定期进行安全更新
+## Security Testing
 
-## 安全测试
-
-### 自动化安全测试
-
+### Automated Security Tests
 ```typescript
 // Test authentication
 test('requires authentication', async () => {
@@ -475,12 +569,13 @@ test('requires admin role', async () => {
 test('rejects invalid input', async () => {
   const response = await fetch('/api/users', {
     method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: 'not-an-email' })
   })
   expect(response.status).toBe(400)
 })
 
-// Test rate limiting
+// Test rate limiting (against a test instance, never production)
 test('enforces rate limits', async () => {
   const requests = Array(101).fill(null).map(() =>
     fetch('/api/endpoint')
@@ -493,35 +588,35 @@ test('enforces rate limits', async () => {
 })
 ```
 
-## 部署前安全检查清单
+## Pre-Deployment Security Checklist
 
-在任何生产环境部署前：
+Before ANY production deployment:
 
-* \[ ] **密钥**：没有硬编码的密钥，全部在环境变量中
-* \[ ] **输入验证**：所有用户输入都已验证
-* \[ ] **SQL 注入**：所有查询都已参数化
-* \[ ] **XSS**：用户内容已被清理
-* \[ ] **CSRF**：已启用防护
-* \[ ] **身份验证**：正确处理令牌
-* \[ ] **授权**：已实施角色检查
-* \[ ] **速率限制**：所有端点都已启用
-* \[ ] **HTTPS**：在生产环境中强制执行
-* \[ ] **安全头部**：已配置 CSP、X-Frame-Options
-* \[ ] **错误处理**：错误中不包含敏感数据
-* \[ ] **日志记录**：日志中不包含敏感数据
-* \[ ] **依赖项**：已更新，无漏洞
-* \[ ] **行级安全**：Supabase 中已启用
-* \[ ] **CORS**：已正确配置
-* \[ ] **文件上传**：已验证（大小、类型）
-* \[ ] **钱包签名**：已验证（如果涉及区块链）
+- [ ] **Secrets**: No hardcoded secrets, all in env vars
+- [ ] **Input Validation**: All user inputs validated
+- [ ] **SQL Injection**: All queries parameterized
+- [ ] **XSS**: User content sanitized
+- [ ] **CSRF**: Protection enabled
+- [ ] **Authentication**: Proper token handling
+- [ ] **Authorization**: Role checks in place
+- [ ] **Rate Limiting**: Enabled on all endpoints
+- [ ] **HTTPS**: Enforced in production
+- [ ] **Security Headers**: CSP, X-Frame-Options configured
+- [ ] **Error Handling**: No sensitive data in errors
+- [ ] **Logging**: No sensitive data logged
+- [ ] **Dependencies**: Up to date, no vulnerabilities
+- [ ] **Row Level Security**: Enabled in Supabase
+- [ ] **CORS**: Properly configured
+- [ ] **File Uploads**: Validated server-side (size, type detected from content)
+- [ ] **Wallet Signatures**: Verified (if blockchain)
 
-## 资源
+## Resources
 
-* [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-* [Next.js 安全](https://nextjs.org/docs/security)
-* [Supabase 安全](https://supabase.com/docs/guides/auth)
-* [Web 安全学院](https://portswigger.net/web-security)
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [Next.js Security](https://nextjs.org/docs/security)
+- [Supabase Security](https://supabase.com/docs/guides/auth)
+- [Web Security Academy](https://portswigger.net/web-security)
 
-***
+---
 
-**请记住**：安全不是可选项。一个漏洞就可能危及整个平台。如有疑问，请谨慎行事。
+**Remember**: Security is not optional. One vulnerability can compromise the entire platform. When in doubt, err on the side of caution.

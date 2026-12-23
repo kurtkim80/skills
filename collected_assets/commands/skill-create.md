@@ -1,88 +1,87 @@
 ---
 name: skill-create
-description: 分析本地Git历史以提取编码模式并生成SKILL.md文件。Skill Creator GitHub应用的本地版本。
+description: ローカルのgit履歴を分析してコーディングパターンを抽出し、SKILL.mdファイルを生成します。Skill Creator GitHub Appのローカル版です。
 allowed-tools: ["Bash", "Read", "Write", "Grep", "Glob"]
 ---
 
-# /skill-create - 本地技能生成
+# /skill-create - ローカルスキル生成
 
-分析你的仓库的 git 历史，以提取编码模式并生成 SKILL.md 文件，用于向 Claude 传授你团队的实践方法。
+リポジトリのgit履歴を分析してコーディングパターンを抽出し、Claudeにチームのプラクティスを教えるSKILL.mdファイルを生成します。
 
 ## 使用方法
 
 ```bash
-/skill-create                    # Analyze current repo
-/skill-create --commits 100      # Analyze last 100 commits
-/skill-create --output ./skills  # Custom output directory
-/skill-create --instincts        # Also generate instincts for continuous-learning-v2
+/skill-create                    # 現在のリポジトリを分析
+/skill-create --commits 100      # 最後の100コミットを分析
+/skill-create --output ./skills  # カスタム出力ディレクトリ
+/skill-create --instincts        # continuous-learning-v2用のinstinctsも生成
 ```
 
-## 功能说明
+## 実行内容
 
-1. **解析 Git 历史** - 分析提交记录、文件更改和模式
-2. **检测模式** - 识别重复出现的工作流程和约定
-3. **生成 SKILL.md** - 创建有效的 Claude Code 技能文件
-4. **可选创建 Instincts** - 用于 continuous-learning-v2 系统
+1. **Git履歴の解析** - コミット、ファイル変更、パターンを分析
+2. **パターンの検出** - 繰り返されるワークフローと慣習を特定
+3. **SKILL.mdの生成** - 有効なClaude Codeスキルファイルを作成
+4. **オプションでInstinctsを作成** - continuous-learning-v2システム用
 
-## 分析步骤
+## 分析ステップ
 
-### 步骤 1：收集 Git 数据
+### ステップ1: Gitデータの収集
 
 ```bash
-# Get recent commits with file changes
+# ファイル変更を含む最近のコミットを取得
 git log --oneline -n ${COMMITS:-200} --name-only --pretty=format:"%H|%s|%ad" --date=short
 
-# Get commit frequency by file
+# ファイル別のコミット頻度を取得
 git log --oneline -n 200 --name-only | grep -v "^$" | grep -v "^[a-f0-9]" | sort | uniq -c | sort -rn | head -20
 
-# Get commit message patterns
+# コミットメッセージのパターンを取得
 git log --oneline -n 200 | cut -d' ' -f2- | head -50
 ```
 
-### 步骤 2：检测模式
+### ステップ2: パターンの検出
 
-寻找以下模式类型：
+以下のパターンタイプを探します:
 
-| 模式 | 检测方法 |
+| パターン | 検出方法 |
 |---------|-----------------|
-| **提交约定** | 对提交消息进行正则匹配 (feat:, fix:, chore:) |
-| **文件协同更改** | 总是同时更改的文件 |
-| **工作流序列** | 重复的文件更改模式 |
-| **架构** | 文件夹结构和命名约定 |
-| **测试模式** | 测试文件位置、命名、覆盖率 |
+| **コミット規約** | コミットメッセージの正規表現(feat:, fix:, chore:) |
+| **ファイルの共変更** | 常に一緒に変更されるファイル |
+| **ワークフローシーケンス** | 繰り返されるファイル変更パターン |
+| **アーキテクチャ** | フォルダ構造と命名規則 |
+| **テストパターン** | テストファイルの場所、命名、カバレッジ |
 
-### 步骤 3：生成 SKILL.md
+### ステップ3: SKILL.mdの生成
 
-输出格式：
+出力フォーマット:
 
 ```markdown
 ---
 name: {repo-name}-patterns
-description: 从 {repo-name} 提取的编码模式
+description: {repo-name}から抽出されたコーディングパターン
 version: 1.0.0
 source: local-git-analysis
 analyzed_commits: {count}
 ---
 
-# {Repo Name} 模式
+# {Repo Name} Patterns
 
-## 提交规范
-{detected commit message patterns}
+## コミット規約
+{検出されたコミットメッセージパターン}
 
-## 代码架构
-{detected folder structure and organization}
+## コードアーキテクチャ
+{検出されたフォルダ構造と構成}
 
-## 工作流
-{detected repeating file change patterns}
+## ワークフロー
+{検出された繰り返しファイル変更パターン}
 
-## 测试模式
-{detected test conventions}
-
+## テストパターン
+{検出されたテスト規約}
 ```
 
-### 步骤 4：生成 Instincts（如果使用 --instincts）
+### ステップ4: Instinctsの生成(--instinctsの場合)
 
-用于 continuous-learning-v2 集成：
+continuous-learning-v2統合用:
 
 ```yaml
 ---
@@ -93,84 +92,83 @@ domain: git
 source: local-repo-analysis
 ---
 
-# Use Conventional Commits
+# Conventional Commitsを使用
 
 ## Action
-Prefix commits with: feat:, fix:, chore:, docs:, test:, refactor:
+コミットにプレフィックス: feat:, fix:, chore:, docs:, test:, refactor:
 
 ## Evidence
-- Analyzed {n} commits
-- {percentage}% follow conventional commit format
+- {n}件のコミットを分析
+- {percentage}%がconventional commitフォーマットに従う
 ```
 
-## 示例输出
+## 出力例
 
-在 TypeScript 项目上运行 `/skill-create` 可能会产生：
+TypeScriptプロジェクトで`/skill-create`を実行すると、以下のような出力が生成される可能性があります:
 
 ```markdown
 ---
 name: my-app-patterns
-description: Coding patterns from my-app repository
+description: my-appリポジトリからのコーディングパターン
 version: 1.0.0
 source: local-git-analysis
 analyzed_commits: 150
 ---
 
-# My App 模式
+# My App Patterns
 
-## 提交约定
+## コミット規約
 
-该项目使用 **约定式提交**：
-- `feat:` - 新功能
-- `fix:` - 错误修复
-- `chore:` - 维护任务
-- `docs:` - 文档更新
+このプロジェクトは**conventional commits**を使用します:
+- `feat:` - 新機能
+- `fix:` - バグ修正
+- `chore:` - メンテナンスタスク
+- `docs:` - ドキュメント更新
 
-## 代码架构
+## コードアーキテクチャ
 
 ```
-
 src/
-├── components/     # React 组件 (PascalCase.tsx)
-├── hooks/          # 自定义钩子 (use\*.ts)
-├── utils/          # 工具函数
-├── types/          # TypeScript 类型定义
-└── services/       # API 和外部服务
-
-```
-## 工作流
-
-### 添加新组件
-1. 创建 `src/components/ComponentName.tsx`
-2. 在 `src/components/__tests__/ComponentName.test.tsx` 中添加测试
-3. 从 `src/components/index.ts` 导出
-
-### 数据库迁移
-1. 修改 `src/db/schema.ts`
-2. 运行 `pnpm db:generate`
-3. 运行 `pnpm db:migrate`
-
-## 测试模式
-
-- 测试文件：`__tests__/` 目录或 `.test.ts` 后缀
-- 覆盖率目标：80%+
-- 框架：Vitest
+├── components/     # Reactコンポーネント(PascalCase.tsx)
+├── hooks/          # カスタムフック(use*.ts)
+├── utils/          # ユーティリティ関数
+├── types/          # TypeScript型定義
+└── services/       # APIと外部サービス
 ```
 
-## GitHub 应用集成
+## ワークフロー
 
-对于高级功能（10k+ 提交、团队共享、自动 PR），请使用 [Skill Creator GitHub 应用](https://github.com/apps/skill-creator)：
+### 新しいコンポーネントの追加
+1. `src/components/ComponentName.tsx`を作成
+2. `src/components/__tests__/ComponentName.test.tsx`にテストを追加
+3. `src/components/index.ts`からエクスポート
 
-* 安装: [github.com/apps/skill-creator](https://github.com/apps/skill-creator)
-* 在任何议题上评论 `/skill-creator analyze`
-* 接收包含生成技能的 PR
+### データベースマイグレーション
+1. `src/db/schema.ts`を変更
+2. `pnpm db:generate`を実行
+3. `pnpm db:migrate`を実行
 
-## 相关命令
+## テストパターン
 
-* `/instinct-import` - 导入生成的 instincts
-* `/instinct-status` - 查看已学习的 instincts
-* `/evolve` - 将 instincts 聚类为技能/代理
+- テストファイル: `__tests__/`ディレクトリまたは`.test.ts`サフィックス
+- カバレッジ目標: 80%以上
+- フレームワーク: Vitest
+```
 
-***
+## GitHub App統合
 
-*属于 [ECC](https://github.com/affaan-m/ECC)*
+高度な機能(10k以上のコミット、チーム共有、自動PR)については、[Skill Creator GitHub App](https://github.com/apps/skill-creator)を使用してください:
+
+- インストール: [github.com/apps/skill-creator](https://github.com/apps/skill-creator)
+- 任意のissueで`/skill-creator analyze`とコメント
+- 生成されたスキルを含むPRを受け取る
+
+## 関連コマンド
+
+- `/instinct-import` - 生成されたinstinctsをインポート
+- `/instinct-status` - 学習したinstinctsを表示
+- `/evolve` - instinctsをスキル/エージェントにクラスター化
+
+---
+
+*[ECC](https://github.com/affaan-m/ECC)の一部*

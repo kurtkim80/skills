@@ -1,13 +1,12 @@
 ---
 name: app-store-optimization
-description: Draft Apple App Store and Google Play metadata and analyze supplied reviews and performance data with local ASO calculators. Requires owner data for ranking and conversion analysis.
+description: "Draft Apple App Store and Google Play metadata and analyze supplied reviews and performance data with local ASO calculators. Requires owner data for ranking and conversion analysis."
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/alirezarezvani/claude-skills/blob/77027821ddd74cca56d9989719039ad649bf71c9/LICENSE
-  aas-license-attribution: Adapted for AAS from alirezarezvani/claude-skills (marketing-skill/app-store-optimization/SKILL.md).
+license_source: "https://github.com/alirezarezvani/claude-skills/blob/77027821ddd74cca56d9989719039ad649bf71c9/LICENSE"
+license_attribution: "Adapted for AAS from alirezarezvani/claude-skills (marketing-skill/app-store-optimization/SKILL.md)."
 ---
 
 # App Store Optimization (ASO) Skill

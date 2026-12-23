@@ -1,43 +1,40 @@
-# 代码审查
+# Code Review
 
-对未提交的更改进行全面的安全性和质量审查：
+Revisão completa de segurança e qualidade das mudanças não commitadas:
 
-1. 获取更改的文件：`git diff --name-only HEAD`
+1. Obtenha arquivos alterados: git diff --name-only HEAD
 
-2. 对每个更改的文件，检查：
+2. Para cada arquivo alterado, verifique:
 
-**安全问题（严重）：**
+**Problemas de Segurança (CRITICAL):**
+- Credenciais, chaves de API ou tokens hardcoded
+- Vulnerabilidades de SQL injection
+- Vulnerabilidades de XSS
+- Falta de validação de entrada
+- Dependências inseguras
+- Riscos de path traversal
 
-* 硬编码的凭据、API 密钥、令牌
-* SQL 注入漏洞
-* XSS 漏洞
-* 缺少输入验证
-* 不安全的依赖项
-* 路径遍历风险
+**Qualidade de Código (HIGH):**
+- Funções > 50 linhas
+- Arquivos > 800 linhas
+- Profundidade de aninhamento > 4 níveis
+- Falta de tratamento de erro
+- Statements de console.log
+- Comentários TODO/FIXME
+- Falta de JSDoc para APIs públicas
 
-**代码质量（高）：**
+**Boas Práticas (MEDIUM):**
+- Padrões de mutação (usar imutável no lugar)
+- Uso de emoji em código/comentários
+- Falta de testes para código novo
+- Problemas de acessibilidade (a11y)
 
-* 函数长度超过 50 行
-* 文件长度超过 800 行
-* 嵌套深度超过 4 层
-* 缺少错误处理
-* `console.log` 语句
-* `TODO`/`FIXME` 注释
-* 公共 API 缺少 JSDoc
+3. Gere relatório com:
+   - Severidade: CRITICAL, HIGH, MEDIUM, LOW
+   - Localização no arquivo e números de linha
+   - Descrição do problema
+   - Correção sugerida
 
-**最佳实践（中）：**
+4. Bloqueie commit se houver problemas CRITICAL ou HIGH
 
-* 可变模式（应使用不可变模式）
-* 代码/注释中使用表情符号
-* 新代码缺少测试
-* 无障碍性问题（a11y）
-
-3. 生成报告，包含：
-   * 严重性：严重、高、中、低
-   * 文件位置和行号
-   * 问题描述
-   * 建议的修复方法
-
-4. 如果发现严重或高优先级问题，则阻止提交
-
-绝不允许包含安全漏洞的代码！
+Nunca aprove código com vulnerabilidades de segurança!

@@ -1,25 +1,24 @@
 ---
 name: golang-patterns
-description: 用于构建健壮、高效且可维护的Go应用程序的惯用Go模式、最佳实践和约定。
-origin: ECC
+description: 堅牢で効率的かつ保守可能なGoアプリケーションを構築するための慣用的なGoパターン、ベストプラクティス、規約。
 ---
 
-# Go 开发模式
+# Go開発パターン
 
-用于构建健壮、高效和可维护应用程序的惯用 Go 模式与最佳实践。
+堅牢で効率的かつ保守可能なアプリケーションを構築するための慣用的なGoパターンとベストプラクティス。
 
-## 何时激活
+## いつ有効化するか
 
-* 编写新的 Go 代码时
-* 审查 Go 代码时
-* 重构现有 Go 代码时
-* 设计 Go 包/模块时
+- 新しいGoコードを書くとき
+- Goコードをレビューするとき
+- 既存のGoコードをリファクタリングするとき
+- Goパッケージ/モジュールを設計するとき
 
-## 核心原则
+## 核となる原則
 
-### 1. 简洁与清晰
+### 1. シンプルさと明確さ
 
-Go 推崇简洁而非精巧。代码应该显而易见且易于阅读。
+Goは巧妙さよりもシンプルさを好みます。コードは明白で読みやすいものであるべきです。
 
 ```go
 // Good: Clear and direct
@@ -43,9 +42,9 @@ func GetUser(id string) (*User, error) {
 }
 ```
 
-### 2. 让零值变得有用
+### 2. ゼロ値を有用にする
 
-设计类型时，应使其零值无需初始化即可立即使用。
+型を設計する際、そのゼロ値が初期化なしですぐに使用できるようにします。
 
 ```go
 // Good: Zero value is useful
@@ -70,9 +69,9 @@ type BadCounter struct {
 }
 ```
 
-### 3. 接受接口，返回结构体
+### 3. インターフェースを受け取り、構造体を返す
 
-函数应该接受接口参数并返回具体类型。
+関数はインターフェースパラメータを受け取り、具体的な型を返すべきです。
 
 ```go
 // Good: Accepts interface, returns concrete type
@@ -90,9 +89,9 @@ func ProcessData(r io.Reader) (io.Reader, error) {
 }
 ```
 
-## 错误处理模式
+## エラーハンドリングパターン
 
-### 带上下文的错误包装
+### コンテキスト付きエラーラッピング
 
 ```go
 // Good: Wrap errors with context
@@ -111,7 +110,7 @@ func LoadConfig(path string) (*Config, error) {
 }
 ```
 
-### 自定义错误类型
+### カスタムエラー型
 
 ```go
 // Define domain-specific errors
@@ -132,7 +131,7 @@ var (
 )
 ```
 
-### 使用 errors.Is 和 errors.As 检查错误
+### errors.IsとErrors.Asを使用したエラーチェック
 
 ```go
 func HandleError(err error) {
@@ -155,7 +154,7 @@ func HandleError(err error) {
 }
 ```
 
-### 永不忽略错误
+### エラーを決して無視しない
 
 ```go
 // Bad: Ignoring error with blank identifier
@@ -171,9 +170,9 @@ if err != nil {
 _ = writer.Close() // Best-effort cleanup, error logged elsewhere
 ```
 
-## 并发模式
+## 並行処理パターン
 
-### 工作池
+### ワーカープール
 
 ```go
 func WorkerPool(jobs <-chan Job, results chan<- Result, numWorkers int) {
@@ -194,7 +193,7 @@ func WorkerPool(jobs <-chan Job, results chan<- Result, numWorkers int) {
 }
 ```
 
-### 用于取消和超时的 Context
+### キャンセルとタイムアウト用のContext
 
 ```go
 func FetchWithTimeout(ctx context.Context, url string) ([]byte, error) {
@@ -216,7 +215,7 @@ func FetchWithTimeout(ctx context.Context, url string) ([]byte, error) {
 }
 ```
 
-### 优雅关闭
+### グレースフルシャットダウン
 
 ```go
 func GracefulShutdown(server *http.Server) {
@@ -237,7 +236,7 @@ func GracefulShutdown(server *http.Server) {
 }
 ```
 
-### 用于协调 Goroutine 的 errgroup
+### 協調的なGoroutine用のerrgroup
 
 ```go
 import "golang.org/x/sync/errgroup"
@@ -265,7 +264,7 @@ func FetchAll(ctx context.Context, urls []string) ([][]byte, error) {
 }
 ```
 
-### 避免 Goroutine 泄漏
+### Goroutineリークの回避
 
 ```go
 // Bad: Goroutine leak if context is cancelled
@@ -295,9 +294,9 @@ func safeFetch(ctx context.Context, url string) <-chan []byte {
 }
 ```
 
-## 接口设计
+## インターフェース設計
 
-### 小而专注的接口
+### 小さく焦点を絞ったインターフェース
 
 ```go
 // Good: Single-method interfaces
@@ -321,7 +320,7 @@ type ReadWriteCloser interface {
 }
 ```
 
-### 在接口使用处定义接口
+### 使用する場所でインターフェースを定義
 
 ```go
 // In the consumer package, not the provider
@@ -341,7 +340,7 @@ type Service struct {
 // It doesn't need to know about this interface
 ```
 
-### 使用类型断言实现可选行为
+### 型アサーションを使用してオプション動作を実装
 
 ```go
 type Flusher interface {
@@ -361,31 +360,31 @@ func WriteAndFlush(w io.Writer, data []byte) error {
 }
 ```
 
-## 包组织
+## パッケージ構成
 
-### 标准项目布局
+### 標準プロジェクトレイアウト
 
 ```text
 myproject/
 ├── cmd/
 │   └── myapp/
-│       └── main.go           # 入口点
+│       └── main.go           # エントリポイント
 ├── internal/
-│   ├── handler/              # HTTP 处理器
-│   ├── service/              # 业务逻辑
-│   ├── repository/           # 数据访问
-│   └── config/               # 配置
+│   ├── handler/              # HTTP ハンドラー
+│   ├── service/              # ビジネスロジック
+│   ├── repository/           # データアクセス
+│   └── config/               # 設定
 ├── pkg/
-│   └── client/               # 公共 API 客户端
+│   └── client/               # 公開 API クライアント
 ├── api/
-│   └── v1/                   # API 定义（proto, OpenAPI）
-├── testdata/                 # 测试夹具
+│   └── v1/                   # API 定義（proto、OpenAPI）
+├── testdata/                 # テストフィクスチャ
 ├── go.mod
 ├── go.sum
 └── Makefile
 ```
 
-### 包命名
+### パッケージ命名
 
 ```go
 // Good: Short, lowercase, no underscores
@@ -399,7 +398,7 @@ package json_parser
 package userService // Redundant 'Service' suffix
 ```
 
-### 避免包级状态
+### パッケージレベルの状態を避ける
 
 ```go
 // Bad: Global mutable state
@@ -419,9 +418,9 @@ func NewServer(db *sql.DB) *Server {
 }
 ```
 
-## 结构体设计
+## 構造体設計
 
-### 函数式选项模式
+### 関数型オプションパターン
 
 ```go
 type Server struct {
@@ -463,7 +462,7 @@ server := NewServer(":8080",
 )
 ```
 
-### 使用嵌入实现组合
+### コンポジション用の埋め込み
 
 ```go
 type Logger struct {
@@ -491,9 +490,9 @@ s := NewServer(":8080")
 s.Log("Starting...") // Calls embedded Logger.Log
 ```
 
-## 内存与性能
+## メモリとパフォーマンス
 
-### 当大小已知时预分配切片
+### サイズがわかっている場合はスライスを事前割り当て
 
 ```go
 // Bad: Grows slice multiple times
@@ -515,7 +514,7 @@ func processItems(items []Item) []Result {
 }
 ```
 
-### 为频繁分配使用 sync.Pool
+### 頻繁な割り当て用のsync.Pool使用
 
 ```go
 var bufferPool = sync.Pool{
@@ -537,7 +536,7 @@ func ProcessRequest(data []byte) []byte {
 }
 ```
 
-### 避免在循环中进行字符串拼接
+### ループ内での文字列連結を避ける
 
 ```go
 // Bad: Creates many string allocations
@@ -567,9 +566,9 @@ func join(parts []string) string {
 }
 ```
 
-## Go 工具集成
+## Goツール統合
 
-### 基本命令
+### 基本コマンド
 
 ```bash
 # Build and run
@@ -595,7 +594,7 @@ gofmt -w .
 goimports -w .
 ```
 
-### 推荐的 Linter 配置 (.golangci.yml)
+### 推奨リンター設定（.golangci.yml）
 
 ```yaml
 linters:
@@ -623,20 +622,20 @@ issues:
   exclude-use-default: false
 ```
 
-## 快速参考：Go 惯用法
+## クイックリファレンス：Goイディオム
 
-| 惯用法 | 描述 |
+| イディオム | 説明 |
 |-------|-------------|
-| 接受接口，返回结构体 | 函数接受接口参数，返回具体类型 |
-| 错误即值 | 将错误视为一等值，而非异常 |
-| 不要通过共享内存来通信 | 使用通道在 goroutine 之间进行协调 |
-| 让零值变得有用 | 类型应无需显式初始化即可工作 |
-| 少量复制优于少量依赖 | 避免不必要的外部依赖 |
-| 清晰优于精巧 | 优先考虑可读性而非精巧性 |
-| gofmt 虽非最爱，但却是每个人的朋友 | 始终使用 gofmt/goimports 格式化代码 |
-| 提前返回 | 先处理错误，保持主逻辑路径无缩进 |
+| インターフェースを受け取り、構造体を返す | 関数はインターフェースパラメータを受け取り、具体的な型を返す |
+| エラーは値である | エラーを例外ではなく一級値として扱う |
+| メモリ共有で通信しない | goroutine間の調整にチャネルを使用 |
+| ゼロ値を有用にする | 型は明示的な初期化なしで機能すべき |
+| 少しのコピーは少しの依存よりも良い | 不要な外部依存を避ける |
+| 明確さは巧妙さよりも良い | 巧妙さよりも可読性を優先 |
+| gofmtは誰の好みでもないが皆の友達 | 常にgofmt/goimportsでフォーマット |
+| 早期リターン | エラーを最初に処理し、ハッピーパスのインデントを浅く保つ |
 
-## 应避免的反模式
+## 避けるべきアンチパターン
 
 ```go
 // Bad: Naked returns in long functions
@@ -672,4 +671,4 @@ func (c *Counter) Increment() { c.n++ }        // Pointer receiver
 // Pick one style and be consistent
 ```
 
-**记住**：Go 代码应该以最好的方式显得“乏味”——可预测、一致且易于理解。如有疑问，保持简单。
+**覚えておいてください**: Goコードは最良の意味で退屈であるべきです - 予測可能で、一貫性があり、理解しやすい。迷ったときは、シンプルに保ってください。

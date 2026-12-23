@@ -1,49 +1,49 @@
 ---
 name: laravel-security
-description: Laravel 安全最佳实践，涵盖认证/授权、验证、CSRF、批量赋值、文件上传、密钥管理、速率限制和安全部署。
+description: Laravel セキュリティベストプラクティス：認証・認可、バリデーション、CSRF、一括割当、ファイルアップロード、シークレット管理、レート制限、安全なデプロイメント
 origin: ECC
 ---
 
-# Laravel 安全最佳实践
+# Laravel セキュリティベストプラクティス
 
-针对 Laravel 应用程序的全面安全指导，以防范常见漏洞。
+Laravel アプリケーションを一般的な脆弱性から守るための包括的なセキュリティガイダンス。
 
-## 何时启用
+## アクティベートする時機
 
-* 添加身份验证或授权时
-* 处理用户输入和文件上传时
-* 构建新的 API 端点时
-* 管理密钥和环境设置时
-* 强化生产环境部署时
+- 認証または認可を追加する場合
+- ユーザー入力とファイルアップロードを処理する場合
+- 新しい API エンドポイントを構築する場合
+- シークレットと環境設定を管理する場合
+- 本番環境デプロイメントを強化する場合
 
-## 工作原理
+## 仕組み
 
-* 中间件提供基础保护（通过 `VerifyCsrfToken` 实现 CSRF，通过 `SecurityHeaders` 实现安全标头）。
-* 守卫和策略强制执行访问控制（`auth:sanctum`、`$this->authorize`、策略中间件）。
-* 表单请求在输入到达服务之前进行验证和整形（`UploadInvoiceRequest`）。
-* 速率限制在身份验证控制之外增加滥用保护（`RateLimiter::for('login')`）。
-* 数据安全来自加密转换、批量赋值保护以及签名路由（`URL::temporarySignedRoute` + `signed` 中间件）。
+- ミドルウェアは基本的な保護を提供（CSRF は `VerifyCsrfToken` 経由、セキュリティヘッダーは `SecurityHeaders` 経由）
+- ガードとポリシーがアクセス制御を実施（`auth:sanctum`、`$this->authorize`、ポリシーミドルウェア）
+- フォームリクエストが入力を検証し形成（`UploadInvoiceRequest`）サービスに到達する前に
+- レート制限が不正使用保護を追加（`RateLimiter::for('login')`）認証制御と並行して
+- データの安全性は暗号化されたキャスト、一括割当ガード、署名付きルート（`URL::temporarySignedRoute` + `signed` ミドルウェア）から来ます
 
-## 核心安全设置
+## コアセキュリティ設定
 
-* 生产环境中设置 `APP_DEBUG=false`
-* `APP_KEY` 必须设置，并在泄露时轮换
-* 设置 `SESSION_SECURE_COOKIE=true` 和 `SESSION_SAME_SITE=lax`（对于敏感应用，使用 `strict`）
-* 配置受信任的代理以正确检测 HTTPS
+- `APP_DEBUG=false` を本番環境で設定
+- `APP_KEY` をセットして、漏洩時にはローテーション必須
+- `SESSION_SECURE_COOKIE=true` と `SESSION_SAME_SITE=lax`（または機密アプリケーションは `strict`）を設定
+- 正しい HTTPS 検出のため、信頼できるプロキシを設定
 
-## 会话和 Cookie 强化
+## セッションとクッキーの強化
 
-* 设置 `SESSION_HTTP_ONLY=true` 以防止 JavaScript 访问
-* 对高风险流程使用 `SESSION_SAME_SITE=strict`
-* 在登录和权限变更时重新生成会话
+- `SESSION_HTTP_ONLY=true` を設定して JavaScript アクセスを防止
+- 高リスクフローに対して `SESSION_SAME_SITE=strict` を使用
+- ログイン時と権限変更時にセッションを再生成
 
-## 身份验证与令牌
+## 認証とトークン
 
-* 使用 Laravel Sanctum 或 Passport 进行 API 身份验证
-* 对于敏感数据，优先使用带有刷新流程的短期令牌
-* 在注销和账户泄露时撤销令牌
+- Laravel Sanctum または Passport を API 認証に使用
+- 機密データの場合、有効期限の短いトークンとリフレッシュフローを優先
+- ログアウトと侵害されたアカウントでトークンを無効化
 
-路由保护示例：
+ルート保護例：
 
 ```php
 use Illuminate\Http\Request;
@@ -54,10 +54,10 @@ Route::middleware('auth:sanctum')->get('/me', function (Request $request) {
 });
 ```
 
-## 密码安全
+## パスワードセキュリティ
 
-* 使用 `Hash::make()` 哈希密码，切勿存储明文
-* 使用 Laravel 的密码代理进行重置流程
+- `Hash::make()` でパスワードをハッシュし、平文で保存しない
+- パスワードリセットフロー用に Laravel のパスワードブローカーを使用
 
 ```php
 use Illuminate\Support\Facades\Hash;
@@ -70,16 +70,16 @@ $validated = $request->validate([
 $user->update(['password' => Hash::make($validated['password'])]);
 ```
 
-## 授权：策略与门面
+## 認可：ポリシーとゲート
 
-* 使用策略进行模型级授权
-* 在控制器和服务中强制执行授权
+- モデルレベルの認可にはポリシーを使用
+- コントローラーとサービスで認可を実施
 
 ```php
 $this->authorize('update', $project);
 ```
 
-使用策略中间件进行路由级强制执行：
+ルートレベルの実施にはポリシーミドルウェアを使用：
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -88,49 +88,49 @@ Route::put('/projects/{project}', [ProjectController::class, 'update'])
     ->middleware(['auth:sanctum', 'can:update,project']);
 ```
 
-## 验证与数据清理
+## バリデーションとデータサニタイゼーション
 
-* 始终使用表单请求验证输入
-* 使用严格的验证规则和类型检查
-* 切勿信任请求负载中的派生字段
+- フォームリクエストで常にユーザー入力をバリデーション
+- 厳密なバリデーションルールと型チェックを使用
+- リクエストペイロードを派生フィールドに信頼しない
 
-## 批量赋值保护
+## 一括割当保護
 
-* 使用 `$fillable` 或 `$guarded`，避免使用 `Model::unguard()`
-* 优先使用 DTO 或显式的属性映射
+- `$fillable` または `$guarded` を使用して、`Model::unguard()` は回避
+- DTO またはかば詰明示的な属性マッピングを優先
 
-## SQL 注入防范
+## SQL インジェクション防止
 
-* 使用 Eloquent 或查询构建器的参数绑定
-* 除非绝对必要，避免使用原生 SQL
+- Eloquent またはクエリビルダーのパラメータバインディングを使用
+- 厳密に必要でない限り生 SQL を回避
 
 ```php
 DB::select('select * from users where email = ?', [$email]);
 ```
 
-## XSS 防范
+## XSS 防止
 
-* Blade 默认转义输出（`{{ }}`）
-* 仅对可信的、已清理的 HTML 使用 `{!! !!}`
-* 使用专用库清理富文本
+- Blade は標準で出力をエスケープ（`{{ }}`）
+- `{!! !!}` は信頼できる、サニタイズされた HTML にのみ使用
+- リッチテキストを専用ライブラリでサニタイズ
 
-## CSRF 保护
+## CSRF 保護
 
-* 保持 `VerifyCsrfToken` 中间件启用
-* 在表单中包含 `@csrf`，并为 SPA 请求发送 XSRF 令牌
+- `VerifyCsrfToken` ミドルウェアを有効に保つ
+- フォームに `@csrf` を含めて、SPA リクエストで XSRF トークンを送信
 
-对于使用 Sanctum 的 SPA 身份验证，确保配置了有状态请求：
+SPA 認証（Sanctum）の場合、ステートフルなリクエストが設定されていることを確認：
 
 ```php
 // config/sanctum.php
 'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', 'localhost')),
 ```
 
-## 文件上传安全
+## ファイルアップロード安全性
 
-* 验证文件大小、MIME 类型和扩展名
-* 尽可能将上传文件存储在公开路径之外
-* 如果需要，扫描文件以查找恶意软件
+- ファイルサイズ、MIME タイプ、拡張子をバリデーション
+- 可能な場合、公開パスの外にアップロードを保存
+- 必要に応じてファイルをマルウェアスキャン
 
 ```php
 final class UploadInvoiceRequest extends FormRequest
@@ -156,10 +156,10 @@ $path = $request->file('invoice')->store(
 );
 ```
 
-## 速率限制
+## レート制限
 
-* 在身份验证和写入端点应用 `throttle` 中间件
-* 对登录、密码重置和 OTP 使用更严格的限制
+- 認証とライトエンドポイントに `throttle` ミドルウェアを適用
+- ログイン、パスワードリセット、OTP にはより厳しい制限を使用
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -174,15 +174,15 @@ RateLimiter::for('login', function (Request $request) {
 });
 ```
 
-## 密钥与凭据
+## シークレットと認証情報
 
-* 切勿将密钥提交到源代码管理
-* 使用环境变量和密钥管理器
-* 密钥暴露后及时轮换，并使会话失效
+- シークレットをソースコントロールにコミットしない
+- 環境変数とシークレットマネージャーを使用
+- 公開後はキーをローテーション、セッションを無効化
 
-## 加密属性
+## 暗号化された属性
 
-对静态的敏感列使用加密转换。
+保存中のシックレット列には暗号化されたキャストを使用。
 
 ```php
 protected $casts = [
@@ -190,12 +190,12 @@ protected $casts = [
 ];
 ```
 
-## 安全标头
+## セキュリティヘッダー
 
-* 在适当的地方添加 CSP、HSTS 和框架保护
-* 使用受信任的代理配置来强制执行 HTTPS 重定向
+- 必要に応じて CSP、HSTS、フレーム保護を追加
+- HTTPS リダイレクトを実施するために信頼できるプロキシ設定を使用
 
-设置标头的中间件示例：
+ヘッダーを設定するためのミドルウェア例：
 
 ```php
 use Illuminate\Http\Request;
@@ -220,10 +220,10 @@ final class SecurityHeaders
 }
 ```
 
-## CORS 与 API 暴露
+## CORS と API 公開
 
-* 在 `config/cors.php` 中限制来源
-* 对于经过身份验证的路由，避免使用通配符来源
+- `config/cors.php` でオリジンを制限
+- 認証済みルートではワイルドカードオリジンを回避
 
 ```php
 // config/cors.php
@@ -242,10 +242,10 @@ return [
 ];
 ```
 
-## 日志记录与 PII
+## ログと個人情報
 
-* 切勿记录密码、令牌或完整的卡片数据
-* 在结构化日志中编辑敏感字段
+- パスワード、トークン、フルカードデータをログに記録しない
+- 構造化ログで機密フィールドをマスク
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -257,14 +257,14 @@ Log::info('User updated profile', [
 ]);
 ```
 
-## 依赖项安全
+## 依存関係セキュリティ
 
-* 定期运行 `composer audit`
-* 谨慎固定依赖项版本，并在出现 CVE 时及时更新
+- `composer audit` を定期的に実行
+- 依存関係をケアをもって固定し、CVE で迅速にアップデート
 
-## 签名 URL
+## 署名付き URL
 
-使用签名路由生成临时的、防篡改的链接。
+一時的な改ざん防止リンクに署名付きルートを使用。
 
 ```php
 use Illuminate\Support\Facades\URL;

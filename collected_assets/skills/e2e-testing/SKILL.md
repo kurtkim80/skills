@@ -1,14 +1,23 @@
 ---
 name: e2e-testing
-description: Playwright E2E 测试模式、页面对象模型、配置、CI/CD 集成、工件管理和不稳定测试策略。
-origin: ECC
+description: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.
+license: MIT
 ---
 
-# E2E 测试模式
+# E2E Testing Patterns
 
-用于构建稳定、快速且可维护的 E2E 测试套件的全面 Playwright 模式。
+Comprehensive Playwright patterns for building stable, fast, and maintainable E2E test suites.
 
-## 测试文件组织
+## Verify the Test Target
+
+Run state-changing journeys only against an authorized sandbox with verified
+identity, isolated storage, and synthetic accounts and data. Confirm the
+effective origin and that payments, wallets, notifications, and similar
+services are stubbed or isolated. A hostname or an environment variable alone
+does not establish this. If the target or its dependencies cannot be verified,
+stop before the mutation and use a local fixture instead.
+
+## Test File Organization
 
 ```
 tests/
@@ -29,7 +38,7 @@ tests/
 └── playwright.config.ts
 ```
 
-## 页面对象模型 (POM)
+## Page Object Model (POM)
 
 ```typescript
 import { Page, Locator } from '@playwright/test'
@@ -64,7 +73,7 @@ export class ItemsPage {
 }
 ```
 
-## 测试结构
+## Test Structure
 
 ```typescript
 import { test, expect } from '@playwright/test'
@@ -85,7 +94,6 @@ test.describe('Item Search', () => {
     expect(count).toBeGreaterThan(0)
 
     await expect(itemsPage.itemCards.first()).toContainText(/test/i)
-    await page.screenshot({ path: 'artifacts/search-results.png' })
   })
 
   test('should handle no results', async ({ page }) => {
@@ -97,10 +105,15 @@ test.describe('Item Search', () => {
 })
 ```
 
-## Playwright 配置
+## Playwright Configuration
+
+This example assumes the project's reviewed `dev:e2e` script starts a dedicated
+loopback fixture with synthetic data and stubbed services.
 
 ```typescript
 import { defineConfig, devices } from '@playwright/test'
+
+const baseURL = 'http://127.0.0.1:3000'
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -114,10 +127,10 @@ export default defineConfig({
     ['json', { outputFile: 'playwright-results.json' }]
   ],
   use: {
-    baseURL: process.env.BASE_URL || 'http://localhost:3000',
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    baseURL,
+    trace: 'off',
+    screenshot: 'off',
+    video: 'off',
     actionTimeout: 10000,
     navigationTimeout: 30000,
   },
@@ -128,17 +141,17 @@ export default defineConfig({
     { name: 'mobile-chrome', use: { ...devices['Pixel 5'] } },
   ],
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
+    command: 'npm run dev:e2e',
+    url: baseURL,
+    reuseExistingServer: false,
     timeout: 120000,
   },
 })
 ```
 
-## 不稳定测试模式
+## Flaky Test Patterns
 
-### 隔离
+### Quarantine
 
 ```typescript
 test('flaky: complex search', async ({ page }) => {
@@ -152,17 +165,19 @@ test('conditional skip', async ({ page }) => {
 })
 ```
 
-### 识别不稳定性
+### Identify Flakiness
+
+Use the project's reviewed test script backed by its installed, lockfile-pinned
+Playwright. This example assumes `test:e2e` runs `playwright test`.
 
 ```bash
-npx playwright test tests/search.spec.ts --repeat-each=10
-npx playwright test tests/search.spec.ts --retries=3
+npm run test:e2e -- tests/search.spec.ts --repeat-each=10
+npm run test:e2e -- tests/search.spec.ts --retries=3
 ```
 
-### 常见原因与修复
+### Common Causes & Fixes
 
-**竞态条件：**
-
+**Race conditions:**
 ```typescript
 // Bad: assumes element is ready
 await page.click('[data-testid="button"]')
@@ -171,8 +186,7 @@ await page.click('[data-testid="button"]')
 await page.locator('[data-testid="button"]').click()
 ```
 
-**网络时序：**
-
+**Network timing:**
 ```typescript
 // Bad: arbitrary timeout
 await page.waitForTimeout(5000)
@@ -181,8 +195,7 @@ await page.waitForTimeout(5000)
 await page.waitForResponse(resp => resp.url().includes('/api/data'))
 ```
 
-**动画时序：**
-
+**Animation timing:**
 ```typescript
 // Bad: click during animation
 await page.click('[data-testid="menu-item"]')
@@ -193,9 +206,16 @@ await page.waitForLoadState('networkidle')
 await page.locator('[data-testid="menu-item"]').click()
 ```
 
-## 产物管理
+## Artifact Management
 
-### 截图
+Enable the captures below only when needed for a synthetic run. Keep traces,
+screenshots, videos, and reports local by default. Authenticated capture can
+include cookies, headers, request bodies, or private screen content. Export
+only an explicitly approved artifact to the approved destination after
+inspecting and redacting its contents. If the artifact cannot be safely
+redacted, share an authorized sanitized summary instead.
+
+### Screenshots
 
 ```typescript
 await page.screenshot({ path: 'artifacts/after-login.png' })
@@ -203,84 +223,70 @@ await page.screenshot({ path: 'artifacts/full-page.png', fullPage: true })
 await page.locator('[data-testid="chart"]').screenshot({ path: 'artifacts/chart.png' })
 ```
 
-### 跟踪记录
+### Traces
 
 ```typescript
-await browser.startTracing(page, {
-  path: 'artifacts/trace.json',
-  screenshots: true,
-  snapshots: true,
-})
-// ... test actions ...
-await browser.stopTracing()
-```
-
-### 视频
-
-```typescript
-// In playwright.config.ts
+// In playwright.config.ts for an approved synthetic run
 use: {
-  video: 'retain-on-failure',
-  videosPath: 'artifacts/videos/'
+  trace: 'retain-on-failure'
 }
 ```
 
-## CI/CD 集成
+### Video
+
+```typescript
+// In playwright.config.ts for an approved synthetic run
+outputDir: 'artifacts/playwright',
+use: {
+  video: 'retain-on-failure'
+}
+```
+
+## CI/CD Integration
+
+Use the repository's pinned CI setup for the runtime, package manager,
+dependencies and browser binaries. Verify that the job runs against the
+synthetic fixture server. Publish only approved, reviewed output.
 
 ```yaml
-# .github/workflows/e2e.yml
-name: E2E Tests
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - run: npx playwright install --with-deps
-      - run: npx playwright test
-        env:
-          BASE_URL: ${{ vars.STAGING_URL }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 30
+# Test step after the repository's pinned setup.
+- name: Run E2E tests against the local fixture
+  run: npm run test:e2e
+  env:
+    E2E_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
 ```
 
-## 测试报告模板
+## Test Report Template
 
 ```markdown
-# E2E 测试报告
+# E2E Test Report
 
-**日期：** YYYY-MM-DD HH:MM
-**持续时间：** Xm Ys
-**状态：** 通过 / 失败
+**Date:** YYYY-MM-DD HH:MM
+**Duration:** Xm Ys
+**Status:** PASSING / FAILING
 
-## 概要
-- 总计：X | 通过：Y (Z%) | 失败：A | 不稳定：B | 跳过：C
+## Summary
+- Total: X | Passed: Y (Z%) | Failed: A | Flaky: B | Skipped: C
 
-## 失败的测试
+## Failed Tests
 
 ### test-name
-**文件：** `tests/e2e/feature.spec.ts:45`
-**错误：** 期望元素可见
-**截图：** artifacts/failed.png
-**建议修复：** [description]
+**File:** `tests/e2e/feature.spec.ts:45`
+**Error:** Expected element to be visible
+**Screenshot:** artifacts/playwright/<test>/test-failed-1.png
+**Recommended Fix:** [description]
 
-## 产物
-- HTML 报告：playwright-report/index.html
-- 截图：artifacts/*.png
-- 视频：artifacts/videos/*.webm
-- 追踪文件：artifacts/*.zip
+## Artifacts (only captures enabled for this run)
+- HTML Report: playwright-report/index.html
+- Screenshots: artifacts/*.png
+- Videos: artifacts/playwright/<test>/*.webm
+- Traces: artifacts/playwright/<test>/*.zip
 ```
 
-## 钱包 / Web3 测试
+## Wallet / Web3 Testing
+
+Use an in-browser provider stub and a stubbed application backend. This
+example exercises UI connection with a synthetic account and no real wallet.
 
 ```typescript
 test('wallet connection', async ({ page, context }) => {
@@ -291,7 +297,8 @@ test('wallet connection', async ({ page, context }) => {
       request: async ({ method }) => {
         if (method === 'eth_requestAccounts')
           return ['0x1234567890123456789012345678901234567890']
-        if (method === 'eth_chainId') return '0x1'
+        if (method === 'eth_chainId') return '0x7a69'
+        throw new Error('Unexpected request to the wallet stub')
       }
     }
   })
@@ -302,28 +309,34 @@ test('wallet connection', async ({ page, context }) => {
 })
 ```
 
-## 金融 / 关键流程测试
+## Financial / Critical Flow Testing
+
+Have the dedicated fixture expose its test identity and run ID from
+`/__e2e/identity`. Supply the same unique `E2E_RUN_ID` to the fixture and
+test runner. Stub the ledger and settlement providers. Use the fake backend
+state for any confirmation assertions.
 
 ```typescript
-test('trade execution', async ({ page }) => {
-  // Skip on production — real money
-  test.skip(process.env.NODE_ENV === 'production', 'Skip on production')
+test('shows a trade preview using a synthetic market', async ({ page, baseURL }) => {
+  const runId = process.env.E2E_RUN_ID
+  if (baseURL !== 'http://127.0.0.1:3000' || !runId) {
+    throw new Error('Expected this run\'s local synthetic fixture')
+  }
+  const identity = await page.request.get('/__e2e/identity', { maxRedirects: 0 })
+  expect(identity.status()).toBe(200)
+  expect(await identity.json()).toMatchObject({
+    environment: 'synthetic-e2e',
+    runId,
+    ledger: 'stub',
+  })
 
   await page.goto('/markets/test-market')
+  await expect(page).toHaveURL(baseURL + '/markets/test-market')
   await page.locator('[data-testid="position-yes"]').click()
   await page.locator('[data-testid="trade-amount"]').fill('1.0')
 
   // Verify preview
   const preview = page.locator('[data-testid="trade-preview"]')
   await expect(preview).toContainText('1.0')
-
-  // Confirm and wait for blockchain
-  await page.locator('[data-testid="confirm-trade"]').click()
-  await page.waitForResponse(
-    resp => resp.url().includes('/api/trade') && resp.status() === 200,
-    { timeout: 30000 }
-  )
-
-  await expect(page.locator('[data-testid="trade-success"]')).toBeVisible()
 })
 ```

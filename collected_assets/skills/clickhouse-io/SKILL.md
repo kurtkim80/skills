@@ -1,37 +1,26 @@
 ---
 name: clickhouse-io
-description: ClickHouse数据库模式、查询优化、分析以及高性能分析工作负载的数据工程最佳实践。
-origin: ECC
+description: ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads.
 ---
 
-# ClickHouse 分析模式
+# ClickHouse 分析パターン
 
-用于高性能分析和数据工程的 ClickHouse 特定模式。
+高性能分析とデータエンジニアリングのためのClickHouse固有のパターン。
 
-## 何时激活
+## 概要
 
-* 设计 ClickHouse 表架构（MergeTree 引擎选择）
-* 编写分析查询（聚合、窗口函数、连接）
-* 优化查询性能（分区裁剪、投影、物化视图）
-* 摄取大量数据（批量插入、Kafka 集成）
-* 为分析目的从 PostgreSQL/MySQL 迁移到 ClickHouse
-* 实现实时仪表板或时间序列分析
+ClickHouseは、オンライン分析処理（OLAP）用のカラム指向データベース管理システム（DBMS）です。大規模データセットに対する高速分析クエリに最適化されています。
 
-## 概述
+**主な機能:**
+- カラム指向ストレージ
+- データ圧縮
+- 並列クエリ実行
+- 分散クエリ
+- リアルタイム分析
 
-ClickHouse 是一个用于在线分析处理 (OLAP) 的列式数据库管理系统 (DBMS)。它针对大型数据集上的快速分析查询进行了优化。
+## テーブル設計パターン
 
-**关键特性:**
-
-* 列式存储
-* 数据压缩
-* 并行查询执行
-* 分布式查询
-* 实时分析
-
-## 表设计模式
-
-### MergeTree 引擎 (最常用)
+### MergeTreeエンジン（最も一般的）
 
 ```sql
 CREATE TABLE markets_analytics (
@@ -49,10 +38,10 @@ ORDER BY (date, market_id)
 SETTINGS index_granularity = 8192;
 ```
 
-### ReplacingMergeTree (去重)
+### ReplacingMergeTree（重複排除）
 
 ```sql
--- For data that may have duplicates (e.g., from multiple sources)
+-- 重複がある可能性のあるデータ（複数のソースからなど）用
 CREATE TABLE user_events (
     event_id String,
     user_id String,
@@ -65,10 +54,10 @@ ORDER BY (user_id, event_id, timestamp)
 PRIMARY KEY (user_id, event_id);
 ```
 
-### AggregatingMergeTree (预聚合)
+### AggregatingMergeTree（事前集計）
 
 ```sql
--- For maintaining aggregated metrics
+-- 集計メトリクスの維持用
 CREATE TABLE market_stats_hourly (
     hour DateTime,
     market_id String,
@@ -79,7 +68,7 @@ CREATE TABLE market_stats_hourly (
 PARTITION BY toYYYYMM(hour)
 ORDER BY (hour, market_id);
 
--- Query aggregated data
+-- 集計データのクエリ
 SELECT
     hour,
     market_id,
@@ -92,12 +81,12 @@ GROUP BY hour, market_id
 ORDER BY hour DESC;
 ```
 
-## 查询优化模式
+## クエリ最適化パターン
 
-### 高效过滤
+### 効率的なフィルタリング
 
 ```sql
--- PASS: GOOD: Use indexed columns first
+-- PASS: 良い: インデックス列を最初に使用
 SELECT *
 FROM markets_analytics
 WHERE date >= '2025-01-01'
@@ -106,7 +95,7 @@ WHERE date >= '2025-01-01'
 ORDER BY date DESC
 LIMIT 100;
 
--- FAIL: BAD: Filter on non-indexed columns first
+-- FAIL: 悪い: インデックスのない列を最初にフィルタリング
 SELECT *
 FROM markets_analytics
 WHERE volume > 1000
@@ -114,10 +103,10 @@ WHERE volume > 1000
   AND date >= '2025-01-01';
 ```
 
-### 聚合
+### 集計
 
 ```sql
--- PASS: GOOD: Use ClickHouse-specific aggregation functions
+-- PASS: 良い: ClickHouse固有の集計関数を使用
 SELECT
     toStartOfDay(created_at) AS day,
     market_id,
@@ -130,7 +119,7 @@ WHERE created_at >= today() - INTERVAL 7 DAY
 GROUP BY day, market_id
 ORDER BY day DESC, total_volume DESC;
 
--- PASS: Use quantile for percentiles (more efficient than percentile)
+-- PASS: パーセンタイルにはquantileを使用（percentileより効率的）
 SELECT
     quantile(0.50)(trade_size) AS median,
     quantile(0.95)(trade_size) AS p95,
@@ -139,10 +128,10 @@ FROM trades
 WHERE created_at >= now() - INTERVAL 1 HOUR;
 ```
 
-### 窗口函数
+### ウィンドウ関数
 
 ```sql
--- Calculate running totals
+-- 累計計算
 SELECT
     date,
     market_id,
@@ -157,9 +146,9 @@ WHERE date >= today() - INTERVAL 30 DAY
 ORDER BY market_id, date;
 ```
 
-## 数据插入模式
+## データ挿入パターン
 
-### 批量插入 (推荐)
+### 一括挿入（推奨）
 
 ```typescript
 import { createClient } from '@clickhouse/client'
@@ -170,7 +159,7 @@ const clickhouse = createClient({
   password: process.env.CLICKHOUSE_PASSWORD
 })
 
-// PASS: Batch insert (efficient)
+// PASS: バッチ挿入（効率的）
 async function bulkInsertTrades(trades: Trade[]) {
   await clickhouse.insert({
     table: 'trades',
@@ -185,9 +174,9 @@ async function bulkInsertTrades(trades: Trade[]) {
   })
 }
 
-// FAIL: Individual inserts (slow)
+// FAIL: 個別挿入（低速）
 async function insertTrade(trade: Trade) {
-  // Don't do this in a loop!
+  // ループ内でこれをしないでください！
   await clickhouse.insert({
     table: 'trades',
     values: [{
@@ -202,10 +191,10 @@ async function insertTrade(trade: Trade) {
 }
 ```
 
-### 流式插入
+### ストリーミング挿入
 
 ```typescript
-// For continuous data ingestion
+// 継続的なデータ取り込み用
 import { Readable } from 'node:stream'
 
 async function streamInserts(dataSource: AsyncIterable<Record<string, unknown>>) {
@@ -217,12 +206,12 @@ async function streamInserts(dataSource: AsyncIterable<Record<string, unknown>>)
 }
 ```
 
-## 物化视图
+## マテリアライズドビュー
 
-### 实时聚合
+### リアルタイム集計
 
 ```sql
--- Create materialized view for hourly stats
+-- 時間別統計のマテリアライズドビューを作成
 CREATE MATERIALIZED VIEW market_stats_hourly_mv
 TO market_stats_hourly
 AS SELECT
@@ -234,7 +223,7 @@ AS SELECT
 FROM trades
 GROUP BY hour, market_id;
 
--- Query the materialized view
+-- マテリアライズドビューのクエリ
 SELECT
     hour,
     market_id,
@@ -246,12 +235,12 @@ WHERE hour >= now() - INTERVAL 24 HOUR
 GROUP BY hour, market_id;
 ```
 
-## 性能监控
+## パフォーマンスモニタリング
 
-### 查询性能
+### クエリパフォーマンス
 
 ```sql
--- Check slow queries
+-- 低速クエリをチェック
 SELECT
     query_id,
     user,
@@ -268,10 +257,10 @@ ORDER BY query_duration_ms DESC
 LIMIT 10;
 ```
 
-### 表统计信息
+### テーブル統計
 
 ```sql
--- Check table sizes
+-- テーブルサイズをチェック
 SELECT
     database,
     table,
@@ -284,12 +273,12 @@ GROUP BY database, table
 ORDER BY sum(bytes) DESC;
 ```
 
-## 常见分析查询
+## 一般的な分析クエリ
 
-### 时间序列分析
+### 時系列分析
 
 ```sql
--- Daily active users
+-- 日次アクティブユーザー
 SELECT
     toDate(timestamp) AS date,
     uniq(user_id) AS daily_active_users
@@ -298,7 +287,7 @@ WHERE timestamp >= today() - INTERVAL 30 DAY
 GROUP BY date
 ORDER BY date;
 
--- Retention analysis
+-- リテンション分析
 SELECT
     signup_date,
     countIf(days_since_signup = 0) AS day_0,
@@ -318,10 +307,10 @@ GROUP BY signup_date
 ORDER BY signup_date DESC;
 ```
 
-### 漏斗分析
+### ファネル分析
 
 ```sql
--- Conversion funnel
+-- コンバージョンファネル
 SELECT
     countIf(step = 'viewed_market') AS viewed,
     countIf(step = 'clicked_trade') AS clicked,
@@ -339,10 +328,10 @@ FROM (
 GROUP BY session_id;
 ```
 
-### 队列分析
+### コホート分析
 
 ```sql
--- User cohorts by signup month
+-- サインアップ月別のユーザーコホート
 SELECT
     toStartOfMonth(signup_date) AS cohort,
     toStartOfMonth(activity_date) AS month,
@@ -359,17 +348,17 @@ GROUP BY cohort, month, months_since_signup
 ORDER BY cohort, months_since_signup;
 ```
 
-## 数据流水线模式
+## データパイプラインパターン
 
-### ETL 模式
+### ETLパターン
 
 ```typescript
-// Extract, Transform, Load
+// 抽出、変換、ロード
 async function etlPipeline() {
-  // 1. Extract from source
+  // 1. ソースから抽出
   const rawData = await extractFromPostgres()
 
-  // 2. Transform
+  // 2. 変換
   const transformed = rawData.map(row => ({
     date: new Date(row.created_at).toISOString().split('T')[0],
     market_id: row.market_slug,
@@ -377,18 +366,18 @@ async function etlPipeline() {
     trades: parseInt(row.trade_count)
   }))
 
-  // 3. Load to ClickHouse
+  // 3. ClickHouseにロード
   await bulkInsertToClickHouse(transformed)
 }
 
-// Run periodically
-setInterval(etlPipeline, 60 * 60 * 1000)  // Every hour
+// 定期的に実行
+setInterval(etlPipeline, 60 * 60 * 1000)  // 1時間ごと
 ```
 
-### 变更数据捕获 (CDC)
+### 変更データキャプチャ（CDC）
 
 ```typescript
-// Listen to PostgreSQL changes and sync to ClickHouse
+// PostgreSQLの変更をリッスンしてClickHouseに同期
 import { Client } from 'pg'
 
 const pgClient = new Client({ connectionString: process.env.DATABASE_URL })
@@ -413,38 +402,33 @@ pgClient.on('notification', async (msg) => {
 })
 ```
 
-## 最佳实践
+## ベストプラクティス
 
-### 1. 分区策略
+### 1. パーティショニング戦略
+- 時間でパーティション化（通常は月または日）
+- パーティションが多すぎないようにする（パフォーマンスへの影響）
+- パーティションキーにはDATEタイプを使用
 
-* 按时间分区 (通常是月或日)
-* 避免过多分区 (影响性能)
-* 对分区键使用 DATE 类型
+### 2. ソートキー
+- 最も頻繁にフィルタリングされる列を最初に配置
+- カーディナリティを考慮（高カーディナリティを最初に）
+- 順序は圧縮に影響
 
-### 2. 排序键
+### 3. データタイプ
+- 最小の適切なタイプを使用（UInt32 vs UInt64）
+- 繰り返される文字列にはLowCardinalityを使用
+- カテゴリカルデータにはEnumを使用
 
-* 将最常过滤的列放在前面
-* 考虑基数 (高基数优先)
-* 排序影响压缩
+### 4. 避けるべき
+- SELECT *（列を指定）
+- FINAL（代わりにクエリ前にデータをマージ）
+- JOINが多すぎる（分析用に非正規化）
+- 小さな頻繁な挿入（代わりにバッチ処理）
 
-### 3. 数据类型
+### 5. モニタリング
+- クエリパフォーマンスを追跡
+- ディスク使用量を監視
+- マージ操作をチェック
+- 低速クエリログをレビュー
 
-* 使用最合适的较小类型 (UInt32 对比 UInt64)
-* 对重复字符串使用 LowCardinality
-* 对分类数据使用 Enum
-
-### 4. 避免
-
-* SELECT \* (指定列)
-* FINAL (改为在查询前合并数据)
-* 过多的 JOIN (分析场景下进行反规范化)
-* 频繁的小批量插入 (改为批量)
-
-### 5. 监控
-
-* 跟踪查询性能
-* 监控磁盘使用情况
-* 检查合并操作
-* 查看慢查询日志
-
-**记住**: ClickHouse 擅长分析工作负载。根据查询模式设计表，批量插入，并利用物化视图进行实时聚合。
+**注意**: ClickHouseは分析ワークロードに優れています。クエリパターンに合わせてテーブルを設計し、挿入をバッチ化し、リアルタイム集計にはマテリアライズドビューを活用します。

@@ -1,86 +1,84 @@
-# 更新文档
+# Atualizar Documentação
 
-将文档与代码库同步，从单一事实来源文件生成。
+Sincronize a documentação com o codebase, gerando a partir de arquivos fonte da verdade.
 
-## 步骤 1：识别单一事实来源
+## Passo 1: Identificar Fontes da Verdade
 
-| 来源 | 生成内容 |
+| Source | Generates |
 |--------|-----------|
-| `package.json` 脚本 | 可用命令参考 |
-| `.env.example` | 环境变量文档 |
-| `openapi.yaml` / 路由文件 | API 端点参考 |
-| 源代码导出 | 公共 API 文档 |
-| `Dockerfile` / `docker-compose.yml` | 基础设施设置文档 |
+| `package.json` scripts | Available commands reference |
+| `.env.example` | Environment variable documentation |
+| `openapi.yaml` / route files | API endpoint reference |
+| Source code exports | Public API documentation |
+| `Dockerfile` / `docker-compose.yml` | Infrastructure setup docs |
 
-## 步骤 2：生成脚本参考
+## Passo 2: Gerar Referência de Scripts
 
-1. 读取 `package.json` (或 `Makefile`, `Cargo.toml`, `pyproject.toml`)
-2. 提取所有脚本/命令及其描述
-3. 生成参考表格：
+1. Leia `package.json` (ou `Makefile`, `Cargo.toml`, `pyproject.toml`)
+2. Extraia todos os scripts/comandos com suas descrições
+3. Gere uma tabela de referência:
 
 ```markdown
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | 启动带热重载的开发服务器 |
-| `npm run build` | 执行带类型检查的生产构建 |
-| `npm test` | 运行带覆盖率测试的测试套件 |
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Production build with type checking |
+| `npm test` | Run test suite with coverage |
 ```
 
-## 步骤 3：生成环境文档
+## Passo 3: Gerar Documentação de Ambiente
 
-1. 读取 `.env.example` (或 `.env.template`, `.env.sample`)
-2. 提取所有变量及其用途
-3. 按必需项与可选项分类
-4. 记录预期格式和有效值
+1. Leia `.env.example` (ou `.env.template`, `.env.sample`)
+2. Extraia todas as variáveis e seus propósitos
+3. Categorize como required vs optional
+4. Documente formato esperado e valores válidos
 
 ```markdown
-| 变量 | 必需 | 描述 | 示例 |
+| Variable | Required | Description | Example |
 |----------|----------|-------------|---------|
-| `DATABASE_URL` | 是 | PostgreSQL 连接字符串 | `postgres://user:pass@host:5432/db` |
-| `LOG_LEVEL` | 否 | 日志详细程度（默认：info） | `debug`, `info`, `warn`, `error` |
+| `DATABASE_URL` | Yes | PostgreSQL connection string | `postgres://user:pass@host:5432/db` |
+| `LOG_LEVEL` | No | Logging verbosity (default: info) | `debug`, `info`, `warn`, `error` |
 ```
 
-## 步骤 4：更新贡献指南
+## Passo 4: Atualizar Guia de Contribuição
 
-生成或更新 `docs/CONTRIBUTING.md`，包含：
+Gere ou atualize `docs/CONTRIBUTING.md` com:
+- Setup do ambiente de desenvolvimento (pré-requisitos, passos de instalação)
+- Scripts disponíveis e seus propósitos
+- Procedimentos de teste (como rodar, como escrever novos testes)
+- Enforcement de estilo de código (linter, formatter, hooks pre-commit)
+- Checklist de submissão de PR
 
-* 开发环境设置（先决条件、安装步骤）
-* 可用脚本及其用途
-* 测试流程（如何运行、如何编写新测试）
-* 代码风格强制（linter、formatter、预提交钩子）
-* PR 提交清单
+## Passo 5: Atualizar Runbook
 
-## 步骤 5：更新运行手册
+Gere ou atualize `docs/RUNBOOK.md` com:
+- Procedimentos de deploy (passo a passo)
+- Endpoints de health check e monitoramento
+- Problemas comuns e suas correções
+- Procedimentos de rollback
+- Caminhos de alerta e escalonamento
 
-生成或更新 `docs/RUNBOOK.md`，包含：
+## Passo 6: Checagem de Obsolescência
 
-* 部署流程（逐步说明）
-* 健康检查端点和监控
-* 常见问题及其修复方法
-* 回滚流程
-* 告警和升级路径
+1. Encontre arquivos de documentação sem modificação há 90+ dias
+2. Cruze com mudanças recentes no código-fonte
+3. Sinalize docs potencialmente desatualizadas para revisão manual
 
-## 步骤 6：检查文档时效性
-
-1. 查找 90 天以上未修改的文档文件
-2. 与最近的源代码变更进行交叉引用
-3. 标记可能过时的文档以供人工审核
-
-## 步骤 7：显示摘要
+## Passo 7: Mostrar Resumo
 
 ```
-文档更新
+Documentation Update
 ──────────────────────────────
-已更新：docs/CONTRIBUTING.md（脚本表格）
-已更新：docs/ENV.md（新增3个变量）
-已标记：docs/DEPLOY.md（142天未更新）
-已跳过：docs/API.md（未检测到变更）
+Updated:  docs/CONTRIBUTING.md (scripts table)
+Updated:  docs/ENV.md (3 new variables)
+Flagged:  docs/DEPLOY.md (142 days stale)
+Skipped:  docs/API.md (no changes detected)
 ──────────────────────────────
 ```
 
-## 规则
+## Regras
 
-* **单一事实来源**：始终从代码生成，切勿手动编辑生成的部分
-* **保留手动编写部分**：仅更新生成的部分；保持手写内容不变
-* **标记生成的内容**：在生成的部分周围使用 `<!-- AUTO-GENERATED -->` 标记
-* **不主动创建文档**：仅在命令明确要求时才创建新的文档文件
+- **Fonte única da verdade**: Sempre gere a partir do código, nunca edite manualmente seções geradas
+- **Preserve seções manuais**: Atualize apenas seções geradas; mantenha prosa escrita manualmente intacta
+- **Marque conteúdo gerado**: Use marcadores `<!-- AUTO-GENERATED -->` ao redor das seções geradas
+- **Não crie docs sem solicitação**: Só crie novos arquivos de docs se o comando solicitar explicitamente
