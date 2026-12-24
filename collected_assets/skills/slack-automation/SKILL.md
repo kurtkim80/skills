@@ -1,13 +1,12 @@
 ---
 name: slack-automation
-description: Automate Slack workspace operations including messaging, search, channel management, and reaction workflows through Composio's Slack toolkit.
+description: "Automate Slack workspace operations including messaging, search, channel management, and reaction workflows through Composio's Slack toolkit."
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: Apache-2.0
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/composiohq/awesome-claude-skills/blob/594368e801abaae38ced27706fb6d8387b08f98f/README.md
-  aas-license-attribution: 'Adapted for AAS from the Composio guide submitted by sohamganatra in PR #64. Matching publication: https://github.com/composiohq/awesome-claude-skills/blob/594368e801abaae38ced27706fb6d8387b08f98f/slack-automation/SKILL.md. See LICENSE.'
+license_source: "https://github.com/composiohq/awesome-claude-skills/blob/594368e801abaae38ced27706fb6d8387b08f98f/README.md"
+license_attribution: "Adapted for AAS from the Composio guide submitted by sohamganatra in PR #64. Matching publication: https://github.com/composiohq/awesome-claude-skills/blob/594368e801abaae38ced27706fb6d8387b08f98f/slack-automation/SKILL.md. See LICENSE."
 ---
 
 # Slack Automation via Rube MCP

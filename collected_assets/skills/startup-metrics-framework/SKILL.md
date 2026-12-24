@@ -1,13 +1,12 @@
 ---
 name: startup-metrics-framework
-description: Calculate startup metrics including CAC, LTV, payback, churn and revenue retention. Use for unit economics across business models from seed through Series A.
+description: "Calculate startup metrics including CAC, LTV, payback, churn and revenue retention. Use for unit economics across business models from seed through Series A."
+risk: safe
+source: community
+date_added: '2026-02-27'
 license: MIT
-metadata:
-  aas-risk: safe
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/rmyndharis/antigravity-skills/blob/a5dc5cf1a5f148e40374cef5d47e7c3b5575fdcf/LICENSE
-  aas-license-attribution: Adapted for AAS from rmyndharis/antigravity-skills (skills/startup-metrics-framework/SKILL.md). The bundled MIT notice includes the updated upstream credits.
+license_source: "https://github.com/rmyndharis/antigravity-skills/blob/a5dc5cf1a5f148e40374cef5d47e7c3b5575fdcf/LICENSE"
+license_attribution: "Adapted for AAS from rmyndharis/antigravity-skills (skills/startup-metrics-framework/SKILL.md). The bundled MIT notice includes the updated upstream credits."
 ---
 
 # Startup Metrics Framework

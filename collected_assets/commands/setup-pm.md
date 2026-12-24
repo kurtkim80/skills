@@ -1,13 +1,13 @@
 ---
-description: Configure seu package manager preferido (npm/pnpm/yarn/bun)
+description: 配置您首选的包管理器（npm/pnpm/yarn/bun）
 disable-model-invocation: true
 ---
 
-# Configuração de Package Manager
+# 包管理器设置
 
-Configure seu package manager preferido para este projeto ou globalmente.
+配置您为此项目或全局偏好的包管理器。
 
-## Uso
+## 使用方式
 
 ```bash
 # Detect current package manager
@@ -23,20 +23,21 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --list
 ```
 
-## Prioridade de Detecção
+## 检测优先级
 
-Ao determinar qual package manager usar, esta ordem é verificada:
+在确定使用哪个包管理器时，会按以下顺序检查：
 
-1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Project config**: `.claude/package-manager.json`
-3. **package.json**: `packageManager` field
-4. **Lock file**: Presence of package-lock.json, yarn.lock, pnpm-lock.yaml, or bun.lockb
-5. **Global config**: `~/.claude/package-manager.json`
-6. **Fallback**: First available package manager (pnpm > bun > yarn > npm)
+1. **环境变量**：`CLAUDE_PACKAGE_MANAGER`
+2. **项目配置**：`.claude/package-manager.json`
+3. **package.json**：`packageManager` 字段
+4. **锁文件**：package-lock.json、yarn.lock、pnpm-lock.yaml 或 bun.lockb 的存在
+5. **全局配置**：`~/.claude/package-manager.json`
+6. **回退方案**：第一个可用的包管理器 (pnpm > bun > yarn > npm)
 
-## Arquivos de Configuração
+## 配置文件
 
-### Configuração Global
+### 全局配置
+
 ```json
 // ~/.claude/package-manager.json
 {
@@ -44,7 +45,8 @@ Ao determinar qual package manager usar, esta ordem é verificada:
 }
 ```
 
-### Configuração do Projeto
+### 项目配置
+
 ```json
 // .claude/package-manager.json
 {
@@ -53,15 +55,16 @@ Ao determinar qual package manager usar, esta ordem é verificada:
 ```
 
 ### package.json
+
 ```json
 {
   "packageManager": "pnpm@8.6.0"
 }
 ```
 
-## Variável de Ambiente
+## 环境变量
 
-Defina `CLAUDE_PACKAGE_MANAGER` para sobrescrever todos os outros métodos de detecção:
+设置 `CLAUDE_PACKAGE_MANAGER` 以覆盖所有其他检测方法：
 
 ```bash
 # Windows (PowerShell)
@@ -71,9 +74,9 @@ $env:CLAUDE_PACKAGE_MANAGER = "pnpm"
 export CLAUDE_PACKAGE_MANAGER=pnpm
 ```
 
-## Rodar a Detecção
+## 运行检测
 
-Para ver os resultados atuais da detecção de package manager, rode:
+要查看当前包管理器检测结果，请运行：
 
 ```bash
 node scripts/setup-package-manager.js --detect

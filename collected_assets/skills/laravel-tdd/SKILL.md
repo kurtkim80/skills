@@ -1,56 +1,56 @@
 ---
 name: laravel-tdd
-description: Laravel での TDD：PHPUnit と Pest、ファクトリー、データベーステスト、フェイク、カバレッジターゲット
+description: 使用 PHPUnit 和 Pest、工厂、数据库测试、模拟以及覆盖率目标进行 Laravel 的测试驱动开发。
 origin: ECC
 ---
 
-# Laravel TDD ワークフロー
+# Laravel TDD 工作流
 
-PHPUnit と Pest を使用した Laravel アプリケーション用のテスト駆動開発。80%+ カバレッジ（ユニット + フィーチャー）。
+使用 PHPUnit 和 Pest 为 Laravel 应用程序进行测试驱动开发，覆盖率（单元 + 功能）达到 80% 以上。
 
-## 使用時機
+## 使用时机
 
-- Laravel の新機能またはエンドポイント
-- バグ修正またはリファクタリング
-- Eloquent モデル、ポリシー、ジョブ、通知のテスト
-- プロジェクトが PHPUnit を標準化していない限り、新しいテストには Pest を優先
+* Laravel 中的新功能或端点
+* 错误修复或重构
+* 测试 Eloquent 模型、策略、作业和通知
+* 除非项目已标准化使用 PHPUnit，否则新测试首选 Pest
 
-## 仕組み
+## 工作原理
 
-### RED-GREEN-REFACTOR サイクル
+### 红-绿-重构循环
 
-1) テスト失敗を書く
-2) 最小限の変更を実装して合格させる
-3) テストを緑に保ちながらリファクタリング
+1. 编写一个失败的测试
+2. 实施最小更改以通过测试
+3. 在保持测试通过的同时进行重构
 
-### テスト層
+### 测试层级
 
-- **ユニット**：純粋な PHP クラス、値オブジェクト、サービス
-- **フィーチャー**：HTTP エンドポイント、認証、バリデーション、ポリシー
-- **統合**：データベース + キュー + 外部バウンダリー
+* **单元**：纯 PHP 类、值对象、服务
+* **功能**：HTTP 端点、身份验证、验证、策略
+* **集成**：数据库 + 队列 + 外部边界
 
-スコープに基づいて層を選択：
+根据范围选择层级：
 
-- **ユニット**テストを純粋なビジネスロジックとサービスに使用。
-- **フィーチャー**テストを HTTP、認証、バリデーション、レスポンス形状に使用。
-- **統合**テストを DB/キュー/外部サービスを一緒に検証するときに使用。
+* 对纯业务逻辑和服务使用**单元**测试。
+* 对 HTTP、身份验证、验证和响应结构使用**功能**测试。
+* 当需要验证数据库/队列/外部服务组合时使用**集成**测试。
 
-### データベース戦略
+### 数据库策略
 
-- `RefreshDatabase` ほとんどのフィーチャー/統合テスト用（テスト実行ごとにマイグレーションを 1 回実行し、次に各テストをトランザクション内でラップ；メモリ内データベースは各テストごとに再マイグレーションする可能性がある）
-- `DatabaseTransactions` スキーマがすでにマイグレーションされており、テストごとのロールバックのみが必要なとき
-- `DatabaseMigrations` すべてのテストで完全な migrate/fresh が必要なとき、またはコストを負担できるとき
+* 对于大多数功能/集成测试使用 `RefreshDatabase`（每次测试运行运行一次迁移，然后在支持时将每个测试包装在事务中；内存数据库可能每次测试重新迁移）
+* 当模式已迁移且仅需要每次测试回滚时使用 `DatabaseTransactions`
+* 当每次测试都需要完整迁移/刷新且可以承担其开销时使用 `DatabaseMigrations`
 
-`RefreshDatabase` をデータベースに触れるテストのデフォルトとして使用：トランザクション サポート付きデータベースの場合、マイグレーション ステップ フラグを使用して テスト実行ごとに 1 回実行し、次に各テストをトランザクション内でラップします；`:memory:` SQLite または非トランザクションの接続では、各テストの前にマイグレーションします。スキーマがすでにマイグレーションされており、テストごとのロールバックのみが必要なときは `DatabaseTransactions` を使用します。
+将 `RefreshDatabase` 作为触及数据库的测试的默认选择：对于支持事务的数据库，它每次测试运行运行一次迁移（通过静态标志）并将每个测试包装在事务中；对于 `:memory:` SQLite 或不支持事务的连接，它在每次测试前进行迁移。当模式已迁移且仅需要每次测试回滚时使用 `DatabaseTransactions`。
 
-### テストフレームワーク選択
+### 测试框架选择
 
-- **新しいテストの場合は Pest をデフォルト**で使用。
-- **PHPUnit** はプロジェクトがすでにそれを標準化している、またはPHPUnit 固有のツールが必要なときのみ使用。
+* 新测试默认使用 **Pest**（当可用时）。
+* 仅在项目已标准化使用它或需要 PHPUnit 特定工具时使用 **PHPUnit**。
 
-## 例
+## 示例
 
-### PHPUnit 例
+### PHPUnit 示例
 
 ```php
 use App\Models\User;
@@ -75,7 +75,7 @@ final class ProjectControllerTest extends TestCase
 }
 ```
 
-### フィーチャーテスト例（HTTP レイヤー）
+### 功能测试示例（HTTP 层）
 
 ```php
 use App\Models\Project;
@@ -100,7 +100,7 @@ final class ProjectIndexTest extends TestCase
 }
 ```
 
-### Pest 例
+### Pest 示例
 
 ```php
 use App\Models\User;
@@ -123,7 +123,7 @@ test('owner can create project', function () {
 });
 ```
 
-### フィーチャーテスト Pest 例（HTTP レイヤー）
+### Pest 功能测试示例（HTTP 层）
 
 ```php
 use App\Models\Project;
@@ -145,22 +145,22 @@ test('projects index returns paginated results', function () {
 });
 ```
 
-### ファクトリーと状態
+### 工厂和状态
 
-- テストデータにはファクトリーを使用
-- エッジケース（アーカイブ済み、管理者、トライアル）の状態を定義
+* 使用工厂生成测试数据
+* 为边缘情况定义状态（已归档、管理员、试用）
 
 ```php
 $user = User::factory()->state(['role' => 'admin'])->create();
 ```
 
-### データベーステスト
+### 数据库测试
 
-- クリーンな状態には `RefreshDatabase` を使用
-- テストを隔離して決定論的に保つ
-- 手動クエリより `assertDatabaseHas` を優先
+* 使用 `RefreshDatabase` 保持干净状态
+* 保持测试隔离和确定性
+* 优先使用 `assertDatabaseHas` 而非手动查询
 
-### 永続性テスト例
+### 持久性测试示例
 
 ```php
 use App\Models\Project;
@@ -182,12 +182,12 @@ final class ProjectRepositoryTest extends TestCase
 }
 ```
 
-### 副作用のためのフェイク
+### 副作用模拟
 
-- `Bus::fake()` ジョブ用
-- `Queue::fake()` キュー作業用
-- `Mail::fake()` と `Notification::fake()` 通知用
-- `Event::fake()` ドメインイベント用
+* 作业使用 `Bus::fake()`
+* 队列工作使用 `Queue::fake()`
+* 通知使用 `Mail::fake()` 和 `Notification::fake()`
+* 领域事件使用 `Event::fake()`
 
 ```php
 use Illuminate\Support\Facades\Queue;
@@ -209,7 +209,7 @@ $user->notify(new InvoiceReady($invoice));
 Notification::assertSentTo($user, InvoiceReady::class);
 ```
 
-### 認証テスト（Sanctum）
+### 身份验证测试（Sanctum）
 
 ```php
 use Laravel\Sanctum\Sanctum;
@@ -220,28 +220,28 @@ $response = $this->getJson('/api/projects');
 $response->assertOk();
 ```
 
-### HTTP と外部サービス
+### HTTP 和外部服务
 
-- `Http::fake()` を使用して外部 API を隔離
-- `Http::assertSent()` で送信ペイロードをアサート
+* 使用 `Http::fake()` 隔离外部 API
+* 使用 `Http::assertSent()` 断言出站负载
 
-### カバレッジターゲット
+### 覆盖率目标
 
-- ユニット + フィーチャーテストで 80%+ カバレッジを実施
-- CI では `pcov` または `XDEBUG_MODE=coverage` を使用
+* 对单元 + 功能测试强制执行 80% 以上的覆盖率
+* 在 CI 中使用 `pcov` 或 `XDEBUG_MODE=coverage`
 
-### テストコマンド
+### 测试命令
 
-- `php artisan test`
-- `vendor/bin/phpunit`
-- `vendor/bin/pest`
+* `php artisan test`
+* `vendor/bin/phpunit`
+* `vendor/bin/pest`
 
-### テスト設定
+### 测试配置
 
-- `phpunit.xml` を使用して `DB_CONNECTION=sqlite` と `DB_DATABASE=:memory:` を設定して高速テスト
-- テストは dev/prod データに触れないように別の env を保つ
+* 使用 `phpunit.xml` 设置 `DB_CONNECTION=sqlite` 和 `DB_DATABASE=:memory:` 以进行快速测试
+* 为测试保持独立的环境，以避免触及开发/生产数据
 
-### 認可テスト
+### 授权测试
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -250,9 +250,9 @@ $this->assertTrue(Gate::forUser($user)->allows('update', $project));
 $this->assertFalse(Gate::forUser($otherUser)->allows('update', $project));
 ```
 
-### Inertia フィーチャーテスト
+### Inertia 功能测试
 
-Inertia.js 使用時、Inertia テスティングヘルパーでコンポーネント名とプロップをアサート。
+使用 Inertia.js 时，使用 Inertia 测试辅助函数来断言组件名称和属性。
 
 ```php
 use App\Models\User;
@@ -280,4 +280,4 @@ final class DashboardInertiaTest extends TestCase
 }
 ```
 
-生の JSON アサーションより `assertInertia` を優先して、テストを Inertia レスポンスに合わせておく。
+优先使用 `assertInertia` 而非原始 JSON 断言，以保持测试与 Inertia 响应一致。

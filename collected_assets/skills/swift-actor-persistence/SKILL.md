@@ -1,25 +1,25 @@
 ---
 name: swift-actor-persistence
-description: Swiftでactorを使用してスレッドセーフなデータ永続化を実装する——メモリキャッシュとファイルバックドストレージを組み合わせ、設計によってデータ競合を排除する。
+description: 在 Swift 中使用 actor 实现线程安全的数据持久化——基于内存缓存与文件支持的存储，通过设计消除数据竞争。
 origin: ECC
 ---
 
-# スレッドセーフな永続化のための Swift Actor
+# 用于线程安全持久化的 Swift Actor
 
-Swiftのactorを使用してスレッドセーフなデータ永続化レイヤーを構築するパターン。メモリキャッシュとファイルバックドストレージを組み合わせ、actorモデルを活用してコンパイル時にデータ競合を排除する。
+使用 Swift actor 构建线程安全数据持久化层的模式。结合内存缓存与文件支持的存储，利用 actor 模型在编译时消除数据竞争。
 
-## 起動条件
+## 何时激活
 
-* Swift 5.5以降でデータ永続化レイヤーを構築する場合
-* 共有可変状態へのスレッドセーフアクセスが必要な場合
-* 手動の同期（ロック、DispatchQueue）を排除したい場合
-* ローカルストレージを持つオフラインファースとアプリを構築する場合
+* 在 Swift 5.5+ 中构建数据持久化层
+* 需要对共享可变状态进行线程安全访问
+* 希望消除手动同步（锁、DispatchQueue）
+* 构建具有本地存储的离线优先应用
 
-## コアパターン
+## 核心模式
 
-### Actorベースのリポジトリ
+### 基于 Actor 的存储库
 
-Actorモデルはシリアライズされたアクセスを保証する——コンパイラによって強制されるデータ競合なし。
+Actor 模型保证了序列化访问 —— 没有数据竞争，由编译器强制执行。
 
 ```swift
 public actor LocalRepository<T: Codable & Identifiable> where T.ID == String {
@@ -35,27 +35,13 @@ public actor LocalRepository<T: Codable & Identifiable> where T.ID == String {
     // MARK: - Public API
 
     public func save(_ item: T) throws {
-        let previous = cache[item.id]
         cache[item.id] = item
-        do {
-            try persistToFile()
-        } catch {
-            // ディスク書き込み失敗時はキャッシュをロールバックして整合性を維持
-            cache[item.id] = previous
-            throw error
-        }
+        try persistToFile()
     }
 
     public func delete(_ id: String) throws {
-        let previous = cache[id]
         cache[id] = nil
-        do {
-            try persistToFile()
-        } catch {
-            // ディスク書き込み失敗時はキャッシュをロールバックして整合性を維持
-            cache[id] = previous
-            throw error
-        }
+        try persistToFile()
     }
 
     public func find(by id: String) -> T? {
@@ -83,9 +69,9 @@ public actor LocalRepository<T: Codable & Identifiable> where T.ID == String {
 }
 ```
 
-### 使い方
+### 用法
 
-Actorの分離により、すべての呼び出しは自動的に非同期になる：
+由于 actor 隔离，所有调用都会自动变为异步：
 
 ```swift
 let repository = LocalRepository<Question>()
@@ -99,7 +85,7 @@ try await repository.save(newQuestion)
 try await repository.delete("q-001")
 ```
 
-### @Observable ViewModel との組み合わせ
+### 与 @Observable ViewModel 结合使用
 
 ```swift
 @Observable
@@ -122,36 +108,36 @@ final class QuestionListViewModel {
 }
 ```
 
-## 重要な設計上の決定
+## 关键设计决策
 
-| 決定 | 理由 |
+| 决策 | 理由 |
 |----------|-----------|
-| Actorを使用（クラス + ロックではなく） | コンパイラによって強制されるスレッド安全性、手動同期不要 |
-| メモリキャッシュ + ファイル永続化 | キャッシュからの高速読み取り、ディスクへの永続的な書き込み |
-| 初期化時の同期ロード | 非同期初期化の複雑さを回避 |
-| IDをキーとする辞書 | 識別子によるO(1)検索 |
-| ジェネリック `Codable & Identifiable` | あらゆるモデル型で再利用可能 |
-| アトミックなファイル書き込み（`.atomic`） | クラッシュ時の部分書き込みを防ぐ |
+| Actor（而非类 + 锁） | 编译器强制执行的线程安全性，无需手动同步 |
+| 内存缓存 + 文件持久化 | 从缓存中快速读取，持久化写入磁盘 |
+| 同步初始化加载 | 避免异步初始化的复杂性 |
+| 按 ID 键控的字典 | 按标识符进行 O(1) 查找 |
+| 泛型化 `Codable & Identifiable` | 可在任何模型类型中重复使用 |
+| 原子文件写入 (`.atomic`) | 防止崩溃时部分写入 |
 
-## ベストプラクティス
+## 最佳实践
 
-* **Actorの境界を越えるすべてのデータに `Sendable` 型を使用する**
-* **Actorのパブリックなアビリティを最小化する** —— 永続化の詳細ではなく、ドメイン操作のみを公開する
-* **`.atomic` 書き込みを使用する** —— 書き込み中のアプリクラッシュによるデータ破損を防ぐ
-* **`init` で同期的にロードする** —— 非同期イニシャライザはローカルファイルに対するわずかな利点のために複雑さが増す
-* **`@Observable` ViewModelと組み合わせる** —— リアクティブなUI更新を実現する
+* **对所有跨越 actor 边界的数据使用 `Sendable` 类型**
+* **保持 actor 的公共 API 最小化** —— 仅暴露领域操作，而非持久化细节
+* **使用 `.atomic` 写入** 以防止应用在写入过程中崩溃导致数据损坏
+* **在 `init` 中同步加载** —— 异步初始化器会增加复杂性，而对本地文件的益处微乎其微
+* **与 `@Observable` ViewModel 结合使用** 以实现响应式 UI 更新
 
-## 避けるべきアンチパターン
+## 应避免的反模式
 
-* Swiftの新しい並行処理コードでActorの代わりに `DispatchQueue` または `NSLock` を使用する
-* 内部のキャッシュ辞書を外部の呼び出し元に公開する
-* 初期化後にファイルURLを外部から変更可能にする（初期化時のみ設定を許可すること）
-* すべてのActor メソッド呼び出しが `await` であることを忘れる——呼び出し元は非同期コンテキストを処理する必要がある
-* Actor の分離をバイパスするために `nonisolated` を使用する（本末転倒）
+* 在 Swift 并发新代码中使用 `DispatchQueue` 或 `NSLock` 而非 actor
+* 将内部缓存字典暴露给外部调用者
+* 在不进行验证的情况下使文件 URL 可配置
+* 忘记所有 actor 方法调用都是 `await` —— 调用者必须处理异步上下文
+* 使用 `nonisolated` 来绕过 actor 隔离（违背了初衷）
 
-## 使用場面
+## 何时使用
 
-* iOS/macOSアプリのローカルデータストレージ（ユーザーデータ、設定、キャッシュコンテンツ）
-* 後でサーバーと同期するオフラインファーストアーキテクチャ
-* アプリの複数の部分から並行アクセスされる共有可変状態
-* `DispatchQueue` ベースのレガシーなスレッド安全機構を最新のSwift並行処理に置き換える
+* iOS/macOS 应用中的本地数据存储（用户数据、设置、缓存内容）
+* 稍后同步到服务器的离线优先架构
+* 应用中多个部分并发访问的任何共享可变状态
+* 用现代 Swift 并发性替换基于 `DispatchQueue` 的旧式线程安全机制

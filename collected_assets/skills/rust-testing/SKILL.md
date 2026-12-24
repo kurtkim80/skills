@@ -1,43 +1,43 @@
 ---
 name: rust-testing
-description: 単体テスト、統合テスト、非同期テスト、プロパティベーステスト、モック、カバレッジを含むRustテストパターン。TDD方法論に従う。
+description: Rust测试模式，包括单元测试、集成测试、异步测试、基于属性的测试、模拟和覆盖率。遵循TDD方法学。
 origin: ECC
 ---
 
-# Rust テストパターン
+# Rust 测试模式
 
-TDD方法論に従って信頼性が高く保守しやすいテストを書くための包括的なRustテストパターン。
+遵循 TDD 方法论编写可靠、可维护测试的全面 Rust 测试模式。
 
-## 使用場面
+## 何时使用
 
-* 新しいRustの関数、メソッド、またはトレイトを書く場合
-* 既存のコードにテストカバレッジを追加する場合
-* パフォーマンスクリティカルなコードのベンチマークを作成する場合
-* 入力検証にプロパティベーステストを実装する場合
-* RustプロジェクトでTDDワークフローに従う場合
+* 编写新的 Rust 函数、方法或特征
+* 为现有代码添加测试覆盖率
+* 为性能关键代码创建基准测试
+* 为输入验证实现基于属性的测试
+* 在 Rust 项目中遵循 TDD 工作流
 
-## 動作原理
+## 工作原理
 
-1. **ターゲットコードを特定する** — テストする関数、トレイト、またはモジュールを見つける
-2. **テストを書く** — `#[cfg(test)]` モジュール内で `#[test]` を使用、rstest でパラメータ化テスト、または proptest でプロパティベーステスト
-3. **依存関係をモックする** — mockall を使用してテスト対象のユニットを分離する
-4. **テストを実行する (RED)** — テストが期待通りに失敗することを確認する
-5. **実装する (GREEN)** — テストを通過するための最小限のコードを書く
-6. **リファクタリングする** — テストを通過したまま、コードを改善する
-7. **カバレッジを確認する** — cargo-llvm-cov を使用し、80%以上を目標にする
+1. **识别目标代码** — 找到要测试的函数、特征或模块
+2. **编写测试** — 在 `#[cfg(test)]` 模块中使用 `#[test]`，使用 rstest 进行参数化测试，或使用 proptest 进行基于属性的测试
+3. **模拟依赖项** — 使用 mockall 来隔离被测单元
+4. **运行测试 (RED)** — 验证测试是否按预期失败
+5. **实现 (GREEN)** — 编写最少代码以通过测试
+6. **重构** — 改进代码同时保持测试通过
+7. **检查覆盖率** — 使用 cargo-llvm-cov，目标 80% 以上
 
-## RustのTDDワークフロー
+## Rust 的 TDD 工作流
 
-### RED-GREEN-REFACTOR サイクル
+### RED-GREEN-REFACTOR 循环
 
 ```
-RED     → まず失敗するテストを書く
-GREEN   → テストを通過する最小限のコードを書く
-REFACTOR → テストを通過したままコードをリファクタリングする
-REPEAT  → 次の要件に進む
+RED     → 先写一个失败的测试
+GREEN   → 编写最少代码使测试通过
+REFACTOR → 重构代码，同时保持测试通过
+REPEAT  → 继续下一个需求
 ```
 
-### Rustでの段階的TDD
+### Rust 中的分步 TDD
 
 ```rust
 // RED: Write test first, use todo!() as placeholder
@@ -58,9 +58,9 @@ pub fn add(a: i32, b: i32) -> i32 { a + b }
 // cargo test → PASS, then REFACTOR while keeping tests green
 ```
 
-## 単体テスト
+## 单元测试
 
-### モジュールレベルのテスト整理
+### 模块级测试组织
 
 ```rust
 // src/user.rs
@@ -103,7 +103,7 @@ mod tests {
 }
 ```
 
-### アサーションマクロ
+### 断言宏
 
 ```rust
 assert_eq!(2 + 2, 4);                                    // Equality
@@ -113,9 +113,9 @@ assert_eq!(value, 42, "expected 42 but got {value}");    // Custom message
 assert!((0.1_f64 + 0.2 - 0.3).abs() < f64::EPSILON);   // Float comparison
 ```
 
-## エラーとパニックのテスト
+## 错误与 Panic 测试
 
-### `Result` の戻り値のテスト
+### 测试 `Result` 返回值
 
 ```rust
 #[test]
@@ -136,7 +136,7 @@ fn parse_succeeds_for_valid_input() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-### パニックのテスト
+### 测试 Panic
 
 ```rust
 #[test]
@@ -153,22 +153,22 @@ fn panics_with_specific_message() {
 }
 ```
 
-## 統合テスト
+## 集成测试
 
-### ファイル構造
+### 文件结构
 
 ```text
 my_crate/
 ├── src/
 │   └── lib.rs
-├── tests/              # 統合テスト
-│   ├── api_test.rs     # 各ファイルが独立したテストバイナリ
+├── tests/              # 集成测试
+│   ├── api_test.rs     # 每个文件都是一个独立的测试二进制文件
 │   ├── db_test.rs
-│   └── common/         # 共有テストユーティリティ
+│   └── common/         # 共享测试工具
 │       └── mod.rs
 ```
 
-### 統合テストの書き方
+### 编写集成测试
 
 ```rust
 // tests/api_test.rs
@@ -185,9 +185,9 @@ fn full_request_lifecycle() {
 }
 ```
 
-## 非同期テスト
+## 异步测试
 
-### Tokioの使用
+### 使用 Tokio
 
 ```rust
 #[tokio::test]
@@ -210,9 +210,9 @@ async fn handles_timeout() {
 }
 ```
 
-## テスト整理パターン
+## 测试组织模式
 
-### `rstest` を使用したパラメータ化テスト
+### 使用 `rstest` 进行参数化测试
 
 ```rust
 use rstest::{rstest, fixture};
@@ -238,7 +238,7 @@ fn test_insert(test_db: TestDb) {
 }
 ```
 
-### テストヘルパー関数
+### 测试辅助函数
 
 ```rust
 #[cfg(test)]
@@ -258,9 +258,9 @@ mod tests {
 }
 ```
 
-## `proptest` を使用したプロパティベーステスト
+## 使用 `proptest` 进行基于属性的测试
 
-### 基本的なプロパティテスト
+### 基本属性测试
 
 ```rust
 use proptest::prelude::*;
@@ -290,7 +290,7 @@ proptest! {
 }
 ```
 
-### カスタムストラテジー
+### 自定义策略
 
 ```rust
 use proptest::prelude::*;
@@ -308,9 +308,9 @@ proptest! {
 }
 ```
 
-## `mockall` を使用したモック
+## 使用 `mockall` 进行模拟
 
-### トレイトベースのモック
+### 基于特征的模拟
 
 ```rust
 use mockall::{automock, predicate::eq};
@@ -345,9 +345,9 @@ fn service_returns_none_when_not_found() {
 }
 ```
 
-## ドキュメントテスト
+## 文档测试
 
-### 実行可能なドキュメント
+### 可执行的文档
 
 ````rust
 /// Adds two numbers together.
@@ -387,7 +387,7 @@ pub fn parse_config(input: &str) -> Result<Config, ParseError> {
 }
 ````
 
-## Criterionを使用したベンチマーク
+## 使用 Criterion 进行基准测试
 
 ```toml
 # Cargo.toml
@@ -418,9 +418,9 @@ criterion_group!(benches, bench_fibonacci);
 criterion_main!(benches);
 ```
 
-## テストカバレッジ
+## 测试覆盖率
 
-### カバレッジの実行
+### 运行覆盖率
 
 ```bash
 # Install: cargo install cargo-llvm-cov (or use taiki-e/install-action in CI)
@@ -430,16 +430,16 @@ cargo llvm-cov --lcov > lcov.info # LCOV format for CI
 cargo llvm-cov --fail-under-lines 80  # Fail if below threshold
 ```
 
-### カバレッジ目標
+### 覆盖率目标
 
-| コードの種類 | 目標 |
+| 代码类型 | 目标 |
 |-----------|--------|
-| クリティカルなビジネスロジック | 100% |
-| パブリックAPI | 90%以上 |
-| 汎用コード | 80%以上 |
-| 生成済み / FFIバインディング | 除外 |
+| 关键业务逻辑 | 100% |
+| 公共 API | 90%+ |
+| 通用代码 | 80%+ |
+| 生成的 / FFI 绑定 | 排除 |
 
-## テストコマンド
+## 测试命令
 
 ```bash
 cargo test                        # Run all tests
@@ -452,27 +452,27 @@ cargo test --no-fail-fast         # Don't stop on first failure
 cargo test -- --ignored           # Run ignored tests
 ```
 
-## ベストプラクティス
+## 最佳实践
 
-**すべきこと：**
+**应该做：**
 
-* まずテストを書く (TDD)
-* 単体テストには `#[cfg(test)]` モジュールを使用する
-* 実装ではなく動作をテストする
-* シナリオを説明する記述的なテスト名を使用する
-* より良いエラーメッセージのために `assert!` より `assert_eq!` を優先する
-* クリーンなエラー出力のために `Result` を返すテストでは `?` を使用する
-* テストを独立させる——共有の可変状態なし
+* 先写测试 (TDD)
+* 使用 `#[cfg(test)]` 模块进行单元测试
+* 测试行为，而非实现
+* 使用描述性测试名称来解释场景
+* 为了更好的错误信息，优先使用 `assert_eq!` 而非 `assert!`
+* 在返回 `Result` 的测试中使用 `?` 以获得更清晰的错误输出
+* 保持测试独立 — 没有共享的可变状态
 
-**すべきでないこと：**
+**不应该做：**
 
-* `Result::is_err()` をテストできる場合に `#[should_panic]` を使用する
-* すべてをモックする——可能なら統合テストを優先する
-* フレーキーなテストを無視する——修正または分離する
-* テストで `sleep()` を使用する——チャンネル、バリア、または `tokio::time::pause()` を使用する
-* エラーパスのテストをスキップする
+* 在可以测试 `Result::is_err()` 时使用 `#[should_panic]`
+* 模拟所有内容 — 在可行时优先考虑集成测试
+* 忽略不稳定的测试 — 修复或隔离它们
+* 在测试中使用 `sleep()` — 使用通道、屏障或 `tokio::time::pause()`
+* 跳过错误路径测试
 
-## CI統合
+## CI 集成
 
 ```yaml
 # GitHub Actions
@@ -499,4 +499,4 @@ test:
       run: cargo llvm-cov --fail-under-lines 80
 ```
 
-**覚えておくこと**：テストはドキュメントである。コードをどのように使うべきかを示している。明確に書き、最新の状態を保つこと。
+**记住**：测试就是文档。它们展示了你的代码应如何使用。清晰编写并保持更新。

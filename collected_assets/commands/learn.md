@@ -1,39 +1,39 @@
-# /learn - Extrair Padrões Reutilizáveis
+# /learn - 提取可重用模式
 
-Analise a sessão atual e extraia padrões que valem ser salvos como skills.
+分析当前会话，提取值得保存为技能的任何模式。
 
-## Trigger
+## 触发时机
 
-Rode `/learn` em qualquer ponto da sessão quando você tiver resolvido um problema não trivial.
+在会话期间的任何时刻，当你解决了一个非平凡问题时，运行 `/learn`。
 
-## O Que Extrair
+## 提取内容
 
-Procure por:
+寻找：
 
-1. **Padrões de Resolução de Erro**
-   - Qual erro ocorreu?
-   - Qual foi a causa raiz?
-   - O que corrigiu?
-   - Isso é reutilizável para erros semelhantes?
+1. **错误解决模式**
+   * 出现了什么错误？
+   * 根本原因是什么？
+   * 什么方法修复了它？
+   * 这对解决类似错误是否可重用？
 
-2. **Técnicas de Debug**
-   - Passos de debug não óbvios
-   - Combinações de ferramentas que funcionaram
-   - Padrões de diagnóstico
+2. **调试技术**
+   * 不明显的调试步骤
+   * 有效的工具组合
+   * 诊断模式
 
-3. **Workarounds**
-   - Quirks de bibliotecas
-   - Limitações de API
-   - Correções específicas de versão
+3. **变通方法**
+   * 库的怪癖
+   * API 限制
+   * 特定版本的修复
 
-4. **Padrões Específicos do Projeto**
-   - Convenções de codebase descobertas
-   - Decisões de arquitetura tomadas
-   - Padrões de integração
+4. **项目特定模式**
+   * 发现的代码库约定
+   * 做出的架构决策
+   * 集成模式
 
-## Formato de Saída
+## 输出格式
 
-Crie um arquivo de skill em `~/.claude/skills/learned/[pattern-name].md`:
+在 `~/.claude/skills/learned/[pattern-name].md` 创建一个技能文件：
 
 ```markdown
 # [Descriptive Pattern Name]
@@ -54,17 +54,17 @@ Crie um arquivo de skill em `~/.claude/skills/learned/[pattern-name].md`:
 [Trigger conditions - what should activate this skill]
 ```
 
-## Processo
+## 流程
 
-1. Revise a sessão para identificar padrões extraíveis
-2. Identifique o insight mais valioso/reutilizável
-3. Esboce o arquivo de skill
-4. Peça confirmação do usuário antes de salvar
-5. Salve em `~/.claude/skills/learned/`
+1. 回顾会话，寻找可提取的模式
+2. 识别最有价值/可重用的见解
+3. 起草技能文件
+4. 在保存前请用户确认
+5. 保存到 `~/.claude/skills/learned/`
 
-## Notas
+## 注意事项
 
-- Não extraia correções triviais (typos, erros simples de sintaxe)
-- Não extraia problemas de uso único (indisponibilidade específica de API etc.)
-- Foque em padrões que vão economizar tempo em sessões futuras
-- Mantenha skills focadas - um padrão por skill
+* 不要提取琐碎的修复（拼写错误、简单的语法错误）
+* 不要提取一次性问题（特定的 API 中断等）
+* 专注于那些将在未来会话中节省时间的模式
+* 保持技能的专注性 - 一个技能对应一个模式

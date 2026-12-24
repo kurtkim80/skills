@@ -28,9 +28,9 @@ precision and recall across a representative prompt distribution.
 ### How the judge scores it
 
 The CLI judge sends only the description to Haiku. Haiku writes 10 test prompts, 5 that should
-trigger the skill and 5 that should not, and it predicts whether each one would trigger. It also
-reports its own precision, recall, and F1, and that F1 becomes the dimension score. Nothing checks
-the predictions against how Claude Code actually routes prompts.
+trigger the skill and 5 that should not, and it predicts whether each one would trigger. The CLI
+calculates F1 from those predictions, and that F1 becomes the dimension score. Nothing checks the
+predictions against how Claude Code actually routes prompts.
 
 ### Anchored Rubric
 
@@ -482,3 +482,4 @@ The CLI judge sees only the first 3,000 characters of SKILL.md, so it can miss i
 in the file. Scores can also change between runs and between model versions, because the model
 writes new test prompts and tasks each time. `--judges N` runs the judge up to 5 times, averages
 the scores, and reports the spread. That shows how repeatable a score is, not whether it's right.
+`plugin-eval calibrate` compares the judge with human-reviewed labels, if you have them.

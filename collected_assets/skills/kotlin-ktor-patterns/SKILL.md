@@ -1,51 +1,51 @@
 ---
 name: kotlin-ktor-patterns
-description: Ktor サーバーパターン（ルーティング DSL、プラグイン、認証、Koin DI、kotlinx.serialization、WebSocket、testApplication テストを含む）。
+description: Ktor 服务器模式，包括路由 DSL、插件、身份验证、Koin DI、kotlinx.serialization、WebSockets 和 testApplication 测试。
 origin: ECC
 ---
 
-# Ktor サーバーパターン
+# Ktor 服务器模式
 
-Kotlin コルーチンで堅牢かつ保守性の高い HTTP サーバーを構築するための包括的な Ktor パターン。
+使用 Kotlin 协程构建健壮、可维护的 HTTP 服务器的综合 Ktor 模式。
 
-## アクティベートするタイミング
+## 何时启用
 
-- Ktor HTTP サーバーの構築
-- Ktor プラグインの設定（Auth、CORS、ContentNegotiation、StatusPages）
-- Ktor を使用した REST API の実装
-- Koin を使用した依存性注入の設定
-- testApplication を使用した Ktor インテグレーションテストの作成
-- Ktor での WebSocket の使用
+* 构建 Ktor HTTP 服务器
+* 配置 Ktor 插件（Auth、CORS、ContentNegotiation、StatusPages）
+* 使用 Ktor 实现 REST API
+* 使用 Koin 设置依赖注入
+* 使用 testApplication 编写 Ktor 集成测试
+* 在 Ktor 中使用 WebSocket
 
-## アプリケーション構造
+## 应用程序结构
 
-### 標準的な Ktor プロジェクトレイアウト
+### 标准 Ktor 项目布局
 
 ```text
 src/main/kotlin/
 ├── com/example/
-│   ├── Application.kt           # エントリーポイント、モジュール設定
+│   ├── Application.kt           # 入口点，模块配置
 │   ├── plugins/
-│   │   ├── Routing.kt           # ルート定義
-│   │   ├── Serialization.kt     # コンテントネゴシエーション設定
-│   │   ├── Authentication.kt    # 認証設定
-│   │   ├── StatusPages.kt       # エラーハンドリング
-│   │   └── CORS.kt              # CORS 設定
+│   │   ├── Routing.kt           # 路由定义
+│   │   ├── Serialization.kt     # 内容协商设置
+│   │   ├── Authentication.kt    # 认证配置
+│   │   ├── StatusPages.kt       # 错误处理
+│   │   └── CORS.kt              # CORS 配置
 │   ├── routes/
-│   │   ├── UserRoutes.kt        # /users エンドポイント
-│   │   ├── AuthRoutes.kt        # /auth エンドポイント
-│   │   └── HealthRoutes.kt      # /health エンドポイント
+│   │   ├── UserRoutes.kt        # /users 端点
+│   │   ├── AuthRoutes.kt        # /auth 端点
+│   │   └── HealthRoutes.kt      # /health 端点
 │   ├── models/
-│   │   ├── User.kt              # ドメインモデル
-│   │   └── ApiResponse.kt       # レスポンスエンベロープ
+│   │   ├── User.kt              # 领域模型
+│   │   └── ApiResponse.kt       # 响应封装
 │   ├── services/
-│   │   ├── UserService.kt       # ビジネスロジック
-│   │   └── AuthService.kt       # 認証ロジック
+│   │   ├── UserService.kt       # 业务逻辑
+│   │   └── AuthService.kt       # 认证逻辑
 │   ├── repositories/
-│   │   ├── UserRepository.kt    # データアクセスインターフェース
+│   │   ├── UserRepository.kt    # 数据访问接口
 │   │   └── ExposedUserRepository.kt
 │   └── di/
-│       └── AppModule.kt         # Koin モジュール
+│       └── AppModule.kt         # Koin 模块
 src/test/kotlin/
 ├── com/example/
 │   ├── routes/
@@ -54,7 +54,7 @@ src/test/kotlin/
 │       └── UserServiceTest.kt
 ```
 
-### アプリケーションエントリーポイント
+### 应用程序入口点
 
 ```kotlin
 // Application.kt
@@ -72,9 +72,9 @@ fun Application.module() {
 }
 ```
 
-## ルーティング DSL
+## 路由 DSL
 
-### 基本ルート
+### 基本路由
 
 ```kotlin
 // plugins/Routing.kt
@@ -130,28 +130,28 @@ fun Route.userRoutes() {
 }
 ```
 
-### 認証ルートを使用したルート整理
+### 使用认证路由组织路由
 
 ```kotlin
 fun Route.userRoutes() {
     route("/users") {
-        // パブリックルート
-        get { /* ユーザー一覧 */ }
-        get("/{id}") { /* ユーザー取得 */ }
+        // Public routes
+        get { /* list users */ }
+        get("/{id}") { /* get user */ }
 
-        // 保護されたルート
+        // Protected routes
         authenticate("jwt") {
-            post { /* ユーザー作成 - 認証が必要 */ }
-            put("/{id}") { /* ユーザー更新 - 認証が必要 */ }
-            delete("/{id}") { /* ユーザー削除 - 認証が必要 */ }
+            post { /* create user - requires auth */ }
+            put("/{id}") { /* update user - requires auth */ }
+            delete("/{id}") { /* delete user - requires auth */ }
         }
     }
 }
 ```
 
-## コンテントネゴシエーションとシリアライゼーション
+## 内容协商与序列化
 
-### kotlinx.serialization セットアップ
+### kotlinx.serialization 设置
 
 ```kotlin
 // plugins/Serialization.kt
@@ -168,7 +168,7 @@ fun Application.configureSerialization() {
 }
 ```
 
-### シリアライズ可能なモデル
+### 可序列化模型
 
 ```kotlin
 @Serializable
@@ -209,7 +209,7 @@ data class PaginatedResponse<T>(
 )
 ```
 
-### カスタムシリアライザー
+### 自定义序列化器
 
 ```kotlin
 object InstantSerializer : KSerializer<Instant> {
@@ -221,9 +221,9 @@ object InstantSerializer : KSerializer<Instant> {
 }
 ```
 
-## 認証
+## 身份验证
 
-### JWT 認証
+### JWT 身份验证
 
 ```kotlin
 // plugins/Authentication.kt
@@ -256,7 +256,7 @@ fun Application.configureAuthentication() {
     }
 }
 
-// JWT からユーザーを取得
+// Extracting user from JWT
 fun ApplicationCall.userId(): String =
     principal<JWTPrincipal>()
         ?.payload
@@ -265,7 +265,7 @@ fun ApplicationCall.userId(): String =
         ?: throw AuthenticationException("No userId in token")
 ```
 
-### 認証ルート
+### 认证路由
 
 ```kotlin
 fun Route.authRoutes() {
@@ -299,7 +299,7 @@ fun Route.authRoutes() {
 }
 ```
 
-## StatusPages（エラーハンドリング）
+## 状态页（错误处理）
 
 ```kotlin
 // plugins/StatusPages.kt
@@ -355,7 +355,7 @@ fun Application.configureStatusPages() {
 }
 ```
 
-## CORS 設定
+## CORS 配置
 
 ```kotlin
 // plugins/CORS.kt
@@ -374,27 +374,27 @@ fun Application.configureCORS() {
 }
 ```
 
-## Koin 依存性注入
+## Koin 依赖注入
 
-### モジュール定義
+### 模块定义
 
 ```kotlin
 // di/AppModule.kt
 val appModule = module {
-    // データベース
+    // Database
     single<Database> { DatabaseFactory.create(get()) }
 
-    // リポジトリ
+    // Repositories
     single<UserRepository> { ExposedUserRepository(get()) }
     single<OrderRepository> { ExposedOrderRepository(get()) }
 
-    // サービス
+    // Services
     single { UserService(get()) }
     single { OrderService(get(), get()) }
     single { AuthService(get(), get()) }
 }
 
-// アプリケーションセットアップ
+// Application setup
 fun Application.configureDI() {
     install(Koin) {
         modules(appModule)
@@ -402,7 +402,7 @@ fun Application.configureDI() {
 }
 ```
 
-### ルートでの Koin の使用
+### 在路由中使用 Koin
 
 ```kotlin
 fun Route.userRoutes() {
@@ -417,7 +417,7 @@ fun Route.userRoutes() {
 }
 ```
 
-### テスト用の Koin
+### 用于测试的 Koin
 
 ```kotlin
 class UserServiceTest : FunSpec(), KoinTest {
@@ -440,17 +440,17 @@ class UserServiceTest : FunSpec(), KoinTest {
 }
 ```
 
-## リクエストバリデーション
+## 请求验证
 
 ```kotlin
-// ルートでリクエストデータを検証
+// Validate request data in routes
 fun Route.userRoutes() {
     val userService by inject<UserService>()
 
     post("/users") {
         val request = call.receive<CreateUserRequest>()
 
-        // バリデーション
+        // Validate
         require(request.name.isNotBlank()) { "Name is required" }
         require(request.name.length <= 100) { "Name must be 100 characters or less" }
         require(request.email.matches(Regex(".+@.+\\..+"))) { "Invalid email format" }
@@ -460,7 +460,7 @@ fun Route.userRoutes() {
     }
 }
 
-// またはバリデーション拡張を使用
+// Or use a validation extension
 fun CreateUserRequest.validate() {
     require(name.isNotBlank()) { "Name is required" }
     require(name.length <= 100) { "Name must be 100 characters or less" }
@@ -475,8 +475,8 @@ fun Application.configureWebSockets() {
     install(WebSockets) {
         pingPeriod = 15.seconds
         timeout = 15.seconds
-        maxFrameSize = 64 * 1024 // 64 KiB — プロトコルがより大きなフレームを必要とする場合のみ増加
-        masking = false // RFC 6455 に従い、サーバーからクライアントへのフレームはマスクなし。クライアントからサーバーは Ktor が常にマスク
+        maxFrameSize = 64 * 1024 // 64 KiB — increase only if your protocol requires larger frames
+        masking = false // Server-to-client frames are unmasked per RFC 6455; client-to-server are always masked by Ktor
     }
 }
 
@@ -495,7 +495,7 @@ fun Route.chatRoutes() {
                 val text = frame.readText()
                 val message = ChatMessage(thisConnection.name, text)
 
-                // ConcurrentModificationException を避けるためにロック下でスナップショットを作成
+                // Snapshot under lock to avoid ConcurrentModificationException
                 val snapshot = synchronized(connections) { connections.toList() }
                 snapshot.forEach { conn ->
                     conn.session.send(Json.encodeToString(message))
@@ -518,9 +518,9 @@ data class Connection(val session: DefaultWebSocketSession) {
 }
 ```
 
-## testApplication テスト
+## testApplication 测试
 
-### 基本的なルートテスト
+### 基本路由测试
 
 ```kotlin
 class UserRoutesTest : FunSpec({
@@ -582,7 +582,7 @@ class UserRoutesTest : FunSpec({
 })
 ```
 
-### 認証ルートのテスト
+### 测试认证路由
 
 ```kotlin
 class AuthenticatedRoutesTest : FunSpec({
@@ -631,7 +631,7 @@ class AuthenticatedRoutesTest : FunSpec({
 })
 ```
 
-## 設定
+## 配置
 
 ### application.yaml
 
@@ -655,7 +655,7 @@ database:
   maxPoolSize: 10
 ```
 
-### 設定の読み取り
+### 读取配置
 
 ```kotlin
 fun Application.configureDI() {
@@ -672,18 +672,18 @@ fun Application.configureDI() {
 }
 ```
 
-## クイックリファレンス: Ktor パターン
+## 快速参考：Ktor 模式
 
-| パターン | 説明 |
-|---------|------|
-| `route("/path") { get { } }` | DSL を使用したルートグループ化 |
-| `call.receive<T>()` | リクエストボディのデシリアライズ |
-| `call.respond(status, body)` | ステータス付きレスポンスの送信 |
-| `call.parameters["id"]` | パスパラメーターの読み取り |
-| `call.request.queryParameters["q"]` | クエリパラメーターの読み取り |
-| `install(Plugin) { }` | プラグインのインストールと設定 |
-| `authenticate("name") { }` | 認証でルートを保護 |
-| `by inject<T>()` | Koin 依存性注入 |
-| `testApplication { }` | インテグレーションテスト |
+| 模式 | 描述 |
+|---------|-------------|
+| `route("/path") { get { } }` | 使用 DSL 进行路由分组 |
+| `call.receive<T>()` | 反序列化请求体 |
+| `call.respond(status, body)` | 发送带状态的响应 |
+| `call.parameters["id"]` | 读取路径参数 |
+| `call.request.queryParameters["q"]` | 读取查询参数 |
+| `install(Plugin) { }` | 安装并配置插件 |
+| `authenticate("name") { }` | 使用身份验证保护路由 |
+| `by inject<T>()` | Koin 依赖注入 |
+| `testApplication { }` | 集成测试 |
 
-**覚えておくこと**: Ktor は Kotlin コルーチンと DSL を中心に設計されています。ルートをシンプルに保ち、ロジックはサービスに移し、依存性注入には Koin を使用してください。完全なインテグレーションカバレッジのために `testApplication` でテストしてください。
+**记住**：Ktor 是围绕 Kotlin 协程和 DSL 设计的。保持路由精简，将逻辑推送到服务层，并使用 Koin 进行依赖注入。使用 `testApplication` 进行测试以获得完整的集成覆盖。

@@ -1,148 +1,144 @@
 ---
 name: evolve
-description: 関連するinstinctsをスキル、コマンド、またはエージェントにクラスター化
+description: 分析本能并建议或生成进化结构
 command: true
 ---
 
-# Evolveコマンド
+# Evolve 命令
 
-## 実装
+## 实现方式
 
-プラグインルートパスを使用してinstinct CLIを実行:
+使用插件根路径运行 instinct CLI：
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
 ```
 
-または`CLAUDE_PLUGIN_ROOT`が設定されていない場合(手動インストール):
+或者如果 `CLAUDE_PLUGIN_ROOT` 未设置（手动安装）：
 
 ```bash
 python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
 ```
 
-instinctsを分析し、関連するものを上位レベルの構造にクラスター化します:
-- **Commands**: instinctsがユーザーが呼び出すアクションを記述する場合
-- **Skills**: instinctsが自動トリガーされる動作を記述する場合
-- **Agents**: instinctsが複雑な複数ステップのプロセスを記述する場合
+分析本能并将相关的本能聚合成更高层次的结构：
+
+* **命令**：当本能描述用户调用的操作时
+* **技能**：当本能描述自动触发的行为时
+* **代理**：当本能描述复杂的、多步骤的流程时
 
 ## 使用方法
 
 ```
-/evolve                    # すべてのinstinctsを分析して進化を提案
-/evolve --domain testing   # testingドメインのinstinctsのみを進化
-/evolve --dry-run          # 作成せずに作成される内容を表示
-/evolve --threshold 5      # クラスター化に5以上の関連instinctsが必要
+/evolve                    # 分析所有本能并建议进化方向
+/evolve --generate         # 同时在 evolved/{skills,commands,agents} 目录下生成文件
 ```
 
-## 進化ルール
+## 演化规则
 
-### → Command(ユーザー呼び出し)
-instinctsがユーザーが明示的に要求するアクションを記述する場合:
-- 「ユーザーが...を求めるとき」に関する複数のinstincts
-- 「新しいXを作成するとき」のようなトリガーを持つinstincts
-- 繰り返し可能なシーケンスに従うinstincts
+### → 命令（用户调用）
 
-例:
-- `new-table-step1`: "データベーステーブルを追加するとき、マイグレーションを作成"
-- `new-table-step2`: "データベーステーブルを追加するとき、スキーマを更新"
-- `new-table-step3`: "データベーステーブルを追加するとき、型を再生成"
+当本能描述用户会明确请求的操作时：
 
-→ 作成: `/new-table`コマンド
+* 多个关于“当用户要求...”的本能
+* 触发器类似“当创建新的 X 时”的本能
+* 遵循可重复序列的本能
 
-### → Skill(自動トリガー)
-instinctsが自動的に発生すべき動作を記述する場合:
-- パターンマッチングトリガー
-- エラーハンドリング応答
-- コードスタイルの強制
+示例：
 
-例:
-- `prefer-functional`: "関数を書くとき、関数型スタイルを優先"
-- `use-immutable`: "状態を変更するとき、イミュータブルパターンを使用"
-- `avoid-classes`: "モジュールを設計するとき、クラスベースの設計を避ける"
+* `new-table-step1`: "当添加数据库表时，创建迁移"
+* `new-table-step2`: "当添加数据库表时，更新模式"
+* `new-table-step3`: "当添加数据库表时，重新生成类型"
 
-→ 作成: `functional-patterns`スキル
+→ 创建：**new-table** 命令
 
-### → Agent(深さ/分離が必要)
-instinctsが分離の恩恵を受ける複雑な複数ステップのプロセスを記述する場合:
-- デバッグワークフロー
-- リファクタリングシーケンス
-- リサーチタスク
+### → 技能（自动触发）
 
-例:
-- `debug-step1`: "デバッグするとき、まずログを確認"
-- `debug-step2`: "デバッグするとき、失敗しているコンポーネントを分離"
-- `debug-step3`: "デバッグするとき、最小限の再現を作成"
-- `debug-step4`: "デバッグするとき、テストで修正を検証"
+当本能描述应该自动发生的行为时：
 
-→ 作成: `debugger`エージェント
+* 模式匹配触发器
+* 错误处理响应
+* 代码风格强制执行
 
-## 実行内容
+示例：
 
-1. `~/.claude/homunculus/instincts/`からすべてのinstinctsを読み取る
-2. instinctsを以下でグループ化:
-   - ドメインの類似性
-   - トリガーパターンの重複
-   - アクションシーケンスの関係
-3. 3以上の関連instinctsの各クラスターに対して:
-   - 進化タイプを決定(command/skill/agent)
-   - 適切なファイルを生成
-   - `~/.claude/homunculus/evolved/{commands,skills,agents}/`に保存
-4. 進化した構造をソースinstinctsにリンク
+* `prefer-functional`: "当编写函数时，优先使用函数式风格"
+* `use-immutable`: "当修改状态时，使用不可变模式"
+* `avoid-classes`: "当设计模块时，避免基于类的设计"
 
-## 出力フォーマット
+→ 创建：`functional-patterns` 技能
+
+### → 代理（需要深度/隔离）
+
+当本能描述复杂的、多步骤的、受益于隔离的流程时：
+
+* 调试工作流
+* 重构序列
+* 研究任务
+
+示例：
+
+* `debug-step1`: "当调试时，首先检查日志"
+* `debug-step2`: "当调试时，隔离故障组件"
+* `debug-step3`: "当调试时，创建最小复现"
+* `debug-step4`: "当调试时，用测试验证修复"
+
+→ 创建：**debugger** 代理
+
+## 操作步骤
+
+1. 检测当前项目上下文
+2. 读取项目 + 全局本能（项目优先级高于 ID 冲突）
+3. 按触发器/领域模式分组本能
+4. 识别：
+   * 技能候选（包含 2+ 个本能的触发器簇）
+   * 命令候选（高置信度工作流本能）
+   * 智能体候选（更大、高置信度的簇）
+5. 在适用时显示升级候选（项目 -> 全局）
+6. 如果传入了 `--generate`，则将文件写入：
+   * 项目范围：`~/.claude/homunculus/projects/<project-id>/evolved/`
+   * 全局回退：`~/.claude/homunculus/evolved/`
+
+## 输出格式
 
 ```
- 進化分析
-==================
+============================================================
+  演进分析 - 12 种直觉
+  项目：my-app (a1b2c3d4e5f6)
+  项目范围：8 | 全局：4
+============================================================
 
-進化の準備ができた3つのクラスターを発見:
+高置信度直觉 (>=80%)：5
 
-## クラスター1: データベースマイグレーションワークフロー
-Instincts: new-table-migration, update-schema, regenerate-types
-タイプ: Command
-信頼度: 85%(12件の観測に基づく)
+## 技能候选
+1. 聚类："adding tests"
+   直觉：3
+   平均置信度：82%
+   领域：testing
+   范围：project
 
-作成: /new-tableコマンド
-ファイル:
-  - ~/.claude/homunculus/evolved/commands/new-table.md
+## 命令候选 (2)
+  /adding-tests
+    来源：test-first-workflow [project]
+    置信度：84%
 
-## クラスター2: 関数型コードスタイル
-Instincts: prefer-functional, use-immutable, avoid-classes, pure-functions
-タイプ: Skill
-信頼度: 78%(8件の観測に基づく)
-
-作成: functional-patternsスキル
-ファイル:
-  - ~/.claude/homunculus/evolved/skills/functional-patterns.md
-
-## クラスター3: デバッグプロセス
-Instincts: debug-check-logs, debug-isolate, debug-reproduce, debug-verify
-タイプ: Agent
-信頼度: 72%(6件の観測に基づく)
-
-作成: debuggerエージェント
-ファイル:
-  - ~/.claude/homunculus/evolved/agents/debugger.md
-
----
-これらのファイルを作成するには`/evolve --execute`を実行してください。
+## 代理候选 (1)
+  adding-tests-agent
+    涵盖 3 种直觉
+    平均置信度：82%
 ```
 
-## フラグ
+## 标志
 
-- `--execute`: 実際に進化した構造を作成(デフォルトはプレビュー)
-- `--dry-run`: 作成せずにプレビュー
-- `--domain <name>`: 指定したドメインのinstinctsのみを進化
-- `--threshold <n>`: クラスターを形成するために必要な最小instincts数(デフォルト: 3)
-- `--type <command|skill|agent>`: 指定したタイプのみを作成
+* `--generate`：除了分析输出外，还生成进化后的文件
 
-## 生成されるファイルフォーマット
+## 生成的文件格式
 
-### Command
+### 命令
+
 ```markdown
 ---
 name: new-table
-description: マイグレーション、スキーマ更新、型生成で新しいデータベーステーブルを作成
+description: Create a new database table with migration, schema update, and type generation
 command: /new-table
 evolved_from:
   - new-table-migration
@@ -150,36 +146,40 @@ evolved_from:
   - regenerate-types
 ---
 
-# New Tableコマンド
+# 新建数据表命令
 
-[クラスター化されたinstinctsに基づいて生成されたコンテンツ]
+[基于集群本能生成的内容]
 
-## ステップ
+## 步骤
 1. ...
 2. ...
+
 ```
 
-### Skill
+### 技能
+
 ```markdown
 ---
 name: functional-patterns
-description: 関数型プログラミングパターンを強制
+description: 强制执行函数式编程模式
 evolved_from:
   - prefer-functional
   - use-immutable
   - avoid-classes
 ---
 
-# Functional Patternsスキル
+# 函数式模式技能
 
-[クラスター化されたinstinctsに基づいて生成されたコンテンツ]
+[基于聚类本能生成的内容]
+
 ```
 
-### Agent
+### 代理
+
 ```markdown
 ---
 name: debugger
-description: 体系的なデバッグエージェント
+description: 系统性调试代理
 model: sonnet
 evolved_from:
   - debug-check-logs
@@ -187,7 +187,8 @@ evolved_from:
   - debug-reproduce
 ---
 
-# Debuggerエージェント
+# 调试器代理
 
-[クラスター化されたinstinctsに基づいて生成されたコンテンツ]
+[基于聚类本能生成的内容]
+
 ```
