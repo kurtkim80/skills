@@ -11415,6 +11415,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/social-proof-architect"
     },
+    "ai-travel-booking-safety": {
+      "name": "ai-travel-booking-safety",
+      "type": "skill",
+      "description": "Audit and design safety controls for AI travel booking agents: pre-commit price-drift revalidation, idempotency, server-side HITL gates, PII/PAN redaction and prompt-injection defense.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ai-travel-booking-safety"
+    },
     "makepad-dsl": {
       "name": "makepad-dsl",
       "type": "skill",
@@ -12175,6 +12183,14 @@
       "path": "collected_assets/skills/api-security-testing",
       "description_ko": "인증, 권한 부여, 속도 제한, 입력 검증 및 보안 모범 사례를 다루는 REST 및 GraphQL API에 대한 API 보안 테스트 워크플로입니다."
     },
+    "kling-ai-generate-audio": {
+      "name": "kling-ai-generate-audio",
+      "type": "skill",
+      "description": "Use when writing Kling AI / 可灵 audio prompts, preparing Audio 1.0 fast/pro voice bindings, or downloading MP3/WAV stem mixes.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/kling-ai-generate-audio"
+    },
     "container-hardening": {
       "name": "container-hardening",
       "type": "skill",
@@ -12365,6 +12381,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/dotnet-backend",
       "description_ko": "EF Core, 인증, 백그라운드 작업 및 프로덕션 API 패턴을 사용하여 ASP.NET Core 8+ 백엔드 서비스를 빌드하세요."
+    },
+    "mcp-security-check": {
+      "name": "mcp-security-check",
+      "type": "skill",
+      "description": "Review third-party MCP server configs and external SKILL.md files before enabling them: flag download-and-execute launch commands, hidden instructions, and broad secrets or privileges.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mcp-security-check"
     },
     "design-spatial": {
       "name": "design-spatial",
@@ -17179,6 +17203,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/unreal-niagara"
     },
+    "silent-exchange-swap": {
+      "name": "silent-exchange-swap",
+      "type": "skill",
+      "description": "Swap crypto for a user through the Silent.Exchange REST API: quote, confirm, create the swap, show deposit details and track status. Needs a free API key.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/silent-exchange-swap"
+    },
     "obsidian-cli": {
       "name": "obsidian-cli",
       "type": "skill",
@@ -18511,6 +18543,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/credit-cycle-analysis"
     },
+    "kling-ai-generate-video": {
+      "name": "kling-ai-generate-video",
+      "type": "skill",
+      "description": "Use when writing Kling AI / 可灵 video prompts and storyboards or generating 3-45s videos (4.5 Preview/4.0, draft_to_final_video, omni_ref_video, motion_control).",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/kling-ai-generate-video"
+    },
     "ios-build-and-test": {
       "name": "ios-build-and-test",
       "type": "skill",
@@ -19336,6 +19376,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/defend-and-log"
+    },
+    "verifeed-skillguard": {
+      "name": "verifeed-skillguard",
+      "type": "skill",
+      "description": "Remote, zero-install pre-install static scan of a public GitHub repository, sub-folder, or pasted skill/rule file through the Verifeed SkillGuard API, returning PASS/WARN/FAIL with file and line evidence.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/verifeed-skillguard"
     },
     "hunt-forgot-password": {
       "name": "hunt-forgot-password",
@@ -21529,6 +21577,14 @@
       "path": "collected_assets/skills/cal-com-automation",
       "description_ko": "Rube MCP(Composio)를 통해 Cal.com 작업 자동화: 예약 관리, 가용성 확인, 웹후크 구성 및 팀 처리. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
     },
+    "fontsona-brand-fonts": {
+      "name": "fontsona-brand-fonts",
+      "type": "skill",
+      "description": "Set pages, slides and documents in the user's own brand fonts: read their saved type preset from Fontsona over MCP, apply its stylesheet and pass on font risks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/fontsona-brand-fonts"
+    },
     "gpu-kubernetes-operations": {
       "name": "gpu-kubernetes-operations",
       "type": "skill",
@@ -22496,6 +22552,14 @@
       "path": "collected_assets/skills/unreal-engine-cpp-pro",
       "description_ko": "UObject 위생, 성능 패턴, 모범 사례를 다루는 Unreal Engine 5.x C++ 개발 전문가 가이드입니다."
     },
+    "ai-cli-doctor": {
+      "name": "ai-cli-doctor",
+      "type": "skill",
+      "description": "Audit local Claude Code, OpenAI Codex, and Gemini CLI .jsonl logs and configs offline for mid-thread prompt-cache drops, tool-output bloat, USD API waste, and static per-turn context tax.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ai-cli-doctor"
+    },
     "discord-bot-architect": {
       "name": "discord-bot-architect",
       "type": "skill",
@@ -22529,6 +22593,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/firewall-config",
       "description_ko": "iptables, nftables 및 클라우드 방화벽을 구성합니다. 네트워크 구현"
+    },
+    "astra-rendered-draft-av-review": {
+      "name": "astra-rendered-draft-av-review",
+      "type": "skill",
+      "description": "Audit rendered v1 MP4 video drafts locally with FFprobe/FFmpeg for A/V duration drift, black splice frames, and trailing dead air, then render a capped pass-2 v2.mp4 at -14 LUFS with -n.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/astra-rendered-draft-av-review"
     },
     "cron-doctor": {
       "name": "cron-doctor",
@@ -23176,6 +23248,14 @@
       "path": "collected_assets/skills/azure-eventhub-dotnet",
       "description_ko": ".NET용 Azure Event Hubs SDK."
     },
+    "boxfor-deploy": {
+      "name": "boxfor-deploy",
+      "type": "skill",
+      "description": "Deploy Python, Node.js, SQLite, Docker, or open-source web apps to a public HTTPS URL via boxfor.ai when the user needs live hosting without cloud account setup.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/boxfor-deploy"
+    },
     "roblox-characters": {
       "name": "roblox-characters",
       "type": "skill",
@@ -23729,6 +23809,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/fda-medtech-compliance-auditor",
       "description_ko": "의료 기기(SaMD) 규정 준수, IEC 62304 및 21 CFR Part 820에 대한 전문 AI 감사자입니다. DHF, 기술 파일 및 소프트웨어 검증을 검토합니다."
+    },
+    "domain-name-finder": {
+      "name": "domain-name-finder",
+      "type": "skill",
+      "description": "Find a name whose domain can still be registered, checked live at the registries with first-year and renewal prices. Use when naming a project, app or business, or before suggesting any domain.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/domain-name-finder"
     },
     "database": {
       "name": "database",
@@ -26842,6 +26930,14 @@
       "path": "collected_assets/skills/hunt-ato",
       "description_ko": "헌트 계정 탈취 분류"
     },
+    "ai-crawler-robots-audit": {
+      "name": "ai-crawler-robots-audit",
+      "type": "skill",
+      "description": "Audit a website's robots.txt, llms.txt, and sitemap.xml against major AI search and training crawlers to diagnose GEO and AEO crawl blockers.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ai-crawler-robots-audit"
+    },
     "hunt-fintech-graphql": {
       "name": "hunt-fintech-graphql",
       "type": "skill",
@@ -27564,6 +27660,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/environments"
     },
+    "kling-ai": {
+      "name": "kling-ai",
+      "type": "skill",
+      "description": "Use when routing Kling AI / 可灵 creative workflows, managing Elements, voices, motion library, uploads, credits, or polling query_tasks via the official Remote MCP.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/kling-ai"
+    },
     "n8n-binary-and-data": {
       "name": "n8n-binary-and-data",
       "type": "skill",
@@ -27725,6 +27829,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ldraw-snot-construction"
+    },
+    "facial-anthropometry-norms": {
+      "name": "facial-anthropometry-norms",
+      "type": "skill",
+      "description": "Compute deterministic craniofacial ratios, classify 6 face shapes, describe canthal tilt and sample CIE Lab color for personal styling.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/facial-anthropometry-norms"
     },
     "salary-benchmarking": {
       "name": "salary-benchmarking",
@@ -28006,6 +28118,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/fp-ts-react"
+    },
+    "startup-credits": {
+      "name": "startup-credits",
+      "type": "skill",
+      "description": "Find the startup credits, discounts and free plans a company can get for the tools its project already uses, and say which ones it does not qualify for and why.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/startup-credits"
     },
     "boring-marketing-keyword-research": {
       "name": "boring-marketing-keyword-research",
@@ -30950,6 +31070,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/emil-ui-prototype"
+    },
+    "doi-bibtex-retraction-audit": {
+      "name": "doi-bibtex-retraction-audit",
+      "type": "skill",
+      "description": "Verify academic DOIs, detect retracted papers, and audit BibTeX, LaTeX, Markdown, or Quarto citations against live Crossref and OpenAlex registries.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/doi-bibtex-retraction-audit"
     },
     "mcp-server-security": {
       "name": "mcp-server-security",
@@ -34092,6 +34220,14 @@
       "path": "collected_assets/skills/ai-red-teaming",
       "description_ko": "탈옥 저항, 데이터 유출을 위해 구조화된 AI 레드팀 훈련 실행"
     },
+    "git-sync-push": {
+      "name": "git-sync-push",
+      "type": "skill",
+      "description": "Interactive Git review, commit, and push workflow with explicit human confirmation, secret screening, and notebook diff filtering. Only invoke when the user explicitly requests /git-sync-push.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/git-sync-push"
+    },
     "user-thoughts": {
       "name": "user-thoughts",
       "type": "skill",
@@ -34843,6 +34979,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/hunt-source-leak",
       "description_ko": "소스 코드 찾기 및 아티팩트 유출 빌드"
+    },
+    "kling-ai-generate-image": {
+      "name": "kling-ai-generate-image",
+      "type": "skill",
+      "description": "Use when writing Kling AI / 可灵 image prompts, generating posters/product stills, or editing images via text_to_image and image_to_image.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/kling-ai-generate-image"
     },
     "vercel-vgpu": {
       "name": "vercel-vgpu",
@@ -36883,6 +37027,14 @@
       "path": "collected_assets/skills/conversation-memory",
       "description_ko": "다음을 포함한 LLM 대화를 위한 영구 메모리 시스템"
     },
+    "timemoat": {
+      "name": "timemoat",
+      "type": "skill",
+      "description": "Query zero-login historical diffs and verified snapshots across 44 longitudinal datasets (developer supply-chain registries, LLM rates, cloud SLA edits, equipment/LiFePO4 prices, and OEM warranty PDFs) via the read-only TimeMoat MCP server or public JSON endpoints.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/timemoat"
+    },
     "git-lfs-pointer-payload-audit": {
       "name": "git-lfs-pointer-payload-audit",
       "type": "skill",
@@ -37231,6 +37383,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/loopy",
       "description_ko": "게시를 위해 반복 가능한 AI 에이전트 루프를 검색, 찾기, 비교, 감사, 수리, 조정, 제작, 실행, 보고 및 준비합니다."
+    },
+    "postey-social-media-manager": {
+      "name": "postey-social-media-manager",
+      "type": "skill",
+      "description": "Draft one post with its own text per network in Postey, publish or schedule it after a yes, DM a link to people who comment on Instagram or X, then check each network.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/postey-social-media-manager"
     },
     "nitrosend-mailchimp-migration": {
       "name": "nitrosend-mailchimp-migration",
@@ -38643,6 +38803,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/scroll-3d-world"
+    },
+    "asha-arena": {
+      "name": "asha-arena",
+      "type": "skill",
+      "description": "Write a poker or Age of Empires II bot, rate it on this computer against bots written by GPT, Claude, Gemini and Grok, and improve it by measuring. Use when someone wants a game bot with a score.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/asha-arena"
     },
     "cloudflare-security-audit": {
       "name": "cloudflare-security-audit",
