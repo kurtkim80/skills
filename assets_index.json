@@ -11644,6 +11644,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/understand-customers"
     },
+    "cn-shorts-studio": {
+      "name": "cn-shorts-studio",
+      "type": "skill",
+      "description": "Render 9:16 Chinese editorial tech shorts with jieba-wasm 2-line captions, Viterbi DP sync, pinyin-pro polyphone guards, -14 LUFS ducked mixing, and Douyin safe-zone QA.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/cn-shorts-studio"
+    },
     "game-ai": {
       "name": "game-ai",
       "type": "skill",
@@ -11924,6 +11932,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/soroban-storage-ttl-lifecycle"
+    },
+    "runthere": {
+      "name": "runthere",
+      "type": "skill",
+      "description": "Run heavy builds, test suites, training or data jobs on another machine the user owns with the runthere CLI, and bring the results back.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/runthere"
     },
     "sales-profit-health-audit": {
       "name": "sales-profit-health-audit",
@@ -19900,6 +19916,14 @@
       "path": "collected_assets/skills/osterwalder-canvas-architect",
       "description_ko": "논리적으로 일관된 9블록 비즈니스 모델 캔버스를 구축하고 검증하기 위한 반복 컨설턴트 에이전트입니다."
     },
+    "claude-ready": {
+      "name": "claude-ready",
+      "type": "skill",
+      "description": "Audit a repo and scaffold lean CLAUDE.md, scoped rules, and Claude Code settings after approval. Use when setting up Claude Code in a new or neglected repo.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/claude-ready"
+    },
     "fedramp-compliance": {
       "name": "fedramp-compliance",
       "type": "skill",
@@ -20708,6 +20732,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/interview-style-doc-building",
       "description_ko": "한 번에 하나의 질문을 하고 파일을 패치하여 구조화된 전략 문서를 작성하세요."
+    },
+    "sparkray": {
+      "name": "sparkray",
+      "type": "skill",
+      "description": "Call the SparkRay API safely: read live model schemas, fetch free USD quotes, require explicit approval, and run guarded image, video, audio, or chat tasks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/sparkray"
     },
     "axum-development": {
       "name": "axum-development",
@@ -22522,7 +22554,7 @@
     "kickinpon": {
       "name": "kickinpon",
       "type": "skill",
-      "description": "Review AI tool choices and compare ready-made Kickinpon workflows by platform, cost and reported compatibility before drafting a local plan.",
+      "description": "Compare Kickinpon workflows for platform compatibility, credential requirements and costs, then draft a local plan with alternatives and installation steps.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/kickinpon"
@@ -24236,6 +24268,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/outlook-automation",
       "description_ko": "Rube MCP(Composio)를 통해 이메일, 일정, 연락처, 폴더, 첨부 파일 등 Outlook 작업을 자동화합니다. 현재 스키마에 대해서는 항상 도구를 먼저 검색하십시오."
+    },
+    "bump-tools-mcp": {
+      "name": "bump-tools-mcp",
+      "type": "skill",
+      "description": "Run 36 deterministic audio mastering, LUFS metering, Track Report, stem prep, royalty CSV audit, DJ/guitar rig & MIDI tools via Bump.fm's remote MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bump-tools-mcp"
     },
     "sales-automator": {
       "name": "sales-automator",
@@ -32786,6 +32826,14 @@
       "path": "collected_assets/skills/linux-troubleshooting",
       "description_ko": "시스템 문제, 성능 문제, 서비스 오류를 진단하고 해결하기 위한 Linux 시스템 문제 해결 워크플로입니다."
     },
+    "gsc-pap": {
+      "name": "gsc-pap",
+      "type": "skill",
+      "description": "Answer search questions from the user's own Search Console, GA4, Bing Webmaster and PageSpeed data through the hosted GSC PAP MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gsc-pap"
+    },
     "seo-hreflang": {
       "name": "seo-hreflang",
       "type": "skill",
@@ -32861,6 +32909,14 @@
       "path": "collected_assets/skills/brooks-sweep",
       "description_ko": "전체 스위프 모드: 코드 부패, 아키텍처, 기술 부채, 테스트 품질 등 모든 품질 차원에 걸쳐 통합 분석을 실행한 다음 코드베이스에 직접 수정 사항을 적용합니다. 안전한 변경 사항은 자동으로 적용됩니다. 위험한 변경은 실행 전에 확인됩니다."
     },
+    "omnipdf": {
+      "name": "omnipdf",
+      "type": "skill",
+      "description": "Typeset Markdown as a polished PDF with themes and publication checks. Merge PDFs with bookmarks, make scans searchable, extract tables, compress files and verify the result locally.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/omnipdf"
+    },
     "miro-automation": {
       "name": "miro-automation",
       "type": "skill",
@@ -32912,6 +32968,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/odoo-xml-views-builder",
       "description_ko": "Odoo XML 보기(양식, 목록, 칸반, 검색, 달력 및 그래프) 구축 전문가입니다. 적절한 가시성 구문을 사용하여 Odoo 14-17에 대한 올바른 XML을 생성합니다."
+    },
+    "explorable-labs": {
+      "name": "explorable-labs",
+      "type": "skill",
+      "description": "Find and link to interactive primary-source labs across 33 disciplines (AI papers, SEC 10-K filings, patents, systems, cryptography, physics, circuits, statistics, and more) in EN/ZH/JA/KO via the read-only Explorable Press MCP server or curl.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/explorable-labs"
     },
     "ai-code-review-triage": {
       "name": "ai-code-review-triage",
@@ -34223,7 +34287,7 @@
     "git-sync-push": {
       "name": "git-sync-push",
       "type": "skill",
-      "description": "Interactive Git review, commit, and push workflow with explicit human confirmation, secret screening, and notebook diff filtering. Only invoke when the user explicitly requests /git-sync-push.",
+      "description": "Interactive Git review, commit, and push workflow with explicit human confirmation, optional fast/auto modes, secret screening, and notebook diff filtering. Only invoke when the user explicitly requests /git-sync-push.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/git-sync-push"
@@ -36585,6 +36649,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/aomi-transact"
     },
+    "pqc-radar": {
+      "name": "pqc-radar",
+      "type": "skill",
+      "description": "Audit live Post-Quantum TLS 1.3 (5 NIST ML-KEM & CNSA 2.0 groups via RFC 8446 HRR), SSH :22 KEXINIT, cert expiry, and CI gates via CLI, Docker MCP, or zero-key Remote MCP.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/pqc-radar"
+    },
     "jev-memory": {
       "name": "jev-memory",
       "type": "skill",
@@ -38463,6 +38535,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/yolf"
+    },
+    "gpu-rental-budget": {
+      "name": "gpu-rental-budget",
+      "type": "skill",
+      "description": "Compare GPU rental quotes by total job cost before provisioning. Check whole-node rounding, time minimums, placement and whether an independent fallback fits a USD cap.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/gpu-rental-budget"
     },
     "tmux": {
       "name": "tmux",
@@ -40898,6 +40978,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/break"
+    },
+    "global-hiring-eor-cost-audit": {
+      "name": "global-hiring-eor-cost-audit",
+      "type": "skill",
+      "description": "Estimate 2027 employer payroll taxes, contractor misclassification exposure, January EOR invoice changes, and EOR-vs-subsidiary break-even across 139 countries using primary-source CC BY 4.0 datasets and read-only MCP tools.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/global-hiring-eor-cost-audit"
     },
     "markstream-angular": {
       "name": "markstream-angular",
