@@ -1,40 +1,30 @@
 ---
 name: quarkus-security
-description: Quarkus Security best practices for authentication, authorization, JWT/OIDC, RBAC, input validation, CSRF, secrets management, and dependency security.
+description: Quarkus認証、認可、JWT/OIDC、RBAC、入力検証、CSRF、シークレット管理、依存関係セキュリティのセキュリティベストプラクティス。
 origin: ECC
 ---
 
-# Quarkus Güvenlik İncelemesi
+# Quarkus Security Review
 
-Kimlik doğrulama, yetkilendirme ve girdi doğrulama ile Quarkus uygulamalarını güvenli hale getirmek için en iyi uygulamalar.
+認証、認可、入力検証によってQuarkusアプリケーションを保護するためのベストプラクティス。
 
-## When to Use
+## When to Activate
 
-- Kimlik doğrulama ekleme (JWT, OIDC, Basic Auth)
-- `@RolesAllowed` veya SecurityIdentity ile yetkilendirme uygulama
-- Kullanıcı girişini doğrulama (Bean Validation, özel doğrulayıcılar)
-- CORS veya güvenlik başlıklarını yapılandırma
-- Gizli bilgileri yönetme (Vault, ortam değişkenleri, config kaynakları)
-- Rate limiting veya brute-force koruması ekleme
-- Bağımlılıkları CVE için tarama
-- MicroProfile JWT veya SmallRye JWT ile çalışma
+- 認証追加（JWT、OIDC、Basic認証）
+- @RolesAllowedまたはSecurityIdentityで認可実装
+- ユーザー入力検証（Bean Validation、カスタムバリデータ）
+- CORS設定またはセキュリティヘッダー構成
+- シークレット管理（Vault、環境変数、設定ソース）
+- レート制限またはブルートフォース対策追加
+- CVEの依存関係スキャン
+- MicroProfile JWTまたはSmallRye JWT操作
 
-## How It Works
+## Authentication
 
-Quarkus güvenliğini katmanlı uygulayın: JWT/OIDC veya Basic Auth ile kimliği
-doğrulayın, `SecurityIdentity` ve `@RolesAllowed` ile yetki kararlarını
-merkezileştirin, Bean Validation ile girdileri sınırlandırın, CORS ve güvenlik
-başlıklarını açıkça yapılandırın, gizli bilgileri Vault veya ortam değişkenleri
-üzerinden yönetin.
-
-## Examples
-
-### Kimlik Doğrulama
-
-### JWT Kimlik Doğrulama
+### JWT Authentication
 
 ```java
-// JWT ile korunan resource
+// JWT で保護されたリソース
 @Path("/api/protected")
 @Authenticated
 public class ProtectedResource {
@@ -58,7 +48,7 @@ public class ProtectedResource {
 }
 ```
 
-Yapılandırma (application.properties):
+Configuration (application.properties):
 ```properties
 mp.jwt.verify.publickey.location=publicKey.pem
 mp.jwt.verify.issuer=https://auth.example.com
@@ -69,7 +59,7 @@ quarkus.oidc.client-id=backend-service
 quarkus.oidc.credentials.secret=${OIDC_SECRET}
 ```
 
-### Özel Kimlik Doğrulama Filtresi
+### Custom Authentication Filter
 
 ```java
 @Provider
@@ -83,7 +73,7 @@ public class CustomAuthFilter implements ContainerRequestFilter {
   public void filter(ContainerRequestContext requestContext) {
     String authHeader = requestContext.getHeaderString(HttpHeaders.AUTHORIZATION);
 
-    // Başlık yoksa veya hatalıysa hemen reddet
+    // ヘッダーが無いまたは不正形式の場合は即座に拒否
     if (authHeader == null || !authHeader.startsWith("Bearer ")) {
       requestContext.abortWith(Response.status(Response.Status.UNAUTHORIZED).build());
       return;
@@ -96,15 +86,15 @@ public class CustomAuthFilter implements ContainerRequestFilter {
   }
 
   private boolean validateToken(String token) {
-    // Token doğrulama mantığı
+    // トークン検証ロジック
     return true;
   }
 }
 ```
 
-## Yetkilendirme
+## Authorization
 
-### Rol Tabanlı Erişim Kontrolü
+### Role-Based Access Control
 
 ```java
 @Path("/api/admin")
@@ -136,7 +126,7 @@ public class UserResource {
   @Path("/{id}")
   @RolesAllowed("USER")
   public Response getUser(@PathParam("id") Long id) {
-    // Sahipliği kontrol et
+    // 所有権確認
     if (!securityIdentity.hasRole("ADMIN") &&
         !isOwner(id, securityIdentity.getPrincipal().getName())) {
       return Response.status(Response.Status.FORBIDDEN).build();
@@ -150,7 +140,7 @@ public class UserResource {
 }
 ```
 
-### Programatik Güvenlik
+### Programmatic Security
 
 ```java
 @ApplicationScoped
@@ -174,18 +164,18 @@ public class SecurityService {
 }
 ```
 
-## Girdi Doğrulama
+## Input Validation
 
 ### Bean Validation
 
 ```java
-// KÖTÜ: Validation yok
+// 悪い例：検証なし
 @POST
 public Response createUser(UserDto dto) {
   return Response.ok(userService.create(dto)).build();
 }
 
-// İYİ: Doğrulanmış DTO
+// 良い例：検証DTO
 public record CreateUserDto(
     @NotBlank @Size(max = 100) String name,
     @NotBlank @Email String email,
@@ -201,7 +191,7 @@ public Response createUser(@Valid CreateUserDto dto) {
 }
 ```
 
-### Özel Doğrulayıcılar
+### Custom Validators
 
 ```java
 @Target({ElementType.FIELD, ElementType.PARAMETER})
@@ -221,35 +211,35 @@ public class UsernameValidator implements ConstraintValidator<ValidUsername, Str
   }
 }
 
-// Kullanım
+// 使用例
 public record CreateUserDto(
     @ValidUsername String username,
     @NotBlank @Email String email
 ) {}
 ```
 
-## SQL Injection Önleme
+## SQL Injection Prevention
 
-### Panache Active Record (Varsayılan Olarak Güvenli)
+### Panache Active Record (Safe by Default)
 
 ```java
-// İYİ: Panache ile parametreli sorgular
+// 良い例：Panacheでのパラメータ化クエリ
 List<User> users = User.list("email = ?1 and active = ?2", email, true);
 
 Optional<User> user = User.find("username", username).firstResultOptional();
 
-// İYİ: İsimlendirilmiş parametreler
+// 良い例：名前付きパラメータ
 List<User> users = User.list("email = :email and age > :minAge",
     Parameters.with("email", email).and("minAge", 18));
 ```
 
-### Native Sorgular (Parametre Kullanın)
+### Native Queries (Use Parameters)
 
 ```java
-// KÖTÜ: String birleştirme
+// 悪い例：文字列連結
 @Query(value = "SELECT * FROM users WHERE name = '" + name + "'", nativeQuery = true)
 
-// İYİ: Parametreli native sorgu
+// 良い例：パラメータ化ネイティブクエリ
 @Entity
 public class User extends PanacheEntity {
   public static List<User> findByEmailNative(String email) {
@@ -261,7 +251,7 @@ public class User extends PanacheEntity {
 }
 ```
 
-## Parola Hash'leme
+## Password Hashing
 
 ```java
 @ApplicationScoped
@@ -276,7 +266,7 @@ public class PasswordService {
   }
 }
 
-// Servis içinde
+// サービスで使用
 @ApplicationScoped
 public class UserService {
   @Inject
@@ -301,7 +291,7 @@ public class UserService {
 }
 ```
 
-## CORS Yapılandırması
+## CORS Configuration
 
 ```properties
 # application.properties
@@ -314,29 +304,29 @@ quarkus.http.cors.access-control-max-age=24H
 quarkus.http.cors.access-control-allow-credentials=true
 ```
 
-## Gizli Bilgi Yönetimi
+## Secrets Management
 
 ```properties
-# application.properties - BURADA GİZLİ BİLGİ YOK
+# application.properties - シークレットはここに置かない
 
-# Ortam değişkenlerini kullanın
+# 環境変数を使用
 quarkus.datasource.username=${DB_USER}
 quarkus.datasource.password=${DB_PASSWORD}
 quarkus.oidc.credentials.secret=${OIDC_CLIENT_SECRET}
 
-# Or use Vault
+# またはVaultを使用
 quarkus.vault.url=https://vault.example.com
 quarkus.vault.authentication.kubernetes.role=my-role
 ```
 
-### HashiCorp Vault Entegrasyonu
+### HashiCorp Vault Integration
 
 ```java
 @ApplicationScoped
 public class SecretService {
 
   @ConfigProperty(name = "api-key")
-  String apiKey; // Vault'tan alınır
+  String apiKey; // Vault から取得
 
   public String getSecret(String key) {
     return ConfigProvider.getConfig().getValue(key, String.class);
@@ -344,10 +334,10 @@ public class SecretService {
 }
 ```
 
-## Rate Limiting (Hız Sınırlama)
+## Rate Limiting
 
-**Güvenlik Notu**: `X-Forwarded-For` doğrudan kullanmayın — istemciler bunu taklit edebilir.
-Servlet request'ten gerçek uzak adresi veya kimliği doğrulanmış bir kimlik (API anahtarı, JWT subject) kullanın.
+**セキュリティ注意**: `X-Forwarded-For` を直接使用しないでください — クライアントで偽装できます。
+サーブレットリクエストからの実際のリモートアドレスを使用するか、利用可能な場合は認証ID（APIキー、JWTサブジェクト）を使用します。
 
 ```java
 @ApplicationScoped
@@ -361,7 +351,7 @@ public class RateLimitFilter implements ContainerRequestFilter {
   public void filter(ContainerRequestContext requestContext) {
     String clientId = getClientIdentifier();
     RateLimiter limiter = limiters.computeIfAbsent(clientId,
-        k -> RateLimiter.create(100.0)); // Saniyede 100 istek
+        k -> RateLimiter.create(100.0)); // 1秒あたり100リクエスト
 
     if (!limiter.tryAcquire()) {
       requestContext.abortWith(
@@ -373,14 +363,15 @@ public class RateLimitFilter implements ContainerRequestFilter {
   }
 
   private String getClientIdentifier() {
-    // Konteyner tarafından sağlanan uzak adresi kullanın (X-Forwarded-For değil).
-    // Güvenilir proxy arkasındaysanız quarkus.http.proxy.proxy-address-forwarding=true ayarlayın.
+    // コンテナが提供するリモートアドレスを使用（X-Forwarded-Forではない）
+    // 信頼されたプロキシの背後にある場合、quarkus.http.proxy.proxy-address-forwarding=trueを設定して
+    // getRemoteAddr()が実クライアントIPを返すようにします
     return servletRequest.getRemoteAddr();
   }
 }
 ```
 
-## Güvenlik Başlıkları
+## Security Headers
 
 ```java
 @Provider
@@ -390,25 +381,26 @@ public class SecurityHeadersFilter implements ContainerResponseFilter {
   public void filter(ContainerRequestContext request, ContainerResponseContext response) {
     MultivaluedMap<String, Object> headers = response.getHeaders();
 
-    // Clickjacking'i önle
+    // クリックジャッキング防止
     headers.putSingle("X-Frame-Options", "DENY");
 
-    // XSS koruması
+    // XSS保護
     headers.putSingle("X-Content-Type-Options", "nosniff");
     headers.putSingle("X-XSS-Protection", "1; mode=block");
 
     // HSTS
     headers.putSingle("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
 
-    // CSP — script-src için 'unsafe-inline' kullanmayın, XSS korumasını etkisiz kılar;
-    // bunun yerine nonce veya hash kullanın
+    // CSP — script-src用の'unsafe-inline'は避けてください。XSS保護を無効化します。
+    // 代わりにnoncesまたはhashesを使用します。CSSフレームワークが必要な場合、
+    // style-srcの'unsafe-inline'は許容ですが、可能な場合はnoncesを優先してください。
     headers.putSingle("Content-Security-Policy",
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'");
   }
 }
 ```
 
-## Denetim Loglama
+## Audit Logging
 
 ```java
 @ApplicationScoped
@@ -428,7 +420,7 @@ public class AuditService {
   }
 }
 
-// Resource içinde kullanım
+// リソースでの使用
 @Path("/api/sensitive")
 public class SensitiveResource {
   @Inject
@@ -443,7 +435,7 @@ public class SensitiveResource {
 }
 ```
 
-## Bağımlılık Güvenliği Taraması
+## Dependency Security Scanning
 
 ```bash
 # Maven
@@ -452,23 +444,23 @@ mvn org.owasp:dependency-check-maven:check
 # Gradle
 ./gradlew dependencyCheckAnalyze
 
-# Check Quarkus extensions
+# Quarkus拡張機能チェック
 quarkus extension list --installable
 ```
 
-## En İyi Uygulamalar
+## Best Practices
 
-- Production'da her zaman HTTPS kullanın
-- Stateless kimlik doğrulama için JWT veya OIDC etkinleştirin
-- Bildirimsel yetkilendirme için `@RolesAllowed` kullanın
-- Bean Validation ile tüm girişleri doğrulayın
-- Parolaları BCrypt ile hash'leyin (asla düz metin saklamayın)
-- Gizli bilgileri Vault veya ortam değişkenlerinde saklayın
-- SQL injection'ı önlemek için parametreli sorgular kullanın
-- Tüm yanıtlara güvenlik başlıkları ekleyin
-- Genel endpoint'lerde rate limiting uygulayın
-- Hassas işlemleri denetleyin
-- Bağımlılıkları güncel tutun ve CVE için tarayın
-- Programatik kontroller için SecurityIdentity kullanın
-- Uygun CORS politikaları belirleyin
-- Kimlik doğrulama ve yetkilendirme yollarını test edin
+- 本番環境では常にHTTPSを使用
+- ステートレス認証にはJWTまたはOIDCを有効化
+- 宣言的認可に@RolesAllowedを使用
+- Bean Validationで全入力検証
+- BCryptでパスワードハッシュ化（プレーンテキスト厳禁）
+- VaultまたはLambda環境変数でシークレット保存
+- SQLインジェクション防止にパラメータ化クエリを使用
+- 全レスポンスにセキュリティヘッダー追加
+- 公開エンドポイントにレート制限実装
+- 機密操作を監査ログに記録
+- 依存関係を最新に保ちCVEスキャン実施
+- プログラム的チェックにSecurityIdentityを使用
+- 適切なCORSポリシー設定
+- 認証・認可経路をテスト

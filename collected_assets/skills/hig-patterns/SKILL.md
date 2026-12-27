@@ -1,13 +1,12 @@
 ---
 name: hig-patterns
 description: Apple Human Interface Guidelines interaction and UX patterns.
+risk: safe
+source: community
+date_added: '2026-02-27'
 license: MIT
-metadata:
-  aas-risk: safe
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/raintree-technology/hig-doctor/blob/16fcffa2e8c1c41346a004fae0f7765c96bb7be1/LICENSE
-  aas-license-attribution: Adapted for AAS from raintree-technology/hig-doctor (.agents/skills/hig-patterns/SKILL.md). Apple HIG reference material is excluded from MIT. See LICENSE.
+license_source: "https://github.com/raintree-technology/hig-doctor/blob/16fcffa2e8c1c41346a004fae0f7765c96bb7be1/LICENSE"
+license_attribution: "Adapted for AAS from raintree-technology/hig-doctor (.agents/skills/hig-patterns/SKILL.md). Apple HIG reference material is excluded from MIT. See LICENSE."
 ---
 
 # Apple HIG: Interaction Patterns

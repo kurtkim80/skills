@@ -1,18 +1,17 @@
 ---
 name: agent-harness-fault-injection
-description: Use when an agent workflow needs deterministic recovery evidence for sandbox, MCP/tool, worker, checkpoint, memory, or orchestration failures.
+description: "Use when an agent workflow needs deterministic recovery evidence for sandbox, MCP/tool, worker, checkpoint, memory, or orchestration failures."
+category: development
+risk: safe
+source: self
+source_type: self
+date_added: "2026-08-19"
+author: Whxuan0701
+tags: [agent-harness, fault-injection, recovery, state-machine, mcp, multi-agent]
+tools: [claude, cursor, gemini, codex-cli]
 license: CC-BY-4.0
-metadata:
-  aas-category: development
-  aas-risk: safe
-  aas-source: self
-  aas-source-type: self
-  aas-date-added: '2026-08-19'
-  aas-author: Whxuan0701
-  aas-tags: '["agent-harness","fault-injection","recovery","state-machine","mcp","multi-agent"]'
-  aas-tools: '["claude","cursor","gemini","codex-cli"]'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/6b7701823a2d8fc0faa3e4126d6226ceb9d212ce/LICENSE-CONTENT
-  aas-license-attribution: 'Original AAS prose contributed in PR #1189. Code and third-party material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/6b7701823a2d8fc0faa3e4126d6226ceb9d212ce/LICENSE-CONTENT"
+license_attribution: "Original AAS prose contributed in PR #1189. Code and third-party material have separate terms."
 ---
 
 # Agent Harness Fault Injection

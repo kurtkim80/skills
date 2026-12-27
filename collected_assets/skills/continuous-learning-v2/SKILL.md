@@ -1,53 +1,27 @@
 ---
 name: continuous-learning-v2
-description: 基于本能的学习系统，通过钩子观察会话，创建带置信度评分的原子本能，并将其进化为技能/命令/代理。v2.1版本增加了项目范围的本能，以防止跨项目污染。
-origin: ECC
-version: 2.1.0
+description: フックを介してセッションを観察し、信頼度スコアリング付きのアトミックなインスティンクトを作成し、スキル/コマンド/エージェントに進化させるインスティンクトベースの学習システム。
+version: 2.0.0
 ---
 
-# 持续学习 v2.1 - 基于本能
+# Continuous Learning v2 - インスティンクトベースアーキテクチャ
 
-的架构
+Claude Codeセッションを信頼度スコアリング付きの小さな学習済み行動である「インスティンクト」を通じて再利用可能な知識に変える高度な学習システム。
 
-一个高级学习系统，通过原子化的“本能”——带有置信度评分的小型习得行为——将你的 Claude Code 会话转化为可重用的知识。
+## v2の新機能
 
-**v2.1** 新增了**项目作用域的本能** — React 模式保留在你的 React 项目中，Python 约定保留在你的 Python 项目中，而通用模式（如“始终验证输入”）则全局共享。
-
-## 何时激活
-
-* 设置从 Claude Code 会话自动学习
-* 通过钩子配置基于本能的行为提取
-* 调整已学习行为的置信度阈值
-* 查看、导出或导入本能库
-* 将本能进化为完整的技能、命令或代理
-* 管理项目作用域与全局本能
-* 将本能从项目作用域提升到全局作用域
-
-## v2.1 的新特性
-
-| 特性 | v2.0 | v2.1 |
-|---------|------|------|
-| 存储 | 全局 (~/.claude/homunculus/) | 项目作用域 (projects/<hash>/) |
-| 作用域 | 所有本能随处适用 | 项目作用域 + 全局 |
-| 检测 | 无 | git remote URL / 仓库路径 |
-| 提升 | 不适用 | 在 2+ 个项目中出现时，项目 → 全局 |
-| 命令 | 4个 (status/evolve/export/import) | 6个 (+promote/projects) |
-| 跨项目 | 存在污染风险 | 默认隔离 |
-
-## v2 的新特性（对比 v1）
-
-| 特性 | v1 | v2 |
+| 機能 | v1 | v2 |
 |---------|----|----|
-| 观察 | 停止钩子（会话结束） | PreToolUse/PostToolUse (100% 可靠) |
-| 分析 | 主上下文 | 后台代理 (Haiku) |
-| 粒度 | 完整技能 | 原子化“本能” |
-| 置信度 | 无 | 0.3-0.9 加权 |
-| 进化 | 直接进化为技能 | 本能 -> 聚类 -> 技能/命令/代理 |
-| 共享 | 无 | 导出/导入本能 |
+| 観察 | Stopフック（セッション終了） | PreToolUse/PostToolUse（100%信頼性） |
+| 分析 | メインコンテキスト | バックグラウンドエージェント（Haiku） |
+| 粒度 | 完全なスキル | アトミック「インスティンクト」 |
+| 信頼度 | なし | 0.3-0.9重み付け |
+| 進化 | 直接スキルへ | インスティンクト → クラスター → スキル/コマンド/エージェント |
+| 共有 | なし | インスティンクトのエクスポート/インポート |
 
-## 本能模型
+## インスティンクトモデル
 
-一个本能是一个小型习得行为：
+インスティンクトは小さな学習済み行動です：
 
 ```yaml
 ---
@@ -56,99 +30,78 @@ trigger: "when writing new functions"
 confidence: 0.7
 domain: "code-style"
 source: "session-observation"
-scope: project
-project_id: "a1b2c3d4e5f6"
-project_name: "my-react-app"
 ---
 
-# Prefer Functional Style
+# 関数型スタイルを優先
 
 ## Action
-Use functional patterns over classes when appropriate.
+適切な場合はクラスよりも関数型パターンを使用します。
 
 ## Evidence
-- Observed 5 instances of functional pattern preference
-- User corrected class-based approach to functional on 2025-01-15
+- 関数型パターンの優先が5回観察されました
+- ユーザーが2025-01-15にクラスベースのアプローチを関数型に修正しました
 ```
 
-**属性：**
+**プロパティ：**
+- **アトミック** — 1つのトリガー、1つのアクション
+- **信頼度重み付け** — 0.3 = 暫定的、0.9 = ほぼ確実
+- **ドメインタグ付き** — code-style、testing、git、debugging、workflowなど
+- **証拠に基づく** — それを作成した観察を追跡
 
-* **原子化** -- 一个触发条件，一个动作
-* **置信度加权** -- 0.3 = 试探性，0.9 = 几乎确定
-* **领域标记** -- 代码风格、测试、git、调试、工作流等
-* **有证据支持** -- 追踪是哪些观察创建了它
-* **作用域感知** -- `project` (默认) 或 `global`
-
-## 工作原理
+## 仕組み
 
 ```
-会话活动（在 git 仓库中）
-      |
-      | 钩子捕获提示 + 工具使用（100% 可靠）
-      | + 检测项目上下文（git remote / 仓库路径）
-      v
-+---------------------------------------------+
-|  projects/<project-hash>/observations.jsonl  |
-|   （提示、工具调用、结果、项目）               |
-+---------------------------------------------+
-      |
-      | 观察者代理读取（后台，Haiku）
-      v
-+---------------------------------------------+
-|          模式检测                            |
-|   * 用户修正 -> 直觉                          |
-|   * 错误解决 -> 直觉                          |
-|   * 重复工作流 -> 直觉                        |
-|   * 范围决策：项目级或全局？                   |
-+---------------------------------------------+
-      |
-      | 创建/更新
-      v
-+---------------------------------------------+
-|  projects/<project-hash>/instincts/personal/ |
-|   * prefer-functional.yaml (0.7) [项目]      |
-|   * use-react-hooks.yaml (0.9) [项目]        |
-+---------------------------------------------+
-|  instincts/personal/  （全局）                |
-|   * always-validate-input.yaml (0.85) [全局] |
-|   * grep-before-edit.yaml (0.6) [全局]       |
-+---------------------------------------------+
-      |
-      | /evolve 聚类 + /promote
-      v
-+---------------------------------------------+
-|  projects/<hash>/evolved/ （项目范围）        |
-|  evolved/ （全局）                            |
-|   * commands/new-feature.md                  |
-|   * skills/testing-workflow.md               |
-|   * agents/refactor-specialist.md            |
-+---------------------------------------------+
+セッションアクティビティ
+      │
+      │ フックがプロンプト + ツール使用をキャプチャ（100%信頼性）
+      ▼
+┌─────────────────────────────────────────┐
+│         observations.jsonl              │
+│   （プロンプト、ツール呼び出し、結果）       │
+└─────────────────────────────────────────┘
+      │
+      │ Observerエージェントが読み取り（バックグラウンド、Haiku）
+      ▼
+┌─────────────────────────────────────────┐
+│          パターン検出                    │
+│   • ユーザー修正 → インスティンクト      │
+│   • エラー解決 → インスティンクト        │
+│   • 繰り返しワークフロー → インスティンクト │
+└─────────────────────────────────────────┘
+      │
+      │ 作成/更新
+      ▼
+┌─────────────────────────────────────────┐
+│         instincts/personal/             │
+│   • prefer-functional.md (0.7)          │
+│   • always-test-first.md (0.9)          │
+│   • use-zod-validation.md (0.6)         │
+└─────────────────────────────────────────┘
+      │
+      │ /evolveクラスター
+      ▼
+┌─────────────────────────────────────────┐
+│              evolved/                   │
+│   • commands/new-feature.md             │
+│   • skills/testing-workflow.md          │
+│   • agents/refactor-specialist.md       │
+└─────────────────────────────────────────┘
 ```
 
-## 项目检测
+## クイックスタート
 
-系统会自动检测您当前的项目：
+### 1. 観察フックを有効化
 
-1. **`CLAUDE_PROJECT_DIR` 环境变量** (最高优先级)
-2. **`git remote get-url origin`** -- 哈希化以创建可移植的项目 ID (同一仓库在不同机器上获得相同的 ID)
-3. **`git rev-parse --show-toplevel`** -- 使用仓库路径作为后备方案 (机器特定)
-4. **全局后备方案** -- 如果未检测到项目，本能将进入全局作用域
+`~/.claude/settings.json`に追加します。
 
-每个项目都会获得一个 12 字符的哈希 ID (例如 `a1b2c3d4e5f6`)。`~/.claude/homunculus/projects.json` 处的注册表文件将 ID 映射到人类可读的名称。
+**プラグインとしてインストールした場合**（推奨）：
 
-## 快速开始
+```json
+プラグインの `hooks/hooks.json` が Claude Code v2.1+ で自動読み込みされるため、`~/.claude/settings.json` に追加の hook 設定は不要です。`observe.sh` はそこで既に登録されています。
 
-### 1. 启用观察钩子
+以前に `observe.sh` を `~/.claude/settings.json` にコピーした場合は、重複した `PreToolUse` / `PostToolUse` ブロックを削除してください。重複登録は二重実行と `${CLAUDE_PLUGIN_ROOT}` 解決エラーを引き起こします。この変数はプラグイン管理の `hooks/hooks.json` でのみ展開されます。
 
-添加到你的 `~/.claude/settings.json` 中。
-
-**如果作为插件安装**（推荐）：
-
-不需要在 `~/.claude/settings.json` 中额外添加 hooks。Claude Code v2.1+ 会自动加载插件的 `hooks/hooks.json`，其中已经注册了 `observe.sh`。
-
-如果您之前把 `observe.sh` 复制到了 `~/.claude/settings.json`，请删除重复的 `PreToolUse` / `PostToolUse` 配置。重复注册会导致重复执行，并触发 `${CLAUDE_PLUGIN_ROOT}` 解析错误，因为该变量只会在插件自己的 `hooks/hooks.json` 中展开。
-
-**如果手动安装**到 `~/.claude/skills`，请将以下内容添加到 `~/.claude/settings.json`：
+**`~/.claude/skills`に手動でインストールした場合**：
 
 ```json
 {
@@ -171,185 +124,145 @@ Use functional patterns over classes when appropriate.
 }
 ```
 
-### 2. 初始化目录结构
+### 2. ディレクトリ構造を初期化
 
-系统会在首次使用时自动创建目录，但您也可以手动创建：
-
-```bash
-# Global directories
-mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
-
-# Project directories are auto-created when the hook first runs in a git repo
-```
-
-### 3. 使用本能命令
+Python CLIが自動的に作成しますが、手動で作成することもできます：
 
 ```bash
-/instinct-status     # Show learned instincts (project + global)
-/evolve              # Cluster related instincts into skills/commands
-/instinct-export     # Export instincts to file
-/instinct-import     # Import instincts from others
-/promote             # Promote project instincts to global scope
-/projects            # List all known projects and their instinct counts
+mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands}}
+touch ~/.claude/homunculus/observations.jsonl
 ```
 
-## 命令
+### 3. インスティンクトコマンドを使用
 
-| 命令 | 描述 |
+```bash
+/instinct-status     # 信頼度スコア付きの学習済みインスティンクトを表示
+/evolve              # 関連するインスティンクトをスキル/コマンドにクラスター化
+/instinct-export     # 共有のためにインスティンクトをエクスポート
+/instinct-import     # 他の人からインスティンクトをインポート
+```
+
+## コマンド
+
+| コマンド | 説明 |
 |---------|-------------|
-| `/instinct-status` | 显示所有本能 (项目作用域 + 全局) 及其置信度 |
-| `/evolve` | 将相关本能聚类成技能/命令，建议提升 |
-| `/instinct-export` | 导出本能 (可按作用域/领域过滤) |
-| `/instinct-import <file>` | 导入本能 (带作用域控制) |
-| `/promote [id]` | 将项目本能提升到全局作用域 |
-| `/projects` | 列出所有已知项目及其本能数量 |
+| `/instinct-status` | すべての学習済みインスティンクトを信頼度と共に表示 |
+| `/evolve` | 関連するインスティンクトをスキル/コマンドにクラスター化 |
+| `/instinct-export` | 共有のためにインスティンクトをエクスポート |
+| `/instinct-import <file>` | 他の人からインスティンクトをインポート |
 
-## 配置
+## 設定
 
-编辑 `config.json` 以控制后台观察器：
+`config.json`を編集：
 
 ```json
 {
-  "version": "2.1",
+  "version": "2.0",
+  "observation": {
+    "enabled": true,
+    "store_path": "~/.claude/homunculus/observations.jsonl",
+    "max_file_size_mb": 10,
+    "archive_after_days": 7
+  },
+  "instincts": {
+    "personal_path": "~/.claude/homunculus/instincts/personal/",
+    "inherited_path": "~/.claude/homunculus/instincts/inherited/",
+    "min_confidence": 0.3,
+    "auto_approve_threshold": 0.7,
+    "confidence_decay_rate": 0.05
+  },
   "observer": {
-    "enabled": false,
+    "enabled": true,
+    "model": "haiku",
     "run_interval_minutes": 5,
-    "min_observations_to_analyze": 20
+    "patterns_to_detect": [
+      "user_corrections",
+      "error_resolutions",
+      "repeated_workflows",
+      "tool_preferences"
+    ]
+  },
+  "evolution": {
+    "cluster_threshold": 3,
+    "evolved_path": "~/.claude/homunculus/evolved/"
   }
 }
 ```
 
-| 键 | 默认值 | 描述 |
-|-----|---------|-------------|
-| `observer.enabled` | `false` | 启用后台观察器代理 |
-| `observer.run_interval_minutes` | `5` | 观察器分析观察结果的频率 |
-| `observer.min_observations_to_analyze` | `20` | 运行分析所需的最小观察次数 |
-
-其他行为 (观察捕获、本能阈值、项目作用域、提升标准) 通过 `instinct-cli.py` 和 `observe.sh` 中的代码默认值进行配置。
-
-## 文件结构
+## ファイル構造
 
 ```
 ~/.claude/homunculus/
-+-- identity.json           # 你的个人资料，技术水平
-+-- projects.json           # 注册表：项目哈希 -> 名称/路径/远程地址
-+-- observations.jsonl      # 全局观察记录（备用）
-+-- instincts/
-|   +-- personal/           # 全局自动学习的本能
-|   +-- inherited/          # 全局导入的本能
-+-- evolved/
-|   +-- agents/             # 全局生成的代理
-|   +-- skills/             # 全局生成的技能
-|   +-- commands/           # 全局生成的命令
-+-- projects/
-    +-- a1b2c3d4e5f6/       # 项目哈希（来自 git 远程 URL）
-    |   +-- project.json    # 项目级元数据镜像（ID/名称/根目录/远程地址）
-    |   +-- observations.jsonl
-    |   +-- observations.archive/
-    |   +-- instincts/
-    |   |   +-- personal/   # 项目特定自动学习的
-    |   |   +-- inherited/  # 项目特定导入的
-    |   +-- evolved/
-    |       +-- skills/
-    |       +-- commands/
-    |       +-- agents/
-    +-- f6e5d4c3b2a1/       # 另一个项目
-        +-- ...
+├── identity.json           # プロフィール、技術レベル
+├── observations.jsonl      # 現在のセッション観察
+├── observations.archive/   # 処理済み観察
+├── instincts/
+│   ├── personal/           # 自動学習されたインスティンクト
+│   └── inherited/          # 他の人からインポート
+└── evolved/
+    ├── agents/             # 生成された専門エージェント
+    ├── skills/             # 生成されたスキル
+    └── commands/           # 生成されたコマンド
 ```
 
-## 作用域决策指南
+## Skill Creatorとの統合
 
-| 模式类型 | 作用域 | 示例 |
-|-------------|-------|---------|
-| 语言/框架约定 | **项目** | "使用 React hooks", "遵循 Django REST 模式" |
-| 文件结构偏好 | **项目** | "测试放在 `__tests__`/", "组件放在 src/components/" |
-| 代码风格 | **项目** | "使用函数式风格", "首选数据类" |
-| 错误处理策略 | **项目** | "对错误使用 Result 类型" |
-| 安全实践 | **全局** | "验证用户输入", "清理 SQL" |
-| 通用最佳实践 | **全局** | "先写测试", "始终处理错误" |
-| 工具工作流偏好 | **全局** | "编辑前先 Grep", "写入前先读取" |
-| Git 实践 | **全局** | "约定式提交", "小而专注的提交" |
+[Skill Creator GitHub App](https://skill-creator.app)を使用すると、**両方**が生成されます：
+- 従来のSKILL.mdファイル（後方互換性のため）
+- インスティンクトコレクション（v2学習システム用）
 
-## 本能提升 (项目 -> 全局)
+リポジトリ分析からのインスティンクトには`source: "repo-analysis"`があり、ソースリポジトリURLが含まれます。
 
-当同一个本能在多个项目中以高置信度出现时，它就有资格被提升到全局作用域。
+## 信頼度スコアリング
 
-**自动提升标准：**
+信頼度は時間とともに進化します：
 
-* 相同的本能 ID 出现在 2+ 个项目中
-* 平均置信度 >= 0.8
-
-**如何提升：**
-
-```bash
-# Promote a specific instinct
-python3 instinct-cli.py promote prefer-explicit-errors
-
-# Auto-promote all qualifying instincts
-python3 instinct-cli.py promote
-
-# Preview without changes
-python3 instinct-cli.py promote --dry-run
-```
-
-`/evolve` 命令也会建议可提升的候选本能。
-
-## 置信度评分
-
-置信度随时间演变：
-
-| 分数 | 含义 | 行为 |
+| スコア | 意味 | 動作 |
 |-------|---------|----------|
-| 0.3 | 尝试性的 | 建议但不强制执行 |
-| 0.5 | 中等的 | 相关时应用 |
-| 0.7 | 强烈的 | 自动批准应用 |
-| 0.9 | 近乎确定的 | 核心行为 |
+| 0.3 | 暫定的 | 提案されるが強制されない |
+| 0.5 | 中程度 | 関連する場合に適用 |
+| 0.7 | 強い | 適用が自動承認される |
+| 0.9 | ほぼ確実 | コア動作 |
 
-**置信度增加**当：
+**信頼度が上がる**場合：
+- パターンが繰り返し観察される
+- ユーザーが提案された動作を修正しない
+- 他のソースからの類似インスティンクトが一致する
 
-* 模式被反复观察到
-* 用户未纠正建议的行为
-* 来自其他来源的相似本能一致
+**信頼度が下がる**場合：
+- ユーザーが明示的に動作を修正する
+- パターンが長期間観察されない
+- 矛盾する証拠が現れる
 
-**置信度降低**当：
+## 観察にスキルではなくフックを使用する理由は？
 
-* 用户明确纠正该行为
-* 长时间未观察到该模式
-* 出现矛盾证据
+> 「v1はスキルに依存して観察していました。スキルは確率的で、Claudeの判断に基づいて約50-80%の確率で発火します。」
 
-## 为什么用钩子而非技能进行观察？
+フックは**100%の確率で**決定論的に発火します。これは次のことを意味します：
+- すべてのツール呼び出しが観察される
+- パターンが見逃されない
+- 学習が包括的
 
-> "v1 依赖技能来观察。技能是概率性的 -- 根据 Claude 的判断，它们触发的概率约为 50-80%。"
+## 後方互換性
 
-钩子**100% 触发**，是确定性的。这意味着：
+v2はv1と完全に互換性があります：
+- 既存の`~/.claude/skills/learned/`スキルは引き続き機能
+- Stopフックは引き続き実行される（ただしv2にもフィードされる）
+- 段階的な移行パス：両方を並行して実行
 
-* 每次工具调用都被观察到
-* 不会错过任何模式
-* 学习是全面的
+## プライバシー
 
-## 向后兼容性
+- 観察はマシン上で**ローカル**に保持されます
+- **インスティンクト**（パターン）のみをエクスポート可能
+- 実際のコードや会話内容は共有されません
+- エクスポートする内容を制御できます
 
-v2.1 与 v2.0 和 v1 完全兼容：
+## 関連
 
-* `~/.claude/homunculus/instincts/` 中现有的全局本能仍然作为全局本能工作
-* 来自 v1 的现有 `~/.claude/skills/learned/` 技能仍然有效
-* 停止钩子仍然运行 (但现在也会输入到 v2)
-* 逐步迁移：并行运行两者
+- [Skill Creator](https://skill-creator.app) - リポジトリ履歴からインスティンクトを生成
+- Homunculus - v2アーキテクチャのインスピレーション（アトミック観察、信頼度スコアリング、インスティンクト進化パイプライン）
+- [The Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352) - 継続的学習セクション
 
-## 隐私
+---
 
-* 观察结果**本地**保留在您的机器上
-* 项目作用域的本能按项目隔离
-* 只有**本能** (模式) 可以被导出 — 而不是原始观察数据
-* 不会共享实际的代码或对话内容
-* 您控制导出和提升的内容
-
-## 相关链接
-
-* [技能创建器](https://skill-creator.app) - 从仓库历史生成本能
-* Homunculus - 启发了 v2 基于本能的架构的社区项目（原子观察、置信度评分、本能进化管道）
-* [长篇指南](https://x.com/affaanmustafa/status/2014040193557471352) - 持续学习部分
-
-***
-
-*基于本能的学习：一次一个项目，教会 Claude 您的模式。*
+*インスティンクトベースの学習：一度に1つの観察で、Claudeにあなたのパターンを教える。*

@@ -1,29 +1,28 @@
 ---
 name: kotlin-patterns
-description: 惯用的Kotlin模式、最佳实践和约定，用于构建健壮、高效且可维护的Kotlin应用程序，包括协程、空安全和DSL构建器。
+description: コルーチン、null 安全性、DSL ビルダーを使用して堅牢・効率的・保守性の高い Kotlin アプリケーションを構築するための慣用的な Kotlin パターン、ベストプラクティス、規約。
 origin: ECC
 ---
 
-# Kotlin 开发模式
+# Kotlin 開発パターン
 
-适用于构建健壮、高效、可维护应用程序的惯用 Kotlin 模式与最佳实践。
+堅牢・効率的・保守性の高いアプリケーションを構築するための慣用的な Kotlin パターンとベストプラクティス。
 
-## 使用时机
+## 使用するタイミング
 
-* 编写新的 Kotlin 代码
-* 审查 Kotlin 代码
-* 重构现有的 Kotlin 代码
-* 设计 Kotlin 模块或库
-* 配置 Gradle Kotlin DSL 构建
+- 新しい Kotlin コードを書く
+- Kotlin コードをレビューする
+- 既存の Kotlin コードをリファクタリングする
+- Kotlin モジュールまたはライブラリを設計する
+- Gradle Kotlin DSL ビルドを設定する
 
-## 工作原理
+## 動作の仕組み
 
-本技能在七个关键领域强制执行惯用的 Kotlin 约定：使用类型系统和安全调用运算符实现空安全；通过数据类的 `val` 和 `copy()` 实现不可变性；使用密封类和接口实现穷举类型层次结构；使用协程和 `Flow` 实现结构化并发；使用扩展函数在不使用继承的情况下添加行为；使用 `@DslMarker` 和 lambda 接收器构建类型安全的 DSL；以及使用 Gradle Kotlin DSL 进行构建配置。
+このスキルは 7 つの主要領域にわたって慣用的な Kotlin の規約を適用します: 型システムとセーフコール演算子を使用した null 安全性、`val` とデータクラスの `copy()` によるイミュータビリティ、網羅的な型階層のためのシールドクラスとインターフェース、コルーチンと `Flow` による構造化並行性、継承なしで振る舞いを追加する拡張関数、`@DslMarker` とラムダレシーバーを使用した型安全 DSL ビルダー、そしてビルド設定のための Gradle Kotlin DSL。
 
-## 示例
+## 使用例
 
-**使用 Elvis 运算符实现空安全：**
-
+**Elvis 演算子を使用した null 安全性:**
 ```kotlin
 fun getUserEmail(userId: String): String {
     val user = userRepository.findById(userId)
@@ -31,8 +30,7 @@ fun getUserEmail(userId: String): String {
 }
 ```
 
-**使用密封类处理穷举结果：**
-
+**網羅的な結果のためのシールドクラス:**
 ```kotlin
 sealed class Result<out T> {
     data class Success<T>(val data: T) : Result<T>()
@@ -41,8 +39,7 @@ sealed class Result<out T> {
 }
 ```
 
-**使用 async/await 实现结构化并发：**
-
+**async/await を使用した構造化並行性:**
 ```kotlin
 suspend fun fetchUserWithPosts(userId: String): UserProfile =
     coroutineScope {
@@ -52,63 +49,63 @@ suspend fun fetchUserWithPosts(userId: String): UserProfile =
     }
 ```
 
-## 核心原则
+## コア原則
 
-### 1. 空安全
+### 1. Null 安全性
 
-Kotlin 的类型系统区分可空和不可空类型。充分利用它。
+Kotlin の型システムは null 可能型と非 null 型を区別します。これを最大限に活用してください。
 
 ```kotlin
-// Good: Use non-nullable types by default
+// 良い例: デフォルトで非 null 型を使用
 fun getUser(id: String): User {
     return userRepository.findById(id)
         ?: throw UserNotFoundException("User $id not found")
 }
 
-// Good: Safe calls and Elvis operator
+// 良い例: セーフコールと Elvis 演算子
 fun getUserEmail(userId: String): String {
     val user = userRepository.findById(userId)
     return user?.email ?: "unknown@example.com"
 }
 
-// Bad: Force-unwrapping nullable types
+// 悪い例: null 可能型を強制アンラップ
 fun getUserEmail(userId: String): String {
     val user = userRepository.findById(userId)
-    return user!!.email // Throws NPE if null
+    return user!!.email // null の場合 NPE をスロー
 }
 ```
 
-### 2. 默认不可变性
+### 2. デフォルトでイミュータブル
 
-优先使用 `val` 而非 `var`，优先使用不可变集合而非可变集合。
+`var` より `val` を優先し、ミュータブルコレクションよりイミュータブルコレクションを優先してください。
 
 ```kotlin
-// Good: Immutable data
+// 良い例: イミュータブルデータ
 data class User(
     val id: String,
     val name: String,
     val email: String,
 )
 
-// Good: Transform with copy()
+// 良い例: copy() で変換
 fun updateEmail(user: User, newEmail: String): User =
     user.copy(email = newEmail)
 
-// Good: Immutable collections
+// 良い例: イミュータブルコレクション
 val users: List<User> = listOf(user1, user2)
 val filtered = users.filter { it.email.isNotBlank() }
 
-// Bad: Mutable state
-var currentUser: User? = null // Avoid mutable global state
-val mutableUsers = mutableListOf<User>() // Avoid unless truly needed
+// 悪い例: ミュータブルな状態
+var currentUser: User? = null // ミュータブルなグローバル状態を避ける
+val mutableUsers = mutableListOf<User>() // 本当に必要な場合のみ使用
 ```
 
-### 3. 表达式体和单表达式函数
+### 3. 式ボディと単一式関数
 
-使用表达式体编写简洁、可读的函数。
+簡潔で読みやすい関数には式ボディを使用してください。
 
 ```kotlin
-// Good: Expression body
+// 良い例: 式ボディ
 fun isAdult(age: Int): Boolean = age >= 18
 
 fun formatFullName(first: String, last: String): String =
@@ -117,7 +114,7 @@ fun formatFullName(first: String, last: String): String =
 fun User.displayName(): String =
     name.ifBlank { email.substringBefore('@') }
 
-// Good: When as expression
+// 良い例: 式としての when
 fun statusMessage(code: Int): String = when (code) {
     200 -> "OK"
     404 -> "Not Found"
@@ -125,25 +122,25 @@ fun statusMessage(code: Int): String = when (code) {
     else -> "Unknown status: $code"
 }
 
-// Bad: Unnecessary block body
+// 悪い例: 不要なブロックボディ
 fun isAdult(age: Int): Boolean {
     return age >= 18
 }
 ```
 
-### 4. 数据类用于值对象
+### 4. 値オブジェクトのためのデータクラス
 
-使用数据类表示主要包含数据的类型。
+主にデータを保持する型にはデータクラスを使用してください。
 
 ```kotlin
-// Good: Data class with copy, equals, hashCode, toString
+// 良い例: copy、equals、hashCode、toString を持つデータクラス
 data class CreateUserRequest(
     val name: String,
     val email: String,
     val role: Role = Role.USER,
 )
 
-// Good: Value class for type safety (zero overhead at runtime)
+// 良い例: 型安全性のための値クラス（ランタイムでゼロオーバーヘッド）
 @JvmInline
 value class UserId(val value: String) {
     init {
@@ -161,12 +158,12 @@ value class Email(val value: String) {
 fun getUser(id: UserId): User = userRepository.findById(id)
 ```
 
-## 密封类和接口
+## シールドクラスとインターフェース
 
-### 建模受限的层次结构
+### 制限された階層のモデリング
 
 ```kotlin
-// Good: Sealed class for exhaustive when
+// 良い例: 網羅的な when のためのシールドクラス
 sealed class Result<out T> {
     data class Success<T>(val data: T) : Result<T>()
     data class Failure(val error: AppError) : Result<Nothing>()
@@ -186,7 +183,7 @@ fun <T> Result<T>.getOrThrow(): T = when (this) {
 }
 ```
 
-### 用于 API 响应的密封接口
+### API レスポンス用シールドインターフェース
 
 ```kotlin
 sealed interface ApiError {
@@ -212,30 +209,30 @@ fun ApiError.toStatusCode(): Int = when (this) {
 }
 ```
 
-## 作用域函数
+## スコープ関数
 
-### 何时使用各个函数
+### それぞれの使用タイミング
 
 ```kotlin
-// let: Transform nullable or scoped result
+// let: null 可能またはスコープ付き結果を変換
 val length: Int? = name?.let { it.trim().length }
 
-// apply: Configure an object (returns the object)
+// apply: オブジェクトを設定する（オブジェクトを返す）
 val user = User().apply {
     name = "Alice"
     email = "alice@example.com"
 }
 
-// also: Side effects (returns the object)
+// also: 副作用（オブジェクトを返す）
 val user = createUser(request).also { logger.info("Created user: ${it.id}") }
 
-// run: Execute a block with receiver (returns result)
+// run: レシーバーでブロックを実行（結果を返す）
 val result = connection.run {
     prepareStatement(sql)
     executeQuery()
 }
 
-// with: Non-extension form of run
+// with: run の非拡張形式
 val csv = with(StringBuilder()) {
     appendLine("name,email")
     users.forEach { appendLine("${it.name},${it.email}") }
@@ -243,29 +240,29 @@ val csv = with(StringBuilder()) {
 }
 ```
 
-### 反模式
+### アンチパターン
 
 ```kotlin
-// Bad: Nesting scope functions
+// 悪い例: スコープ関数のネスト
 user?.let { u ->
     u.address?.let { addr ->
         addr.city?.let { city ->
-            println(city) // Hard to read
+            println(city) // 読みにくい
         }
     }
 }
 
-// Good: Chain safe calls instead
+// 良い例: セーフコールチェーンを使用
 val city = user?.address?.city
 city?.let { println(it) }
 ```
 
-## 扩展函数
+## 拡張関数
 
-### 在不使用继承的情况下添加功能
+### 継承なしで機能を追加
 
 ```kotlin
-// Good: Domain-specific extensions
+// 良い例: ドメイン固有の拡張
 fun String.toSlug(): String =
     lowercase()
         .replace(Regex("[^a-z0-9\\s-]"), "")
@@ -275,12 +272,12 @@ fun String.toSlug(): String =
 fun Instant.toLocalDate(zone: ZoneId = ZoneId.systemDefault()): LocalDate =
     atZone(zone).toLocalDate()
 
-// Good: Collection extensions
+// 良い例: コレクション拡張
 fun <T> List<T>.second(): T = this[1]
 
 fun <T> List<T>.secondOrNull(): T? = getOrNull(1)
 
-// Good: Scoped extensions (not polluting global namespace)
+// 良い例: スコープ付き拡張（グローバル名前空間を汚染しない）
 class UserService {
     private fun User.isActive(): Boolean =
         status == Status.ACTIVE && lastLogin.isAfter(Instant.now().minus(30, ChronoUnit.DAYS))
@@ -289,12 +286,12 @@ class UserService {
 }
 ```
 
-## 协程
+## コルーチン
 
-### 结构化并发
+### 構造化並行性
 
 ```kotlin
-// Good: Structured concurrency with coroutineScope
+// 良い例: coroutineScope による構造化並行性
 suspend fun fetchUserWithPosts(userId: String): UserProfile =
     coroutineScope {
         val userDeferred = async { userService.getUser(userId) }
@@ -306,7 +303,7 @@ suspend fun fetchUserWithPosts(userId: String): UserProfile =
         )
     }
 
-// Good: supervisorScope when children can fail independently
+// 良い例: 子が独立して失敗できる場合は supervisorScope
 suspend fun fetchDashboard(userId: String): Dashboard =
     supervisorScope {
         val user = async { userService.getUser(userId) }
@@ -333,10 +330,10 @@ suspend fun fetchDashboard(userId: String): Dashboard =
     }
 ```
 
-### Flow 用于响应式流
+### リアクティブストリームのための Flow
 
 ```kotlin
-// Good: Cold flow with proper error handling
+// 良い例: 適切なエラーハンドリングを持つコールドフロー
 fun observeUsers(): Flow<List<User>> = flow {
     while (currentCoroutineContext().isActive) {
         val users = userRepository.findAll()
@@ -348,7 +345,7 @@ fun observeUsers(): Flow<List<User>> = flow {
     emit(emptyList())
 }
 
-// Good: Flow operators
+// 良い例: Flow オペレーター
 fun searchUsers(query: Flow<String>): Flow<List<User>> =
     query
         .debounce(300.milliseconds)
@@ -358,46 +355,46 @@ fun searchUsers(query: Flow<String>): Flow<List<User>> =
         .catch { emit(emptyList()) }
 ```
 
-### 取消与清理
+### キャンセルとクリーンアップ
 
 ```kotlin
-// Good: Respect cancellation
+// 良い例: キャンセルを尊重
 suspend fun processItems(items: List<Item>) {
     items.forEach { item ->
-        ensureActive() // Check cancellation before expensive work
+        ensureActive() // 高コストな処理の前にキャンセルを確認
         processItem(item)
     }
 }
 
-// Good: Cleanup with try/finally
+// 良い例: try/finally でクリーンアップ
 suspend fun acquireAndProcess() {
     val resource = acquireResource()
     try {
         resource.process()
     } finally {
         withContext(NonCancellable) {
-            resource.release() // Always release, even on cancellation
+            resource.release() // キャンセル時でも常に解放
         }
     }
 }
 ```
 
-## 委托
+## 委譲
 
-### 属性委托
+### プロパティ委譲
 
 ```kotlin
-// Lazy initialization
+// 遅延初期化
 val expensiveData: List<User> by lazy {
     userRepository.findAll()
 }
 
-// Observable property
+// 監視可能なプロパティ
 var name: String by Delegates.observable("initial") { _, old, new ->
     logger.info("Name changed from '$old' to '$new'")
 }
 
-// Map-backed properties
+// マップバックのプロパティ
 class Config(private val map: Map<String, Any?>) {
     val host: String by map
     val port: Int by map
@@ -407,15 +404,15 @@ class Config(private val map: Map<String, Any?>) {
 val config = Config(mapOf("host" to "localhost", "port" to 8080, "debug" to true))
 ```
 
-### 接口委托
+### インターフェース委譲
 
 ```kotlin
-// Good: Delegate interface implementation
+// 良い例: インターフェース実装を委譲
 class LoggingUserRepository(
     private val delegate: UserRepository,
     private val logger: Logger,
 ) : UserRepository by delegate {
-    // Only override what you need to add logging to
+    // ログを追加する必要があるものだけをオーバーライド
     override suspend fun findById(id: String): User? {
         logger.info("Finding user by id: $id")
         return delegate.findById(id).also {
@@ -425,12 +422,12 @@ class LoggingUserRepository(
 }
 ```
 
-## DSL 构建器
+## DSL ビルダー
 
-### 类型安全构建器
+### 型安全なビルダー
 
 ```kotlin
-// Good: DSL with @DslMarker
+// 良い例: @DslMarker を使用した DSL
 @DslMarker
 annotation class HtmlDsl
 
@@ -451,7 +448,7 @@ class HTML {
 
 fun html(init: HTML.() -> Unit): HTML = HTML().apply(init)
 
-// Usage
+// 使用例
 val page = html {
     head { title("My Page") }
     body {
@@ -461,7 +458,7 @@ val page = html {
 }
 ```
 
-### 配置 DSL
+### 設定 DSL
 
 ```kotlin
 data class ServerConfig(
@@ -494,7 +491,7 @@ class ServerConfigBuilder {
 fun serverConfig(init: ServerConfigBuilder.() -> Unit): ServerConfig =
     ServerConfigBuilder().apply(init).build()
 
-// Usage
+// 使用例
 val config = serverConfig {
     host = "0.0.0.0"
     port = 443
@@ -503,10 +500,10 @@ val config = serverConfig {
 }
 ```
 
-## 用于惰性求值的序列
+## 遅延評価のためのシーケンス
 
 ```kotlin
-// Good: Use sequences for large collections with multiple operations
+// 良い例: 複数の操作を持つ大きなコレクションにはシーケンスを使用
 val result = users.asSequence()
     .filter { it.isActive }
     .map { it.email }
@@ -514,7 +511,7 @@ val result = users.asSequence()
     .take(10)
     .toList()
 
-// Good: Generate infinite sequences
+// 良い例: 無限シーケンスを生成
 val fibonacci: Sequence<Long> = sequence {
     var a = 0L
     var b = 1L
@@ -531,10 +528,10 @@ val first20 = fibonacci.take(20).toList()
 
 ## Gradle Kotlin DSL
 
-### build.gradle.kts 配置
+### build.gradle.kts 設定
 
 ```kotlin
-// Check for latest versions: https://kotlinlang.org/docs/releases.html
+// 最新バージョンの確認: https://kotlinlang.org/docs/releases.html
 plugins {
     kotlin("jvm") version "2.3.10"
     kotlin("plugin.serialization") version "2.3.10"
@@ -566,10 +563,10 @@ dependencies {
     // Koin
     implementation("io.insert-koin:koin-ktor:4.2.0")
 
-    // Coroutines
+    // コルーチン
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
 
-    // Testing
+    // テスト
     testImplementation("io.kotest:kotest-runner-junit5:6.1.4")
     testImplementation("io.kotest:kotest-assertions-core:6.1.4")
     testImplementation("io.kotest:kotest-property:6.1.4")
@@ -588,12 +585,12 @@ detekt {
 }
 ```
 
-## 错误处理模式
+## エラーハンドリングパターン
 
-### 用于领域操作的 Result 类型
+### ドメイン操作のための Result 型
 
 ```kotlin
-// Good: Use Kotlin's Result or a custom sealed class
+// 良い例: Kotlin の Result またはカスタムシールドクラスを使用
 suspend fun createUser(request: CreateUserRequest): Result<User> = runCatching {
     require(request.name.isNotBlank()) { "Name cannot be blank" }
     require('@' in request.email) { "Invalid email format" }
@@ -607,16 +604,16 @@ suspend fun createUser(request: CreateUserRequest): Result<User> = runCatching {
     user
 }
 
-// Good: Chain results
+// 良い例: Result をチェーン
 val displayName = createUser(request)
     .map { it.name }
     .getOrElse { "Unknown" }
 ```
 
-### require, check, error
+### require、check、error
 
 ```kotlin
-// Good: Preconditions with clear messages
+// 良い例: 明確なメッセージを持つ事前条件
 fun withdraw(account: Account, amount: Money): Account {
     require(amount.value > 0) { "Amount must be positive: $amount" }
     check(account.balance >= amount) { "Insufficient balance: ${account.balance} < $amount" }
@@ -625,90 +622,90 @@ fun withdraw(account: Account, amount: Money): Account {
 }
 ```
 
-## 集合操作
+## コレクション操作
 
-### 惯用的集合处理
+### 慣用的なコレクション処理
 
 ```kotlin
-// Good: Chained operations
+// 良い例: チェーン操作
 val activeAdminEmails: List<String> = users
     .filter { it.role == Role.ADMIN && it.isActive }
     .sortedBy { it.name }
     .map { it.email }
 
-// Good: Grouping and aggregation
+// 良い例: グループ化と集計
 val usersByRole: Map<Role, List<User>> = users.groupBy { it.role }
 
 val oldestByRole: Map<Role, User?> = users.groupBy { it.role }
     .mapValues { (_, users) -> users.minByOrNull { it.createdAt } }
 
-// Good: Associate for map creation
+// 良い例: マップ作成のための associate
 val usersById: Map<UserId, User> = users.associateBy { it.id }
 
-// Good: Partition for splitting
+// 良い例: 分割のための partition
 val (active, inactive) = users.partition { it.isActive }
 ```
 
-## 快速参考：Kotlin 惯用法
+## クイックリファレンス: Kotlin イディオム
 
-| 惯用法 | 描述 |
-|-------|-------------|
-| `val` 优于 `var` | 优先使用不可变变量 |
-| `data class` | 用于具有 equals/hashCode/copy 的值对象 |
-| `sealed class/interface` | 用于受限的类型层次结构 |
-| `value class` | 用于零开销的类型安全包装器 |
-| 表达式 `when` | 穷举模式匹配 |
-| 安全调用 `?.` | 空安全的成员访问 |
-| Elvis `?:` | 为可空类型提供默认值 |
-| `let`/`apply`/`also`/`run`/`with` | 用于编写简洁代码的作用域函数 |
-| 扩展函数 | 在不使用继承的情况下添加行为 |
-| `copy()` | 数据类上的不可变更新 |
-| `require`/`check` | 前置条件断言 |
-| 协程 `async`/`await` | 结构化并发执行 |
-| `Flow` | 冷响应式流 |
-| `sequence` | 惰性求值 |
-| 委托 `by` | 在不使用继承的情况下重用实现 |
+| イディオム | 説明 |
+|-----------|------|
+| `val` over `var` | イミュータブル変数を優先 |
+| `data class` | equals/hashCode/copy を持つ値オブジェクト用 |
+| `sealed class/interface` | 制限された型階層用 |
+| `value class` | ゼロオーバーヘッドの型安全ラッパー |
+| 式 `when` | 網羅的なパターンマッチング |
+| セーフコール `?.` | null 安全なメンバーアクセス |
+| Elvis `?:` | null 可能型のデフォルト値 |
+| `let`/`apply`/`also`/`run`/`with` | クリーンなコードのためのスコープ関数 |
+| 拡張関数 | 継承なしで振る舞いを追加 |
+| `copy()` | データクラスのイミュータブルな更新 |
+| `require`/`check` | 事前条件アサーション |
+| コルーチン `async`/`await` | 構造化された並行実行 |
+| `Flow` | コールドリアクティブストリーム |
+| `sequence` | 遅延評価 |
+| 委譲 `by` | 継承なしで実装を再利用 |
 
-## 应避免的反模式
+## 避けるべきアンチパターン
 
 ```kotlin
-// Bad: Force-unwrapping nullable types
+// 悪い例: null 可能型を強制アンラップ
 val name = user!!.name
 
-// Bad: Platform type leakage from Java
-fun getLength(s: String) = s.length // Safe
-fun getLength(s: String?) = s?.length ?: 0 // Handle nulls from Java
+// 悪い例: Java からのプラットフォーム型リーク
+fun getLength(s: String) = s.length // 安全
+fun getLength(s: String?) = s?.length ?: 0 // Java からの null を処理
 
-// Bad: Mutable data classes
+// 悪い例: ミュータブルなデータクラス
 data class MutableUser(var name: String, var email: String)
 
-// Bad: Using exceptions for control flow
+// 悪い例: 制御フローに例外を使用
 try {
     val user = findUser(id)
 } catch (e: NotFoundException) {
-    // Don't use exceptions for expected cases
+    // 期待されるケースに例外を使用しない
 }
 
-// Good: Use nullable return or Result
+// 良い例: null 可能な戻り値または Result を使用
 val user: User? = findUserOrNull(id)
 
-// Bad: Ignoring coroutine scope
-GlobalScope.launch { /* Avoid GlobalScope */ }
+// 悪い例: コルーチンスコープを無視
+GlobalScope.launch { /* GlobalScope を避ける */ }
 
-// Good: Use structured concurrency
+// 良い例: 構造化並行性を使用
 coroutineScope {
-    launch { /* Properly scoped */ }
+    launch { /* 適切にスコープ化 */ }
 }
 
-// Bad: Deeply nested scope functions
+// 悪い例: 深くネストされたスコープ関数
 user?.let { u ->
     u.address?.let { a ->
         a.city?.let { c -> process(c) }
     }
 }
 
-// Good: Direct null-safe chain
+// 良い例: 直接のセーフコールチェーン
 user?.address?.city?.let { process(it) }
 ```
 
-**请记住**：Kotlin 代码应简洁但可读。利用类型系统确保安全，优先使用不可变性，并使用协程处理并发。如有疑问，让编译器帮助你。
+**覚えておくこと**: Kotlin のコードは簡潔かつ読みやすくあるべきです。安全性のために型システムを活用し、イミュータビリティを優先し、並行性にはコルーチンを使用してください。迷ったときはコンパイラに助けてもらいましょう。

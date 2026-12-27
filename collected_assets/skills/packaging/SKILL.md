@@ -9,7 +9,7 @@ description: Packages and distributes Python libraries using modern pyproject.to
 
 ```toml
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -18,7 +18,7 @@ version = "1.0.0"
 description = "Short description"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
@@ -56,17 +56,19 @@ uvx twine upload dist/*                         # Production (uses a PyPI token)
 
 Publishing is automated by the canonical tag-triggered release workflow in the
 `managing-python-releases` skill — one pipeline builds with `uv` and publishes via
-trusted publishing. See **[../release-management/AUTOMATION.md](../release-management/AUTOMATION.md)**;
+trusted publishing. See **[managing-python-releases / AUTOMATION.md](https://github.com/wdm0006/python-skills/blob/main/skills/python/release-management/AUTOMATION.md)**;
 don't maintain a second copy here.
 
 ## Dependency Best Practices
+
+For a version change, follow the [dependency upgrade checklist](UPGRADES.md).
 
 ```toml
 # DO: Minimum versions
 dependencies = ["requests>=2.28", "click>=8.0"]
 
 # DON'T: Exact pins (locks users)
-dependencies = ["requests==2.28.1"]
+# dependencies = ["requests==2.28.1"]
 
 # DO: Optional for features
 [project.optional-dependencies]
@@ -111,7 +113,7 @@ uvx twine check dist/*
 ```
 
 For detailed templates, see:
-- **[../project-setup/PYPROJECT.md](../project-setup/PYPROJECT.md)** - Complete annotated pyproject.toml (canonical)
+- **[setting-up-python-libraries / PYPROJECT.md](https://github.com/wdm0006/python-skills/blob/main/skills/python/project-setup/PYPROJECT.md)** - Complete annotated pyproject.toml (canonical)
 - **[CONDA.md](CONDA.md)** - Conda / conda-forge packaging guide
 
 ## Verify the Built Artifact (a green build is not a correct wheel)

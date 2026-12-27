@@ -1,27 +1,26 @@
 ---
 name: springboot-tdd
-description: 使用JUnit 5、Mockito、MockMvc、Testcontainers和JaCoCo进行Spring Boot的测试驱动开发。适用于添加功能、修复错误或重构时。
-origin: ECC
+description: Test-driven development for Spring Boot using JUnit 5, Mockito, MockMvc, Testcontainers, and JaCoCo. Use when adding features, fixing bugs, or refactoring.
 ---
 
-# Spring Boot TDD 工作流程
+# Spring Boot TDD ワークフロー
 
-适用于 Spring Boot 服务、覆盖率 80%+（单元 + 集成）的 TDD 指南。
+80%以上のカバレッジ（ユニット+統合）を持つSpring Bootサービスのためのテスト駆動開発ガイダンス。
 
-## 何时使用
+## いつ使用するか
 
-* 新功能或端点
-* 错误修复或重构
-* 添加数据访问逻辑或安全规则
+- 新機能やエンドポイント
+- バグ修正やリファクタリング
+- データアクセスロジックやセキュリティルールの追加
 
-## 工作流程
+## ワークフロー
 
-1. 先写测试（它们应该失败）
-2. 实现最小代码以通过测试
-3. 在测试通过后进行重构
-4. 强制覆盖率（JaCoCo）
+1) テストを最初に書く（失敗すべき）
+2) テストを通すための最小限のコードを実装
+3) テストをグリーンに保ちながらリファクタリング
+4) カバレッジを強制（JaCoCo）
 
-## 单元测试 (JUnit 5 + Mockito)
+## ユニットテスト（JUnit 5 + Mockito）
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -42,13 +41,12 @@ class MarketServiceTest {
 }
 ```
 
-模式：
+パターン:
+- Arrange-Act-Assert
+- 部分モックを避ける。明示的なスタビングを優先
+- バリエーションに`@ParameterizedTest`を使用
 
-* Arrange-Act-Assert
-* 避免部分模拟；优先使用显式桩
-* 使用 `@ParameterizedTest` 处理变体
-
-## Web 层测试 (MockMvc)
+## Webレイヤーテスト（MockMvc）
 
 ```java
 @WebMvcTest(MarketController.class)
@@ -67,7 +65,7 @@ class MarketControllerTest {
 }
 ```
 
-## 集成测试 (SpringBootTest)
+## 統合テスト（SpringBootTest）
 
 ```java
 @SpringBootTest
@@ -88,7 +86,7 @@ class MarketIntegrationTest {
 }
 ```
 
-## 持久层测试 (DataJpaTest)
+## 永続化テスト（DataJpaTest）
 
 ```java
 @DataJpaTest
@@ -111,13 +109,12 @@ class MarketRepositoryTest {
 
 ## Testcontainers
 
-* 对 Postgres/Redis 使用可复用的容器以镜像生产环境
-* 通过 `@DynamicPropertySource` 连接，将 JDBC URL 注入 Spring 上下文
+- 本番環境を反映するためにPostgres/Redis用の再利用可能なコンテナを使用
+- `@DynamicPropertySource`経由でJDBC URLをSpringコンテキストに注入
 
-## 覆盖率 (JaCoCo)
+## カバレッジ（JaCoCo）
 
-Maven 片段：
-
+Mavenスニペット:
 ```xml
 <plugin>
   <groupId>org.jacoco</groupId>
@@ -136,13 +133,13 @@ Maven 片段：
 </plugin>
 ```
 
-## 断言
+## アサーション
 
-* 为可读性，优先使用 AssertJ (`assertThat`)
-* 对于 JSON 响应，使用 `jsonPath`
-* 对于异常：`assertThatThrownBy(...)`
+- 可読性のためにAssertJ（`assertThat`）を優先
+- JSONレスポンスには`jsonPath`を使用
+- 例外には: `assertThatThrownBy(...)`
 
-## 测试数据构建器
+## テストデータビルダー
 
 ```java
 class MarketBuilder {
@@ -152,9 +149,9 @@ class MarketBuilder {
 }
 ```
 
-## CI 命令
+## CIコマンド
 
-* Maven: `mvn -T 4 test` 或 `mvn verify`
-* Gradle: `./gradlew test jacocoTestReport`
+- Maven: `mvn -T 4 test` または `mvn verify`
+- Gradle: `./gradlew test jacocoTestReport`
 
-**记住**：保持测试快速、隔离且确定。测试行为，而非实现细节。
+**覚えておいてください**: テストは高速で、分離され、決定論的に保ちます。実装の詳細ではなく、動作をテストします。

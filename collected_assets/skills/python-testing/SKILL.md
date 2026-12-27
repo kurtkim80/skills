@@ -1,29 +1,28 @@
 ---
 name: python-testing
-description: 使用pytest的Python测试策略，包括TDD方法、夹具、模拟、参数化和覆盖率要求。
-origin: ECC
+description: pytest、TDD手法、フィクスチャ、モック、パラメータ化、カバレッジ要件を使用したPythonテスト戦略。
 ---
 
-# Python 测试模式
+# Pythonテストパターン
 
-使用 pytest、TDD 方法论和最佳实践的 Python 应用程序全面测试策略。
+pytest、TDD方法論、ベストプラクティスを使用したPythonアプリケーションの包括的なテスト戦略。
 
-## 何时激活
+## いつ有効化するか
 
-* 编写新的 Python 代码（遵循 TDD：红、绿、重构）
-* 为 Python 项目设计测试套件
-* 审查 Python 测试覆盖率
-* 设置测试基础设施
+- 新しいPythonコードを書くとき（TDDに従う：赤、緑、リファクタリング）
+- Pythonプロジェクトのテストスイートを設計するとき
+- Pythonテストカバレッジをレビューするとき
+- テストインフラストラクチャをセットアップするとき
 
-## 核心测试理念
+## 核となるテスト哲学
 
-### 测试驱动开发 (TDD)
+### テスト駆動開発（TDD）
 
-始终遵循 TDD 循环：
+常にTDDサイクルに従います。
 
-1. **红**：为期望的行为编写一个失败的测试
-2. **绿**：编写最少的代码使测试通过
-3. **重构**：在保持测试通过的同时改进代码
+1. **赤**: 期待される動作のための失敗するテストを書く
+2. **緑**: テストを通過させるための最小限のコードを書く
+3. **リファクタリング**: テストを通過させたままコードを改善する
 
 ```python
 # Step 1: Write failing test (RED)
@@ -38,19 +37,19 @@ def add(a, b):
 # Step 3: Refactor if needed (REFACTOR)
 ```
 
-### 覆盖率要求
+### カバレッジ要件
 
-* **目标**：80%+ 代码覆盖率
-* **关键路径**：需要 100% 覆盖率
-* 使用 `pytest --cov` 来测量覆盖率
+- **目標**: 80%以上のコードカバレッジ
+- **クリティカルパス**: 100%のカバレッジが必要
+- `pytest --cov`を使用してカバレッジを測定
 
 ```bash
 pytest --cov=mypackage --cov-report=term-missing --cov-report=html
 ```
 
-## pytest 基础
+## pytestの基礎
 
-### 基本测试结构
+### 基本的なテスト構造
 
 ```python
 import pytest
@@ -72,7 +71,7 @@ def test_list_append():
     assert len(items) == 4
 ```
 
-### 断言
+### アサーション
 
 ```python
 # Equality
@@ -113,9 +112,9 @@ with pytest.raises(ValueError) as exc_info:
 assert str(exc_info.value) == "error message"
 ```
 
-## 夹具
+## フィクスチャ
 
-### 基本夹具使用
+### 基本的なフィクスチャ使用
 
 ```python
 import pytest
@@ -131,7 +130,7 @@ def test_sample_data(sample_data):
     assert sample_data["age"] == 30
 ```
 
-### 带设置/拆卸的夹具
+### セットアップ/ティアダウン付きフィクスチャ
 
 ```python
 @pytest.fixture
@@ -153,7 +152,7 @@ def test_database_query(database):
     assert len(result) > 0
 ```
 
-### 夹具作用域
+### フィクスチャスコープ
 
 ```python
 # Function scope (default) - runs for each test
@@ -179,7 +178,7 @@ def shared_resource():
     resource.cleanup()
 ```
 
-### 带参数的夹具
+### パラメータ付きフィクスチャ
 
 ```python
 @pytest.fixture(params=[1, 2, 3])
@@ -192,7 +191,7 @@ def test_numbers(number):
     assert number > 0
 ```
 
-### 使用多个夹具
+### 複数のフィクスチャ使用
 
 ```python
 @pytest.fixture
@@ -208,7 +207,7 @@ def test_user_admin_interaction(user, admin):
     assert admin.can_manage(user)
 ```
 
-### 自动使用夹具
+### 自動使用フィクスチャ
 
 ```python
 @pytest.fixture(autouse=True)
@@ -223,7 +222,7 @@ def test_without_fixture_call():
     assert Config.get_setting("debug") is False
 ```
 
-### 使用 Conftest.py 共享夹具
+### 共有フィクスチャ用のConftest.py
 
 ```python
 # tests/conftest.py
@@ -247,9 +246,9 @@ def auth_headers(client):
     return {"Authorization": f"Bearer {token}"}
 ```
 
-## 参数化
+## パラメータ化
 
-### 基本参数化
+### 基本的なパラメータ化
 
 ```python
 @pytest.mark.parametrize("input,expected", [
@@ -262,7 +261,7 @@ def test_uppercase(input, expected):
     assert input.upper() == expected
 ```
 
-### 多参数
+### 複数パラメータ
 
 ```python
 @pytest.mark.parametrize("a,b,expected", [
@@ -276,7 +275,7 @@ def test_add(a, b, expected):
     assert add(a, b) == expected
 ```
 
-### 带 ID 的参数化
+### ID付きパラメータ化
 
 ```python
 @pytest.mark.parametrize("input,expected", [
@@ -289,7 +288,7 @@ def test_email_validation(input, expected):
     assert is_valid_email(input) is expected
 ```
 
-### 参数化夹具
+### パラメータ化フィクスチャ
 
 ```python
 @pytest.fixture(params=["sqlite", "postgresql", "mysql"])
@@ -308,9 +307,9 @@ def test_database_operations(db):
     assert result is not None
 ```
 
-## 标记器和测试选择
+## マーカーとテスト選択
 
-### 自定义标记器
+### カスタムマーカー
 
 ```python
 # Mark slow tests
@@ -330,7 +329,7 @@ def test_unit_logic():
     assert calculate(2, 3) == 5
 ```
 
-### 运行特定测试
+### 特定のテストを実行
 
 ```bash
 # Run only fast tests
@@ -346,7 +345,7 @@ pytest -m "integration or slow"
 pytest -m "unit and not slow"
 ```
 
-### 在 pytest.ini 中配置标记器
+### pytest.iniでマーカーを設定
 
 ```ini
 [pytest]
@@ -357,9 +356,9 @@ markers =
     django: marks tests as requiring Django
 ```
 
-## 模拟和补丁
+## モックとパッチ
 
-### 模拟函数
+### 関数のモック
 
 ```python
 from unittest.mock import patch, Mock
@@ -375,7 +374,7 @@ def test_with_mock(api_call_mock):
     assert result["status"] == "success"
 ```
 
-### 模拟返回值
+### 戻り値のモック
 
 ```python
 @patch("mypackage.Database.connect")
@@ -389,7 +388,7 @@ def test_database_connection(connect_mock):
     connect_mock.assert_called_once_with("localhost")
 ```
 
-### 模拟异常
+### 例外のモック
 
 ```python
 @patch("mypackage.api_call")
@@ -403,7 +402,7 @@ def test_api_error_handling(api_call_mock):
     api_call_mock.assert_called_once()
 ```
 
-### 模拟上下文管理器
+### コンテキストマネージャのモック
 
 ```python
 @patch("builtins.open", new_callable=mock_open)
@@ -417,7 +416,7 @@ def test_file_reading(mock_file):
     assert result == "file content"
 ```
 
-### 使用 Autospec
+### Autospec使用
 
 ```python
 @patch("mypackage.DBConnection", autospec=True)
@@ -430,7 +429,7 @@ def test_autospec(db_mock):
     db_mock.assert_called_once()
 ```
 
-### 模拟类实例
+### クラスインスタンスのモック
 
 ```python
 class TestUserService:
@@ -446,7 +445,7 @@ class TestUserService:
         repo_mock.return_value.save.assert_called_once()
 ```
 
-### 模拟属性
+### プロパティのモック
 
 ```python
 @pytest.fixture
@@ -463,9 +462,9 @@ def test_with_mock_config(mock_config):
     assert mock_config.api_key == "test-key"
 ```
 
-## 测试异步代码
+## 非同期コードのテスト
 
-### 使用 pytest-asyncio 进行异步测试
+### pytest-asyncioを使用した非同期テスト
 
 ```python
 import pytest
@@ -483,7 +482,7 @@ async def test_async_with_fixture(async_client):
     assert response.status_code == 200
 ```
 
-### 异步夹具
+### 非同期フィクスチャ
 
 ```python
 @pytest.fixture
@@ -500,7 +499,7 @@ async def test_api_endpoint(async_client):
     assert response.status_code == 200
 ```
 
-### 模拟异步函数
+### 非同期関数のモック
 
 ```python
 @pytest.mark.asyncio
@@ -515,9 +514,9 @@ async def test_async_mock(api_call_mock):
     assert result["status"] == "ok"
 ```
 
-## 测试异常
+## 例外のテスト
 
-### 测试预期异常
+### 期待される例外のテスト
 
 ```python
 def test_divide_by_zero():
@@ -531,7 +530,7 @@ def test_custom_exception():
         validate_input("invalid")
 ```
 
-### 测试异常属性
+### 例外属性のテスト
 
 ```python
 def test_exception_with_details():
@@ -543,9 +542,9 @@ def test_exception_with_details():
     assert "error" in str(exc_info.value)
 ```
 
-## 测试副作用
+## 副作用のテスト
 
-### 测试文件操作
+### ファイル操作のテスト
 
 ```python
 import tempfile
@@ -564,7 +563,7 @@ def test_file_processing():
         os.unlink(temp_path)
 ```
 
-### 使用 pytest 的 tmp\_path 夹具进行测试
+### pytestのtmp_pathフィクスチャを使用したテスト
 
 ```python
 def test_with_tmp_path(tmp_path):
@@ -577,7 +576,7 @@ def test_with_tmp_path(tmp_path):
     # tmp_path automatically cleaned up
 ```
 
-### 使用 tmpdir 夹具进行测试
+### tmpdirフィクスチャを使用したテスト
 
 ```python
 def test_with_tmpdir(tmpdir):
@@ -589,29 +588,29 @@ def test_with_tmpdir(tmpdir):
     assert result == "data"
 ```
 
-## 测试组织
+## テストの整理
 
-### 目录结构
+### ディレクトリ構造
 
 ```
 tests/
-├── conftest.py                 # 共享 fixtures
+├── conftest.py                 # 共有フィクスチャ
 ├── __init__.py
-├── unit/                       # 单元测试
+├── unit/                       # ユニットテスト
 │   ├── __init__.py
 │   ├── test_models.py
 │   ├── test_utils.py
 │   └── test_services.py
-├── integration/                # 集成测试
+├── integration/                # 統合テスト
 │   ├── __init__.py
 │   ├── test_api.py
 │   └── test_database.py
-└── e2e/                        # 端到端测试
+└── e2e/                        # エンドツーエンドテスト
     ├── __init__.py
     └── test_user_flow.py
 ```
 
-### 测试类
+### テストクラス
 
 ```python
 class TestUserService:
@@ -634,33 +633,33 @@ class TestUserService:
         assert not self.service.user_exists(1)
 ```
 
-## 最佳实践
+## ベストプラクティス
 
-### 应该做
+### すべきこと
 
-* **遵循 TDD**：在代码之前编写测试（红-绿-重构）
-* **测试单一事物**：每个测试应验证一个单一行为
-* **使用描述性名称**：`test_user_login_with_invalid_credentials_fails`
-* **使用夹具**：用夹具消除重复
-* **模拟外部依赖**：不要依赖外部服务
-* **测试边界情况**：空输入、None 值、边界条件
-* **目标 80%+ 覆盖率**：关注关键路径
-* **保持测试快速**：使用标记来分离慢速测试
+- **TDDに従う**: コードの前にテストを書く（赤-緑-リファクタリング）
+- **一つのことをテスト**: 各テストは単一の動作を検証すべき
+- **説明的な名前を使用**: `test_user_login_with_invalid_credentials_fails`
+- **フィクスチャを使用**: フィクスチャで重複を排除
+- **外部依存をモック**: 外部サービスに依存しない
+- **エッジケースをテスト**: 空の入力、None値、境界条件
+- **80%以上のカバレッジを目指す**: クリティカルパスに焦点を当てる
+- **テストを高速に保つ**: マークを使用して遅いテストを分離
 
-### 不要做
+### してはいけないこと
 
-* **不要测试实现**：测试行为，而非内部实现
-* **不要在测试中使用复杂的条件语句**：保持测试简单
-* **不要忽略测试失败**：所有测试必须通过
-* **不要测试第三方代码**：相信库能正常工作
-* **不要在测试之间共享状态**：测试应该是独立的
-* **不要在测试中捕获异常**：使用 `pytest.raises`
-* **不要使用 print 语句**：使用断言和 pytest 输出
-* **不要编写过于脆弱的测试**：避免过度具体的模拟
+- **実装をテストしない**: 内部ではなく動作をテスト
+- **テストで複雑な条件文を使用しない**: テストをシンプルに保つ
+- **テスト失敗を無視しない**: すべてのテストは通過する必要がある
+- **サードパーティコードをテストしない**: ライブラリが機能することを信頼
+- **テスト間で状態を共有しない**: テストは独立すべき
+- **テストで例外をキャッチしない**: `pytest.raises`を使用
+- **print文を使用しない**: アサーションとpytestの出力を使用
+- **脆弱すぎるテストを書かない**: 過度に具体的なモックを避ける
 
-## 常见模式
+## 一般的なパターン
 
-### 测试 API 端点 (FastAPI/Flask)
+### APIエンドポイントのテスト（FastAPI/Flask）
 
 ```python
 @pytest.fixture
@@ -682,7 +681,7 @@ def test_create_user(client):
     assert response.json["name"] == "Alice"
 ```
 
-### 测试数据库操作
+### データベース操作のテスト
 
 ```python
 @pytest.fixture
@@ -703,7 +702,7 @@ def test_create_user(db_session):
     assert retrieved.email == "alice@example.com"
 ```
 
-### 测试类方法
+### クラスメソッドのテスト
 
 ```python
 class TestCalculator:
@@ -719,7 +718,7 @@ class TestCalculator:
             calculator.divide(10, 0)
 ```
 
-## pytest 配置
+## pytest設定
 
 ### pytest.ini
 
@@ -762,7 +761,7 @@ markers = [
 ]
 ```
 
-## 运行测试
+## テストの実行
 
 ```bash
 # Run all tests
@@ -799,18 +798,18 @@ pytest -k "test_user"
 pytest --pdb
 ```
 
-## 快速参考
+## クイックリファレンス
 
-| 模式 | 用法 |
+| パターン | 使用法 |
 |---------|-------|
-| `pytest.raises()` | 测试预期异常 |
-| `@pytest.fixture()` | 创建可重用的测试夹具 |
-| `@pytest.mark.parametrize()` | 使用多个输入运行测试 |
-| `@pytest.mark.slow` | 标记慢速测试 |
-| `pytest -m "not slow"` | 跳过慢速测试 |
-| `@patch()` | 模拟函数和类 |
-| `tmp_path` 夹具 | 自动临时目录 |
-| `pytest --cov` | 生成覆盖率报告 |
-| `assert` | 简单且可读的断言 |
+| `pytest.raises()` | 期待される例外をテスト |
+| `@pytest.fixture()` | 再利用可能なテストフィクスチャを作成 |
+| `@pytest.mark.parametrize()` | 複数の入力でテストを実行 |
+| `@pytest.mark.slow` | 遅いテストをマーク |
+| `pytest -m "not slow"` | 遅いテストをスキップ |
+| `@patch()` | 関数とクラスをモック |
+| `tmp_path`フィクスチャ | 自動一時ディレクトリ |
+| `pytest --cov` | カバレッジレポートを生成 |
+| `assert` | シンプルで読みやすいアサーション |
 
-**记住**：测试也是代码。保持它们干净、可读且可维护。好的测试能发现错误；优秀的测试能预防错误。
+**覚えておいてください**: テストもコードです。それらをクリーンで、読みやすく、保守可能に保ちましょう。良いテストはバグをキャッチし、優れたテストはそれらを防ぎます。

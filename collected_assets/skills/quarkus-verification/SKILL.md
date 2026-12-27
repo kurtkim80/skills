@@ -1,23 +1,23 @@
 ---
 name: quarkus-verification
-description: "Verification loop for Quarkus projects: build, static analysis, tests with coverage, security scans, native compilation, and diff review before release or PR."
+description: Quarkusプロジェクト検証ループ：ビルド、静的分析、カバレッジ付きテスト、セキュリティスキャン、ネイティブコンパイル、本番環境またはPR前の差分レビュー。
 origin: ECC
 ---
 
-# Quarkus Doğrulama Döngüsü
+# Quarkus Verification Loop
 
-PR'lardan önce, büyük değişikliklerden sonra ve deployment öncesi çalıştırın.
+PR、メジャー変更後、および本番前に実行します。
 
-## Ne Zaman Aktif Edilir
+## When to Activate
 
-- Quarkus servisi için pull request açmadan önce
-- Büyük refactoring veya bağımlılık yükseltmelerinden sonra
-- Staging veya production için deployment öncesi doğrulama
-- Tam build → lint → test → güvenlik taraması → native derleme pipeline'ı çalıştırma
-- Test kapsamının eşikleri karşıladığını doğrulama (%80+)
-- Native image uyumluluğunu test etme
+- Quarkusサービスのプルリクエスト開始前
+- メジャーリファクタリングまたは依存関係アップグレード後
+- ステージング本番環境前のプリデプロイメント検証
+- フル ビルド → リント → テスト → セキュリティスキャン → ネイティブコンパイルパイプライン実行
+- テストカバレッジが閾値を満たす（80%以上）ことを検証
+- ネイティブイメージ互換性テスト
 
-## Faz 1: Build
+## Phase 1: Build
 
 ```bash
 # Maven
@@ -27,9 +27,9 @@ mvn clean verify -DskipTests
 ./gradlew clean assemble -x test
 ```
 
-Build başarısız olursa, durdurun ve derleme hatalarını düzeltin.
+ビルド失敗時は停止してコンパイルエラーを修正します。
 
-## Faz 2: Static Analiz
+## Phase 2: Static Analysis
 
 ### Checkstyle, PMD, SpotBugs (Maven)
 
@@ -37,7 +37,7 @@ Build başarısız olursa, durdurun ve derleme hatalarını düzeltin.
 mvn checkstyle:check pmd:check spotbugs:check
 ```
 
-### SonarQube (yapılandırılmışsa)
+### SonarQube (if configured)
 
 ```bash
 mvn sonar:sonar \
@@ -46,33 +46,33 @@ mvn sonar:sonar \
   -Dsonar.login=${SONAR_TOKEN}
 ```
 
-### Ele Alınacak Yaygın Sorunlar
+### Common Issues to Address
 
-- Kullanılmayan import'lar veya değişkenler
-- Karmaşık metodlar (yüksek cyclomatic complexity)
-- Potansiyel null pointer dereference'ları
-- SpotBugs tarafından işaretlenen güvenlik sorunları
+- 未使用のインポートまたは変数
+- 複雑なメソッド（高い環状複雑度）
+- 潜在的なnullポインター逆参照
+- SpotBugsでフラグが立つセキュリティ問題
 
-## Faz 3: Testler + Kapsam
+## Phase 3: Tests + Coverage
 
 ```bash
-# Tüm testleri çalıştır
+# 全テスト実行
 mvn clean test
 
-# Kapsam raporu oluştur
+# カバレッジレポート生成
 mvn jacoco:report
 
-# Kapsam eşiğini zorla (%80)
+# カバレッジ閾値を強制（80%）
 mvn jacoco:check
 
-# Veya Gradle ile
+# またはGradleで
 ./gradlew test jacocoTestReport jacocoTestCoverageVerification
 ```
 
-### Test Kategorileri
+### Test Categories
 
-#### Unit Testler
-Mock'lanmış bağımlılıklarla servis mantığını test edin:
+#### Unit Tests
+モック化された依存関係でサービスロジックテスト：
 
 ```java
 @ExtendWith(MockitoExtension.class)
@@ -84,7 +84,7 @@ class UserServiceTest {
   void createUser_validInput_returnsUser() {
     var dto = new CreateUserDto("Alice", "alice@example.com");
 
-    // Panache persist() void döndürür — doNothing + verify kullanın
+    // Panacheのpersist()はvoid — doNothing + verifyを使用
     doNothing().when(userRepository).persist(any(User.class));
 
     User result = userService.create(dto);
@@ -95,8 +95,8 @@ class UserServiceTest {
 }
 ```
 
-#### Entegrasyon Testleri
-Gerçek veritabanıyla (Testcontainers) test edin:
+#### Integration Tests
+実データベース（Testcontainers）でテスト：
 
 ```java
 @QuarkusTest
@@ -122,8 +122,8 @@ class UserRepositoryIntegrationTest {
 }
 ```
 
-#### API Testleri
-REST Assured ile REST endpoint'lerini test edin:
+#### API Tests
+REST Assured でRESTエンドポイントテスト：
 
 ```java
 @QuarkusTest
@@ -156,34 +156,34 @@ class UserResourceTest {
 }
 ```
 
-### Kapsam Raporu
+### Coverage Report
 
-Ayrıntılı kapsam için `target/site/jacoco/index.html` sayfasını kontrol edin:
-- Genel satır kapsamı (hedef: %80+)
-- Branch kapsamı (hedef: %70+)
-- Kapsanmamış kritik yolları belirleyin
+詳細なカバレッジに対して`target/site/jacoco/index.html`を確認：
+- 全行カバレッジ（目標：80%以上）
+- ブランチカバレッジ（目標：70%以上）
+- カバレッジされていない重要パスを特定
 
-## Faz 4: Güvenlik Taraması
+## Phase 4: Security Scanning
 
-### Bağımlılık Güvenlik Açıkları (Maven)
+### Dependency Vulnerabilities (Maven)
 
 ```bash
 mvn org.owasp:dependency-check-maven:check
 ```
 
-CVE'ler için `target/dependency-check-report.html` raporunu inceleyin.
+CVEについて `target/dependency-check-report.html` を確認。
 
-### Quarkus Güvenlik Denetimi
+### Quarkus Security Audit
 
 ```bash
-# Güvenlik açığı olan extension'ları kontrol et
+# 脆弱な拡張機能をチェック
 mvn quarkus:audit
 
-# Tüm extension'ları listele
+# 全拡張機能をリスト
 mvn quarkus:list-extensions
 ```
 
-### OWASP ZAP (API Güvenlik Testi)
+### OWASP ZAP (API Security Testing)
 
 ```bash
 docker run -t ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py \
@@ -191,52 +191,52 @@ docker run -t ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py \
   -f openapi
 ```
 
-### Yaygın Güvenlik Kontrolleri
+### Common Security Checks
 
-- [ ] Tüm gizli bilgiler ortam değişkenlerinde (kodda değil)
-- [ ] Tüm endpoint'lerde girdi doğrulama
-- [ ] Kimlik doğrulama/yetkilendirme yapılandırılmış
-- [ ] CORS düzgün yapılandırılmış
-- [ ] Güvenlik başlıkları ayarlanmış
-- [ ] Parolalar BCrypt ile hash'lenmiş
-- [ ] SQL injection koruması (parametreli sorgular)
-- [ ] Genel endpoint'lerde rate limiting
+- [ ] 全シークレットが環境変数（コード内ではない）
+- [ ] 全エンドポイントの入力検証
+- [ ] 認証/認可設定済み
+- [ ] CORS適切に設定
+- [ ] セキュリティヘッダー設定
+- [ ] BCryptでパスワードハッシュ化
+- [ ] SQLインジェクション保護（パラメータ化クエリ）
+- [ ] 公開エンドポイントのレート制限
 
-## Faz 5: Native Derleme
+## Phase 5: Native Compilation
 
-GraalVM native image uyumluluğunu test edin:
+GraalVM ネイティブイメージ互換性テスト：
 
 ```bash
-# Native executable oluştur
+# ネイティブ実行ファイルビルド
 mvn package -Dnative
 
-# Veya container ile
+# またはコンテナで
 mvn package -Dnative -Dquarkus.native.container-build=true
 
-# Native executable'ı test et
+# ネイティブ実行ファイルテスト
 ./target/*-runner
 
-# Temel smoke testleri çalıştır
+# 基本スモークテスト実行
 curl http://localhost:8080/q/health/live
 curl http://localhost:8080/q/health/ready
 ```
 
-### Native Image Sorun Giderme
+### Native Image Troubleshooting
 
-Yaygın sorunlar:
-- **Reflection**: Dinamik sınıflar için reflection yapılandırması ekleyin
-- **Resources**: `quarkus.native.resources.includes` ile kaynakları dahil edin
-- **JNI**: Native kütüphaneler kullanıyorsanız JNI sınıflarını kaydedin
+一般的な問題：
+- **Reflection**: 動的クラスのリフレクション設定追加
+- **Resources**: `quarkus.native.resources.includes`でリソース含める
+- **JNI**: ネイティブライブラリ使用時JNIクラス登録
 
-Örnek reflection yapılandırması:
+リフレクション設定例：
 ```java
 @RegisterForReflection(targets = {MyDynamicClass.class})
 public class ReflectionConfiguration {}
 ```
 
-## Faz 6: Performans Testi
+## Phase 6: Performance Testing
 
-### K6 ile Yük Testi
+### Load Testing with K6
 
 ```javascript
 // load-test.js
@@ -260,20 +260,20 @@ export default function () {
 }
 ```
 
-Çalıştırın:
+実行：
 ```bash
 k6 run load-test.js
 ```
 
-### İzlenecek Metrikler
+### Metrics to Monitor
 
-- Yanıt süresi (p50, p95, p99)
-- Throughput (istek/saniye)
-- Hata oranı
-- Bellek kullanımı
-- CPU kullanımı
+- レスポンスタイム（p50、p95、p99）
+- スループット（リクエスト/秒）
+- エラー率
+- メモリ使用量
+- CPU使用量
 
-## Faz 7: Sağlık Kontrolleri
+## Phase 7: Health Checks
 
 ```bash
 # Liveness
@@ -282,14 +282,14 @@ curl http://localhost:8080/q/health/live
 # Readiness
 curl http://localhost:8080/q/health/ready
 
-# Tüm sağlık kontrolleri
+# 全ヘルスチェック
 curl http://localhost:8080/q/health
 
-# Metrikler (etkinleştirilmişse)
+# メトリクス（有効な場合）
 curl http://localhost:8080/q/metrics
 ```
 
-Beklenen yanıtlar:
+期待されるレスポンス：
 ```json
 {
   "status": "UP",
@@ -302,24 +302,24 @@ Beklenen yanıtlar:
 }
 ```
 
-## Faz 8: Container Image Build
+## Phase 8: Container Image Build
 
 ```bash
-# Container image oluştur
+# コンテナイメージビルド
 mvn package -Dquarkus.container-image.build=true
 
-# Veya belirli registry ile
+# または特定のレジストリで
 mvn package \
   -Dquarkus.container-image.build=true \
   -Dquarkus.container-image.registry=docker.io \
   -Dquarkus.container-image.group=myorg \
   -Dquarkus.container-image.tag=1.0.0
 
-# Container'ı test et
+# コンテナテスト
 docker run -p 8080:8080 myorg/my-quarkus-app:1.0.0
 ```
 
-### Container Güvenlik Taraması
+### Container Security Scan
 
 ```bash
 # Trivy
@@ -329,103 +329,103 @@ trivy image myorg/my-quarkus-app:1.0.0
 grype myorg/my-quarkus-app:1.0.0
 ```
 
-## Faz 9: Yapılandırma Doğrulama
+## Phase 9: Configuration Validation
 
 ```bash
-# Tüm yapılandırma özelliklerini kontrol et
+# 全設定プロパティをチェック
 mvn quarkus:info
 
-# Tüm yapılandırma kaynaklarını listele
+# 全設定ソースをリスト
 curl http://localhost:8080/q/dev/io.quarkus.quarkus-vertx-http/config
 ```
 
-### Ortama Özgü Kontroller
+### Environment-Specific Checks
 
-- [ ] Veritabanı URL'leri ortam başına yapılandırılmış
-- [ ] Gizli bilgiler dışsallaştırılmış (Vault, ortam değişkenleri)
-- [ ] Loglama seviyeleri uygun
-- [ ] CORS origin'leri doğru ayarlanmış
-- [ ] Rate limiting yapılandırılmış
-- [ ] İzleme/tracing etkinleştirilmiş
+- [ ] データベースURLが環境ごとに設定
+- [ ] シークレットが外部化（Vault、環境変数）
+- [ ] ロギングレベルが適切
+- [ ] CORS origins が正しく設定
+- [ ] レート制限を設定
+- [ ] モニタリング/トレーシング有効化
 
-## Faz 10: Dokümantasyon İncelemesi
+## Phase 10: Documentation Review
 
-- [ ] OpenAPI/Swagger dokümanları güncel (`/q/swagger-ui`)
-- [ ] README kurulum talimatlarını içeriyor
-- [ ] API değişiklikleri belgelenmiş
-- [ ] Breaking change'ler için migration rehberi
-- [ ] Yapılandırma özellikleri belgelenmiş
+- [ ] OpenAPI/Swaggerドキュメント最新（`/q/swagger-ui`）
+- [ ] READMEにセットアップ説明有り
+- [ ] APIの変更が文書化
+- [ ] 互換性破壊の変更にマイグレーションガイド
+- [ ] 設定プロパティが文書化
 
-OpenAPI spec oluşturun:
+OpenAPI spec生成：
 ```bash
 curl http://localhost:8080/q/openapi -o openapi.json
 ```
 
-## Doğrulama Kontrol Listesi
+## Verification Checklist
 
-### Kod Kalitesi
-- [ ] Build uyarısız geçiyor
-- [ ] Static analiz temiz (yüksek/orta sorun yok)
-- [ ] Kod ekip kurallarını takip ediyor
-- [ ] PR'da yorum satırına alınmış kod veya TODO yok
+### Code Quality
+- [ ] ビルドが警告なしで成功
+- [ ] 静的分析がクリーン（高/中レベル問題なし）
+- [ ] コードがチーム規則に従う
+- [ ] PRにコメント・TODOなし
 
-### Test
-- [ ] Tüm testler geçiyor
-- [ ] Kod kapsamı ≥ %80
-- [ ] Gerçek veritabanıyla entegrasyon testleri
-- [ ] Güvenlik testleri geçiyor
-- [ ] Performans kabul edilebilir sınırlar içinde
+### Testing
+- [ ] 全テスト成功
+- [ ] コードカバレッジ ≥ 80%
+- [ ] 実データベースでの統合テスト
+- [ ] セキュリティテスト成功
+- [ ] パフォーマンスが許容範囲内
 
-### Güvenlik
-- [ ] Bağımlılık güvenlik açığı yok
-- [ ] Kimlik doğrulama/yetkilendirme test edilmiş
-- [ ] Girdi doğrulama tamamlanmış
-- [ ] Gizli bilgiler kaynak kodda değil
-- [ ] Güvenlik başlıkları yapılandırılmış
+### Security
+- [ ] 依存関係の脆弱性なし
+- [ ] 認証/認可テスト済み
+- [ ] 入力検証が完全
+- [ ] シークレットがソースコードに無い
+- [ ] セキュリティヘッダー設定済み
 
 ### Deployment
-- [ ] Native derleme başarılı
-- [ ] Container image oluşturuluyor
-- [ ] Sağlık kontrolleri doğru yanıt veriyor
-- [ ] Hedef ortam için yapılandırma geçerli
+- [ ] ネイティブコンパイル成功
+- [ ] コンテナイメージビルド成功
+- [ ] ヘルスチェック正しく動作
+- [ ] ターゲット環境の設定が有効
 
 ### Native Image
-- [ ] Native executable oluşturuluyor
-- [ ] Native testler geçiyor
-- [ ] Başlangıç süresi < 100ms
-- [ ] Bellek ayak izi kabul edilebilir
+- [ ] ネイティブ実行ファイルビルド成功
+- [ ] ネイティブテスト成功
+- [ ] 起動時間 < 100ms
+- [ ] メモリフットプリント許容範囲
 
-## Otomatik Doğrulama Script'i
+## Automated Verification Script
 
 ```bash
 #!/bin/bash
 set -e
 
-echo "=== Faz 1: Build ==="
+echo "=== Phase 1: Build ==="
 mvn clean verify -DskipTests
 
-echo "=== Faz 2: Static Analiz ==="
+echo "=== Phase 2: Static Analysis ==="
 mvn checkstyle:check pmd:check spotbugs:check
 
-echo "=== Faz 3: Testler + Kapsam ==="
+echo "=== Phase 3: Tests + Coverage ==="
 mvn test jacoco:report jacoco:check
 
-echo "=== Faz 4: Güvenlik Taraması ==="
+echo "=== Phase 4: Security Scan ==="
 mvn org.owasp:dependency-check-maven:check
 
-echo "=== Faz 5: Native Derleme ==="
+echo "=== Phase 5: Native Compilation ==="
 mvn package -Dnative -Dquarkus.native.container-build=true
 
-echo "=== Tüm Fazlar Tamamlandı ==="
-echo "Raporları inceleyin:"
-echo "  - Kapsam: target/site/jacoco/index.html"
-echo "  - Güvenlik: target/dependency-check-report.html"
+echo "=== All Phases Complete ==="
+echo "Review reports:"
+echo "  - Coverage: target/site/jacoco/index.html"
+echo "  - Security: target/dependency-check-report.html"
 echo "  - Native: target/*-runner"
 ```
 
-## CI/CD Entegrasyonu
+## CI/CD Integration
 
-### GitHub Actions Örneği
+### GitHub Actions Example
 
 ```yaml
 name: Verification
@@ -466,15 +466,15 @@ jobs:
           files: target/site/jacoco/jacoco.xml
 ```
 
-## En İyi Uygulamalar
+## Best Practices
 
-- Her PR öncesi doğrulama döngüsünü çalıştırın
-- CI/CD pipeline'ında otomatize edin
-- Sorunları hemen düzeltin; borç biriktirmeyin
-- Kapsamı %80'in üzerinde tutun
-- Bağımlılıkları düzenli olarak güncelleyin
-- Native derlemeyi periyodik olarak test edin
-- Performans trendlerini izleyin
-- Breaking change'leri belgeleyin
-- Güvenlik tarama sonuçlarını inceleyin
-- Her ortam için yapılandırmayı doğrulayın
+- 全PRの前に検証ループ実行
+- CI/CDパイプラインで自動化
+- 問題は即座に修正、債務を溜めない
+- カバレッジを80%以上に保つ
+- 依存関係を定期的にアップデート
+- 定期的にネイティブコンパイルテスト
+- パフォーマンストレンドを監視
+- 互換性破壊の変更を文書化
+- セキュリティスキャン結果をレビュー
+- 環境ごとに設定を検証

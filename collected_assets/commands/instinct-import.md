@@ -1,117 +1,142 @@
 ---
 name: instinct-import
-description: 从文件或URL导入本能到项目/全局作用域
+description: チームメイト、Skill Creator、その他のソースからインスティンクトをインポート
 command: true
 ---
 
-# 本能导入命令
+# インスティンクトインポートコマンド
 
-## 实现
+## 実装
 
-使用插件根路径运行本能 CLI：
+プラグインルートパスを使用してインスティンクトCLIを実行します:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7] [--scope project|global]
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7]
 ```
 
-或者，如果 `CLAUDE_PLUGIN_ROOT` 未设置（手动安装）：
+または、`CLAUDE_PLUGIN_ROOT` が設定されていない場合（手動インストール）:
 
 ```bash
 python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py import <file-or-url>
 ```
 
-从本地文件路径或 HTTP(S) URL 导入本能。
+以下のソースからインスティンクトをインポートできます:
+- チームメイトのエクスポート
+- Skill Creator（リポジトリ分析）
+- コミュニティコレクション
+- 以前のマシンのバックアップ
 
-## 用法
+## 使用方法
 
 ```
 /instinct-import team-instincts.yaml
 /instinct-import https://github.com/org/repo/instincts.yaml
-/instinct-import team-instincts.yaml --dry-run
-/instinct-import team-instincts.yaml --scope global --force
+/instinct-import --from-skill-creator acme/webapp
 ```
 
-## 执行步骤
+## 実行内容
 
-1. 获取本能文件（本地路径或 URL）
-2. 解析并验证格式
-3. 检查与现有本能的重复项
-4. 合并或添加新本能
-5. 保存到继承的本能目录：
-   * 项目范围：`~/.claude/homunculus/projects/<project-id>/instincts/inherited/`
-   * 全局范围：`~/.claude/homunculus/instincts/inherited/`
+1. インスティンクトファイルを取得（ローカルパスまたはURL）
+2. 形式を解析して検証
+3. 既存のインスティンクトとの重複をチェック
+4. 新しいインスティンクトをマージまたは追加
+5. `~/.claude/homunculus/instincts/inherited/` に保存
 
-## 导入过程
+## インポートプロセス
 
 ```
- 从 team-instincts.yaml 导入本能
+ instinctsをインポート中: team-instincts.yaml
 ================================================
 
-发现 12 个待导入的本能。
+12件のinstinctsが見つかりました。
 
-正在分析冲突...
+競合を分析中...
 
-## 新本能 (8)
-这些将被添加：
-  ✓ use-zod-validation (置信度: 0.7)
-  ✓ prefer-named-exports (置信度: 0.65)
-  ✓ test-async-functions (置信度: 0.8)
+## 新規instincts (8)
+以下が追加されます:
+  ✓ use-zod-validation (confidence: 0.7)
+  ✓ prefer-named-exports (confidence: 0.65)
+  ✓ test-async-functions (confidence: 0.8)
   ...
 
-## 重复本能 (3)
-已存在类似本能：
+## 重複instincts (3)
+類似のinstinctsが既に存在:
   WARNING: prefer-functional-style
-     本地: 0.8 置信度, 12 次观察
-     导入: 0.7 置信度
-     → 保留本地 (置信度更高)
+     ローカル: 信頼度0.8, 12回の観測
+     インポート: 信頼度0.7
+     → ローカルを保持 (信頼度が高い)
 
   WARNING: test-first-workflow
-     本地: 0.75 置信度
-     导入: 0.9 置信度
-     → 更新为导入 (置信度更高)
+     ローカル: 信頼度0.75
+     インポート: 信頼度0.9
+     → インポートに更新 (信頼度が高い)
 
-导入 8 个新的，更新 1 个？
+## 競合instincts (1)
+ローカルのinstinctsと矛盾:
+  FAIL: use-classes-for-services
+     競合: avoid-classes
+     → スキップ (手動解決が必要)
+
+---
+8件を新規追加、1件を更新、3件をスキップしますか?
 ```
 
-## 合并行为
+## マージ戦略
 
-当导入一个已存在 ID 的本能时：
+### 重複の場合
+既存のインスティンクトと一致するインスティンクトをインポートする場合:
+- **高い信頼度が優先**: より高い信頼度を持つ方を保持
+- **証拠をマージ**: 観察回数を結合
+- **タイムスタンプを更新**: 最近検証されたものとしてマーク
 
-* 置信度更高的导入会成为更新候选
-* 置信度相等或更低的导入将被跳过
-* 除非使用 `--force`，否则需要用户确认
+### 競合の場合
+既存のインスティンクトと矛盾するインスティンクトをインポートする場合:
+- **デフォルトでスキップ**: 競合するインスティンクトはインポートしない
+- **レビュー用にフラグ**: 両方を注意が必要としてマーク
+- **手動解決**: ユーザーがどちらを保持するか決定
 
-## 来源追踪
+## ソーストラッキング
 
-导入的本能被标记为：
-
+インポートされたインスティンクトは以下のようにマークされます:
 ```yaml
-source: inherited
-scope: project
+source: "inherited"
 imported_from: "team-instincts.yaml"
-project_id: "a1b2c3d4e5f6"
-project_name: "my-project"
+imported_at: "2025-01-22T10:30:00Z"
+original_source: "session-observation"  # or "repo-analysis"
 ```
 
-## 标志
+## Skill Creator統合
 
-* `--dry-run`：仅预览而不导入
-* `--force`：跳过确认提示
-* `--min-confidence <n>`：仅导入高于阈值的本能
-* `--scope <project|global>`：选择目标范围（默认：`project`）
-
-## 输出
-
-导入后：
+Skill Creatorからインポートする場合:
 
 ```
-PASS: 导入完成！
+/instinct-import --from-skill-creator acme/webapp
+```
 
-新增：8 项本能
-更新：1 项本能
-跳过：3 项本能（已存在同等或更高置信度的版本）
+これにより、リポジトリ分析から生成されたインスティンクトを取得します:
+- ソース: `repo-analysis`
+- 初期信頼度が高い（0.7以上）
+- ソースリポジトリにリンク
 
-新本能已保存至：~/.claude/homunculus/instincts/inherited/
+## フラグ
 
-运行 /instinct-status 以查看所有本能。
+- `--dry-run`: インポートせずにプレビュー
+- `--force`: 競合があってもインポート
+- `--merge-strategy <higher|local|import>`: 重複の処理方法
+- `--from-skill-creator <owner/repo>`: Skill Creator分析からインポート
+- `--min-confidence <n>`: 閾値以上のインスティンクトのみをインポート
+
+## 出力
+
+インポート後:
+```
+PASS: インポート完了!
+
+追加: 8件のinstincts
+更新: 1件のinstinct
+スキップ: 3件のinstincts (2件の重複, 1件の競合)
+
+新規instinctsの保存先: ~/.claude/homunculus/instincts/inherited/
+
+/instinct-statusを実行してすべてのinstinctsを確認できます。
 ```

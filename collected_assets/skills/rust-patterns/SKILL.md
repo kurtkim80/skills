@@ -1,29 +1,29 @@
 ---
 name: rust-patterns
-description: 地道的Rust模式、所有权、错误处理、特质、并发，以及构建安全、高性能应用程序的最佳实践。
+description: 慣用的なRustパターン、所有権、エラー処理、トレイト、並行処理、および安全で高性能なアプリケーションを構築するためのベストプラクティス。
 origin: ECC
 ---
 
-# Rust 开发模式
+# Rust 開発パターン
 
-构建安全、高性能且可维护应用程序的惯用 Rust 模式和最佳实践。
+安全で高性能かつ保守性の高いアプリケーションを構築するための慣用的なRustパターンとベストプラクティス。
 
-## 何时使用
+## 使用場面
 
-* 编写新的 Rust 代码时
-* 评审 Rust 代码时
-* 重构现有 Rust 代码时
-* 设计 crate 结构和模块布局时
+* 新しいRustコードを書く場合
+* Rustコードをレビューする場合
+* 既存のRustコードをリファクタリングする場合
+* クレート構造とモジュールレイアウトを設計する場合
 
-## 工作原理
+## 動作原理
 
-此技能在六个关键领域强制执行惯用的 Rust 约定：所有权和借用，用于在编译时防止数据竞争；`Result`/`?` 错误传播，库使用 `thiserror` 而应用程序使用 `anyhow`；枚举和穷尽模式匹配，使非法状态无法表示；用于零成本抽象的 trait 和泛型；通过 `Arc<Mutex<T>>`、通道和 async/await 实现的安全并发；以及按领域组织的最小化 `pub` 接口。
+このスキルは6つの重要な領域で慣用的なRustの規約を強制する：コンパイル時のデータ競合防止のための所有権と借用、ライブラリでは`thiserror`、アプリケーションでは`anyhow`を使用した`Result`/`?`エラー伝播、不正な状態を表現不可能にする列挙型と完全パターンマッチング、ゼロコスト抽象化のためのトレイトとジェネリクス、`Arc<Mutex<T>>`、チャンネル、async/awaitによる安全な並行処理、ドメインで整理された最小化された`pub`インターフェース。
 
-## 核心原则
+## コア原則
 
-### 1. 所有权和借用
+### 1. 所有権と借用
 
-Rust 的所有权系统在编译时防止数据竞争和内存错误。
+Rustの所有権システムはコンパイル時にデータ競合とメモリエラーを防ぐ。
 
 ```rust
 // Good: Pass references when you don't need ownership
@@ -43,7 +43,7 @@ fn process_bad(data: &Vec<u8>) -> usize {
 }
 ```
 
-### 使用 `Cow` 实现灵活的所有权
+### 柔軟な所有権のための `Cow` の使用
 
 ```rust
 use std::borrow::Cow;
@@ -57,9 +57,9 @@ fn normalize(input: &str) -> Cow<'_, str> {
 }
 ```
 
-## 错误处理
+## エラー処理
 
-### 使用 `Result` 和 `?` —— 切勿在生产环境中使用 `unwrap()`
+### `Result` と `?` を使用する——本番環境では `unwrap()` を絶対に使わない
 
 ```rust
 // Good: Propagate errors with context
@@ -80,7 +80,7 @@ fn load_config_bad(path: &str) -> Config {
 }
 ```
 
-### 库错误使用 `thiserror`，应用程序错误使用 `anyhow`
+### ライブラリエラーには `thiserror`、アプリケーションエラーには `anyhow`
 
 ```rust
 // Library code: structured, typed errors
@@ -108,7 +108,7 @@ fn run() -> Result<()> {
 }
 ```
 
-### 优先使用 `Option` 组合子而非嵌套匹配
+### ネストしたマッチの代わりに `Option` コンビネーターを優先する
 
 ```rust
 // Good: Combinator chain
@@ -129,9 +129,9 @@ fn find_user_email_bad(users: &[User], id: u64) -> Option<String> {
 }
 ```
 
-## 枚举和模式匹配
+## 列挙型とパターンマッチング
 
-### 将状态建模为枚举
+### 状態を列挙型としてモデル化する
 
 ```rust
 // Good: Impossible states are unrepresentable
@@ -154,7 +154,7 @@ fn handle(state: &ConnectionState) {
 }
 ```
 
-### 穷尽匹配 —— 业务逻辑中不使用通配符
+### 完全マッチング——ビジネスロジックではワイルドカードを使わない
 
 ```rust
 // Good: Handle every variant explicitly
@@ -172,9 +172,9 @@ match command {
 }
 ```
 
-## Trait 和泛型
+## トレイトとジェネリクス
 
-### 接受泛型，返回具体类型
+### ジェネリックを受け取り、具体的な型を返す
 
 ```rust
 // Good: Generic input, concrete output
@@ -190,7 +190,7 @@ fn process<T: Display + Send + 'static>(item: T) -> String {
 }
 ```
 
-### 使用 Trait 对象进行动态分发
+### 動的ディスパッチにトレイトオブジェクトを使用する
 
 ```rust
 // Use when you need heterogeneous collections or plugin systems
@@ -208,7 +208,7 @@ fn fast_process<H: Handler>(handler: &H, request: &Request) -> Response {
 }
 ```
 
-### 使用 Newtype 模式确保类型安全
+### 型安全のためにNewTypeパターンを使用する
 
 ```rust
 // Good: Distinct types prevent mixing up arguments
@@ -226,9 +226,9 @@ fn get_order_bad(user_id: u64, order_id: u64) -> Result<Order> {
 }
 ```
 
-## 结构体和数据建模
+## 構造体とデータモデリング
 
-### 使用构建器模式进行复杂构造
+### 複雑な構築にはビルダーパターンを使用する
 
 ```rust
 struct ServerConfig {
@@ -255,9 +255,9 @@ impl ServerConfigBuilder {
 // Usage: ServerConfig::builder("localhost", 8080).max_connections(200).build()
 ```
 
-## 迭代器和闭包
+## イテレーターとクロージャー
 
-### 优先使用迭代器链而非手动循环
+### 手動ループの代わりにイテレーターチェーンを優先する
 
 ```rust
 // Good: Declarative, lazy, composable
@@ -275,7 +275,7 @@ for user in &users {
 }
 ```
 
-### 使用带有类型注解的 `collect()`
+### 型注釈付きの `collect()` を使用する
 
 ```rust
 // Collect into different types
@@ -287,9 +287,9 @@ let combined: String = parts.iter().copied().collect();
 let parsed: Result<Vec<i32>, _> = strings.iter().map(|s| s.parse()).collect();
 ```
 
-## 并发
+## 並行処理
 
-### 使用 `Arc<Mutex<T>>` 处理共享可变状态
+### 共有可変状態には `Arc<Mutex<T>>` を使用する
 
 ```rust
 use std::sync::{Arc, Mutex};
@@ -308,7 +308,7 @@ for handle in handles {
 }
 ```
 
-### 使用通道进行消息传递
+### メッセージパッシングにチャンネルを使用する
 
 ```rust
 use std::sync::mpsc;
@@ -328,7 +328,7 @@ for msg in rx {
 }
 ```
 
-### 使用 Tokio 进行异步编程
+### Tokioを使用した非同期プログラミング
 
 ```rust
 use tokio::time::Duration;
@@ -361,9 +361,9 @@ async fn fetch_all(urls: Vec<String>) -> Vec<Result<String>> {
 }
 ```
 
-## 不安全代码
+## アンセーフコード
 
-### 何时可以使用 Unsafe
+### Unsafe を使用できる場合
 
 ```rust
 // Acceptable: FFI boundary with documented invariants (Rust 2024+)
@@ -379,7 +379,7 @@ unsafe fn widget_from_raw<'a>(ptr: *const Widget) -> &'a Widget {
 unsafe { slice.get_unchecked(index) }
 ```
 
-### 何时不可以使用 Unsafe
+### Unsafe を使用してはいけない場合
 
 ```rust
 // Bad: Using unsafe to bypass borrow checker
@@ -388,32 +388,32 @@ unsafe { slice.get_unchecked(index) }
 // Bad: Transmuting between unrelated types
 ```
 
-## 模块系统和 Crate 结构
+## モジュールシステムとクレート構造
 
-### 按领域组织，而非按类型
+### 型ではなくドメインで整理する
 
 ```text
 my_app/
 ├── src/
 │   ├── main.rs
 │   ├── lib.rs
-│   ├── auth/          # 领域模块
+│   ├── auth/          # ドメインモジュール
 │   │   ├── mod.rs
 │   │   ├── token.rs
 │   │   └── middleware.rs
-│   ├── orders/        # 领域模块
+│   ├── orders/        # ドメインモジュール
 │   │   ├── mod.rs
 │   │   ├── model.rs
 │   │   └── service.rs
-│   └── db/            # 基础设施
+│   └── db/            # インフラストラクチャ
 │       ├── mod.rs
 │       └── pool.rs
-├── tests/             # 集成测试
-├── benches/           # 基准测试
+├── tests/             # 統合テスト
+├── benches/           # ベンチマーク
 └── Cargo.toml
 ```
 
-### 可见性 —— 最小化暴露
+### 可視性——露出を最小化する
 
 ```rust
 // Good: pub(crate) for internal sharing
@@ -429,9 +429,9 @@ pub use auth::AuthMiddleware;
 pub fn internal_helper() {} // Should be pub(crate) or private
 ```
 
-## 工具集成
+## ツール統合
 
-### 基本命令
+### 基本コマンド
 
 ```bash
 # Build and check
@@ -455,22 +455,22 @@ cargo update             # Update dependencies
 cargo bench              # Run benchmarks
 ```
 
-## 快速参考：Rust 惯用法
+## クイックリファレンス：Rustのイディオム
 
-| 惯用法 | 描述 |
+| イディオム | 説明 |
 |-------|-------------|
-| 借用，而非克隆 | 传递 `&T`，除非需要所有权，否则不要克隆 |
-| 使非法状态无法表示 | 使用枚举仅对有效状态进行建模 |
-| `?` 优于 `unwrap()` | 传播错误，切勿在库/生产代码中恐慌 |
-| 解析，而非验证 | 在边界处将非结构化数据转换为类型化结构体 |
-| Newtype 用于类型安全 | 将基本类型包装在 newtype 中以防止参数错位 |
-| 优先使用迭代器而非循环 | 声明式链更清晰且通常更快 |
-| 对 Result 使用 `#[must_use]` | 确保调用者处理返回值 |
-| 使用 `Cow` 实现灵活的所有权 | 当借用足够时避免分配 |
-| 穷尽匹配 | 业务关键枚举不使用通配符 `_` |
-| 最小化 `pub` 接口 | 内部 API 使用 `pub(crate)` |
+| 借用、クローンではなく | 所有権が必要でなければ `&T` を渡し、クローンしない |
+| 不正な状態を表現不可能にする | 列挙型を使用して有効な状態のみをモデル化する |
+| `unwrap()` より `?` | エラーを伝播し、ライブラリ/本番コードでパニックしない |
+| 検証より解析 | 境界で非構造化データを型付き構造体に変換する |
+| 型安全のためのNewtype | 基本型をnewtypeでラップして引数の取り違えを防ぐ |
+| ループよりイテレーターを優先 | 宣言的なチェーンはより明確で通常より高速 |
+| Resultに `#[must_use]` を使用 | 呼び出し元が戻り値を処理することを保証する |
+| 柔軟な所有権のために `Cow` を使用 | 借用で十分な場合にアロケーションを避ける |
+| 完全マッチング | ビジネスクリティカルな列挙型でワイルドカード `_` を使わない |
+| `pub` インターフェースを最小化 | 内部APIには `pub(crate)` を使用 |
 
-## 应避免的反模式
+## 避けるべきアンチパターン
 
 ```rust
 // Bad: .unwrap() in production code
@@ -496,4 +496,4 @@ async fn bad_async() {
 }
 ```
 
-**请记住**：如果它能编译，那它很可能是正确的 —— 但前提是你要避免 `unwrap()`，最小化 `unsafe`，并让类型系统为你工作。
+**覚えておくこと**：コンパイルが通れば、おそらく正しい——ただし `unwrap()` を避け、`unsafe` を最小化し、型システムを活用することが前提。

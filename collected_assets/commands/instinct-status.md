@@ -1,57 +1,86 @@
 ---
 name: instinct-status
-description: 展示已学习的本能（项目+全局）并充满信心
+description: すべての学習済みインスティンクトと信頼度レベルを表示
 command: true
 ---
 
-# 本能状态命令
+# インスティンクトステータスコマンド
 
-显示当前项目学习到的本能以及全局本能，按领域分组。
+すべての学習済みインスティンクトを信頼度スコアとともに、ドメインごとにグループ化して表示します。
 
-## 实现
+## 実装
 
-以与 `hooks/hooks.json` 和其他斜杠命令（`/sessions`、`/skill-health`）
-相同的解析器运行本能 CLI——环境变量 → 标准安装 → 已知插件根 → 插件缓存 → 回退。
-这样可以避免当 `CLAUDE_PLUGIN_ROOT` 未设置而旧的
-`~/.claude/skills/continuous-learning-v2/` 目录仍然存在时发生的路径分歧 (#2037)。
+`hooks/hooks.json` および他のスラッシュコマンド（`/sessions`、`/skill-health`）
+と同じリゾルバ（環境変数 → 標準インストール → 既知のプラグインルート →
+プラグインキャッシュ → フォールバック）でインスティンクトCLIを実行します。
+これにより、`CLAUDE_PLUGIN_ROOT` が未設定で
+レガシーの `~/.claude/skills/continuous-learning-v2/` ディレクトリが
+残っているときに発生するパスの分岐を回避します (#2037)。
 
 ```bash
 ECC_ROOT="$(node -e "var r=(function(){var p=require('path'),f=require('fs'),o=require('os');var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var d=p.join(o.homedir(),'.claude');function L(x){try{return require(p.join(x,'scripts','lib','resolve-ecc-root')).resolveEccRoot()}catch(_){return null}}var r=L(d);if(r)return r;var s=['ecc','ecc@ecc','marketplaces/ecc','everything-claude-code','everything-claude-code@everything-claude-code','marketplaces/everything-claude-code'];for(var i=0;i<s.length;i++){r=L(p.join(d,'plugins',s[i]));if(r)return r}function D(x){try{return f.readdirSync(x,{withFileTypes:true}).filter(function(z){return z.isDirectory()}).map(function(z){return z.name})}catch(e){if(e.code==='ENOENT')return [];throw e}}var g=['ecc','everything-claude-code'];for(var j=0;j<g.length;j++){var c=p.join(d,'plugins','cache',g[j]);var O=D(c);for(var k=0;k<O.length;k++){var q=p.join(c,O[k]);var V=D(q);for(var m=0;m<V.length;m++){r=L(p.join(q,V[m]));if(r)return r}}}return d})();console.log(r)")" &&
 python3 "$ECC_ROOT/skills/continuous-learning-v2/scripts/instinct-cli.py" status
 ```
 
-## 用法
+## 使用方法
 
 ```
 /instinct-status
+/instinct-status --domain code-style
+/instinct-status --low-confidence
 ```
 
-## 操作步骤
+## 実行内容
 
-1. 检测当前项目上下文（git remote/路径哈希）
-2. 从 `~/.claude/homunculus/projects/<project-id>/instincts/` 读取项目本能
-3. 从 `~/.claude/homunculus/instincts/` 读取全局本能
-4. 合并并应用优先级规则（当ID冲突时，项目本能覆盖全局本能）
-5. 按领域分组显示，包含置信度条和观察统计数据
+1. `~/.claude/homunculus/instincts/personal/` からすべてのインスティンクトファイルを読み込む
+2. `~/.claude/homunculus/instincts/inherited/` から継承されたインスティンクトを読み込む
+3. ドメインごとにグループ化し、信頼度バーとともに表示
 
-## 输出格式
+## 出力形式
 
 ```
-============================================================
-  INSTINCT 状态 - 总计 12
-============================================================
+ instinctステータス
+==================
 
-  项目: my-app (a1b2c3d4e5f6)
-  项目 instincts: 8
-  全局 instincts:  4
+## コードスタイル (4 instincts)
 
-## 项目范围内 (my-app)
-  ### 工作流 (3)
-    ███████░░░  70%  grep-before-edit [project]
-              触发条件: 当修改代码时
+### prefer-functional-style
+トリガー: 新しい関数を書くとき
+アクション: クラスより関数型パターンを使用
+信頼度: ████████░░ 80%
+ソース: session-observation | 最終更新: 2025-01-22
 
-## 全局 (适用于所有项目)
-  ### 安全 (2)
-    █████████░  85%  validate-user-input [global]
-              触发条件: 当处理用户输入时
+### use-path-aliases
+トリガー: モジュールをインポートするとき
+アクション: 相対インポートの代わりに@/パスエイリアスを使用
+信頼度: ██████░░░░ 60%
+ソース: repo-analysis (github.com/acme/webapp)
+
+## テスト (2 instincts)
+
+### test-first-workflow
+トリガー: 新しい機能を追加するとき
+アクション: テストを先に書き、次に実装
+信頼度: █████████░ 90%
+ソース: session-observation
+
+## ワークフロー (3 instincts)
+
+### grep-before-edit
+トリガー: コードを変更するとき
+アクション: Grepで検索、Readで確認、次にEdit
+信頼度: ███████░░░ 70%
+ソース: session-observation
+
+---
+合計: 9 instincts (4個人, 5継承)
+オブザーバー: 実行中 (最終分析: 5分前)
 ```
+
+## フラグ
+
+- `--domain <name>`: ドメインでフィルタリング（code-style、testing、gitなど）
+- `--low-confidence`: 信頼度 < 0.5のインスティンクトのみを表示
+- `--high-confidence`: 信頼度 >= 0.7のインスティンクトのみを表示
+- `--source <type>`: ソースでフィルタリング（session-observation、repo-analysis、inherited）
+- `--json`: プログラムで使用するためにJSON形式で出力

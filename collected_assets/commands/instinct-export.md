@@ -1,40 +1,38 @@
 ---
 name: instinct-export
-description: 将项目/全局范围的本能导出到文件
+description: チームメイトや他のプロジェクトと共有するためにインスティンクトをエクスポート
 command: /instinct-export
 ---
 
-# 本能导出命令
+# インスティンクトエクスポートコマンド
 
-将本能导出为可共享的格式。非常适合：
+インスティンクトを共有可能な形式でエクスポートします。以下の用途に最適です:
+- チームメイトとの共有
+- 新しいマシンへの転送
+- プロジェクト規約への貢献
 
-* 与团队成员分享
-* 转移到新机器
-* 贡献给项目约定
-
-## 用法
+## 使用方法
 
 ```
-/instinct-export                           # 导出所有个人本能
-/instinct-export --domain testing          # 仅导出测试相关本能
-/instinct-export --min-confidence 0.7      # 仅导出高置信度本能
+/instinct-export                           # すべての個人インスティンクトをエクスポート
+/instinct-export --domain testing          # テスト関連のインスティンクトのみをエクスポート
+/instinct-export --min-confidence 0.7      # 高信頼度のインスティンクトのみをエクスポート
 /instinct-export --output team-instincts.yaml
-/instinct-export --scope project --output project-instincts.yaml
 ```
 
-## 操作步骤
+## 実行内容
 
-1. 检测当前项目上下文
-2. 按选定范围加载本能：
-   * `project`: 仅限当前项目
-   * `global`: 仅限全局
-   * `all`: 项目与全局合并（默认）
-3. 应用过滤器（`--domain`, `--min-confidence`）
-4. 将 YAML 格式的导出写入文件（如果未提供输出路径，则写入标准输出）
+1. `~/.claude/homunculus/instincts/personal/` からインスティンクトを読み込む
+2. フラグに基づいてフィルタリング
+3. 機密情報を除外:
+   - セッションIDを削除
+   - ファイルパスを削除（パターンのみ保持）
+   - 「先週」より古いタイムスタンプを削除
+4. エクスポートファイルを生成
 
-## 输出格式
+## 出力形式
 
-创建一个 YAML 文件：
+YAMLファイルを作成します:
 
 ```yaml
 # Instincts Export
@@ -42,26 +40,52 @@ command: /instinct-export
 # Source: personal
 # Count: 12 instincts
 
----
-id: prefer-functional-style
-trigger: "when writing new functions"
-confidence: 0.8
-domain: code-style
-source: session-observation
-scope: project
-project_id: a1b2c3d4e5f6
-project_name: my-app
----
+version: "2.0"
+exported_by: "continuous-learning-v2"
+export_date: "2025-01-22T10:30:00Z"
 
-# Prefer Functional Style
+instincts:
+  - id: prefer-functional-style
+    trigger: "when writing new functions"
+    action: "Use functional patterns over classes"
+    confidence: 0.8
+    domain: code-style
+    observations: 8
 
-## Action
-Use functional patterns over classes.
+  - id: test-first-workflow
+    trigger: "when adding new functionality"
+    action: "Write test first, then implementation"
+    confidence: 0.9
+    domain: testing
+    observations: 12
+
+  - id: grep-before-edit
+    trigger: "when modifying code"
+    action: "Search with Grep, confirm with Read, then Edit"
+    confidence: 0.7
+    domain: workflow
+    observations: 6
 ```
 
-## 标志
+## プライバシーに関する考慮事項
 
-* `--domain <name>`: 仅导出指定领域
-* `--min-confidence <n>`: 最低置信度阈值
-* `--output <file>`: 输出文件路径（省略时打印到标准输出）
-* `--scope <project|global|all>`: 导出范围（默认：`all`）
+エクスポートに含まれる内容:
+- PASS: トリガーパターン
+- PASS: アクション
+- PASS: 信頼度スコア
+- PASS: ドメイン
+- PASS: 観察回数
+
+エクスポートに含まれない内容:
+- FAIL: 実際のコードスニペット
+- FAIL: ファイルパス
+- FAIL: セッション記録
+- FAIL: 個人識別情報
+
+## フラグ
+
+- `--domain <name>`: 指定されたドメインのみをエクスポート
+- `--min-confidence <n>`: 最小信頼度閾値（デフォルト: 0.3）
+- `--output <file>`: 出力ファイルパス（デフォルト: instincts-export-YYYYMMDD.yaml）
+- `--format <yaml|json|md>`: 出力形式（デフォルト: yaml）
+- `--include-evidence`: 証拠テキストを含める（デフォルト: 除外）

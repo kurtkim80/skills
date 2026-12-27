@@ -1,59 +1,55 @@
 ---
-description: 全面的Go代码审查，涵盖惯用模式、并发安全性、错误处理和安全性。调用go-reviewer代理。
+description: Revisão completa de código Go para padrões idiomáticos, segurança de concorrência, tratamento de erro e segurança. Invoca o agente go-reviewer.
 ---
 
-# Go 代码审查
+# Code Review Go
 
-此命令调用 **go-reviewer** 代理进行全面的 Go 语言特定代码审查。
+Este comando invoca o agente **go-reviewer** para revisão abrangente e específica de Go.
 
-## 此命令的作用
+## O Que Este Comando Faz
 
-1. **识别 Go 变更**：通过 `git diff` 查找修改过的 `.go` 文件
-2. **运行静态分析**：执行 `go vet`、`staticcheck` 和 `golangci-lint`
-3. **安全扫描**：检查 SQL 注入、命令注入、竞态条件
-4. **并发性审查**：分析 goroutine 安全性、通道使用、互斥锁模式
-5. **惯用 Go 检查**：验证代码是否遵循 Go 约定和最佳实践
-6. **生成报告**：按严重程度分类问题
+1. **Identificar Mudanças Go**: Encontra arquivos `.go` modificados via `git diff`
+2. **Rodar Análise Estática**: Executa `go vet`, `staticcheck` e `golangci-lint`
+3. **Varredura de Segurança**: Verifica SQL injection, command injection e race conditions
+4. **Revisão de Concorrência**: Analisa segurança de goroutines, uso de channels e padrões com mutex
+5. **Checagem de Go Idiomático**: Verifica se o código segue convenções e boas práticas de Go
+6. **Gerar Relatório**: Categoriza problemas por severidade
 
-## 使用时机
+## Quando Usar
 
-在以下情况使用 `/go-review`：
+Use `/go-review` quando:
+- Após escrever ou modificar código Go
+- Antes de commitar mudanças Go
+- Ao revisar pull requests com código Go
+- Ao entrar em um novo codebase Go
+- Ao aprender padrões idiomáticos Go
 
-* 编写或修改 Go 代码之后
-* 提交 Go 变更之前
-* 审查包含 Go 代码的拉取请求时
-* 接手新的 Go 代码库时
-* 学习惯用 Go 模式时
+## Categorias de Revisão
 
-## 审查类别
+### CRITICAL (Obrigatório Corrigir)
+- Vulnerabilidades de SQL/Command injection
+- Race conditions sem sincronização
+- Vazamento de goroutine
+- Credenciais hardcoded
+- Uso inseguro de ponteiros
+- Erros ignorados em caminhos críticos
 
-### 严重（必须修复）
+### HIGH (Deve Corrigir)
+- Falta de wrapping de erro com contexto
+- Panic em vez de retorno de erro
+- Context não propagado
+- Canais não bufferizados causando deadlock
+- Erros de interface não satisfeita
+- Falta de proteção com mutex
 
-* SQL/命令注入漏洞
-* 无同步的竞态条件
-* Goroutine 泄漏
-* 硬编码凭证
-* 不安全的指针使用
-* 关键路径中忽略的错误
+### MEDIUM (Considere)
+- Padrões não idiomáticos
+- Falta de comentários godoc em exports
+- Concatenação de string ineficiente
+- Slice sem pré-alocação
+- Table-driven tests não usados
 
-### 高（应该修复）
-
-* 缺少带上下文的错误包装
-* 使用 panic 而非返回错误
-* 上下文未传播
-* 无缓冲通道导致死锁
-* 接口未满足错误
-* 缺少互斥锁保护
-
-### 中（考虑修复）
-
-* 非惯用代码模式
-* 导出项缺少 godoc 注释
-* 低效的字符串拼接
-* 切片未预分配
-* 未使用表格驱动测试
-
-## 运行的自动化检查
+## Checagens Automáticas Executadas
 
 ```bash
 # Static analysis
@@ -70,34 +66,35 @@ go build -race ./...
 govulncheck ./...
 ```
 
-## 使用示例
+## Exemplo de Uso
 
-````text
-# Go 代码审查报告
+```text
+User: /go-review
 
-## 已审查文件
-- internal/handler/user.go（已修改）
-- internal/service/auth.go（已修改）
+Agent:
+# Go Code Review Report
 
-## 静态分析结果
-✓ go vet: 无问题
-✓ staticcheck: 无问题
+## Files Reviewed
+- internal/handler/user.go (modified)
+- internal/service/auth.go (modified)
 
-## 发现的问题
+## Static Analysis Results
+✓ go vet: No issues
+✓ staticcheck: No issues
 
-[严重] 竞态条件
-文件: internal/service/auth.go:45
-问题: 共享映射访问未同步
+## Issues Found
+
+[CRITICAL] Race Condition
+File: internal/service/auth.go:45
+Issue: Shared map accessed without synchronization
 ```go
-var cache = map[string]*Session{}  // 并发访问！
+var cache = map[string]*Session{}  // Concurrent access!
 
 func GetSession(id string) *Session {
-    return cache[id]  // 竞态条件
+    return cache[id]  // Race condition
 }
-````
-
-修复：使用 sync.RWMutex 或 sync.Map
-
+```
+Fix: Use sync.RWMutex or sync.Map
 ```go
 var (
     cache   = map[string]*Session{}
@@ -111,46 +108,40 @@ func GetSession(id string) *Session {
 }
 ```
 
-\[高] 缺少错误上下文
-文件：internal/handler/user.go:28
-问题：返回的错误缺少上下文
-
+[HIGH] Missing Error Context
+File: internal/handler/user.go:28
+Issue: Error returned without context
 ```go
 return err  // No context
 ```
-
-修复：使用上下文包装
-
+Fix: Wrap with context
 ```go
 return fmt.Errorf("get user %s: %w", userID, err)
 ```
 
-## 摘要
+## Summary
+- CRITICAL: 1
+- HIGH: 1
+- MEDIUM: 0
 
-* 严重：1
-* 高：1
-* 中：0
-
-建议：FAIL: 在严重问题修复前阻止合并
-
+Recommendation: FAIL: Block merge until CRITICAL issue is fixed
 ```
-## 批准标准
 
-| 状态 | 条件 |
-|--------|-----------|
-| PASS: 批准 | 无 CRITICAL 或 HIGH 级别问题 |
-| WARNING: 警告 | 仅有 MEDIUM 级别问题 (谨慎合并) |
-| FAIL: 阻止 | 发现 CRITICAL 或 HIGH 级别问题 |
+## Critérios de Aprovação
 
-## 与其他命令的集成
+| Status | Condição |
+|--------|----------|
+| PASS: Aprovado | Sem problemas CRÍTICO ou ALTO |
+| WARNING: Aviso | Apenas problemas MÉDIOS (merge com cautela) |
+| FAIL: Bloqueado | Problemas CRÍTICO ou ALTO encontrados |
+## Integração com Outros Comandos
 
-- 首先使用 `/go-test` 确保测试通过
-- 如果出现构建错误，请使用 `/go-build`
-- 提交前使用 `/go-review`
-- 对于非 Go 语言特定问题，请使用 `/code-review`
+- Use `/go-test` primeiro para garantir que os testes passam
+- Use `/go-build` se houver erros de build
+- Use `/go-review` antes de commitar
+- Use `/code-review` para preocupações não específicas de Go
 
-## 相关
+## Relacionado
 
 - Agent: `agents/go-reviewer.md`
 - Skills: `skills/golang-patterns/`, `skills/golang-testing/`
-```

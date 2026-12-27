@@ -1,63 +1,63 @@
-# PM2 初始化
+# PM2 初期化
 
-自动分析项目并生成 PM2 服务命令。
+プロジェクトを自動分析し、PM2サービスコマンドを生成します。
 
-**命令**: `$ARGUMENTS`
+**コマンド**: `$ARGUMENTS`
 
-***
+---
 
-## 工作流程
+## ワークフロー
 
-1. 检查 PM2（如果缺失，通过 `npm install -g pm2` 安装）
-2. 扫描项目以识别服务（前端/后端/数据库）
-3. 生成配置文件和各命令文件
+1. PM2をチェック(欠落している場合は`npm install -g pm2`でインストール)
+2. プロジェクトをスキャンしてサービスを識別(フロントエンド/バックエンド/データベース)
+3. 設定ファイルと個別のコマンドファイルを生成
 
-***
+---
 
-## 服务检测
+## サービス検出
 
-| 类型 | 检测方式 | 默认端口 |
+| タイプ | 検出 | デフォルトポート |
 |------|-----------|--------------|
-| Vite | vite.config.\* | 5173 |
-| Next.js | next.config.\* | 3000 |
-| Nuxt | nuxt.config.\* | 3000 |
-| CRA | package.json 中的 react-scripts | 3000 |
-| Express/Node | server/backend/api 目录 + package.json | 3000 |
+| Vite | vite.config.* | 5173 |
+| Next.js | next.config.* | 3000 |
+| Nuxt | nuxt.config.* | 3000 |
+| CRA | package.jsonにreact-scripts | 3000 |
+| Express/Node | server/backend/apiディレクトリ + package.json | 3000 |
 | FastAPI/Flask | requirements.txt / pyproject.toml | 8000 |
 | Go | go.mod / main.go | 8080 |
 
-**端口检测优先级**: 用户指定 > .env 文件 > 配置文件 > 脚本参数 > 默认端口
+**ポート検出優先順位**: ユーザー指定 > .env > 設定ファイル > スクリプト引数 > デフォルトポート
 
-***
+---
 
-## 生成的文件
+## 生成されるファイル
 
 ```
 project/
-├── ecosystem.config.cjs              # PM2 配置文件
-├── {backend}/start.cjs               # Python 包装器（如适用）
+├── ecosystem.config.cjs              # PM2設定
+├── {backend}/start.cjs               # Pythonラッパー(該当する場合)
 └── .claude/
     ├── commands/
-    │   ├── pm2-all.md                # 启动所有 + 监控
-    │   ├── pm2-all-stop.md           # 停止所有
-    │   ├── pm2-all-restart.md        # 重启所有
-    │   ├── pm2-{port}.md             # 启动单个 + 日志
-    │   ├── pm2-{port}-stop.md        # 停止单个
-    │   ├── pm2-{port}-restart.md     # 重启单个
-    │   ├── pm2-logs.md               # 查看所有日志
-    │   └── pm2-status.md             # 查看状态
+    │   ├── pm2-all.md                # すべて起動 + monit
+    │   ├── pm2-all-stop.md           # すべて停止
+    │   ├── pm2-all-restart.md        # すべて再起動
+    │   ├── pm2-{port}.md             # 単一起動 + ログ
+    │   ├── pm2-{port}-stop.md        # 単一停止
+    │   ├── pm2-{port}-restart.md     # 単一再起動
+    │   ├── pm2-logs.md               # すべてのログを表示
+    │   └── pm2-status.md             # ステータスを表示
     └── scripts/
-        ├── pm2-logs-{port}.ps1       # 单个服务日志
-        └── pm2-monit.ps1             # PM2 监控器
+        ├── pm2-logs-{port}.ps1       # 単一サービスログ
+        └── pm2-monit.ps1             # PM2モニター
 ```
 
-***
+---
 
-## Windows 配置（重要）
+## Windows設定(重要)
 
 ### ecosystem.config.cjs
 
-**必须使用 `.cjs` 扩展名**
+**`.cjs`拡張子を使用する必要があります**
 
 ```javascript
 module.exports = {
@@ -83,16 +83,16 @@ module.exports = {
 }
 ```
 
-**框架脚本路径:**
+**フレームワークスクリプトパス:**
 
-| 框架 | script | args |
+| フレームワーク | script | args |
 |-----------|--------|------|
 | Vite | `node_modules/vite/bin/vite.js` | `--port {port}` |
 | Next.js | `node_modules/next/dist/bin/next` | `dev -p {port}` |
 | Nuxt | `node_modules/nuxt/bin/nuxt.mjs` | `dev --port {port}` |
-| Express | `src/index.js` 或 `server.js` | - |
+| Express | `src/index.js`または`server.js` | - |
 
-### Python 包装脚本 (start.cjs)
+### Pythonラッパースクリプト(start.cjs)
 
 ```javascript
 const { spawn } = require('child_process');
@@ -102,182 +102,171 @@ const proc = spawn('python', ['-m', 'uvicorn', 'app.main:app', '--host', '0.0.0.
 proc.on('close', (code) => process.exit(code));
 ```
 
-***
+---
 
-## 命令文件模板（最简内容）
+## コマンドファイルテンプレート(最小限の内容)
 
-### pm2-all.md (启动所有 + 监控)
-
+### pm2-all.md(すべて起動 + monit)
 ````markdown
-启动所有服务并打开 PM2 监控器。
+すべてのサービスを起動し、PM2モニターを開きます。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 start ecosystem.config.cjs && start wt.exe -d "{PROJECT_ROOT}" pwsh -NoExit -c "pm2 monit"
 ```
 ````
 
 ### pm2-all-stop.md
-
 ````markdown
-停止所有服务。
+すべてのサービスを停止します。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 stop all
 ```
 ````
 
 ### pm2-all-restart.md
-
 ````markdown
-重启所有服务。
+すべてのサービスを再起動します。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 restart all
 ```
 ````
 
-### pm2-{port}.md (启动单个 + 日志)
-
+### pm2-{port}.md(単一起動 + ログ)
 ````markdown
-启动 {name} ({port}) 并打开日志。
+{name}({port})を起動し、ログを開きます。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 start ecosystem.config.cjs --only {name} && start wt.exe -d "{PROJECT_ROOT}" pwsh -NoExit -c "pm2 logs {name}"
 ```
 ````
 
 ### pm2-{port}-stop.md
-
 ````markdown
-停止 {name} ({port})。
+{name}({port})を停止します。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 stop {name}
 ```
 ````
 
 ### pm2-{port}-restart.md
-
 ````markdown
-重启 {name} ({port})。
+{name}({port})を再起動します。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 restart {name}
 ```
 ````
 
 ### pm2-logs.md
-
 ````markdown
-查看所有 PM2 日志。
+すべてのPM2ログを表示します。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 logs
 ```
 ````
 
 ### pm2-status.md
-
 ````markdown
-查看 PM2 状态。
+PM2ステータスを表示します。
 ```bash
 cd "{PROJECT_ROOT}" && pm2 status
 ```
 ````
 
-### PowerShell 脚本 (pm2-logs-{port}.ps1)
-
+### PowerShellスクリプト(pm2-logs-{port}.ps1)
 ```powershell
 Set-Location "{PROJECT_ROOT}"
 pm2 logs {name}
 ```
 
-### PowerShell 脚本 (pm2-monit.ps1)
-
+### PowerShellスクリプト(pm2-monit.ps1)
 ```powershell
 Set-Location "{PROJECT_ROOT}"
 pm2 monit
 ```
 
-***
+---
 
-## 关键规则
+## 重要なルール
 
-1. **配置文件**: `ecosystem.config.cjs` (不是 .js)
-2. **Node.js**: 直接指定 bin 路径 + 解释器
-3. **Python**: Node.js 包装脚本 + `windowsHide: true`
-4. **打开新窗口**: `start wt.exe -d "{path}" pwsh -NoExit -c "command"`
-5. **最简内容**: 每个命令文件只有 1-2 行描述 + bash 代码块
-6. **直接执行**: 无需 AI 解析，直接运行 bash 命令
+1. **設定ファイル**: `ecosystem.config.cjs`(.jsではない)
+2. **Node.js**: binパスを直接指定 + インタープリター
+3. **Python**: Node.jsラッパースクリプト + `windowsHide: true`
+4. **新しいウィンドウを開く**: `start wt.exe -d "{path}" pwsh -NoExit -c "command"`
+5. **最小限の内容**: 各コマンドファイルには1-2行の説明 + bashブロックのみ
+6. **直接実行**: AI解析不要、bashコマンドを実行するだけ
 
-***
+---
 
-## 执行
+## 実行
 
-基于 `$ARGUMENTS`，执行初始化：
+`$ARGUMENTS`に基づいて初期化を実行:
 
-1. 扫描项目服务
-2. 生成 `ecosystem.config.cjs`
-3. 为 Python 服务生成 `{backend}/start.cjs`（如果适用）
-4. 在 `.claude/commands/` 中生成命令文件
-5. 在 `.claude/scripts/` 中生成脚本文件
-6. **更新项目 CLAUDE.md**，添加 PM2 信息（见下文）
-7. **显示完成摘要**，包含终端命令
+1. プロジェクトのサービスをスキャン
+2. `ecosystem.config.cjs`を生成
+3. Pythonサービス用の`{backend}/start.cjs`を生成(該当する場合)
+4. `.claude/commands/`にコマンドファイルを生成
+5. `.claude/scripts/`にスクリプトファイルを生成
+6. **プロジェクトのCLAUDE.md**をPM2情報で更新(下記参照)
+7. ターミナルコマンドを含む**完了サマリーを表示**
 
-***
+---
 
-## 初始化后：更新 CLAUDE.md
+## 初期化後: CLAUDE.mdの更新
 
-生成文件后，将 PM2 部分追加到项目的 `CLAUDE.md`（如果不存在则创建）：
+ファイル生成後、プロジェクトの`CLAUDE.md`にPM2セクションを追加(存在しない場合は作成):
 
 ````markdown
-## PM2 服务
+## PM2サービス
 
-| 端口 | 名称 | 类型 |
+| ポート | 名前 | タイプ |
 |------|------|------|
 | {port} | {name} | {type} |
 
-**终端命令：**
+**ターミナルコマンド:**
 ```bash
-pm2 start ecosystem.config.cjs   # First time
-pm2 start all                    # After first time
+pm2 start ecosystem.config.cjs   # 初回
+pm2 start all                    # 初回以降
 pm2 stop all / pm2 restart all
 pm2 start {name} / pm2 stop {name}
 pm2 logs / pm2 status / pm2 monit
-pm2 save                         # Save process list
-pm2 resurrect                    # Restore saved list
+pm2 save                         # プロセスリストを保存
+pm2 resurrect                    # 保存したリストを復元
 ```
 ````
 
-**更新 CLAUDE.md 的规则：**
+**CLAUDE.md更新のルール:**
+- PM2セクションが存在する場合、置き換える
+- 存在しない場合、末尾に追加
+- 内容は最小限かつ必須のもののみ
 
-* 如果存在 PM2 部分，替换它
-* 如果不存在，追加到末尾
-* 保持内容精简且必要
+---
 
-***
+## 初期化後: サマリーの表示
 
-## 初始化后：显示摘要
-
-所有文件生成后，输出：
+すべてのファイル生成後、以下を出力:
 
 ```
-## PM2 初始化完成
+## PM2初期化完了
 
-**服务列表：**
+**サービス:**
 
-| 端口 | 名称 | 类型 |
+| ポート | 名前 | タイプ |
 |------|------|------|
 | {port} | {name} | {type} |
 
-**Claude 指令：** /pm2-all, /pm2-all-stop, /pm2-{port}, /pm2-{port}-stop, /pm2-logs, /pm2-status
+**Claudeコマンド:** /pm2-all, /pm2-all-stop, /pm2-{port}, /pm2-{port}-stop, /pm2-logs, /pm2-status
 
-**终端命令：**
-## 首次运行（使用配置文件）
+**ターミナルコマンド:**
+## 初回(設定ファイル使用)
 pm2 start ecosystem.config.cjs && pm2 save
 
-## 首次之后（简化命令）
-pm2 start all          # 启动全部
-pm2 stop all           # 停止全部
-pm2 restart all        # 重启全部
-pm2 start {name}       # 启动单个
-pm2 stop {name}        # 停止单个
-pm2 logs               # 查看日志
-pm2 monit              # 监控面板
-pm2 resurrect          # 恢复已保存进程
+## 初回以降(簡略化)
+pm2 start all          # すべて起動
+pm2 stop all           # すべて停止
+pm2 restart all        # すべて再起動
+pm2 start {name}       # 単一起動
+pm2 stop {name}        # 単一停止
+pm2 logs               # ログを表示
+pm2 monit              # モニターパネル
+pm2 resurrect          # 保存したプロセスを復元
 
-**提示：** 首次启动后运行 `pm2 save` 以启用简化命令。
+**ヒント:** 初回起動後に`pm2 save`を実行すると、簡略化されたコマンドが使用できます。
 ```

@@ -1,30 +1,29 @@
 ---
-description: 逐步修复Go构建错误、go vet警告和linter问题。调用go-build-resolver代理进行最小化、精确的修复。
+description: Corrija erros de build em Go, avisos de go vet e problemas de lint incrementalmente. Invoca o agente go-build-resolver para correções mínimas e cirúrgicas.
 ---
 
-# Go 构建与修复
+# Build e Correção Go
 
-此命令调用 **go-build-resolver** 代理，以最小的更改增量修复 Go 构建错误。
+Este comando invoca o agente **go-build-resolver** para corrigir erros de build Go incrementalmente com mudanças mínimas.
 
-## 此命令的作用
+## O Que Este Comando Faz
 
-1. **运行诊断**：执行 `go build`、`go vet`、`staticcheck`
-2. **解析错误**：按文件分组并按严重性排序
-3. **增量修复**：一次修复一个错误
-4. **验证每次修复**：每次更改后重新运行构建
-5. **报告摘要**：显示已修复的内容和剩余问题
+1. **Rodar Diagnósticos**: Executa `go build`, `go vet`, `staticcheck`
+2. **Parsear Erros**: Agrupa por arquivo e ordena por severidade
+3. **Corrigir Incrementalmente**: Um erro por vez
+4. **Verificar Cada Correção**: Roda build de novo após cada mudança
+5. **Reportar Resumo**: Mostra o que foi corrigido e o que resta
 
-## 何时使用
+## Quando Usar
 
-在以下情况使用 `/go-build`：
+Use `/go-build` quando:
+- `go build ./...` falhar com erros
+- `go vet ./...` reportar problemas
+- `golangci-lint run` mostrar avisos
+- Dependências do módulo estiverem quebradas
+- Após puxar mudanças que quebraram o build
 
-* `go build ./...` 因错误而失败
-* `go vet ./...` 报告问题
-* `golangci-lint run` 显示警告
-* 模块依赖关系损坏
-* 拉取更改后导致构建失败
-
-## 运行的诊断命令
+## Comandos de Diagnóstico Executados
 
 ```bash
 # Primary build check
@@ -42,28 +41,30 @@ go mod verify
 go mod tidy -v
 ```
 
-## 示例会话
+## Exemplo de Sessão
 
-````text
-# Go Build 解析
+```text
+User: /go-build
 
-## 初始诊断
+Agent:
+# Go Build Resolution
+
+## Initial Diagnostics
 
 ```bash
 $ go build ./...
 internal/service/user.go:25:15: undefined: UserRepository
 internal/handler/api.go:42:9: cannot use x (type string) as type int
 internal/handler/api.go:58:2: missing return at end of function
+```
 
-````
+Errors found: 3
 
-发现错误：3
+## Fix 1: Undefined Identifier
 
-## 修复 1：未定义的标识符
-
-文件：internal/service/user.go:25
-错误：undefined: UserRepository
-原因：缺少导入
+File: internal/service/user.go:25
+Error: undefined: UserRepository
+Cause: Missing import
 
 ```go
 // Added import
@@ -80,10 +81,10 @@ $ go build ./...
 # 2 errors remaining
 ```
 
-## 修复 2：类型不匹配
+## Fix 2: Type Mismatch
 
-文件：internal/handler/api.go:42
-错误：cannot use x (type string) as type int
+File: internal/handler/api.go:42
+Error: cannot use x (type string) as type int
 
 ```go
 // Changed
@@ -98,10 +99,10 @@ $ go build ./...
 # 1 error remaining
 ```
 
-## 修复 3：缺少返回
+## Fix 3: Missing Return
 
-文件：internal/handler/api.go:58
-错误：missing return at end of function
+File: internal/handler/api.go:58
+Error: missing return at end of function
 
 ```go
 func GetUser(id string) (*User, error) {
@@ -119,7 +120,7 @@ $ go build ./...
 # Build successful!
 ```
 
-## 最终验证
+## Final Verification
 
 ```bash
 $ go vet ./...
@@ -130,54 +131,53 @@ ok      project/internal/service   0.015s
 ok      project/internal/handler   0.023s
 ```
 
-## 摘要
+## Summary
 
-| 指标 | 数量 |
+| Metric | Count |
 |--------|-------|
-| 已修复的构建错误 | 3 |
-| 已修复的 Vet 警告 | 0 |
-| 已修改的文件 | 2 |
-| 剩余问题 | 0 |
+| Build errors fixed | 3 |
+| Vet warnings fixed | 0 |
+| Files modified | 2 |
+| Remaining issues | 0 |
 
-构建状态：PASS: 成功
-
+Build Status: PASS: SUCCESS
 ```
-## 常见错误修复
 
-| 错误 | 典型修复 |
+## Erros Comuns Corrigidos
+
+| Error | Typical Fix |
 |-------|-------------|
-| `undefined: X` | 添加导入或修正拼写错误 |
-| `cannot use X as Y` | 类型转换或修正赋值 |
-| `missing return` | 添加返回语句 |
-| `X does not implement Y` | 添加缺失的方法 |
-| `import cycle` | 重构包结构 |
-| `declared but not used` | 移除或使用变量 |
-| `cannot find package` | `go get` 或 `go mod tidy` |
+| `undefined: X` | Add import or fix typo |
+| `cannot use X as Y` | Type conversion or fix assignment |
+| `missing return` | Add return statement |
+| `X does not implement Y` | Add missing method |
+| `import cycle` | Restructure packages |
+| `declared but not used` | Remove or use variable |
+| `cannot find package` | `go get` or `go mod tidy` |
 
-## 修复策略
+## Estratégia de Correção
 
-1. **优先处理构建错误** - 代码必须能够编译
-2. **其次处理 vet 警告** - 修复可疑结构
-3. **再次处理 lint 警告** - 风格和最佳实践
-4. **一次修复一个问题** - 验证每个更改
-5. **最小化更改** - 不要重构，只修复
+1. **Erros de build primeiro** - O código precisa compilar
+2. **Avisos do vet depois** - Corrigir construções suspeitas
+3. **Avisos de lint por último** - Estilo e boas práticas
+4. **Uma correção por vez** - Verificar cada mudança
+5. **Mudanças mínimas** - Não refatorar, apenas corrigir
 
-## 停止条件
+## Condições de Parada
 
-在以下情况下，代理将停止并报告：
-- 相同错误经过 3 次尝试后仍然存在
-- 修复引入了更多错误
-- 需要架构性更改
-- 缺少外部依赖
+O agente vai parar e reportar se:
+- O mesmo erro persistir após 3 tentativas
+- A correção introduzir mais erros
+- Exigir mudanças arquiteturais
+- Faltarem dependências externas
 
-## 相关命令
+## Comandos Relacionados
 
-- `/go-test` - 构建成功后运行测试
-- `/go-review` - 审查代码质量
-- `/verify` - 完整验证循环
+- `/go-test` - Rode testes após o build passar
+- `/go-review` - Revise qualidade do código
+- `/verify` - Loop completo de verificação
 
-## 相关
+## Relacionado
 
-- 代理: `agents/go-build-resolver.md`
-- 技能: `skills/golang-patterns/`
-```
+- Agent: `agents/go-build-resolver.md`
+- Skill: `skills/golang-patterns/`
