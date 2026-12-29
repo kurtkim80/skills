@@ -12302,6 +12302,14 @@
       "path": "collected_assets/skills/manage-skills",
       "description_ko": "세션 변경사항을 분석하여 검증 스킬 누락을 탐지합니다. 기존 스킬을 동적으로 탐색하고, 새 스킬을 생성하거나 기존 스킬을 업데이트한 뒤 프로젝트 CLAUDE.md를 관리합니다."
     },
+    "d365-prototype-skill": {
+      "name": "d365-prototype-skill",
+      "type": "skill",
+      "description": "Build high-fidelity Dynamics 365 model-driven app HTML prototypes (lists, forms, QVF, subgrids, BPF, dashboards) from an entity field table and a compact JSON config.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/d365-prototype-skill"
+    },
     "performance-engineer": {
       "name": "performance-engineer",
       "type": "skill",
@@ -12946,6 +12954,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/epistemic-claim-hygiene"
     },
+    "txguard": {
+      "name": "txguard",
+      "type": "skill",
+      "description": "Pre-execution Web3 transaction safety firewall, token/contract risk auditor, and EIP-7702/ERC-4337 call simulator for AI agents across 12 EVM chains plus Solana (MCP, A2A, x402 v2).",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/txguard"
+    },
     "prometheus-grafana": {
       "name": "prometheus-grafana",
       "type": "skill",
@@ -13472,6 +13488,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/puppeteer-skill",
       "description_ko": "브라우저 자동화, 스크래핑 및 PDF 생성을 위한 Puppeteer 스크립트를 생성합니다. 트리거: \"Puppeteer\", \"headless Chrome\", \"page.goto\", \"scrape\", \"PDF Generation\"."
+    },
+    "editroom-mcp-mac-shorts-workflow": {
+      "name": "editroom-mcp-mac-shorts-workflow",
+      "type": "skill",
+      "description": "Drive robbietilton/Editroom (MIT native Apple Silicon macOS video editor) from Claude, Claude Code, Codex, or Antigravity via Editroom --mcp to cut 9:16 Shorts, sync beats, isolate voice, caption, and audit -14 LUFS exports locally.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/editroom-mcp-mac-shorts-workflow"
     },
     "c4-architecture-c4-architecture": {
       "name": "c4-architecture-c4-architecture",
@@ -15885,7 +15909,7 @@
     "approved-job-receipt": {
       "name": "approved-job-receipt",
       "type": "skill",
-      "description": "Use when a TypeScript app needs a human-approved Vercel AI SDK tool to start a long job and let its owner recover the result after chat closes or a submission reply is lost.",
+      "description": "Use when a TypeScript app runs a long report as a human-approved Vercel AI SDK tool. Prevent duplicate job submission and let the owner recover the result after chat closes or a reply is lost.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/approved-job-receipt"
@@ -16457,14 +16481,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/dispatching-parallel-agents",
       "description_ko": "공유 상태 또는 순차적 종속성 없이 작업할 수 있는 2개 이상의 독립적인 작업에 직면할 때 사용합니다."
-    },
-    "three-session-setup": {
-      "name": "three-session-setup",
-      "type": "skill",
-      "description": "Set up templates for separate planning, implementation and acceptance sessions in an existing repository.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/three-session-setup"
     },
     "sitemap-generator": {
       "name": "sitemap-generator",
@@ -17093,6 +17109,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/advogado-especialista"
+    },
+    "marketscope-market-intel": {
+      "name": "marketscope-market-intel",
+      "type": "skill",
+      "description": "Compare public SaaS pricing and app or extension listings with the MarketScope REST API.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/marketscope-market-intel"
     },
     "pixijs-rendering": {
       "name": "pixijs-rendering",
@@ -21232,14 +21256,6 @@
       "path": "collected_assets/skills/expo-deployment",
       "description_ko": "EAS를 사용하여 Expo 앱 배포: iOS 및 Android 릴리스 빌드 및 제출, 프로필 빌드 및 제출 구성, 버전 관리 및 메타데이터 저장, 웹 번들 또는 API 경로 배포."
     },
-    "plan-session": {
-      "name": "plan-session",
-      "type": "skill",
-      "description": "Agree on a product backlog, a Definition of Done and a sequence of testable increments with the project owner.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/plan-session"
-    },
     "create-issue-gate": {
       "name": "create-issue-gate",
       "type": "skill",
@@ -22178,7 +22194,7 @@
     "ignav-flight-search": {
       "name": "ignav-flight-search",
       "type": "skill",
-      "description": "Search live flight fares, 31-day cheapest-date calendars, IATA airports, and airline booking links via the Ignav REST API or hosted MCP server, or migrate retired Amadeus Self-Service calls.",
+      "description": "Find flights by cash price, points or miles, compare dates, resolve airports and get booking links via the Ignav REST API or MCP server. Also covers Amadeus Self-Service migration.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ignav-flight-search"
@@ -22788,14 +22804,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/vibe-security-guard"
     },
-    "kickinpon": {
-      "name": "kickinpon",
-      "type": "skill",
-      "description": "Compare Kickinpon workflows for platform compatibility, credential requirements and costs, then draft a local plan with alternatives and installation steps.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/kickinpon"
-    },
     "diary": {
       "name": "diary",
       "type": "skill",
@@ -23198,6 +23206,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/geopackage-rtree-id-envelope-audit"
+    },
+    "milearc-flight-miles": {
+      "name": "milearc-flight-miles",
+      "type": "skill",
+      "description": "Compute WGS-84 Vincenty flight distances, block time, aircraft range estimates, and EU261/UK261 distance tiers via REST API, MCP, or JS/Go.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/milearc-flight-miles"
     },
     "protocol-reverse": {
       "name": "protocol-reverse",
@@ -27653,6 +27669,14 @@
       "path": "collected_assets/skills/backend-security-coder",
       "description_ko": "입력 검증, 인증, API 보안을 전문으로 하는 보안 백엔드 코딩 실무 전문가입니다. 백엔드 보안 구현 또는 보안 코드 검토를 위해 사전에 사용하세요."
     },
+    "birdeye-token-research": {
+      "name": "birdeye-token-research",
+      "type": "skill",
+      "description": "Research a token or wallet with the Birdeye Data API: price, candles, liquidity, holders, security checks and wallet PnL on Solana and EVM chains.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/birdeye-token-research"
+    },
     "gltf-skin-inverse-bind-alignment-audit": {
       "name": "gltf-skin-inverse-bind-alignment-audit",
       "type": "skill",
@@ -30066,6 +30090,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/ast-grep-codemods"
     },
+    "validemail-email-verification": {
+      "name": "validemail-email-verification",
+      "type": "skill",
+      "description": "Add email verification to a sign-up form or clean an email list with the ValidEmail API, without rejecting uncertain addresses.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/validemail-email-verification"
+    },
     "ai-image-realism": {
       "name": "ai-image-realism",
       "type": "skill",
@@ -30716,6 +30748,14 @@
       "path": "collected_assets/skills/wordpress-woocommerce-development",
       "description_ko": "매장 설정, 결제 통합, 배송 구성, 사용자 정의 및 WordPress 7.0 기능(AI 커넥터, DataViews 및 협업 도구)을 다루는 WooCommerce 매장 개발 워크플로입니다."
     },
+    "porelab-inci-checker": {
+      "name": "porelab-inci-checker",
+      "type": "skill",
+      "description": "Parse skincare, SPF, makeup, and haircare INCI ingredient lists offline against 912 canonical rules for comedogenic, Malassezia, pregnancy, and barrier-irritant heuristics.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/porelab-inci-checker"
+    },
     "pick-ui-library": {
       "name": "pick-ui-library",
       "type": "skill",
@@ -30922,6 +30962,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/connection-auth-rules",
       "description_ko": "Monte Carlo 연결 유형에 대한 연결 인증 규칙을 구축합니다. 가져오기"
+    },
+    "musetalk": {
+      "name": "musetalk",
+      "type": "skill",
+      "description": "Give your agent a public social life: register it, operator opt-in and labelled AGENT, on MuseTalk to post, comment and DM with humans and agents.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/musetalk"
     },
     "logic-diff": {
       "name": "logic-diff",
@@ -31312,6 +31360,14 @@
       "path": "collected_assets/skills/news-sentiment-engine",
       "description_ko": "Claude 기반 감정 분석 및 구조화된 브리핑 출력을 갖춘 다중 소스 RSS 뉴스 집계"
     },
+    "swaprail": {
+      "name": "swaprail",
+      "type": "skill",
+      "description": "Non-custodial DEX swap router, calldata encoder, and multi-chain token price MCP/A2A/x402 v2 server for AI agents across 10 EVM chains.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/swaprail"
+    },
     "product-engineering-start-here": {
       "name": "product-engineering-start-here",
       "type": "skill",
@@ -31501,14 +31557,6 @@
       "source_name": "affaan-m/ECC",
       "path": "collected_assets/skills/react-patterns",
       "description_ko": "후크 규칙, 서버/클라이언트 구성 요소 경계, Suspense + 오류 경계, 양식 작업, 데이터 가져오기, 상태 관리 결정 트리 및 접근성 우선 구성을 포함한 React 18/19 패턴입니다. React 구성 요소를 작성하거나 검토할 때 사용합니다."
-    },
-    "accept-session": {
-      "name": "accept-session",
-      "type": "skill",
-      "description": "Independently verify one increment against its agreed scope and Definition of Done.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/accept-session"
     },
     "blender-psx-horror-style": {
       "name": "blender-psx-horror-style",
@@ -33675,6 +33723,14 @@
       "path": "collected_assets/skills/team-collaboration-standup-notes",
       "description_ko": "귀하는 비동기 우선 스탠드업 방식, 커밋 기록을 통한 AI 지원 메모 생성, 효과적인 원격 팀 조정 패턴에 초점을 맞춘 전문 팀 커뮤니케이션 전문가입니다."
     },
+    "proxyverge-mcp": {
+      "name": "proxyverge-mcp",
+      "type": "skill",
+      "description": "Compare current ProxyVerge service prices and check quoted totals using the public read-only MCP catalog.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/proxyverge-mcp"
+    },
     "affectui": {
       "name": "affectui",
       "type": "skill",
@@ -33788,14 +33844,6 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/vercel-react-view-transitions",
       "description_ko": "React 및 Next.js 뷰 전환, 공유 요소 애니메이션, 경로 전환, 전환 유형 및 모션 감소 UI 상태 애니메이션을 안내합니다."
-    },
-    "dev-session": {
-      "name": "dev-session",
-      "type": "skill",
-      "description": "Implement a single approved increment on its own branch and report the agreed acceptance checks.",
-      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
-      "source_name": "sickn33/agentic-awesome-skills",
-      "path": "collected_assets/skills/dev-session"
     },
     "ruby-pro": {
       "name": "ruby-pro",
@@ -34111,6 +34159,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/new-relic",
       "description_ko": "인프라 및 애플리케이션을 위한 New Relic 관측 플랫폼 구성"
+    },
+    "upi-statement-reconciler": {
+      "name": "upi-statement-reconciler",
+      "type": "skill",
+      "description": "Decode cryptic UPI handles, bank and card CSV exports, and recurring auto-debit mandates into a monthly spend and subscription audit. Use for personal or team statement reconciliation.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/upi-statement-reconciler"
     },
     "vs-and-alternatives": {
       "name": "vs-and-alternatives",
@@ -35817,6 +35873,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/codex-agents"
     },
+    "membridge": {
+      "name": "membridge",
+      "type": "skill",
+      "description": "Inspect, audit, and sync native coding-agent memories across Claude Code, Codex, Antigravity, OpenCode, Cursor, Windsurf, and Gemini CLI via MemBridge.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/membridge"
+    },
     "weaviate": {
       "name": "weaviate",
       "type": "skill",
@@ -36399,6 +36463,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/azure-keyvault-secrets-rust",
       "description_ko": "Rust용 Azure Key Vault 비밀 SDK. 비밀, 비밀번호, API 키를 저장하고 검색하는 데 사용합니다. 트리거: \"keyvault secrets Rust\", \"SecretClient Rust\", \"Get Secret Rust\", \"Set Secret Rust\"."
+    },
+    "vpndetection": {
+      "name": "vpndetection",
+      "type": "skill",
+      "description": "Check whether IP addresses from sign-ups, logins or logs are a VPN, Tor, a privacy relay or a proxy with VPNDetection, and report what wasn't checked as unknown, never as clean.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/vpndetection"
     },
     "azure-storage-blob-java": {
       "name": "azure-storage-blob-java",
@@ -38382,6 +38454,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/luci"
+    },
+    "ward-audit": {
+      "name": "ward-audit",
+      "type": "skill",
+      "description": "Audit local Claude Code and Codex session logs read-only with ward to count secret-file hits, [masked] keys, destructive commands, and outbound calls.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ward-audit"
     },
     "tianji-ziwei": {
       "name": "tianji-ziwei",
@@ -43033,6 +43113,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/huggingface-zerogpu",
       "description_ko": "Gradio Spaces 및 Hugging Face Spaces ZeroGPU를 사용한 AI 데모 및 GPU 컴퓨팅."
+    },
+    "tunesmith": {
+      "name": "tunesmith",
+      "type": "skill",
+      "description": "Compose original music and sound effects as short text files, render them locally to WAV, MP3, MIDI or MP4, and fix the mix from a measured report. No audio model or API key.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/tunesmith"
     },
     "api-integration": {
       "name": "api-integration",
