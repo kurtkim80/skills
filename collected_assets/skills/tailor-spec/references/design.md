@@ -2,7 +2,7 @@
 
 Status: Draft
 
-## Overview
+## Approach
 
 [1-2 paragraphs describing the technical approach and why it fits the requirements.]
 

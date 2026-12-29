@@ -1,72 +1,73 @@
-# Atualizar Codemaps
+# 更新代码地图
 
-Analise a estrutura do codebase e gere documentação arquitetural enxuta em tokens.
+分析代码库结构并生成简洁的架构文档。
 
-## Passo 1: Escanear Estrutura do Projeto
+## 步骤 1：扫描项目结构
 
-1. Identifique o tipo de projeto (monorepo, app única, library, microservice)
-2. Encontre todos os diretórios de código-fonte (src/, lib/, app/, packages/)
-3. Mapeie entry points (main.ts, index.ts, app.py, main.go, etc.)
+1. 识别项目类型（单体仓库、单应用、库、微服务）
+2. 查找所有源码目录（src/, lib/, app/, packages/）
+3. 映射入口点（main.ts, index.ts, app.py, main.go 等）
 
-## Passo 2: Gerar Codemaps
+## 步骤 2：生成代码地图
 
-Crie ou atualize codemaps em `docs/CODEMAPS/` (ou `.reports/codemaps/`):
+在 `docs/CODEMAPS/`（或 `.reports/codemaps/`）中创建或更新代码地图：
 
-| File | Contents |
+| 文件 | 内容 |
 |------|----------|
-| `architecture.md` | High-level system diagram, service boundaries, data flow |
-| `backend.md` | API routes, middleware chain, service → repository mapping |
-| `frontend.md` | Page tree, component hierarchy, state management flow |
-| `data.md` | Database tables, relationships, migration history |
-| `dependencies.md` | External services, third-party integrations, shared libraries |
+| `architecture.md` | 高层系统图、服务边界、数据流 |
+| `backend.md` | API 路由、中间件链、服务 → 仓库映射 |
+| `frontend.md` | 页面树、组件层级、状态管理流 |
+| `data.md` | 数据库表、关系、迁移历史 |
+| `dependencies.md` | 外部服务、第三方集成、共享库 |
 
-### Formato de Codemap
+### 代码地图格式
 
-Cada codemap deve ser enxuto em tokens — otimizado para consumo de contexto por IA:
+每个代码地图应为简洁风格 —— 针对 AI 上下文消费进行优化：
 
 ```markdown
-# Backend Architecture
+# 后端架构
 
-## Routes
+## 路由
 POST /api/users → UserController.create → UserService.create → UserRepo.insert
 GET  /api/users/:id → UserController.get → UserService.findById → UserRepo.findById
 
-## Key Files
-src/services/user.ts (business logic, 120 lines)
-src/repos/user.ts (database access, 80 lines)
+## 关键文件
+src/services/user.ts (业务逻辑，120行)
+src/repos/user.ts (数据库访问，80行)
 
-## Dependencies
-- PostgreSQL (primary data store)
-- Redis (session cache, rate limiting)
-- Stripe (payment processing)
+## 依赖项
+- PostgreSQL (主要数据存储)
+- Redis (会话缓存，速率限制)
+- Stripe (支付处理)
 ```
 
-## Passo 3: Detecção de Diff
+## 步骤 3：差异检测
 
-1. Se codemaps anteriores existirem, calcule a porcentagem de diff
-2. Se mudanças > 30%, mostre o diff e solicite aprovação do usuário antes de sobrescrever
-3. Se mudanças <= 30%, atualize in-place
+1. 如果存在先前的代码地图，计算差异百分比
+2. 如果变更 > 30%，显示差异并在覆盖前请求用户批准
+3. 如果变更 <= 30%，则原地更新
 
-## Passo 4: Adicionar Metadados
+## 步骤 4：添加元数据
 
-Adicione um cabeçalho de freshness em cada codemap:
+为每个代码地图添加一个新鲜度头部：
 
 ```markdown
 <!-- Generated: 2026-02-11 | Files scanned: 142 | Token estimate: ~800 -->
 ```
 
-## Passo 5: Salvar Relatório de Análise
+## 步骤 5：保存分析报告
 
-Escreva um resumo em `.reports/codemap-diff.txt`:
-- Arquivos adicionados/removidos/modificados desde o último scan
-- Novas dependências detectadas
-- Mudanças de arquitetura (novas rotas, novos serviços etc.)
-- Alertas de obsolescência para docs sem atualização em 90+ dias
+将摘要写入 `.reports/codemap-diff.txt`：
 
-## Dicas
+* 自上次扫描以来添加/删除/修改的文件
+* 检测到的新依赖项
+* 架构变更（新路由、新服务等）
+* 超过 90 天未更新的文档的陈旧警告
 
-- Foque em **estrutura de alto nível**, não em detalhes de implementação
-- Prefira **caminhos de arquivo e assinaturas de função** em vez de blocos de código completos
-- Mantenha cada codemap abaixo de **1000 tokens** para carregamento eficiente de contexto
-- Use diagramas ASCII para fluxo de dados em vez de descrições verbosas
-- Rode após grandes adições de feature ou sessões de refatoração
+## 提示
+
+* 关注**高层结构**，而非实现细节
+* 优先使用**文件路径和函数签名**，而非完整代码块
+* 为高效加载上下文，将每个代码地图保持在 **1000 个 token 以内**
+* 使用 ASCII 图表表示数据流，而非冗长的描述
+* 在主要功能添加或重构会话后运行

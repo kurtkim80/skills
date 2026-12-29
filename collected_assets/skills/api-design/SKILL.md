@@ -1,28 +1,28 @@
 ---
 name: api-design
-description: REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs. Use when designing or reviewing REST endpoints, resource names, status codes, pagination, or versioning.
-license: MIT
+description: REST API设计模式，包括资源命名、状态码、分页、过滤、错误响应、版本控制和生产API的速率限制。
+origin: ECC
 ---
 
-# API Design Patterns
+# API 设计模式
 
-Conventions and best practices for designing consistent, developer-friendly REST APIs.
+用于设计一致、对开发者友好的 REST API 的约定和最佳实践。
 
-## When to Activate
+## 何时启用
 
-- Designing new API endpoints
-- Reviewing existing API contracts
-- Adding pagination, filtering, or sorting
-- Implementing error handling for APIs
-- Planning API versioning strategy
-- Building public or partner-facing APIs
+* 设计新的 API 端点时
+* 审查现有的 API 契约时
+* 添加分页、过滤或排序功能时
+* 为 API 实现错误处理时
+* 规划 API 版本策略时
+* 构建面向公众或合作伙伴的 API 时
 
-## Resource Design
+## 资源设计
 
-### URL Structure
+### URL 结构
 
 ```
-# Resources are nouns, plural, lowercase, kebab-case
+# 资源使用名词、复数、小写、短横线连接
 GET    /api/v1/users
 GET    /api/v1/users/:id
 POST   /api/v1/users
@@ -30,90 +30,90 @@ PUT    /api/v1/users/:id
 PATCH  /api/v1/users/:id
 DELETE /api/v1/users/:id
 
-# Sub-resources for relationships
+# 用于关系的子资源
 GET    /api/v1/users/:id/orders
 POST   /api/v1/users/:id/orders
 
-# Actions that don't map to CRUD (use verbs sparingly)
+# 非 CRUD 映射的操作（谨慎使用动词）
 POST   /api/v1/orders/:id/cancel
 POST   /api/v1/auth/login
 POST   /api/v1/auth/refresh
 ```
 
-### Naming Rules
+### 命名规则
 
 ```
-# GOOD
-/api/v1/team-members          # kebab-case for multi-word resources
-/api/v1/orders?status=active  # query params for filtering
-/api/v1/users/123/orders      # nested resources for ownership
+# 良好
+/api/v1/team-members          # 多单词资源使用 kebab-case
+/api/v1/orders?status=active  # 查询参数用于过滤
+/api/v1/users/123/orders      # 嵌套资源表示所有权关系
 
-# BAD
-/api/v1/getUsers              # verb in URL
-/api/v1/user                  # singular (use plural)
-/api/v1/team_members          # snake_case in URLs
-/api/v1/users/123/getOrders   # verb in nested resource
+# 不良
+/api/v1/getUsers              # URL 中包含动词
+/api/v1/user                  # 使用单数形式（应使用复数）
+/api/v1/team_members          # URL 中使用 snake_case
+/api/v1/users/123/getOrders   # 嵌套资源路径中包含动词
 ```
 
-## HTTP Methods and Status Codes
+## HTTP 方法和状态码
 
-### Method Semantics
+### 方法语义
 
-| Method | Idempotent | Safe | Use For |
+| 方法 | 幂等性 | 安全性 | 用途 |
 |--------|-----------|------|---------|
-| GET | Yes | Yes | Retrieve resources |
-| POST | No | No | Create resources, trigger actions |
-| PUT | Yes | No | Full replacement of a resource |
-| PATCH | No* | No | Partial update of a resource |
-| DELETE | Yes | No | Remove a resource |
+| GET | 是 | 是 | 检索资源 |
+| POST | 否 | 否 | 创建资源，触发操作 |
+| PUT | 是 | 否 | 完全替换资源 |
+| PATCH | 否\* | 否 | 部分更新资源 |
+| DELETE | 是 | 否 | 删除资源 |
 
-*PATCH can be made idempotent with proper implementation
+\*通过适当的实现，PATCH 可以实现幂等
 
-### Status Code Reference
-
-```
-# Success
-200 OK                    — GET, PUT, PATCH (with response body)
-201 Created               — POST (include Location header)
-204 No Content            — DELETE, PUT (no response body)
-
-# Client Errors
-400 Bad Request           — Validation failure, malformed JSON
-401 Unauthorized          — Missing or invalid authentication
-403 Forbidden             — Authenticated but not authorized
-404 Not Found             — Resource doesn't exist
-409 Conflict              — Duplicate entry, state conflict
-422 Unprocessable Entity  — Semantically invalid (valid JSON, bad data)
-429 Too Many Requests     — Rate limit exceeded
-
-# Server Errors
-500 Internal Server Error — Unexpected failure (never expose details)
-502 Bad Gateway           — Upstream service failed
-503 Service Unavailable   — Temporary overload, include Retry-After
-```
-
-### Common Mistakes
+### 状态码参考
 
 ```
-# BAD: 200 for everything
+# 成功
+200 OK                    — GET、PUT、PATCH（包含响应体）
+201 Created               — POST（包含 Location 头部）
+204 No Content            — DELETE、PUT（无响应体）
+
+# 客户端错误
+400 Bad Request           — 验证失败、JSON 格式错误
+401 Unauthorized          — 缺少或无效的身份验证
+403 Forbidden             — 已认证但未授权
+404 Not Found             — 资源不存在
+409 Conflict              — 重复条目、状态冲突
+422 Unprocessable Entity  — 语义无效（JSON 格式正确但数据错误）
+429 Too Many Requests     — 超出速率限制
+
+# 服务器错误
+500 Internal Server Error — 意外故障（切勿暴露细节）
+502 Bad Gateway           — 上游服务失败
+503 Service Unavailable   — 临时过载，需包含 Retry-After 头部
+```
+
+### 常见错误
+
+```
+# 错误：对所有请求都返回 200
 { "status": 200, "success": false, "error": "Not found" }
 
-# GOOD: Use HTTP status codes semantically
+# 正确：按语义使用 HTTP 状态码
 HTTP/1.1 404 Not Found
 { "error": { "code": "not_found", "message": "User not found" } }
 
-# BAD: 500 for validation errors
-# GOOD: 400 or 422 with field-level details
+# 错误：验证错误返回 500
+# 正确：返回 400 或 422 并包含字段级详情
 
-# BAD: 200 for created resources
-# GOOD: 201 with Location header
+# 错误：创建资源返回 200
+# 正确：返回 201 并包含 Location 标头
 HTTP/1.1 201 Created
 Location: /api/v1/users/abc-123
 ```
 
-## Response Format
+## 响应格式
 
-### Success Response
+### 成功响应
 
 ```json
 {
@@ -126,7 +126,7 @@ Location: /api/v1/users/abc-123
 }
 ```
 
-### Collection Response (with Pagination)
+### 集合响应（带分页）
 
 ```json
 {
@@ -148,7 +148,7 @@ Location: /api/v1/users/abc-123
 }
 ```
 
-### Error Response
+### 错误响应
 
 ```json
 {
@@ -171,7 +171,7 @@ Location: /api/v1/users/abc-123
 }
 ```
 
-### Response Envelope Variants
+### 响应包装器变体
 
 ```typescript
 // Option A: Envelope with data wrapper (recommended for public APIs)
@@ -195,32 +195,32 @@ interface ApiError {
 // Distinguish by HTTP status code
 ```
 
-## Pagination
+## 分页
 
-### Offset-Based (Simple)
+### 基于偏移量（简单）
 
 ```
 GET /api/v1/users?page=2&per_page=20
 
-# Implementation
+# 实现
 SELECT * FROM users
 ORDER BY created_at DESC
 LIMIT 20 OFFSET 20;
 ```
 
-**Pros:** Easy to implement, supports "jump to page N"
-**Cons:** Slow on large offsets (OFFSET 100000), inconsistent with concurrent inserts
+**优点：** 易于实现，支持“跳转到第 N 页”
+**缺点：** 在大偏移量时速度慢（例如 OFFSET 100000），并发插入时结果不一致
 
-### Cursor-Based (Scalable)
+### 基于游标（可扩展）
 
 ```
 GET /api/v1/users?cursor=eyJpZCI6MTIzfQ&limit=20
 
-# Implementation
+# 实现
 SELECT * FROM users
 WHERE id > :cursor_id
 ORDER BY id ASC
-LIMIT 21;  -- fetch one extra to determine has_next
+LIMIT 21;  -- 多取一条以判断是否有下一页
 ```
 
 ```json
@@ -233,68 +233,68 @@ LIMIT 21;  -- fetch one extra to determine has_next
 }
 ```
 
-**Pros:** Consistent performance regardless of position, stable with concurrent inserts
-**Cons:** Cannot jump to arbitrary page, cursor is opaque
+**优点：** 无论位置如何，性能一致；在并发插入时结果稳定
+**缺点：** 无法跳转到任意页面；游标是不透明的
 
-### When to Use Which
+### 何时使用哪种
 
-| Use Case | Pagination Type |
+| 用例 | 分页类型 |
 |----------|----------------|
-| Admin dashboards, small datasets (<10K) | Offset |
-| Infinite scroll, feeds, large datasets | Cursor |
-| Public APIs | Cursor (default) with offset (optional) |
-| Search results | Offset (users expect page numbers) |
+| 管理仪表板，小数据集 (<10K) | 偏移量 |
+| 无限滚动，信息流，大数据集 | 游标 |
+| 公共 API | 游标（默认）配合偏移量（可选） |
+| 搜索结果 | 偏移量（用户期望有页码） |
 
-## Filtering, Sorting, and Search
+## 过滤、排序和搜索
 
-### Filtering
+### 过滤
 
 ```
-# Simple equality
+# 简单相等
 GET /api/v1/orders?status=active&customer_id=abc-123
 
-# Comparison operators (use bracket notation)
+# 比较运算符（使用括号表示法）
 GET /api/v1/products?price[gte]=10&price[lte]=100
 GET /api/v1/orders?created_at[after]=2025-01-01
 
-# Multiple values (comma-separated)
+# 多个值（逗号分隔）
 GET /api/v1/products?category=electronics,clothing
 
-# Nested fields (dot notation)
+# 嵌套字段（点表示法）
 GET /api/v1/orders?customer.country=US
 ```
 
-### Sorting
+### 排序
 
 ```
-# Single field (prefix - for descending)
+# 单字段排序（前缀 - 表示降序）
 GET /api/v1/products?sort=-created_at
 
-# Multiple fields (comma-separated)
+# 多字段排序（逗号分隔）
 GET /api/v1/products?sort=-featured,price,-created_at
 ```
 
-### Full-Text Search
+### 全文搜索
 
 ```
-# Search query parameter
+# 搜索查询参数
 GET /api/v1/products?q=wireless+headphones
 
-# Field-specific search
+# 字段特定搜索
 GET /api/v1/users?email=alice
 ```
 
-### Sparse Fieldsets
+### 稀疏字段集
 
 ```
-# Return only specified fields (reduces payload)
+# 仅返回指定字段（减少负载）
 GET /api/v1/users?fields=id,name,email
 GET /api/v1/orders?fields=id,total,status&include=customer.name
 ```
 
-## Authentication and Authorization
+## 认证和授权
 
-### Token-Based Auth
+### 基于令牌的认证
 
 ```
 # Bearer token in Authorization header
@@ -306,7 +306,7 @@ GET /api/v1/data
 X-API-Key: sk_live_abc123
 ```
 
-### Authorization Patterns
+### 授权模式
 
 ```typescript
 // Resource-level: check ownership
@@ -324,9 +324,9 @@ app.delete("/api/v1/users/:id", requireRole("admin"), async (req, res) => {
 });
 ```
 
-## Rate Limiting
+## 速率限制
 
-### Headers
+### 响应头
 
 ```
 HTTP/1.1 200 OK
@@ -334,7 +334,7 @@ X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 95
 X-RateLimit-Reset: 1640000000
 
-# When exceeded
+# 超出限制时
 HTTP/1.1 429 Too Many Requests
 Retry-After: 60
 {
@@ -345,60 +345,60 @@ Retry-After: 60
 }
 ```
 
-### Rate Limit Tiers
+### 速率限制层级
 
-| Tier | Limit | Window | Use Case |
+| 层级 | 限制 | 时间窗口 | 用例 |
 |------|-------|--------|----------|
-| Anonymous | 30/min | Per IP | Public endpoints |
-| Authenticated | 100/min | Per user | Standard API access |
-| Premium | 1000/min | Per API key | Paid API plans |
-| Internal | 10000/min | Per service | Service-to-service |
+| 匿名用户 | 30/分钟 | 每个 IP | 公共端点 |
+| 认证用户 | 100/分钟 | 每个用户 | 标准 API 访问 |
+| 高级用户 | 1000/分钟 | 每个 API 密钥 | 付费 API 套餐 |
+| 内部服务 | 10000/分钟 | 每个服务 | 服务间调用 |
 
-## Versioning
+## 版本控制
 
-### URL Path Versioning (Recommended)
+### URL 路径版本控制（推荐）
 
 ```
 /api/v1/users
 /api/v2/users
 ```
 
-**Pros:** Explicit, easy to route, cacheable
-**Cons:** URL changes between versions
+**优点：** 明确，易于路由，可缓存
+**缺点：** 版本间 URL 会变化
 
-### Header Versioning
+### 请求头版本控制
 
 ```
 GET /api/users
 Accept: application/vnd.myapp.v2+json
 ```
 
-**Pros:** Clean URLs
-**Cons:** Harder to test, easy to forget
+**优点：** URL 简洁
+**缺点：** 测试更困难，容易忘记
 
-### Versioning Strategy
+### 版本控制策略
 
 ```
-1. Start with /api/v1/ — don't version until you need to
-2. Maintain at most 2 active versions (current + previous)
-3. Deprecation timeline:
-   - Announce deprecation (6 months notice for public APIs)
-   - Add Sunset header: Sunset: Sat, 01 Jan 2026 00:00:00 GMT
-   - Return 410 Gone after sunset date
-4. Non-breaking changes don't need a new version:
-   - Adding new fields to responses
-   - Adding new optional query parameters
-   - Adding new endpoints
-5. Breaking changes require a new version:
-   - Removing or renaming fields
-   - Changing field types
-   - Changing URL structure
-   - Changing authentication method
+1. 从 /api/v1/ 开始 —— 除非必要，否则不要急于版本化
+2. 最多同时维护 2 个活跃版本（当前版本 + 前一个版本）
+3. 弃用时间线：
+   - 宣布弃用（公共 API 需提前 6 个月通知）
+   - 添加 Sunset 响应头：Sunset: Sat, 01 Jan 2026 00:00:00 GMT
+   - 在弃用日期后返回 410 Gone 状态
+4. 非破坏性变更无需创建新版本：
+   - 向响应中添加新字段
+   - 添加新的可选查询参数
+   - 添加新的端点
+5. 破坏性变更需要创建新版本：
+   - 移除或重命名字段
+   - 更改字段类型
+   - 更改 URL 结构
+   - 更改身份验证方法
 ```
 
-## Implementation Patterns
+## 实现模式
 
-### TypeScript (Next.js API Route)
+### TypeScript (Next.js API 路由)
 
 ```typescript
 import { z } from "zod";
@@ -505,19 +505,19 @@ func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 }
 ```
 
-## API Design Checklist
+## API 设计清单
 
-Before shipping a new endpoint:
+发布新端点前请检查：
 
-- [ ] Resource URL follows naming conventions (plural, kebab-case, no verbs)
-- [ ] Correct HTTP method used (GET for reads, POST for creates, etc.)
-- [ ] Appropriate status codes returned (not 200 for everything)
-- [ ] Input validated with schema (Zod, Pydantic, Bean Validation)
-- [ ] Error responses follow standard format with codes and messages
-- [ ] Pagination implemented for list endpoints (cursor or offset)
-- [ ] Authentication required (or explicitly marked as public)
-- [ ] Authorization checked (user can only access their own resources)
-- [ ] Rate limiting configured
-- [ ] Response does not leak internal details (stack traces, SQL errors)
-- [ ] Consistent naming with existing endpoints (camelCase vs snake_case)
-- [ ] Documented (OpenAPI/Swagger spec updated)
+* \[ ] 资源 URL 遵循命名约定（复数、短横线连接、不含动词）
+* \[ ] 使用了正确的 HTTP 方法（GET 用于读取，POST 用于创建等）
+* \[ ] 返回了适当的状态码（不要所有情况都返回 200）
+* \[ ] 使用模式（Zod, Pydantic, Bean Validation）验证了输入
+* \[ ] 错误响应遵循带代码和消息的标准格式
+* \[ ] 列表端点实现了分页（游标或偏移量）
+* \[ ] 需要认证（或明确标记为公开）
+* \[ ] 检查了授权（用户只能访问自己的资源）
+* \[ ] 配置了速率限制
+* \[ ] 响应未泄露内部细节（堆栈跟踪、SQL 错误）
+* \[ ] 与现有端点命名一致（camelCase 对比 snake\_case）
+* \[ ] 已记录（更新了 OpenAPI/Swagger 规范）

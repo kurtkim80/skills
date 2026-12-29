@@ -1,40 +1,40 @@
 ---
 name: perl-patterns
-description: 堅牢でメンテナブルなPerlアプリケーションを構築するためのModern Perl 5.36+のイディオム、ベストプラクティス、規約。
+description: 现代 Perl 5.36+ 的惯用法、最佳实践和约定，用于构建稳健、可维护的 Perl 应用程序。
 origin: ECC
 ---
 
-# モダンPerl開発パターン
+# 现代 Perl 开发模式
 
-堅牢でメンテナブルなアプリケーションを構築するためのイディオマティックなPerl 5.36+パターンとベストプラクティス。
+适用于构建健壮、可维护应用程序的 Perl 5.36+ 惯用模式和最佳实践。
 
-## アクティベートするタイミング
+## 何时启用
 
-- 新しいPerlコードまたはモジュールを書くとき
-- イディオム準拠のためにPerlコードをレビューするとき
-- レガシーPerlをモダンな標準にリファクタリングするとき
-- PerlモジュールのアーキテクチャをDesignするとき
-- 5.36以前のコードをモダンなPerlに移行するとき
+* 编写新的 Perl 代码或模块时
+* 审查 Perl 代码是否符合惯用法时
+* 重构遗留 Perl 代码以符合现代标准时
+* 设计 Perl 模块架构时
+* 将 5.36 之前的代码迁移到现代 Perl 时
 
-## 仕組み
+## 工作原理
 
-これらのパターンをModern Perl 5.36+のデフォルトへのバイアスとして適用する: シグネチャ、明示的なモジュール、集中的なエラー処理、テスト可能な境界。以下の例は出発点としてコピーし、目の前の実際のアプリ、依存スタック、デプロイモデルに合わせて締め付けることを意図している。
+将这些模式作为偏向现代 Perl 5.36+ 默认设置的指南应用：签名、显式模块、聚焦的错误处理和可测试的边界。下面的示例旨在作为起点被复制，然后根据您面前的实际应用程序、依赖栈和部署模型进行调整。
 
-## コア原則
+## 核心原则
 
-### 1. `v5.36`プラグマの使用
+### 1. 使用 `v5.36` 编译指令
 
-単一の`use v5.36`が古い定型文を置き換え、strict、warnings、サブルーチンシグネチャを有効化する。
+单个 `use v5.36` 即可替代旧的样板代码，并启用严格模式、警告和子程序签名。
 
 ```perl
-# Good: モダンなプリアンブル
+# Good: Modern preamble
 use v5.36;
 
 sub greet($name) {
     say "Hello, $name!";
 }
 
-# Bad: レガシーな定型文
+# Bad: Legacy boilerplate
 use strict;
 use warnings;
 use feature 'say', 'signatures';
@@ -46,28 +46,28 @@ sub greet {
 }
 ```
 
-### 2. サブルーチンシグネチャ
+### 2. 子程序签名
 
-明確さと自動アリティチェックのためにシグネチャを使用する。
+使用签名以提高清晰度和自动参数数量检查。
 
 ```perl
 use v5.36;
 
-# Good: デフォルト値付きシグネチャ
+# Good: Signatures with defaults
 sub connect_db($host, $port = 5432, $timeout = 30) {
-    # $hostは必須、その他はデフォルトあり
+    # $host is required, others have defaults
     return DBI->connect("dbi:Pg:host=$host;port=$port", undef, undef, {
         RaiseError => 1,
         PrintError => 0,
     });
 }
 
-# Good: 可変引数のためのスラーピーパラメータ
+# Good: Slurpy parameter for variable args
 sub log_message($level, @details) {
     say "[$level] " . join(' ', @details);
 }
 
-# Bad: 手動引数アンパック
+# Bad: Manual argument unpacking
 sub connect_db {
     my ($host, $port, $timeout) = @_;
     $port    //= 5432;
@@ -76,23 +76,23 @@ sub connect_db {
 }
 ```
 
-### 3. コンテキスト感度
+### 3. 上下文敏感性
 
-スカラーvsリストコンテキストを理解する — Perlのコアコンセプト。
+理解标量上下文与列表上下文——这是 Perl 的核心概念。
 
 ```perl
 use v5.36;
 
 my @items = (1, 2, 3, 4, 5);
 
-my @copy  = @items;            # リストコンテキスト: すべての要素
-my $count = @items;            # スカラーコンテキスト: カウント (5)
-say "Items: " . scalar @items; # スカラーコンテキストを強制
+my @copy  = @items;            # List context: all elements
+my $count = @items;            # Scalar context: count (5)
+say "Items: " . scalar @items; # Force scalar context
 ```
 
-### 4. 後置逆参照
+### 4. 后缀解引用
 
-ネストされた構造で読みやすさのために後置逆参照構文を使用する。
+对嵌套结构使用后缀解引用语法以提高可读性。
 
 ```perl
 use v5.36;
@@ -104,28 +104,28 @@ my $data = {
     ],
 };
 
-# Good: 後置逆参照
+# Good: Postfix dereferencing
 my @users = $data->{users}->@*;
 my @roles = $data->{users}[0]{roles}->@*;
 my %first = $data->{users}[0]->%*;
 
-# Bad: 前置逆参照（チェーンで読みにくい）
+# Bad: Circumfix dereferencing (harder to read in chains)
 my @users = @{ $data->{users} };
 my @roles = @{ $data->{users}[0]{roles} };
 ```
 
-### 5. `isa`演算子（5.32+）
+### 5. `isa` 运算符 (5.32+)
 
-中置型チェック — `blessed($o) && $o->isa('X')`を置き換える。
+中缀类型检查——替代 `blessed($o) && $o->isa('X')`。
 
 ```perl
 use v5.36;
 if ($obj isa 'My::Class') { $obj->do_something }
 ```
 
-## エラー処理
+## 错误处理
 
-### eval/dieパターン
+### eval/die 模式
 
 ```perl
 use v5.36;
@@ -137,7 +137,7 @@ sub parse_config($path) {
 }
 ```
 
-### Try::Tiny（信頼性の高い例外処理）
+### Try::Tiny（可靠的异常处理）
 
 ```perl
 use v5.36;
@@ -156,7 +156,7 @@ sub fetch_user($id) {
 }
 ```
 
-### ネイティブtry/catch（5.40+）
+### 原生 try/catch (5.40+)
 
 ```perl
 use v5.40;
@@ -173,12 +173,12 @@ sub divide($x, $y) {
 }
 ```
 
-## MooによるモダンOO
+## 使用 Moo 的现代 OO
 
-軽量でモダンなOOにはMooを優先する。メタプロトコルが必要な場合のみMooseを使用する。
+优先使用 Moo 进行轻量级、现代的面向对象编程。仅当需要 Moose 的元协议时才使用它。
 
 ```perl
-# Good: Mooクラス
+# Good: Moo class
 package User;
 use Moo;
 use Types::Standard qw(Str Int ArrayRef);
@@ -199,14 +199,14 @@ sub greet($self) {
 
 1;
 
-# 使用法
+# Usage
 my $user = User->new(
     name  => 'Alice',
     email => 'alice@example.com',
     roles => ['admin', 'user'],
 );
 
-# Bad: ブレスされたhashref（バリデーションなし、アクセサなし）
+# Bad: Blessed hashref (no validation, no accessors)
 package User;
 sub new {
     my ($class, %args) = @_;
@@ -216,7 +216,7 @@ sub name { return $_[0]->{name} }
 1;
 ```
 
-### Mooロール
+### Moo 角色
 
 ```perl
 package Role::Serializable;
@@ -235,7 +235,7 @@ sub TO_HASH($self) { { name => $self->name, email => $self->email } }
 1;
 ```
 
-### ネイティブ`class`キーワード（5.38+、Corinna）
+### 原生 `class` 关键字 (5.38+, Corinna)
 
 ```perl
 use v5.38;
@@ -252,14 +252,14 @@ my $p = Point->new(x => 3, y => 4);
 say $p->magnitude;  # 5
 ```
 
-## 正規表現
+## 正则表达式
 
-### 名前付きキャプチャと`/x`フラグ
+### 命名捕获和 `/x` 标志
 
 ```perl
 use v5.36;
 
-# Good: 読みやすさのための/xを使った名前付きキャプチャ
+# Good: Named captures with /x for readability
 my $log_re = qr{
     ^ (?<timestamp> \d{4}-\d{2}-\d{2} \s \d{2}:\d{2}:\d{2} )
     \s+ \[ (?<level> \w+ ) \]
@@ -271,18 +271,18 @@ if ($line =~ $log_re) {
     say "Message: $+{message}";
 }
 
-# Bad: 位置キャプチャ（メンテが難しい）
+# Bad: Positional captures (hard to maintain)
 if ($line =~ /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\s+\[(\w+)\]\s+(.+)$/) {
     say "Time: $1, Level: $2";
 }
 ```
 
-### プリコンパイルパターン
+### 预编译模式
 
 ```perl
 use v5.36;
 
-# Good: 1回コンパイル、複数回使用
+# Good: Compile once, use many
 my $email_re = qr/^[A-Za-z0-9._%+-]+\@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 sub validate_emails(@emails) {
@@ -290,14 +290,14 @@ sub validate_emails(@emails) {
 }
 ```
 
-## データ構造
+## 数据结构
 
-### リファレンスと安全な深いアクセス
+### 引用和安全深度访问
 
 ```perl
 use v5.36;
 
-# ハッシュと配列リファレンス
+# Hash and array references
 my $config = {
     database => {
         host => 'localhost',
@@ -306,18 +306,18 @@ my $config = {
     },
 };
 
-# 安全な深いアクセス（どのレベルが欠落してもundefを返す）
+# Safe deep access (returns undef if any level missing)
 my $port = $config->{database}{port};           # 5432
-my $missing = $config->{cache}{host};           # undef、エラーなし
+my $missing = $config->{cache}{host};           # undef, no error
 
-# ハッシュスライス
+# Hash slices
 my %subset;
 @subset{qw(host port)} = @{$config->{database}}{qw(host port)};
 
-# 配列スライス
+# Array slices
 my @first_two = $config->{database}{options}->@[0, 1];
 
-# 複数変数のforループ（5.36で実験的、5.40で安定）
+# Multi-variable for loop (experimental in 5.36, stable in 5.40)
 use feature 'for_list';
 no warnings 'experimental::for_list';
 for my ($key, $val) (%$config) {
@@ -325,14 +325,14 @@ for my ($key, $val) (%$config) {
 }
 ```
 
-## ファイルI/O
+## 文件 I/O
 
-### 3引数open
+### 三参数 open
 
 ```perl
 use v5.36;
 
-# Good: autodieを使った3引数open（コアモジュール、'or die'を排除）
+# Good: Three-arg open with autodie (core module, eliminates 'or die')
 use autodie;
 
 sub read_file($path) {
@@ -343,12 +343,12 @@ sub read_file($path) {
     return $content;
 }
 
-# Bad: 2引数open（シェルインジェクションリスク、perl-securityを参照）
-open FH, $path;            # 絶対にしない
-open FH, "< $path";        # まだ悪い — モード文字列のユーザーデータ
+# Bad: Two-arg open (shell injection risk, see perl-security)
+open FH, $path;            # NEVER do this
+open FH, "< $path";        # Still bad — user data in mode string
 ```
 
-### ファイル操作のPath::Tiny
+### 使用 Path::Tiny 进行文件操作
 
 ```perl
 use v5.36;
@@ -358,36 +358,36 @@ my $file = path('config', 'app.json');
 my $content = $file->slurp_utf8;
 $file->spew_utf8($new_content);
 
-# ディレクトリを反復
+# Iterate directory
 for my $child (path('src')->children(qr/\.pl$/)) {
     say $child->basename;
 }
 ```
 
-## モジュール構成
+## 模块组织
 
-### 標準プロジェクトレイアウト
+### 标准项目布局
 
 ```text
 MyApp/
 ├── lib/
 │   └── MyApp/
-│       ├── App.pm           # メインモジュール
-│       ├── Config.pm        # 設定
-│       ├── DB.pm            # データベース層
-│       └── Util.pm          # ユーティリティ
+│       ├── App.pm           # 主模块
+│       ├── Config.pm        # 配置
+│       ├── DB.pm            # 数据库层
+│       └── Util.pm          # 工具集
 ├── bin/
-│   └── myapp                # エントリーポイントスクリプト
+│   └── myapp                # 入口脚本
 ├── t/
-│   ├── 00-load.t            # コンパイルテスト
-│   ├── unit/                # ユニットテスト
-│   └── integration/         # インテグレーションテスト
-├── cpanfile                 # 依存関係
-├── Makefile.PL              # ビルドシステム
-└── .perlcriticrc            # リンティング設定
+│   ├── 00-load.t            # 编译测试
+│   ├── unit/                # 单元测试
+│   └── integration/         # 集成测试
+├── cpanfile                 # 依赖项
+├── Makefile.PL              # 构建系统
+└── .perlcriticrc            # 代码检查配置
 ```
 
-### エクスポーターパターン
+### 导出器模式
 
 ```perl
 package MyApp::Util;
@@ -402,20 +402,20 @@ sub trim($str) { $str =~ s/^\s+|\s+$//gr }
 1;
 ```
 
-## ツーリング
+## 工具
 
-### perltidy設定（.perltidyrc）
+### perltidy 配置 (.perltidyrc)
 
 ```text
--i=4        # 4スペースインデント
--l=100      # 100文字行長
--ci=4       # 継続インデント
--ce         # cuddled else
--bar        # 同じ行に開き括弧
--nolq       # 長い引用文字列のアウトデントをしない
+-i=4        # 4 空格缩进
+-l=100      # 100 字符行宽
+-ci=4       # 续行缩进
+-ce         # else 与右花括号同行
+-bar        # 左花括号与语句同行
+-nolq       # 不对长引用字符串进行反向缩进
 ```
 
-### perlcritic設定（.perlcriticrc）
+### perlcritic 配置 (.perlcriticrc)
 
 ```ini
 severity = 3
@@ -432,12 +432,12 @@ severity = 4
 allowed_values = 0 1 2 -1
 ```
 
-### 依存関係管理（cpanfile + carton）
+### 依赖管理 (cpanfile + carton)
 
 ```bash
-cpanm App::cpanminus Carton   # ツールをインストール
-carton install                 # cpanfileから依存関係をインストール
-carton exec -- perl bin/myapp  # ローカル依存関係で実行
+cpanm App::cpanminus Carton   # Install tools
+carton install                 # Install deps from cpanfile
+carton exec -- perl bin/myapp  # Run with local deps
 ```
 
 ```perl
@@ -453,52 +453,52 @@ on test => sub {
 };
 ```
 
-## クイックリファレンス: モダンPerlイディオム
+## 快速参考：现代 Perl 惯用法
 
-| レガシーパターン | モダンな置き換え |
+| 遗留模式 | 现代替代方案 |
 |---|---|
 | `use strict; use warnings;` | `use v5.36;` |
 | `my ($x, $y) = @_;` | `sub foo($x, $y) { ... }` |
 | `@{ $ref }` | `$ref->@*` |
 | `%{ $ref }` | `$ref->%*` |
 | `open FH, "< $file"` | `open my $fh, '<:encoding(UTF-8)', $file` |
-| `blessed hashref` | 型付きの`Moo`クラス |
-| `$1, $2, $3` | `$+{name}`（名前付きキャプチャ） |
-| `eval { }; if ($@)` | `Try::Tiny`またはネイティブ`try/catch`（5.40+） |
+| `blessed hashref` | `Moo` 带类型的类 |
+| `$1, $2, $3` | `$+{name}` (命名捕获) |
+| `eval { }; if ($@)` | `Try::Tiny` 或原生 `try/catch` (5.40+) |
 | `BEGIN { require Exporter; }` | `use Exporter 'import';` |
-| 手動ファイル操作 | `Path::Tiny` |
-| `blessed($o) && $o->isa('X')` | `$o isa 'X'`（5.32+） |
-| `builtin::true / false` | `use builtin 'true', 'false';`（5.36+、実験的） |
+| 手动文件操作 | `Path::Tiny` |
+| `blessed($o) && $o->isa('X')` | `$o isa 'X'` (5.32+) |
+| `builtin::true / false` | `use builtin 'true', 'false';` (5.36+, 实验性) |
 
-## アンチパターン
+## 反模式
 
 ```perl
-# 1. 2引数open（セキュリティリスク）
-open FH, $filename;                     # 絶対にしない
+# 1. Two-arg open (security risk)
+open FH, $filename;                     # NEVER
 
-# 2. 間接オブジェクト構文（あいまいな解析）
+# 2. Indirect object syntax (ambiguous parsing)
 my $obj = new Foo(bar => 1);            # Bad
 my $obj = Foo->new(bar => 1);           # Good
 
-# 3. $_への過度の依存
-map { process($_) } grep { validate($_) } @items;  # 追うのが難しい
-my @valid = grep { validate($_) } @items;           # より良い: 分割する
+# 3. Excessive reliance on $_
+map { process($_) } grep { validate($_) } @items;  # Hard to follow
+my @valid = grep { validate($_) } @items;           # Better: break it up
 my @results = map { process($_) } @valid;
 
-# 4. strictリファレンスの無効化
-no strict 'refs';                        # ほぼ常に間違い
-${"My::Package::$var"} = $value;         # 代わりにhashを使用
+# 4. Disabling strict refs
+no strict 'refs';                        # Almost always wrong
+${"My::Package::$var"} = $value;         # Use a hash instead
 
-# 5. グローバル変数を設定として使用
-our $TIMEOUT = 30;                       # Bad: 可変グローバル
-use constant TIMEOUT => 30;              # Better: 定数
-# Best: デフォルト付きのMoo属性
+# 5. Global variables as configuration
+our $TIMEOUT = 30;                       # Bad: mutable global
+use constant TIMEOUT => 30;              # Better: constant
+# Best: Moo attribute with default
 
-# 6. モジュールロードのための文字列eval
-eval "require $module";                  # Bad: コードインジェクションリスク
+# 6. String eval for module loading
+eval "require $module";                  # Bad: code injection risk
 eval "use $module";                      # Bad
-use Module::Runtime 'require_module';    # Good: 安全なモジュールロード
+use Module::Runtime 'require_module';    # Good: safe module loading
 require_module($module);
 ```
 
-**忘れないこと**: モダンなPerlはクリーン、読みやすく、安全である。`use v5.36`に定型文を処理させ、オブジェクトにはMooを使用し、手作りのソリューションよりCPANの実績あるモジュールを優先する。
+**记住**：现代 Perl 是简洁、可读且安全的。让 `use v5.36` 处理样板代码，使用 Moo 处理对象，并优先使用 CPAN 上经过实战检验的模块，而不是自己动手的解决方案。

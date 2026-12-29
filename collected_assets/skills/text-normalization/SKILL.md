@@ -1,6 +1,6 @@
 ---
 name: normalizing-text-for-measurement
-description: Strip, parse, and segment a document before something else measures it — normalizers that fuse two blocks into one word because a close-token emits no separator, the two metric classes failing on different residue — character-based ones (reading time, token budgets, size limits) inflated by leftover syntax, word-based ones (word count, readability) corrupted by boundaries the strip never inserted — sibling consumers that skip the normalizer entirely, parser presets whose rule set silently reclassifies a construct, sections grouped by a non-unique heading key that collapse and double-count into an ancestor, and deliberate lossiness that the next reader mistakes for a bug. Use when writing or reviewing a markdown/HTML stripper, a plain-text extractor, a section or paragraph splitter, a reading-time/word-count/readability/token-count function, a dedup key or checksum built from prose, or a search-index preprocessing step.
+description: Prepare Markdown, HTML or prose for word counts, readability or length limits. Preserve block boundaries, remove irrelevant markup and verify repeated headings and Unicode handling.
 ---
 
 # Normalizing Text for Measurement
@@ -13,7 +13,7 @@ bug in this shape lives in the normalizer, and none of them raise.
 
 The failure mode is uniform: the output is still a plausible string, the metric
 is still a plausible number, and nothing anywhere reports a problem. See
-[reporting-derived-metrics](https://github.com/wdm0006/python-skills/blob/main/skills/common/derived-metrics/SKILL.md) for the other end of the
+[reporting-derived-metrics](https://github.com/wdm0006/dev-skills/blob/main/skills/common/derived-metrics/SKILL.md) for the other end of the
 same pipeline — what the measurer does when the sample is too small.
 
 ## A missing separator fuses two blocks into one token
@@ -121,7 +121,7 @@ a newline at row close just moves the problem.
 
 Treat this as one case of a general habit: verify what a dependency actually does
 on your input rather than what its README implies. See
-[verifying-external-behavior](https://github.com/wdm0006/python-skills/blob/main/skills/common/verifying-external-behavior/SKILL.md).
+[verifying-external-behavior](https://github.com/wdm0006/dev-skills/blob/main/skills/common/verifying-external-behavior/SKILL.md).
 
 ## Grouping by a natural key that is not unique
 
@@ -193,7 +193,7 @@ decisions without reconstructing the argument.
 ## Testing a normalizer without depending on a third-party constant
 
 Two rules specific to this pipeline; for mutation-testing technique generally see
-[testing-python-libraries](https://github.com/wdm0006/python-skills/blob/main/skills/python/testing-strategy/SKILL.md).
+[testing-python-libraries](https://github.com/wdm0006/dev-skills/blob/main/skills/python/testing-strategy/SKILL.md).
 
 **Assert equivalence, not magic numbers.** The strongest assertion needs no
 constant from the analysis library at all: *the markdown input must measure

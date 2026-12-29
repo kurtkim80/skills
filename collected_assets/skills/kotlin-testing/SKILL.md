@@ -1,55 +1,55 @@
 ---
 name: kotlin-testing
-description: Kotlinテストフレームワーク、アサーション、モック、およびコルーチンテスト。
+description: 使用Kotest、MockK、协程测试、基于属性的测试和Kover覆盖率的Kotlin测试模式。遵循TDD方法论和地道的Kotlin实践。
 origin: ECC
 ---
 
-# Kotlin Testing Patterns
+# Kotlin 测试模式
 
-Comprehensive Kotlin testing patterns for writing reliable, maintainable tests following TDD methodology with Kotest and MockK.
+遵循 TDD 方法论，使用 Kotest 和 MockK 编写可靠、可维护测试的全面 Kotlin 测试模式。
 
-## When to Use
+## 何时使用
 
-- Writing new Kotlin functions or classes
-- Adding test coverage to existing Kotlin code
-- Implementing property-based tests
-- Following TDD workflow in Kotlin projects
-- Configuring Kover for code coverage
+* 编写新的 Kotlin 函数或类
+* 为现有 Kotlin 代码添加测试覆盖率
+* 实现基于属性的测试
+* 在 Kotlin 项目中遵循 TDD 工作流
+* 为代码覆盖率配置 Kover
 
-## How It Works
+## 工作原理
 
-1. **Identify target code** — Find the function, class, or module to test
-2. **Write a Kotest spec** — Choose a spec style (StringSpec, FunSpec, BehaviorSpec) matching the test scope
-3. **Mock dependencies** — Use MockK to isolate the unit under test
-4. **Run tests (RED)** — Verify the test fails with the expected error
-5. **Implement code (GREEN)** — Write minimal code to pass the test
-6. **Refactor** — Improve the implementation while keeping tests green
-7. **Check coverage** — Run `./gradlew koverHtmlReport` and verify 80%+ coverage
+1. **确定目标代码** — 找到要测试的函数、类或模块
+2. **编写 Kotest 规范** — 选择与测试范围匹配的规范样式（StringSpec、FunSpec、BehaviorSpec）
+3. **模拟依赖项** — 使用 MockK 来隔离被测单元
+4. **运行测试（红色阶段）** — 验证测试是否按预期失败
+5. **实现代码（绿色阶段）** — 编写最少的代码以使测试通过
+6. **重构** — 改进实现，同时保持测试通过
+7. **检查覆盖率** — 运行 `./gradlew koverHtmlReport` 并验证 80%+ 的覆盖率
 
-## Examples
+## 示例
 
-The following sections contain detailed, runnable examples for each testing pattern:
+以下部分包含每个测试模式的详细、可运行示例：
 
-### Quick Reference
+### 快速参考
 
-- **Kotest specs** — StringSpec, FunSpec, BehaviorSpec, DescribeSpec examples in [Kotest Spec Styles](#kotest-spec-styles)
-- **Mocking** — MockK setup, coroutine mocking, argument capture in [MockK](#mockk)
-- **TDD walkthrough** — Full RED/GREEN/REFACTOR cycle with EmailValidator in [TDD Workflow for Kotlin](#tdd-workflow-for-kotlin)
-- **Coverage** — Kover configuration and commands in [Kover Coverage](#kover-coverage)
-- **Ktor testing** — testApplication setup in [Ktor testApplication Testing](#ktor-testapplication-testing)
+* **Kotest 规范** — [Kotest 规范样式](#kotest-规范样式) 中的 StringSpec、FunSpec、BehaviorSpec、DescribeSpec 示例
+* **模拟** — [MockK](#mockk) 中的 MockK 设置、协程模拟、参数捕获
+* **TDD 演练** — [Kotlin 的 TDD 工作流](#kotlin-的-tdd-工作流) 中 EmailValidator 的完整 RED/GREEN/REFACTOR 周期
+* **覆盖率** — [Kover 覆盖率](#kover-覆盖率) 中的 Kover 配置和命令
+* **Ktor 测试** — [Ktor testApplication 测试](#ktor-testapplication-测试) 中的 testApplication 设置
 
-### TDD Workflow for Kotlin
+### Kotlin 的 TDD 工作流
 
-#### The RED-GREEN-REFACTOR Cycle
+#### RED-GREEN-REFACTOR 周期
 
 ```
-RED     -> Write a failing test first
-GREEN   -> Write minimal code to pass the test
-REFACTOR -> Improve code while keeping tests green
-REPEAT  -> Continue with next requirement
+RED     -> 首先编写一个失败的测试
+GREEN   -> 编写最少的代码使测试通过
+REFACTOR -> 改进代码同时保持测试通过
+REPEAT  -> 继续下一个需求
 ```
 
-#### Step-by-Step TDD in Kotlin
+#### Kotlin 中逐步进行 TDD
 
 ```kotlin
 // Step 1: Define the interface/signature
@@ -105,9 +105,9 @@ fun validateEmail(email: String): Result<String> {
 // Step 6: Refactor if needed, verify tests still pass
 ```
 
-### Kotest Spec Styles
+### Kotest 规范样式
 
-#### StringSpec (Simplest)
+#### StringSpec（最简单）
 
 ```kotlin
 class CalculatorTest : StringSpec({
@@ -125,7 +125,7 @@ class CalculatorTest : StringSpec({
 })
 ```
 
-#### FunSpec (JUnit-like)
+#### FunSpec（类似 JUnit）
 
 ```kotlin
 class UserServiceTest : FunSpec({
@@ -151,7 +151,7 @@ class UserServiceTest : FunSpec({
 })
 ```
 
-#### BehaviorSpec (BDD Style)
+#### BehaviorSpec（BDD 风格）
 
 ```kotlin
 class OrderServiceTest : BehaviorSpec({
@@ -193,7 +193,7 @@ class OrderServiceTest : BehaviorSpec({
 })
 ```
 
-#### DescribeSpec (RSpec Style)
+#### DescribeSpec（RSpec 风格）
 
 ```kotlin
 class UserValidatorTest : DescribeSpec({
@@ -222,9 +222,9 @@ class UserValidatorTest : DescribeSpec({
 })
 ```
 
-### Kotest Matchers
+### Kotest 匹配器
 
-#### Core Matchers
+#### 核心匹配器
 
 ```kotlin
 import io.kotest.matchers.shouldBe
@@ -272,7 +272,7 @@ shouldNotThrow<Exception> {
 }
 ```
 
-#### Custom Matchers
+#### 自定义匹配器
 
 ```kotlin
 fun beActiveUser() = object : Matcher<User> {
@@ -289,7 +289,7 @@ user should beActiveUser()
 
 ### MockK
 
-#### Basic Mocking
+#### 基本模拟
 
 ```kotlin
 class UserServiceTest : FunSpec({
@@ -321,7 +321,7 @@ class UserServiceTest : FunSpec({
 })
 ```
 
-#### Coroutine Mocking
+#### 协程模拟
 
 ```kotlin
 class AsyncUserServiceTest : FunSpec({
@@ -349,7 +349,7 @@ class AsyncUserServiceTest : FunSpec({
 })
 ```
 
-#### Argument Capture
+#### 参数捕获
 
 ```kotlin
 test("save captures the user argument") {
@@ -364,7 +364,7 @@ test("save captures the user argument") {
 }
 ```
 
-#### Spy and Partial Mocking
+#### 间谍和部分模拟
 
 ```kotlin
 test("spy on real object") {
@@ -380,9 +380,9 @@ test("spy on real object") {
 }
 ```
 
-### Coroutine Testing
+### 协程测试
 
-#### runTest for Suspend Functions
+#### 用于挂起函数的 runTest
 
 ```kotlin
 import kotlinx.coroutines.test.runTest
@@ -413,7 +413,7 @@ class CoroutineServiceTest : FunSpec({
 })
 ```
 
-#### Testing Flows
+#### 测试 Flow
 
 ```kotlin
 import io.kotest.matchers.collections.shouldContainInOrder
@@ -485,9 +485,9 @@ class DispatcherTest : FunSpec({
 })
 ```
 
-### Property-Based Testing
+### 基于属性的测试
 
-#### Kotest Property Testing
+#### Kotest 属性测试
 
 ```kotlin
 import io.kotest.core.spec.style.FunSpec
@@ -527,7 +527,7 @@ class PropertyTest : FunSpec({
 })
 ```
 
-#### Custom Generators
+#### 自定义生成器
 
 ```kotlin
 val userArb: Arb<User> = Arb.bind(
@@ -551,9 +551,9 @@ val moneyArb: Arb<Money> = Arb.bind(
 }
 ```
 
-### Data-Driven Testing
+### 数据驱动测试
 
-#### withData in Kotest
+#### Kotest 中的 withData
 
 ```kotlin
 class ParserTest : FunSpec({
@@ -583,7 +583,7 @@ class ParserTest : FunSpec({
 })
 ```
 
-### Test Lifecycle and Fixtures
+### 测试生命周期和固件
 
 #### BeforeTest / AfterTest
 
@@ -627,7 +627,7 @@ class DatabaseTest : FunSpec({
 })
 ```
 
-#### Kotest Extensions
+#### Kotest 扩展
 
 ```kotlin
 // Reusable test extension
@@ -654,9 +654,9 @@ class UserRepositoryTest : FunSpec({
 })
 ```
 
-### Kover Coverage
+### Kover 覆盖率
 
-#### Gradle Configuration
+#### Gradle 配置
 
 ```kotlin
 // build.gradle.kts
@@ -684,7 +684,7 @@ kover {
 }
 ```
 
-#### Coverage Commands
+#### 覆盖率命令
 
 ```bash
 # Run tests with coverage
@@ -702,16 +702,16 @@ kover {
 # Windows: start build/reports/kover/html/index.html
 ```
 
-#### Coverage Targets
+#### 覆盖率目标
 
-| Code Type | Target |
+| 代码类型 | 目标 |
 |-----------|--------|
-| Critical business logic | 100% |
-| Public APIs | 90%+ |
-| General code | 80%+ |
-| Generated / config code | Exclude |
+| 关键业务逻辑 | 100% |
+| 公共 API | 90%+ |
+| 通用代码 | 80%+ |
+| 生成的 / 配置代码 | 排除 |
 
-### Ktor testApplication Testing
+### Ktor testApplication 测试
 
 ```kotlin
 class ApiRoutesTest : FunSpec({
@@ -748,7 +748,7 @@ class ApiRoutesTest : FunSpec({
 })
 ```
 
-### Testing Commands
+### 测试命令
 
 ```bash
 # Run all tests
@@ -776,26 +776,28 @@ class ApiRoutesTest : FunSpec({
 ./gradlew test --continuous
 ```
 
-### Best Practices
+### 最佳实践
 
-**DO:**
-- Write tests FIRST (TDD)
-- Use Kotest's spec styles consistently across the project
-- Use MockK's `coEvery`/`coVerify` for suspend functions
-- Use `runTest` for coroutine testing
-- Test behavior, not implementation
-- Use property-based testing for pure functions
-- Use `data class` test fixtures for clarity
+**应做：**
 
-**DON'T:**
-- Mix testing frameworks (pick Kotest and stick with it)
-- Mock data classes (use real instances)
-- Use `Thread.sleep()` in coroutine tests (use `advanceTimeBy`)
-- Skip the RED phase in TDD
-- Test private functions directly
-- Ignore flaky tests
+* 先写测试（TDD）
+* 在整个项目中一致地使用 Kotest 的规范样式
+* 对挂起函数使用 MockK 的 `coEvery`/`coVerify`
+* 对协程测试使用 `runTest`
+* 测试行为，而非实现
+* 对纯函数使用基于属性的测试
+* 为清晰起见使用 `data class` 测试固件
 
-### Integration with CI/CD
+**不应做：**
+
+* 混合使用测试框架（选择 Kotest 并坚持使用）
+* 模拟数据类（使用真实实例）
+* 在协程测试中使用 `Thread.sleep()`（改用 `advanceTimeBy`）
+* 跳过 TDD 中的红色阶段
+* 直接测试私有函数
+* 忽略不稳定的测试
+
+### 与 CI/CD 集成
 
 ```yaml
 # GitHub Actions example
@@ -821,4 +823,4 @@ test:
         token: ${{ secrets.CODECOV_TOKEN }}
 ```
 
-**Remember**: Tests are documentation. They show how your Kotlin code is meant to be used. Use Kotest's expressive matchers to make tests readable and MockK for clean mocking of dependencies.
+**记住**：测试就是文档。它们展示了你的 Kotlin 代码应如何使用。使用 Kotest 富有表现力的匹配器使测试可读，并使用 MockK 来清晰地模拟依赖项。

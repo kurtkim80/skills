@@ -23,7 +23,7 @@ Status: Draft
   - [ ] [Seam test named in the matrix] _(S1)_
   - [ ] [Test environment or fixture setup the plan requires]
 
-- [ ] 5. [Docs, rollout, cleanup, or follow-up work if needed]
+- [ ] 5. [Docs, rollout, cleanup, or follow-up work if needed] _(R1)_
 
 <!-- If a task genuinely has nothing unit-testable — a config change, a docs edit, a rename —
 say so on the task instead of dropping the sub-step silently. Manual matrix rows get no task;

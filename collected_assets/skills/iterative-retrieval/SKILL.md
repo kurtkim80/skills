@@ -1,63 +1,74 @@
 ---
 name: iterative-retrieval
-description: サブエージェントのコンテキスト問題を解決するために、コンテキスト取得を段階的に洗練するパターン
+description: 逐步优化上下文检索以解决子代理上下文问题的模式
+origin: ECC
 ---
 
-# 反復検索パターン
+# 迭代检索模式
 
-マルチエージェントワークフローにおける「コンテキスト問題」を解決します。サブエージェントは作業を開始するまで、どのコンテキストが必要かわかりません。
+解决多智能体工作流中的“上下文问题”，即子智能体在开始工作前不知道需要哪些上下文。
 
-## 問題
+## 何时激活
 
-サブエージェントは限定的なコンテキストで起動されます。以下を知りません:
-- どのファイルに関連するコードが含まれているか
-- コードベースにどのようなパターンが存在するか
-- プロジェクトがどのような用語を使用しているか
+* 当需要生成需要代码库上下文但无法预先预测的子代理时
+* 构建需要逐步完善上下文的多代理工作流时
+* 在代理任务中遇到"上下文过大"或"缺少上下文"的失败时
+* 为代码探索设计类似 RAG 的检索管道时
+* 在代理编排中优化令牌使用时
 
-標準的なアプローチは失敗します:
-- **すべてを送信**: コンテキスト制限を超える
-- **何も送信しない**: エージェントに重要な情報が不足
-- **必要なものを推測**: しばしば間違い
+## 问题
 
-## 解決策: 反復検索
+子智能体被生成时上下文有限。它们不知道：
 
-コンテキストを段階的に洗練する4フェーズのループ:
+* 哪些文件包含相关代码
+* 代码库中存在哪些模式
+* 项目使用什么术语
+
+标准方法会失败：
+
+* **发送所有内容**：超出上下文限制
+* **不发送任何内容**：智能体缺乏关键信息
+* **猜测所需内容**：经常出错
+
+## 解决方案：迭代检索
+
+一个逐步优化上下文的 4 阶段循环：
 
 ```
 ┌─────────────────────────────────────────────┐
 │                                             │
 │   ┌──────────┐      ┌──────────┐            │
-│   │ DISPATCH │─────│ EVALUATE │            │
+│   │  调度    │─────│  评估    │            │
 │   └──────────┘      └──────────┘            │
 │        ▲                  │                 │
 │        │                  ▼                 │
 │   ┌──────────┐      ┌──────────┐            │
-│   │   LOOP   │─────│  REFINE  │            │
+│   │  循环    │─────│  优化    │            │
 │   └──────────┘      └──────────┘            │
 │                                             │
-│        最大3サイクル、その後続行              │
+│        最多3次循环，然后继续                 │
 └─────────────────────────────────────────────┘
 ```
 
-### フェーズ1: DISPATCH
+### 阶段 1：调度
 
-候補ファイルを収集する初期の広範なクエリ:
+初始的广泛查询以收集候选文件：
 
 ```javascript
-// 高レベルの意図から開始
+// Start with high-level intent
 const initialQuery = {
   patterns: ['src/**/*.ts', 'lib/**/*.ts'],
   keywords: ['authentication', 'user', 'session'],
   excludes: ['*.test.ts', '*.spec.ts']
 };
 
-// 検索エージェントにディスパッチ
+// Dispatch to retrieval agent
 const candidates = await retrieveFiles(initialQuery);
 ```
 
-### フェーズ2: EVALUATE
+### 阶段 2：评估
 
-取得したコンテンツの関連性を評価:
+评估检索到的内容的相关性：
 
 ```javascript
 function evaluateRelevance(files, task) {
@@ -70,32 +81,33 @@ function evaluateRelevance(files, task) {
 }
 ```
 
-スコアリング基準:
-- **高(0.8-1.0)**: ターゲット機能を直接実装
-- **中(0.5-0.7)**: 関連するパターンや型を含む
-- **低(0.2-0.4)**: 間接的に関連
-- **なし(0-0.2)**: 関連なし、除外
+评分标准：
 
-### フェーズ3: REFINE
+* **高 (0.8-1.0)**：直接实现目标功能
+* **中 (0.5-0.7)**：包含相关模式或类型
+* **低 (0.2-0.4)**：略微相关
+* **无 (0-0.2)**：不相关，排除
 
-評価に基づいて検索基準を更新:
+### 阶段 3：优化
+
+根据评估结果更新搜索条件：
 
 ```javascript
 function refineQuery(evaluation, previousQuery) {
   return {
-    // 高関連性ファイルで発見された新しいパターンを追加
+    // Add new patterns discovered in high-relevance files
     patterns: [...previousQuery.patterns, ...extractPatterns(evaluation)],
 
-    // コードベースで見つかった用語を追加
+    // Add terminology found in codebase
     keywords: [...previousQuery.keywords, ...extractKeywords(evaluation)],
 
-    // 確認された無関係なパスを除外
+    // Exclude confirmed irrelevant paths
     excludes: [...previousQuery.excludes, ...evaluation
       .filter(e => e.relevance < 0.2)
       .map(e => e.path)
     ],
 
-    // 特定のギャップをターゲット
+    // Target specific gaps
     focusAreas: evaluation
       .flatMap(e => e.missingContext)
       .filter(unique)
@@ -103,9 +115,9 @@ function refineQuery(evaluation, previousQuery) {
 }
 ```
 
-### フェーズ4: LOOP
+### 阶段 4：循环
 
-洗練された基準で繰り返す(最大3サイクル):
+使用优化后的条件重复（最多 3 个周期）：
 
 ```javascript
 async function iterativeRetrieve(task, maxCycles = 3) {
@@ -116,13 +128,13 @@ async function iterativeRetrieve(task, maxCycles = 3) {
     const candidates = await retrieveFiles(query);
     const evaluation = evaluateRelevance(candidates, task);
 
-    // 十分なコンテキストがあるか確認
+    // Check if we have sufficient context
     const highRelevance = evaluation.filter(e => e.relevance >= 0.7);
     if (highRelevance.length >= 3 && !hasCriticalGaps(evaluation)) {
       return highRelevance;
     }
 
-    // 洗練して続行
+    // Refine and continue
     query = refineQuery(evaluation, query);
     bestContext = mergeContext(bestContext, highRelevance);
   }
@@ -131,72 +143,73 @@ async function iterativeRetrieve(task, maxCycles = 3) {
 }
 ```
 
-## 実践例
+## 实际示例
 
-### 例1: バグ修正コンテキスト
-
-```
-タスク: "認証トークン期限切れバグを修正"
-
-サイクル1:
-  DISPATCH: src/**で"token"、"auth"、"expiry"を検索
-  EVALUATE: auth.ts(0.9)、tokens.ts(0.8)、user.ts(0.3)を発見
-  REFINE: "refresh"、"jwt"キーワードを追加; user.tsを除外
-
-サイクル2:
-  DISPATCH: 洗練された用語で検索
-  EVALUATE: session-manager.ts(0.95)、jwt-utils.ts(0.85)を発見
-  REFINE: 十分なコンテキスト(2つの高関連性ファイル)
-
-結果: auth.ts、tokens.ts、session-manager.ts、jwt-utils.ts
-```
-
-### 例2: 機能実装
+### 示例 1：错误修复上下文
 
 ```
-タスク: "APIエンドポイントにレート制限を追加"
+任务："修复身份验证令牌过期错误"
 
-サイクル1:
-  DISPATCH: routes/**で"rate"、"limit"、"api"を検索
-  EVALUATE: マッチなし - コードベースは"throttle"用語を使用
-  REFINE: "throttle"、"middleware"キーワードを追加
+循环 1:
+  分发：在 src/** 中搜索 "token"、"auth"、"expiry"
+  评估：找到 auth.ts (0.9)、tokens.ts (0.8)、user.ts (0.3)
+  优化：添加 "refresh"、"jwt" 关键词；排除 user.ts
 
-サイクル2:
-  DISPATCH: 洗練された用語で検索
-  EVALUATE: throttle.ts(0.9)、middleware/index.ts(0.7)を発見
-  REFINE: ルーターパターンが必要
+循环 2:
+  分发：搜索优化后的关键词
+  评估：找到 session-manager.ts (0.95)、jwt-utils.ts (0.85)
+  优化：上下文已充分（2 个高相关文件）
 
-サイクル3:
-  DISPATCH: "router"、"express"パターンを検索
-  EVALUATE: router-setup.ts(0.8)を発見
-  REFINE: 十分なコンテキスト
-
-結果: throttle.ts、middleware/index.ts、router-setup.ts
+结果：auth.ts、tokens.ts、session-manager.ts、jwt-utils.ts
 ```
 
-## エージェントとの統合
+### 示例 2：功能实现
 
-エージェントプロンプトで使用:
+```
+任务："为API端点添加速率限制"
+
+周期 1：
+  分发：在 routes/** 中搜索 "rate"、"limit"、"api"
+  评估：无匹配项 - 代码库使用 "throttle" 术语
+  优化：添加 "throttle"、"middleware" 关键词
+
+周期 2：
+  分发：搜索优化后的术语
+  评估：找到 throttle.ts (0.9)、middleware/index.ts (0.7)
+  优化：需要路由模式
+
+周期 3：
+  分发：搜索 "router"、"express" 模式
+  评估：找到 router-setup.ts (0.8)
+  优化：上下文已足够
+
+结果：throttle.ts、middleware/index.ts、router-setup.ts
+```
+
+## 与智能体集成
+
+在智能体提示中使用：
 
 ```markdown
-このタスクのコンテキストを取得する際:
-1. 広範なキーワード検索から開始
-2. 各ファイルの関連性を評価(0-1スケール)
-3. まだ不足しているコンテキストを特定
-4. 検索基準を洗練して繰り返す(最大3サイクル)
-5. 関連性が0.7以上のファイルを返す
+在为该任务检索上下文时：
+1. 从广泛的关键词搜索开始
+2. 评估每个文件的相关性（0-1 分制）
+3. 识别仍缺失哪些上下文
+4. 优化搜索条件并重复（最多 3 个循环）
+5. 返回相关性 >= 0.7 的文件
+
 ```
 
-## ベストプラクティス
+## 最佳实践
 
-1. **広く開始し、段階的に絞る** - 初期クエリで過度に指定しない
-2. **コードベースの用語を学ぶ** - 最初のサイクルでしばしば命名規則が明らかになる
-3. **不足しているものを追跡** - 明示的なギャップ識別が洗練を促進
-4. **「十分に良い」で停止** - 3つの高関連性ファイルは10個の平凡なファイルより優れている
-5. **確信を持って除外** - 低関連性ファイルは関連性を持つようにならない
+1. **先宽泛，后逐步细化** - 不要过度指定初始查询
+2. **学习代码库术语** - 第一轮循环通常能揭示命名约定
+3. **跟踪缺失内容** - 明确识别差距以驱动优化
+4. **在“足够好”时停止** - 3 个高相关性文件胜过 10 个中等相关性文件
+5. **自信地排除** - 低相关性文件不会变得相关
 
-## 関連項目
+## 相关
 
-- [The Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352) - サブエージェントオーケストレーションセクション
-- `continuous-learning`スキル - 時間とともに改善するパターン用
-- `~/.claude/agents/`内のエージェント定義
+* [长篇指南](https://x.com/affaanmustafa/status/2014040193557471352) - 子代理编排章节
+* `continuous-learning` 技能 - 适用于随时间改进的模式
+* 与 ECC 捆绑的代理定义（手动安装路径：`agents/`）

@@ -1,141 +1,141 @@
 ---
 name: product-capability
-description: Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved decisions before multi-service work starts. Use when the user needs an ECC-native PRD-to-SRS lane instead of vague planning prose.
-license: MIT
+description: 将PRD意图、路线图需求或产品讨论转化为可实施的方案计划，在开始多服务工作之前暴露约束、不变性、接口和未解决的决策。当用户需要ECC原生的PRD到SRS通道，而不是模糊的规划文本时使用。
+origin: ECC
 ---
 
-# Product Capability
+# 产品能力
 
-This skill turns product intent into explicit engineering constraints.
+该技能将产品意图转化为明确的工程约束。
 
-Use it when the gap is not "what should we build?" but "what exactly must be true before implementation starts?"
+当问题不在于"我们应该构建什么？"，而在于"在开始实现之前，必须明确哪些条件？"时使用。
 
-## When to Use
+## 使用时机
 
-- A PRD, roadmap item, discussion, or founder note exists, but the implementation constraints are still implicit
-- A feature crosses multiple services, repos, or teams and needs a capability contract before coding
-- Product intent is clear, but architecture, data, lifecycle, or policy implications are still fuzzy
-- Senior engineers keep restating the same hidden assumptions during review
-- You need a reusable artifact that can survive across harnesses and sessions
+* 存在PRD、路线图项、讨论或创始人笔记，但实现约束仍然隐式未明
+* 某个功能跨越多个服务、仓库或团队，在编码前需要一份能力契约
+* 产品意图明确，但架构、数据、生命周期或策略影响仍然模糊
+* 高级工程师在评审中反复重申相同的隐藏假设
+* 你需要一份可跨工具链和会话复用的持久化工件
 
-## Canonical Artifact
+## 规范工件
 
-If the repo has a durable product-context file such as `PRODUCT.md`, `docs/product/`, or a program-spec directory, update it there.
+如果仓库中存在持久化的产品上下文文件，例如 `PRODUCT.md`、`docs/product/` 或程序规范目录，请在此处更新。
 
-If no capability manifest exists yet, create one using the template at:
+如果尚不存在能力清单，请使用以下模板创建：
 
-- `docs/examples/product-capability-template.md`
+* `docs/examples/product-capability-template.md`
 
-The goal is not to create another planning stack. The goal is to make hidden capability constraints durable and reusable.
+目标不是创建另一个规划栈，而是使隐藏的能力约束变得持久且可复用。
 
-## Non-Negotiable Rules
+## 不可妥协的规则
 
-- Do not invent product truth. Mark unresolved questions explicitly.
-- Separate user-visible promises from implementation details.
-- Call out what is fixed policy, what is architecture preference, and what is still open.
-- If the request conflicts with existing repo constraints, say so clearly instead of smoothing it over.
-- Prefer one reusable capability artifact over scattered ad hoc notes.
+* 不要编造产品事实。明确标记未解决的问题。
+* 将用户可见的承诺与实现细节分开。
+* 明确指出哪些是固定策略、哪些是架构偏好、哪些仍待定。
+* 如果请求与现有仓库约束冲突，请明确说明，而非粉饰太平。
+* 优先使用一份可复用的能力工件，而非零散的临时笔记。
 
-## Inputs
+## 输入
 
-Read only what is needed:
+仅读取必要内容：
 
-1. Product intent
-   - issue, discussion, PRD, roadmap note, founder message
-2. Current architecture
-   - relevant repo docs, contracts, schemas, routes, existing workflows
-3. Existing capability context
-   - `PRODUCT.md`, design docs, RFCs, migration notes, operating-model docs
-4. Delivery constraints
-   - auth, billing, compliance, rollout, backwards compatibility, performance, review policy
+1. 产品意图
+   * issue、讨论、PRD、路线图笔记、创始人消息
+2. 当前架构
+   * 相关仓库文档、契约、模式、路由、现有工作流
+3. 现有能力上下文
+   * `PRODUCT.md`、设计文档、RFC、迁移笔记、运营模式文档
+4. 交付约束
+   * 认证、计费、合规、发布、向后兼容、性能、评审策略
 
-## Core Workflow
+## 核心工作流
 
-### 1. Restate the capability
+### 1. 重述能力
 
-Compress the ask into one precise statement:
+将需求压缩为一个精确的陈述：
 
-- who the user or operator is
-- what new capability exists after this ships
-- what outcome changes because of it
+* 用户或操作者是谁
+* 此功能上线后存在什么新能力
+* 因此带来了什么结果变化
 
-If this statement is weak, the implementation will drift.
+如果此陈述薄弱，实现将会偏离方向。
 
-### 2. Resolve capability constraints
+### 2. 解析能力约束
 
-Extract the constraints that must hold before implementation:
+提取实现前必须满足的约束：
 
-- business rules
-- scope boundaries
-- invariants
-- trust boundaries
-- data ownership
-- lifecycle transitions
-- rollout / migration requirements
-- failure and recovery expectations
+* 业务规则
+* 范围边界
+* 不变性条件
+* 信任边界
+* 数据所有权
+* 生命周期转换
+* 发布/迁移要求
+* 故障与恢复预期
 
-These are the things that often live only in senior-engineer memory.
+这些往往是仅存在于高级工程师记忆中的内容。
 
-### 3. Define the implementation-facing contract
+### 3. 定义面向实现的契约
 
-Produce an SRS-style capability plan with:
+制定一份SRS风格的能力计划，包含：
 
-- capability summary
-- explicit non-goals
-- actors and surfaces
-- required states and transitions
-- interfaces / inputs / outputs
-- data model implications
-- security / billing / policy constraints
-- observability and operator requirements
-- open questions blocking implementation
+* 能力摘要
+* 明确的非目标
+* 角色与界面
+* 所需状态与转换
+* 接口/输入/输出
+* 数据模型影响
+* 安全/计费/策略约束
+* 可观测性与运维要求
+* 阻碍实现的未解决问题
 
-### 4. Translate into execution
+### 4. 转化为执行
 
-End with the exact handoff:
+以精确的交接点结束：
 
-- ready for direct implementation
-- needs architecture review first
-- needs product clarification first
+* 可直接实现
+* 需先进行架构评审
+* 需先明确产品细节
 
-If useful, point to the next ECC-native lane:
+如有帮助，可指向下一个ECC原生通道：
 
-- `project-flow-ops`
-- `workspace-surface-audit`
-- `api-connector-builder`
-- `dashboard-builder`
-- `tdd-workflow`
-- `verification-loop`
+* `project-flow-ops`
+* `workspace-surface-audit`
+* `api-connector-builder`
+* `dashboard-builder`
+* `tdd-workflow`
+* `verification-loop`
 
-## Output Format
+## 输出格式
 
-Return the result in this order:
+按以下顺序返回结果：
 
 ```text
-CAPABILITY
-- one-paragraph restatement
+能力
+- 一段重新陈述
 
-CONSTRAINTS
-- fixed rules, invariants, and boundaries
+约束条件
+- 固定规则、不变项和边界
 
-IMPLEMENTATION CONTRACT
-- actors
-- surfaces
-- states and transitions
-- interface/data implications
+实现契约
+- 参与者
+- 界面
+- 状态与转换
+- 接口/数据影响
 
-NON-GOALS
-- what this lane explicitly does not own
+非目标
+- 该通道明确不负责的内容
 
-OPEN QUESTIONS
-- blockers or product decisions still required
+待定问题
+- 仍需解决的阻碍或产品决策
 
-HANDOFF
-- what should happen next and which ECC lane should take it
+交接
+- 下一步应执行的操作及应由哪个ECC通道负责
 ```
 
-## Good Outcomes
+## 良好成果
 
-- Product intent is now concrete enough to implement without rediscovering hidden constraints mid-PR.
-- Engineering review has a durable artifact instead of relying on memory or Slack context.
-- The resulting plan is reusable across Claude Code, Codex, Cursor, OpenCode, and ECC 2.0 planning surfaces.
+* 产品意图已足够具体，无需在PR评审中重新发现隐藏约束即可实现。
+* 工程评审拥有持久化工件，而非依赖记忆或Slack上下文。
+* 生成的计划可在Claude Code、Codex、Cursor、OpenCode和ECC 2.0规划界面中复用。

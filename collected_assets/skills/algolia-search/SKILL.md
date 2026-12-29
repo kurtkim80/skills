@@ -1,13 +1,13 @@
 ---
 name: algolia-search
-description: Expert patterns for Algolia search implementation, indexing strategies, React InstantSearch, and relevance tuning
+description: Expert patterns for Algolia search implementation, indexing
+  strategies, React InstantSearch, and relevance tuning
+risk: critical
+source: vibeship-spawner-skills (Apache 2.0)
+date_added: 2026-02-27
 license: Apache-2.0
-metadata:
-  aas-risk: critical
-  aas-source: vibeship-spawner-skills (Apache 2.0)
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/vibeforge1111/vibeship-spawner-skills/blob/70b2e1062fc6a38fce854226c27097a87732cb5f/README.md
-  aas-license-attribution: Adapted from vibeforge1111/vibeship-spawner-skills for AAS. See LICENSE for the upstream terms.
+license_source: "https://github.com/vibeforge1111/vibeship-spawner-skills/blob/70b2e1062fc6a38fce854226c27097a87732cb5f/README.md"
+license_attribution: "Adapted from vibeforge1111/vibeship-spawner-skills for AAS. See LICENSE for the upstream terms."
 ---
 
 # Algolia Search Integration

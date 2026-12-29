@@ -1,10 +1,82 @@
 # tailor-spec
 
-An agent-agnostic skill that turns fuzzy feature requests into concrete implementation plans.
-Works with any coding agent that follows a SKILL.md / AGENTS.md convention (Claude Code,
-Codex, Agy, Cursor, and others).
+**Spec-driven development where "done" has to be proven.**
 
-## What it does
+Coding agents are good at saying a feature is finished. tailor-spec makes them show it. Before any
+code is written, every requirement gets the check that will prove it. The feature is finished only
+when each of those checks has run and its evidence is recorded.
+
+It is a skill in plain Markdown. You describe a feature, the agent writes a spec sized to the
+change, and you approve it before it codes.
+
+## What makes it different
+
+tailor-spec applies the V-model: each level of the spec is paired with the check that closes it.
+
+- **The plan fits the change.** A small change gets one document and one approval. A risky one gets
+  a full specification with separate reviews. The agent picks the weight and says why.
+- **Proof is planned before the code.** Deciding how a requirement will be checked happens during
+  design, while it can still change the design.
+- **Passing unit tests is not enough.** They close a task. A requirement closes only with an
+  acceptance or integration check, at the boundary where the behavior is visible.
+- **An open check blocks "done".** A feature with a skipped or deferred check cannot be `Verified`,
+  and only a `Verified` feature becomes part of the system record.
+- **Delivered behavior keeps its checks.** Rules are stored with the tests that prove them, so the
+  next feature knows what it must not break.
+
+It works with any agent that follows a SKILL.md / AGENTS.md convention, such as Claude Code, Codex,
+Agy and Cursor.
+
+## How it works
+
+A **feature** is what is changing. The **system** is what exists now: what it does, its business
+rules, its architecture, and how to test it as a whole. Every feature starts from the system files
+and ends by updating them.
+
+```text
+ request
+    │
+    ▼
+ .specs/features/invoice-csv-export/        work in progress
+    specify ─► approve ─► implement ─► verify
+                                         │
+                                         ▼ close
+ .specs/system/                             what the system is now
+    overview.md   the whole: architecture, global rules, end-to-end flows, index of domains
+    invoices.md   one domain: business rules, design, checks
+                                         │
+                                         ▼
+                          the next feature starts from here
+```
+
+1. **Prepare.** The agent reads the repository rules, active features and system files involved,
+   then asks only what it cannot safely decide.
+2. **Specify.** It drafts requirements, design, verification and tasks. You approve before any code.
+3. **Implement.** It works through the tasks. Each closes with its own unit tests.
+4. **Verify.** It proves each requirement with the check planned for it, and runs the project's full
+   automated suite, or the regression policy it defines, so delivered behavior does not break.
+5. **Close.** With your agreement, it moves what stays true into the system files and removes
+   the feature folder. Approvals and evidence remain in the project's history. How changes are
+   committed and merged is up to your project.
+
+For example, `invoice-csv-export` delivers the first export and adds its rules to `invoices.md`.
+Months later, `larger-invoice-exports` raises the row limit. It marks one criterion as
+`[changes invoices.R3]` and updates that same rule when it is done.
+
+In an existing project, the agent drafts a short `overview.md` from the code and tests for you to
+review with the first feature. Domain files grow as features touch them.
+
+You can keep iterating while a feature is open: the agent edits the same spec and reopens only what
+the change affects. After it is closed, a later change opens a new feature that updates the same
+system files. So does a different goal or work delivered separately. If two features changed the
+same rule, the agent stops before closing and asks which version should hold.
+
+**What the agent reads is fixed per step.** Planning reads `overview.md` and the domains listed under
+`Affects` in the spec, nothing else from `system/`. You review that list before approving. Because
+the choice can still be wrong, verification runs the whole suite by default, not only related tests.
+These are instructions to a model, so use CI for anything that must be guaranteed.
+
+## Planning a feature
 
 The agent picks the weight of the spec from the shape of the work, and says which it chose:
 
@@ -34,9 +106,9 @@ that can actually close it. A passing unit test is not evidence that a requireme
 the system boundary — unit tests close a *task*, the verification matrix closes a
 *requirement*, and both are required.
 
-Once, before the first phase is drafted, a repo-rule preflight reads `AGENTS.md`, `CLAUDE.md`,
-or equivalent agent-native guidance so specs align with local conventions — re-run when a spec
-is resumed later or repo guidance changes, not on every phase.
+Once, before the first phase is drafted, the agent runs a preflight (the Prepare step): it reads
+`AGENTS.md`, `CLAUDE.md`, or equivalent agent-native guidance so specs align with local
+conventions — re-run when a spec is resumed later or repo guidance changes, not on every phase.
 
 Before drafting, the agent sweeps the request for gaps — business rules, user workflows, and
 the unusual conditions where defects hide — and settles each one: asks, recommends, assumes,
@@ -44,7 +116,8 @@ excludes, or drops it. Only what is unsafe to guess becomes a question, asked in
 initial batch; follow-ups are limited to contradictions or newly revealed points unsafe to guess.
 Relevant findings land in the draft for the normal review gate; dropped items are omitted.
 
-Output lands in `.specs/<feature-name>/` and is committed alongside the code.
+Output lands in `.specs/features/<feature-name>/` in your repository. Specs
+created by earlier versions directly under `.specs/<feature-name>/` resume where they are.
 
 ## Installation
 
@@ -95,7 +168,7 @@ says which weight it picked and why:
 ```text
 Compact: one screen, one endpoint inside the existing API, no new dependency, no auth change.
 I weighed "public contract" — the endpoint is new and alongside the existing ones, so it is not a break.
-Draft at .specs/invoice-csv-export/compact-spec.md. Does this look right? Should I start implementing?
+Draft at .specs/features/invoice-csv-export/compact-spec.md. Does this look right? Should I start implementing?
 ```
 
 An excerpt of the draft:
@@ -137,13 +210,16 @@ From there, the conversation drives the workflow:
 | "Looks good, implement it." | Sets `Status: Approved`, works through the plan, closes the matrix, and ends at `Verified` — or at `Implemented`, saying which row is still open |
 | "This touches the billing schema too." | Weighs the migration trigger and, if it holds, promotes to the full path with the IDs kept and the documents back at `Draft` |
 | "Use the full process." / "Only write the requirements." | Follows the requested weight or phase instead of choosing |
-| "Continue the invoice export spec." | Reads `.specs/invoice-csv-export/`, re-runs the preflight, and resumes from the current `Status` without re-asking for approvals |
+| "Continue the invoice export spec." | Reads `.specs/features/invoice-csv-export/`, re-runs the preflight, and resumes from the current `Status` without re-asking for approvals |
+| "Raise the limit to 50,000 rows." (while in progress) | Updates R3, shows what it affects, and returns the spec to `Draft` for approval. Unaffected evidence is kept |
+| "Close it." | Updates `.specs/system/invoices.md`, and `overview.md` if needed, then removes the feature folder |
+| "How does invoice export work today?" | Answers from the system files, without starting a feature |
 
-## The process
+## The V-model
 
-The full path is a V. The left arm decomposes the feature; the right arm closes it. Each level
-is checked by the level facing it, at the boundary that level actually claims — not at whatever
-is easiest to write.
+This is how the specify, implement and verify steps fit together. The full path is a V.
+The left arm decomposes the feature; the right arm closes it. Each level is checked by the level
+facing it, at the boundary that level actually claims — not at whatever is easiest to write.
 
 ```text
   ↓ SPECIFY                         VERIFY ↑
@@ -191,7 +267,12 @@ Compact is the default, so most features carry the playbook's three artifacts as
 document behind one approval gate. Promotion to the full path splits those sections into
 separate documents along the same lines.
 
-Where the skill is stricter than the playbook:
+The playbook names the artifacts of a single change. For the system as a whole it offers only a
+short architecture section in `CLAUDE.md`, so `.specs/system/` is this skill's own addition.
+`domain` is used in the everyday sense of a business area, close to a bounded context in
+Domain-Driven Design.
+
+Where the skill differs from the playbook:
 
 - **Traceability.** Every design decision, risk, verification row, and task references a stable
   `R<n>` ID, so a requirement change points straight at what it affects.
@@ -200,6 +281,10 @@ Where the skill is stricter than the playbook:
 - **Divergence stops the work.** Where the playbook updates `plan.md` in the same commit as the
   diverging code, the skill surfaces the gap first, and changing what a document specifies sends
   it back to `Draft` for approval.
+- **Delivered specs are folded in.** The playbook commits `intent.md`, `spec.md` and `plan.md` and
+  uses the chain of commits as the audit trail. Here, closing a feature moves what stays true into
+  `.specs/system/` and removes its folder, so how long the trail is kept depends on how your project
+  preserves its history.
 
 The skill also follows the playbook's principle that controls belong in code: skills are
 advisory, so standing gates are enforced by the repository's hooks and CI rather than restated in
@@ -211,20 +296,24 @@ a spec (see [What belongs in your repo](#what-belongs-in-your-repo-not-in-a-spec
 
 ```text
 tailor-spec/
-├── SKILL.md                  # Workflow, phase rules, and the full ruleset
+├── SKILL.md                  # Workflow and the rules both paths share
 ├── README.md                 # This file
 └── references/               # Spec templates and optional repository-guidance starter
     ├── AGENTS.md             # Optional starting point when a repository has no agent guidance
+    ├── overview.md           # System: the whole, with an index of domains
+    ├── domain.md             # System: one domain's rules, design and checks
+    ├── close-feature.md      # Moving a verified feature into the system files
     ├── ears.md               # The acceptance-criteria format, defined once for both paths
     ├── refinement.md         # How requirements are refined: sweep, classify, ask once, stop
     ├── compact-spec.md       # Compact path, whole spec: intent, criteria, design, risks, verification, plan
+    ├── full-path.md          # Full path: its three phases and review gates
     ├── requirements.md       # Full path: intent, criteria, out of scope
     ├── design.md             # Full path: architecture, data model, decisions, coverage, testability
     ├── test-plan.md          # Full path: verification matrix, environment, manual procedures, gaps
     └── tasks.md              # Full path: ordered plan with per-task unit tests
 ```
 
-Each template produces a file of the same name under `.specs/<feature-name>/`. Acceptance
+Each feature template produces a file of the same name under `.specs/features/<feature-name>/`. Acceptance
 criteria come from `ears.md` on both paths, so the format cannot drift between them.
 
 ## What belongs in your repo, not in a spec
@@ -252,5 +341,9 @@ a threat model. That goes in the test plan.
 ## Triggering
 
 The skill activates when the user asks to plan a feature, write or update a spec, define
-requirements, work through design, plan verification, break work into tasks, or references
-`.specs/`.
+requirements, work through design, plan verification, break work into tasks, change a feature in progress,
+close a finished one, or references `.specs/`.
+
+## License
+
+[MIT](LICENSE)
