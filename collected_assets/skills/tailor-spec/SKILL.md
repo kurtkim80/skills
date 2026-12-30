@@ -43,10 +43,10 @@ Besides the code, read exactly what the step lists. Do not open other files in `
 | Step | Read |
 |---|---|
 | Prepare | Repo rules, `.specs/system/overview.md`, the domain files in `Affects`, `references/refinement.md`, and `references/overview.md` only if the project has no overview yet |
-| Specify | The feature spec so far, `references/ears.md`, and `references/compact-spec.md` on the compact path or `references/full-path.md` and the template of the current phase on the full one |
+| Specify | The feature spec so far, `references/ears.md`, and `references/compact-spec.md` on the compact path or `references/full-path.md` and the template(s) of the current phase on the full one |
 | Implement | The feature spec |
 | Verify | The feature spec, plus the Verification sections of `overview.md` and the domain files in `Affects` |
-| Close | The feature spec, `references/close-feature.md`, `overview.md`, the files in `Affects`, and the `references/domain.md` or `references/overview.md` template for a file that does not exist yet |
+| Close | The feature spec, `references/close-feature.md`, `overview.md`, the files in `Affects`, `references/ears.md` if writing a new system criterion, and the `references/domain.md` or `references/overview.md` template for a file that does not exist yet |
 
 Choose `Affects` from the index in `overview.md`, without opening domains to decide. If another domain
 turns out to be involved, add it to `Affects`, tell the user, and only then read it.
@@ -153,6 +153,7 @@ Every acceptance criterion gets a stable `R<n>` ID, cited by the design, verific
 - Keep the ID when the same obligation changes, such as a limit going from 10k to 50k rows. Withdraw it and add a new one when the behavior is different
 - A withdrawn criterion keeps its ID but stops being active — no coverage, no verification row, no task
 - Seams the design invents that no requirement names get `S<n>` IDs in the verification matrix
+- Feature IDs are local until closing — name tests after the behavior they check, not after a feature-local `R<n>` or `S<n>`
 
 Acceptance criteria are written in the EARS patterns in `references/ears.md`. That format is
 fixed — both paths use it, and a spec never defines its own variant.
@@ -212,7 +213,8 @@ Each task closes when its own unit tests pass. That is not the finish line. Befo
 
 - Check each requirement against what actually got built, not against the task list
 - Run the means the plan names, at the level it names; do not substitute a lower level because it passes and the real check is not written yet
-- Record the observable evidence, and run the manual procedures rather than assuming them
+- Fill each closed row's `Status` cell with `[x]` and the concrete evidence observed (command or check, key result); a bare `[x]` is not evidence
+- Run the manual procedures rather than assuming them. When a manual check requires an action or environment only the user can run, present the steps, wait for their observed result, and keep the feature at `Implemented` until it is recorded
 - Close the `S<n>` rows too; they are planned work, not optional
 - Run the project's full automated suite, unless its written rules define another regression policy, plus the manual checks of `overview.md` and the domains in `Affects`. Suites that only run in CI must pass there. A failure in a behavior this feature does not explicitly change is a regression: fix it, or get approval to change that requirement
 - Report failures plainly, with the output, instead of quietly widening the requirement

@@ -13,8 +13,8 @@ reader might expect to find. -->
 
 <!-- `R<n>` rows are the active requirement IDs, one row each. `S<n>` rows are seams the
 design introduces that no requirement names, where a break would otherwise surface as an
-acceptance failure that does not say which component broke. Status is filled during
-implementation, not while planning. -->
+acceptance failure that does not say which component broke. Status stays `[ ]` while planning;
+during verification, record `[x]` with the concrete result observed (never a bare `[x]`). -->
 
 | ID | Level | Mode | Means | Observable evidence | Status |
 |---|---|---|---|---|---|

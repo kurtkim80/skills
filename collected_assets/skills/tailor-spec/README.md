@@ -56,8 +56,8 @@ and ends by updating them.
 4. **Verify.** It proves each requirement with the check planned for it, and runs the project's full
    automated suite, or the regression policy it defines, so delivered behavior does not break.
 5. **Close.** With your agreement, it moves what stays true into the system files and removes
-   the feature folder. Approvals and evidence remain in the project's history. How changes are
-   committed and merged is up to your project.
+   the feature folder. How approvals, evidence and changes are preserved, committed and merged
+   is up to your project.
 
 For example, `invoice-csv-export` delivers the first export and adds its rules to `invoices.md`.
 Months later, `larger-invoice-exports` raises the row limit. It marks one criterion as

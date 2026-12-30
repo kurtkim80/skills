@@ -19,20 +19,20 @@ operations as part of closing unless the user or the repo rules ask for it.
    the latest version too, and never a withdrawn one. Preserved ones stay as they are; update only
    their design and checks. Mark removed ones `(withdrawn)` and drop their design and verification
    entries. If the system must keep guaranteeing what replaced a removed rule, add that as a new
-   requirement with its check. Translate the feature's local IDs everywhere they are cited,
-   including test names or comments that use them.
+   requirement with its check. Translate the feature's local IDs to their system IDs across the
+   updated system files.
 4. **Update `overview.md`** if a domain was added or the architecture, a global rule, an
    end-to-end flow or the way to run the tests changed.
 5. **Check the result.** Every active requirement has design coverage and one verification row,
    every named check exists, and no ID is duplicated, missing or cited after being withdrawn.
-6. **Remove the feature folder** as the last change, only if its `Verified` version can be recovered
-   from the project's history. Otherwise leave it and say so. A folder that still exists means the
-   feature is not closed.
+6. **Remove the feature folder** as the last change, once the user agrees. How the `Verified` spec
+   is preserved in history belongs to the project. A folder that still exists means the feature is
+   not closed.
 7. **Report** the added, changed and withdrawn IDs with their local origin, for example
-   `R3 -> invoices.R8`, and where the `Verified` spec can be recovered.
+   `R3 -> invoices.R8`.
 
 If any step fails, restore the system files to how they were and keep the feature.
 
-If the system files or the code change after closing but before delivery, repeat the checks in
-steps 1, 2 and 5 using the checks now in `.specs/system/`. If a rule has to change, restore the
-feature folder and continue the feature.
+If the code or system files change after closing but before delivery, check `.specs/system/` for
+conflicting edits, recheck consistency (step 5), and rerun the affected checks there. If a rule
+has to change, restore the feature folder if available, or open a new feature.

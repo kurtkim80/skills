@@ -1,7 +1,7 @@
 # Full path
 
 Three phases, each with its own review gate. The Planning Rules in `SKILL.md` apply throughout.
-Read only the template of the current phase.
+Read only the template(s) of the current phase.
 
 ## Phase 1: Requirements
 

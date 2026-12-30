@@ -1,6 +1,7 @@
 # Requirements: [Feature Name]
 
 Status: Draft
+<!-- Issue: [tracker link or ID, if the project uses one] -->
 
 ## Intent
 
@@ -16,8 +17,9 @@ So that [reason / value]
 
 ## System Changes
 
-<!-- Mark the criteria that change existing behavior: [changes domain.R1], [removes domain.R1],
-or [preserves domain.R1] when only the design changes. -->
+<!-- Mark criteria that touch existing behavior: [changes domain.R1], [removes domain.R1], or
+[preserves domain.R1] when only the design changes. Use [new in domain] for a new criterion only
+when multiple domains are affected. -->
 
 - **Based on:** [commit the system files were read from, or `new`]
 - **Affects:** [domain files, plus `overview` if the architecture, a global rule or an end-to-end flow changes]

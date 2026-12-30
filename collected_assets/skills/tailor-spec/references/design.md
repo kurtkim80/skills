@@ -16,16 +16,16 @@ Status: Draft
 
 ## Key Decisions
 
-- **[Decision]:** [Rationale] _(Requirements: R1, R3)_
-- **[Decision]:** [Rationale] _(Requirements: R2)_
+- **[Decision]:** [Rationale] _(R1, R3)_
+- **[Decision]:** [Rationale] _(R2)_
 
 ## Interfaces / API Changes
 
-- [Endpoint, function, event, CLI contract, or UI contract and how it changes] _(Requirements: R1)_
+- [Endpoint, function, event, CLI contract, or UI contract and how it changes] _(R1)_
 
 ## Edge Cases & Error Handling
 
-- [Scenario]: [How it's handled] _(Requirements: R3)_
+- [Scenario]: [How it's handled] _(R3)_
 
 ## Requirements Coverage
 
@@ -52,4 +52,6 @@ Note design changes made to keep a requirement verifiable.]
 
 ## Risks / Open Questions
 
-- [Risk, tradeoff, or unresolved question]
+<!-- Cite the IDs a risk threatens, when it threatens any. -->
+
+- [Risk, tradeoff, or unresolved question] _(R2)_
