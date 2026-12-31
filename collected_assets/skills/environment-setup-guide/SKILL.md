@@ -1,13 +1,12 @@
 ---
 name: environment-setup-guide
-description: Guide developers through setting up development environments with proper tools, dependencies, and configurations
+description: "Guide developers through setting up development environments with proper tools, dependencies, and configurations"
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/4ee8a0361fe9a5291040544b1d28e11e88d54fb8/LICENSE
-  aas-license-attribution: 'Guide submitted by Mohammad-Faiz-Cloud-Engineer in PR #15. Retain LICENSE for the original contribution. Later AAS additions and third-party material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/4ee8a0361fe9a5291040544b1d28e11e88d54fb8/LICENSE"
+license_attribution: "Guide submitted by Mohammad-Faiz-Cloud-Engineer in PR #15. Retain LICENSE for the original contribution. Later AAS additions and third-party material have separate terms."
 ---
 
 # Environment Setup Guide

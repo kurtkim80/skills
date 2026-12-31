@@ -1,18 +1,17 @@
 ---
 name: agent-evaluation-reporting
-description: Use when summarizing agent evaluations where autonomous, assisted, failed, timed-out, or invalid outcomes must remain distinct and comparable.
+description: "Use when summarizing agent evaluations where autonomous, assisted, failed, timed-out, or invalid outcomes must remain distinct and comparable."
+category: agent-evaluation
+risk: none
+source: self
+source_type: self
+date_added: "2026-08-18"
+author: Whxuan0701
+tags: [agent-evaluation, metrics, reporting, reliability, benchmarking]
+tools: [claude, cursor, gemini, codex]
 license: CC-BY-4.0
-metadata:
-  aas-category: agent-evaluation
-  aas-risk: none
-  aas-source: self
-  aas-source-type: self
-  aas-date-added: '2026-08-18'
-  aas-author: Whxuan0701
-  aas-tags: '["agent-evaluation","metrics","reporting","reliability","benchmarking"]'
-  aas-tools: '["claude","cursor","gemini","codex"]'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/252674ad6704a7b8976fa1eeae3d7622087a4b7a/LICENSE-CONTENT
-  aas-license-attribution: 'Original AAS prose contributed in PR #1177. Code and third-party material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/252674ad6704a7b8976fa1eeae3d7622087a4b7a/LICENSE-CONTENT"
+license_attribution: "Original AAS prose contributed in PR #1177. Code and third-party material have separate terms."
 ---
 
 # Agent Evaluation Reporting

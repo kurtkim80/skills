@@ -1,32 +1,32 @@
-# 签证文件翻译器
+# Visa Document Translator
 
-自动将签证申请文件从图像翻译为专业的英文 PDF。
+Automatically translate visa application documents from images to professional English PDFs.
 
-## 功能
+## Features
 
-* **自动 OCR**：尝试多种 OCR 方法（macOS Vision、EasyOCR、Tesseract）
-* **双语 PDF**：原始图像 + 专业英文翻译
-* **多语言支持**：支持中文及其他语言
-* **专业格式**：适合官方签证申请
-* **完全自动化**：无需人工干预
+- **Automatic OCR**: Tries multiple OCR methods (macOS Vision, EasyOCR, Tesseract)
+- **Bilingual PDF**: Original image + professional English translation
+- **Multi-language**: Supports Chinese, and other languages
+- **Professional Format**: Suitable for official visa applications
+- **Fully Automated**: No manual intervention required
 
-## 支持的文件类型
+## Supported Documents
 
-* 银行存款证明（存款证明）
-* 在职证明（在职证明）
-* 退休证明（退休证明）
-* 收入证明（收入证明）
-* 房产证明（房产证明）
-* 营业执照（营业执照）
-* 身份证和护照
+- Bank deposit certificates (存款证明)
+- Employment certificates (在职证明)
+- Retirement certificates (退休证明)
+- Income certificates (收入证明)
+- Property certificates (房产证明)
+- Business licenses (营业执照)
+- ID cards and passports
 
-## 使用方法
+## Usage
 
 ```bash
 /visa-doc-translate <image-file>
 ```
 
-### 示例
+### Examples
 
 ```bash
 /visa-doc-translate RetirementCertificate.PNG
@@ -34,58 +34,53 @@
 /visa-doc-translate EmploymentLetter.jpg
 ```
 
-## 输出
+## Output
 
-创建 `<filename>_Translated.pdf`，包含：
+Creates `<filename>_Translated.pdf` with:
+- **Page 1**: Original document image (centered, A4 size)
+- **Page 2**: Professional English translation
 
-* **第 1 页**：原始文件图像（居中，A4 尺寸）
-* **第 2 页**：专业英文翻译
+## Requirements
 
-## 要求
-
-### Python 库
-
+### Python Libraries
 ```bash
 pip install pillow reportlab
 ```
 
-### OCR（需要以下之一）
+### OCR (one of the following)
 
-**macOS（推荐）**：
-
+**macOS (recommended)**:
 ```bash
 pip install pyobjc-framework-Vision pyobjc-framework-Quartz
 ```
 
-**跨平台**：
-
+**Cross-platform**:
 ```bash
 pip install easyocr
 ```
 
-**Tesseract**：
-
+**Tesseract**:
 ```bash
 brew install tesseract tesseract-lang
 pip install pytesseract
 ```
 
-## 工作原理
+## How It Works
 
-1. 如有需要，将 HEIC 转换为 PNG
-2. 检查并应用 EXIF 旋转
-3. 使用可用的 OCR 方法提取文本
-4. 翻译为专业英文
-5. 生成双语 PDF
+1. Converts HEIC to PNG if needed
+2. Checks and applies EXIF rotation
+3. Extracts text using available OCR method
+4. Translates to professional English
+5. Generates bilingual PDF
 
-## 完美适用于
+## Perfect For
 
-* 澳大利亚签证申请
-* 美国签证申请
-* 加拿大签证申请
-* 英国签证申请
-* 欧盟签证申请
+- Australia visa applications
+- USA visa applications
+- Canada visa applications
+- UK visa applications
+- EU visa applications
 
-## 许可证
+## License
 
 MIT

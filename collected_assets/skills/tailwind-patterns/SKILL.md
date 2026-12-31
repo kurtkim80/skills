@@ -1,13 +1,12 @@
 ---
 name: tailwind-patterns
-description: Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture.
+description: "Tailwind CSS v4 principles. CSS-first configuration, container queries, modern patterns, design token architecture."
+risk: none
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: none
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE
-  aas-license-attribution: Adapted for AAS from vudovn/ag-kit (.agent/skills/tailwind-patterns/SKILL.md).
+license_source: "https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE"
+license_attribution: "Adapted for AAS from vudovn/ag-kit (.agent/skills/tailwind-patterns/SKILL.md)."
 ---
 
 # Tailwind CSS Patterns (v4 - 2025)

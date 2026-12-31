@@ -1,17 +1,16 @@
 ---
 name: k6-load-testing
-description: Comprehensive k6 load testing skill for API, browser, and scalability testing. Write realistic load scenarios, analyze results, and integrate with CI/CD.
+description: "Comprehensive k6 load testing skill for API, browser, and scalability testing. Write realistic load scenarios, analyze results, and integrate with CI/CD."
+category: testing
+risk: safe
+source: community
+date_added: "2026-03-13"
+author: Kairo Official
+tags: [k6, load-testing, performance, api-testing, ci-cd]
+tools: [claude, cursor, gemini]
 license: MIT
-metadata:
-  aas-category: testing
-  aas-risk: safe
-  aas-source: community
-  aas-date-added: '2026-03-13'
-  aas-author: Kairo Official
-  aas-tags: '["k6","load-testing","performance","api-testing","ci-cd"]'
-  aas-tools: '["claude","cursor","gemini"]'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/c0a9b7a36352ee498925c12cbd67af3a06d5f10c/LICENSE
-  aas-license-attribution: 'Guide submitted by kage-art in PR #287. Credited to Kairo Official. Retain LICENSE for the original contribution. Later AAS additions and third-party material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/c0a9b7a36352ee498925c12cbd67af3a06d5f10c/LICENSE"
+license_attribution: "Guide submitted by kage-art in PR #287. Credited to Kairo Official. Retain LICENSE for the original contribution. Later AAS additions and third-party material have separate terms."
 ---
 
 # k6 Load Testing

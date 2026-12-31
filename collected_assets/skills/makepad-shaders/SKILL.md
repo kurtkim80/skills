@@ -1,23 +1,17 @@
 ---
 name: makepad-shaders
-description: 'CRITICAL: Use for Makepad shader system. Triggers on:
-
+description: |
+  CRITICAL: Use for Makepad shader system. Triggers on:
   makepad shader, makepad draw_bg, Sdf2d, makepad pixel,
-
   makepad glsl, makepad sdf, draw_quad, makepad gpu,
-
   makepad 着色器, makepad shader 语法, makepad 绘制
-
-  '
+risk: critical
+source: community
+date_added: "2026-03-06"
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-03-06'
-  aas-license-source: https://github.com/zhanghandong/makepad-skills/blob/b648a3637a0b603a9c2375c773cc9a783e742782/README.md
-  aas-license-attribution: Adapted from zhanghandong/makepad-skills (skills/makepad-shaders/SKILL.md). License declared in the upstream README.
+license_source: "https://github.com/zhanghandong/makepad-skills/blob/b648a3637a0b603a9c2375c773cc9a783e742782/README.md"
+license_attribution: "Adapted from zhanghandong/makepad-skills (skills/makepad-shaders/SKILL.md). License declared in the upstream README."
 ---
-
 ## Supporting material availability
 
 This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:

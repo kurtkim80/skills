@@ -1,13 +1,12 @@
 ---
 name: testing-patterns
-description: Jest testing patterns, factory functions, mocking strategies, and TDD workflow. Use when writing unit tests, creating test factories, or following TDD red-green-refactor cycle.
+description: "Jest testing patterns, factory functions, mocking strategies, and TDD workflow. Use when writing unit tests, creating test factories, or following TDD red-green-refactor cycle."
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/chriswiles/claude-code-showcase/blob/a95518f0cb67e86230119da40429169bc4c35a6f/README.md
-  aas-license-attribution: Adapted from chriswiles/claude-code-showcase (.claude/skills/testing-patterns/SKILL.md). License declared in the upstream README.
+license_source: "https://github.com/chriswiles/claude-code-showcase/blob/a95518f0cb67e86230119da40429169bc4c35a6f/README.md"
+license_attribution: "Adapted from chriswiles/claude-code-showcase (.claude/skills/testing-patterns/SKILL.md). License declared in the upstream README."
 ---
 
 # Testing Patterns and Utilities

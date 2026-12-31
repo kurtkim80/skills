@@ -1,127 +1,128 @@
 ---
 name: finance-billing-ops
-description: 面向ECC的以证据为先的收入、定价、退款、团队计费和计费模型真相工作流。当用户需要销售快照、定价比较、重复收费诊断或基于代码的计费现实而非通用支付建议时使用。
-origin: ECC
+description: Evidence-first revenue, pricing, refunds, team-billing, and billing-model truth workflow for ECC. Use when the user wants a sales snapshot, pricing comparison, duplicate-charge diagnosis, or code-backed billing reality instead of generic payments advice.
+metadata:
+  origin: ECC
 ---
 
-# 财务计费运营
+# Finance Billing Ops
 
-当用户想要了解资金、定价、退款、团队席位逻辑，或产品是否真的如网站和销售文案所暗示的那样运作时，使用此技能。
+Use this when the user wants to understand money, pricing, refunds, team-seat logic, or whether the product actually behaves the way the website and sales copy imply.
 
-此技能比 `customer-billing-ops` 更广泛。该技能用于客户补救。此技能用于运营者真相：收入状态、定价决策、团队计费以及基于代码的计费行为。
+This is broader than `customer-billing-ops`. That skill is for customer remediation. This skill is for operator truth: revenue state, pricing decisions, team billing, and code-backed billing behavior.
 
-## 技能栈
+## Skill Stack
 
-在相关时，将这些 ECC 原生技能引入工作流程：
+Pull these ECC-native skills into the workflow when relevant:
 
-* `customer-billing-ops` 用于特定客户的补救和跟进
-* `research-ops` 当竞争对手定价或当前市场证据重要时
-* `market-research` 当答案应以定价建议结束时
-* `github-ops` 当计费真相取决于兄弟仓库中的代码、待办事项或发布状态时
-* `verification-loop` 当答案取决于验证结账、席位处理或权限行为时
+- `customer-billing-ops` for customer-specific remediation and follow-up
+- `research-ops` when competitor pricing or current market evidence matters
+- `market-research` when the answer should end in a pricing recommendation
+- `github-ops` when the billing truth depends on code, backlog, or release state in sibling repos
+- `verification-loop` when the answer depends on proving checkout, seat handling, or entitlement behavior
 
-## 使用时机
+## When to Use
 
-* 用户询问 Stripe 销售额、退款、MRR 或近期客户活动
-* 用户询问团队计费、按席位计费或配额叠加在代码中是否真实存在
-* 用户想要竞争对手定价比较或定价模型基准
-* 问题混合了收入事实与产品实现真相
+- user asks for Stripe sales, refunds, MRR, or recent customer activity
+- user asks whether team billing, per-seat billing, or quota stacking is real in code
+- user wants competitor pricing comparisons or pricing-model benchmarks
+- the question mixes revenue facts with product implementation truth
 
-## 护栏
+## Guardrails
 
-* 区分实时数据与保存的快照
-* 区分：
-  * 收入事实
-  * 客户影响
-  * 基于代码的产品真相
-  * 建议
-* 除非实际的权限路径强制执行，否则不要说“按席位”
-* 不要假设重复订阅意味着重复价值
+- distinguish live data from saved snapshots
+- separate:
+  - revenue fact
+  - customer impact
+  - code-backed product truth
+  - recommendation
+- do not say "per seat" unless the actual entitlement path enforces it
+- do not assume duplicate subscriptions imply duplicate value
 
-## 工作流程
+## Workflow
 
-### 1. 从最新的计费证据开始
+### 1. Start from the freshest billing evidence
 
-优先使用实时计费数据。如果数据不是实时的，请明确说明快照时间戳。
+Prefer live billing data. If the data is not live, state the snapshot timestamp explicitly.
 
-规范化视图：
+Normalize the picture:
 
-* 已付款销售
-* 活跃订阅
-* 失败或不完整的结账
-* 退款
-* 争议
-* 重复订阅
+- paid sales
+- active subscriptions
+- failed or incomplete checkouts
+- refunds
+- disputes
+- duplicate subscriptions
 
-### 2. 将客户事件与产品真相分开
+### 2. Separate customer incidents from product truth
 
-如果问题是针对特定客户的，请先分类：
+If the question is customer-specific, classify first:
 
-* 重复结账
-* 真实的团队意图
-* 自助服务控制失效
-* 未满足的产品价值
-* 付款失败或设置不完整
+- duplicate checkout
+- real team intent
+- broken self-serve controls
+- unmet product value
+- failed payment or incomplete setup
 
-然后将其与更广泛的产品问题分开：
+Then separate that from the broader product question:
 
-* 团队计费真的存在吗？
-* 席位是否实际被计数？
-* 结账数量是否会改变权限？
-* 网站是否夸大了当前行为？
+- does team billing really exist?
+- are seats actually counted?
+- does checkout quantity change entitlement?
+- does the site overstate current behavior?
 
-### 3. 检查基于代码的计费行为
+### 3. Inspect code-backed billing behavior
 
-如果答案取决于实现真相，请检查代码路径：
+If the answer depends on implementation truth, inspect the code path:
 
-* 结账
-* 定价页面
-* 权限计算
-* 席位或配额处理
-* 安装与用户使用逻辑
-* 计费门户或自助管理支持
+- checkout
+- pricing page
+- entitlement calculation
+- seat or quota handling
+- installation vs user usage logic
+- billing portal or self-serve management support
 
-### 4. 以决策和产品差距结束
+### 4. End with a decision and product gap
 
-报告：
+Report:
 
-* 销售快照
-* 问题诊断
-* 产品真相
-* 建议的运营者行动
-* 产品或待办事项差距
+- sales snapshot
+- issue diagnosis
+- product truth
+- recommended operator action
+- product or backlog gap
 
-## 输出格式
+## Output Format
 
 ```text
-快照
-- 时间戳
-- 收入 / 订阅 / 异常
+SNAPSHOT
+- timestamp
+- revenue / subscriptions / anomalies
 
-客户影响
-- 谁受影响
-- 发生了什么
+CUSTOMER IMPACT
+- who is affected
+- what happened
 
-产品真相
-- 代码实际执行的操作
-- 网站或销售文案声称的内容
+PRODUCT TRUTH
+- what the code actually does
+- what the website or sales copy claims
 
-决策
-- 退款 / 保留 / 转化 / 无操作
+DECISION
+- refund / preserve / convert / no-op
 
-产品差距
-- 需要构建或修复的具体后续事项
+PRODUCT GAP
+- exact follow-up item to build or fix
 ```
 
-## 陷阱
+## Pitfalls
 
-* 不要将失败的尝试与净收入混为一谈
-* 不要仅从营销语言推断团队计费
-* 在有当前证据可用时，不要凭记忆比较竞争对手定价
-* 不要在没有对问题进行分类的情况下，直接从诊断跳到退款
+- do not conflate failed attempts with net revenue
+- do not infer team billing from marketing language alone
+- do not compare competitor pricing from memory when current evidence is available
+- do not jump from diagnosis straight to refund without classifying the issue
 
-## 验证
+## Verification
 
-* 答案包含实时数据声明或快照时间戳
-* 产品真相声明有代码支持
-* 客户影响与更广泛的定价/产品结论被清晰区分
+- the answer includes a live-data statement or snapshot timestamp
+- product-truth claims are code-backed
+- customer-impact and broader pricing/product conclusions are separated cleanly

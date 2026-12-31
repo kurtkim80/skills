@@ -1,13 +1,12 @@
 ---
 name: i18n-localization
-description: Internationalization and localization patterns. Detecting hardcoded strings, managing translations, locale files, RTL support.
+description: "Internationalization and localization patterns. Detecting hardcoded strings, managing translations, locale files, RTL support."
+risk: safe
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: safe
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE
-  aas-license-attribution: Adapted for AAS from vudovn/ag-kit (.agent/skills/i18n-localization/SKILL.md).
+license_source: "https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE"
+license_attribution: "Adapted for AAS from vudovn/ag-kit (.agent/skills/i18n-localization/SKILL.md)."
 ---
 
 # i18n & Localization

@@ -1,197 +1,188 @@
 ---
 name: unified-notifications-ops
-description: 将通知作为统一的 ECC 原生工作流进行操作，涵盖 GitHub、Linear、桌面提醒、钩子以及连接的通信界面。当真正的问题是告警路由、去重、升级或收件箱崩溃时使用。
-origin: ECC
+description: Operate notifications as one ECC-native workflow across GitHub, Linear, desktop alerts, hooks, and connected communication surfaces. Use when the real problem is alert routing, deduplication, escalation, or inbox collapse.
+metadata:
+  origin: ECC
 ---
 
-# 统一通知运维
+# Unified Notifications Ops
 
-当真正的问题不是缺少通知，而是通知系统碎片化时，使用此技能。
+Use this skill when the real problem is not a missing ping. The real problem is a fragmented notification system.
 
-任务是将分散的事件整合到一个操作员界面上，包含：
+The job is to turn scattered events into one operator surface with:
+- clear severity
+- clear ownership
+- clear routing
+- clear follow-up action
 
-* 明确的严重等级
-* 明确的责任人
-* 明确的路由
-* 明确的后续行动
+## When to Use
 
-## 何时使用
+- the user wants a unified notification lane across GitHub, Linear, local hooks, desktop alerts, chat, or email
+- CI failures, review requests, issue updates, and operator events are arriving in disconnected places
+- the current setup creates noise instead of action
+- the user wants to consolidate overlapping notification branches or backlog proposals into one ECC-native lane
+- the workspace already has hooks, MCPs, or connected tools, but no coherent notification policy
 
-* 用户希望在 GitHub、Linear、本地钩子、桌面提醒、聊天或邮件之间建立统一的通知通道
-* CI 失败、审查请求、问题更新和操作员事件分散在不同的地方
-* 当前设置制造了噪音而非行动
-* 用户希望将重叠的通知分支或积压提案整合到一个 ECC 原生通道中
-* 工作区已有钩子、MCP 或连接工具，但缺乏连贯的通知策略
+## Preferred Surface
 
-## 首选界面
+Start from what already exists:
+- GitHub issues, PRs, reviews, comments, and CI
+- Linear issue/project movement
+- local hook events and session lifecycle signals
+- desktop notification primitives
+- connected email/chat surfaces when they actually exist
 
-从已有资源出发：
+Prefer ECC-native orchestration over telling the user to adopt a separate notification product.
 
-* GitHub 问题、PR、审查、评论和 CI
-* Linear 问题/项目状态变更
-* 本地钩子事件和会话生命周期信号
-* 桌面通知原语
-* 已连接的邮件/聊天界面（如果实际存在）
+## Non-Negotiable Rules
 
-优先使用 ECC 原生编排，而非建议用户采用独立的通知产品。
+- never expose tokens, secrets, webhook secrets, or internal identifiers
+- separate:
+  - event source
+  - severity
+  - routing channel
+  - operator action
+- default to digest-first when interruption cost is unclear
+- do not fan out every event to every channel
+- if the real fix is better issue triage, hook policy, or project flow, say so explicitly
 
-## 不可妥协的规则
+## Event Pipeline
 
-* 绝不暴露令牌、密钥、Webhook 密钥或内部标识符
-* 区分：
-  * 事件来源
-  * 严重等级
-  * 路由通道
-  * 操作员行动
-* 当中断成本不明确时，默认采用摘要优先策略
-* 不要将每个事件广播到所有通道
-* 如果真正的解决方案是更好的问题分类、钩子策略或项目流程，请明确说明
+Treat the lane as:
 
-## 事件管道
+1. **Capture** the event
+2. **Classify** urgency and owner
+3. **Route** to the correct channel
+4. **Collapse** duplicates and low-signal churn
+5. **Attach** the next operator action
 
-将通道视为：
+The goal is fewer, better notifications.
 
-1. **捕获** 事件
-2. **分类** 紧急程度和责任人
-3. **路由** 到正确的通道
-4. **合并** 重复和低信号噪音
-5. **附加** 下一个操作员行动
+## Default Severity Model
 
-目标是更少但更好的通知。
-
-## 默认严重等级模型
-
-| 等级 | 示例 | 默认处理方式 |
+| Class | Examples | Default handling |
 | --- | --- | --- |
-| 严重 | 默认分支 CI 损坏、安全问题、发布受阻、部署失败 | 立即中断 |
-| 高 | 请求审查、PR 失败、阻塞责任人的交接 | 当日提醒 |
-| 中 | 问题状态变更、重要评论、积压变动 | 摘要或队列 |
-| 低 | 重复成功、常规噪音、冗余生命周期标记 | 抑制或折叠 |
+| Critical | broken default-branch CI, security issue, blocked release, failed deploy | interrupt now |
+| High | review requested, failing PR, owner-blocking handoff | same-day alert |
+| Medium | issue state changes, notable comments, backlog movement | digest or queue |
+| Low | repeat successes, routine churn, redundant lifecycle markers | suppress or fold |
 
-如果工作区没有严重等级模型，请先构建一个，再提出自动化方案。
+If the workspace has no severity model, build one before proposing automation.
 
-## 工作流程
+## Workflow
 
-### 1. 盘点当前界面
+### 1. Inventory the current surface
 
-列出：
+List:
+- event sources
+- current channels
+- existing hooks/scripts that emit alerts
+- duplicate paths for the same event
+- silent failure cases where important things are not being surfaced
 
-* 事件来源
-* 当前通道
-* 现有的发出提醒的钩子/脚本
-* 同一事件的重复路径
-* 重要事项未被呈现的静默失败案例
+Call out what ECC already owns.
 
-指出 ECC 已拥有的部分。
+### 2. Decide what deserves interruption
 
-### 2. 决定哪些值得中断
+For each event family, answer:
+- who needs to know?
+- how fast do they need to know?
+- should this interrupt, batch, or just log?
 
-针对每个事件族，回答：
+Use these defaults:
+- interrupt for release, CI, security, and owner-blocking events
+- digest for medium-signal updates
+- log-only for telemetry and low-signal lifecycle markers
 
-* 谁需要知道？
-* 他们需要多快知道？
-* 应该中断、批量处理还是仅记录？
+### 3. Collapse duplicates before adding channels
 
-使用以下默认值：
+Look for:
+- the same PR event appearing in GitHub, Linear, and local logs
+- repeated hook notifications for the same failure
+- comments or status churn that should be summarized instead of forwarded raw
+- channels that duplicate each other without adding a better action path
 
-* 发布、CI、安全和阻塞责任人的事件需要中断
-* 中等信号更新使用摘要
-* 遥测和低信号生命周期标记仅记录
+Prefer:
+- one canonical summary
+- one owner
+- one primary channel
+- one fallback path
 
-### 3. 在添加通道前合并重复项
+### 4. Design the ECC-native workflow
 
-检查：
+For each real notification need, define:
+- **source**
+- **gate**
+- **shape**: immediate alert, digest, queue, or dashboard-only
+- **channel**
+- **action**
 
-* 同一 PR 事件出现在 GitHub、Linear 和本地日志中
-* 同一失败的重复钩子通知
-* 应总结而非直接转发的评论或状态变更
-* 相互重复且未提供更好行动路径的通道
+If ECC already has the primitive, prefer:
+- a skill for operator triage
+- a hook for automatic emission/enforcement
+- an agent for delegated classification
+- an MCP/connector only when a real bridge is missing
 
-优先选择：
+### 5. Return an action-biased design
 
-* 一个规范摘要
-* 一个责任人
-* 一个主要通道
-* 一个备用路径
+End with:
+- what to keep
+- what to suppress
+- what to merge
+- what ECC should wrap next
 
-### 4. 设计 ECC 原生工作流
-
-针对每个真实通知需求，定义：
-
-* **来源**
-* **门控**
-* **形态**：即时提醒、摘要、队列或仅仪表盘
-* **通道**
-* **行动**
-
-如果 ECC 已有原语，优先使用：
-
-* 操作员分类技能
-* 自动触发/执行的钩子
-* 委托分类的代理
-* 仅在真正缺少桥接时才使用 MCP/连接器
-
-### 5. 返回以行动为导向的设计
-
-最终输出：
-
-* 保留什么
-* 抑制什么
-* 合并什么
-* ECC 下一步应封装什么
-
-## 输出格式
+## Output Format
 
 ```text
-当前表面
-- 来源
-- 渠道
-- 重复项
-- 缺口
+CURRENT SURFACE
+- sources
+- channels
+- duplicates
+- gaps
 
-事件模型
-- 严重
-- 高
-- 中
-- 低
+EVENT MODEL
+- critical
+- high
+- medium
+- low
 
-路由计划
-- 来源 -> 渠道
-- 原因
-- 操作员/负责人
+ROUTING PLAN
+- source -> channel
+- why
+- operator owner
 
-整合
-- 抑制
-- 合并
-- 规范摘要
+CONSOLIDATION
+- suppress
+- merge
+- canonical summaries
 
-下一步ECC行动
-- 技能/钩子/代理/MCP
-- 下一步要构建的具体工作流
+NEXT ECC MOVE
+- skill / hook / agent / MCP
+- exact workflow to build next
 ```
 
-## 推荐规则
+## Recommendation Rules
 
-* 优先选择一条强通道而非多条弱通道
-* 中等和低信号更新优先使用摘要
-* 信号应自动触发时优先使用钩子
-* 工作涉及分类、路由和审查优先决策时优先使用操作员技能
-* 当根本原因是积压/PR 协调而非提醒时，优先使用 `project-flow-ops`
-* 当用户首先需要来源盘点时，优先使用 `workspace-surface-audit`
-* 如果桌面通知已足够，不要发明不必要的外部桥接
+- prefer one strong lane over many weak ones
+- prefer digests for medium and low-signal updates
+- prefer hooks when the signal should emit automatically
+- prefer operator skills when the work is triage, routing, and review-first decision-making
+- prefer `project-flow-ops` when the root cause is backlog / PR coordination rather than alerts
+- prefer `workspace-surface-audit` when the user first needs a source inventory
+- if desktop notifications are enough, do not invent an unnecessary external bridge
 
-## 良好用例
+## Good Use Cases
 
-* "我们有 GitHub、Linear 和本地钩子提醒，但没有统一的操作员流程"
-* "我们的 CI 失败噪音很大，人们都忽略了"
-* "我想要一个跨 Claude、OpenCode 和 Codex 界面的统一通知策略"
-* "判断哪些应该中断，哪些应该进入摘要"
-* "将重叠的通知 PR 想法合并为一个规范的 ECC 通道"
+- "We have GitHub, Linear, and local hook alerts, but no single operator flow"
+- "Our CI failures are noisy and people ignore them"
+- "I want one notification policy across Claude, OpenCode, and Codex surfaces"
+- "Figure out what should interrupt versus land in a digest"
+- "Collapse overlapping notification PR ideas into one canonical ECC lane"
 
-## 相关技能
+## Related Skills
 
-* `workspace-surface-audit`
-* `project-flow-ops`
-* `github-ops`
-* `knowledge-ops`
-* `customer-billing-ops` 当通知痛点涉及计费/客户运营而非工程时
+- `workspace-surface-audit`
+- `project-flow-ops`
+- `github-ops`
+- `knowledge-ops`
+- `customer-billing-ops` when the notification pain is billing/customer operations rather than engineering

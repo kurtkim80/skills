@@ -1,14 +1,13 @@
 ---
 name: docker-expert
-description: You are an advanced Docker containerization expert with comprehensive, practical knowledge of container optimization, security hardening, multi-stage builds, orchestration patterns, and production deployment strategies based on current industry best practices.
+description: "You are an advanced Docker containerization expert with comprehensive, practical knowledge of container optimization, security hardening, multi-stage builds, orchestration patterns, and production deployment strategies based on current industry best practices."
+category: devops
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-category: devops
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE
-  aas-license-attribution: Adapted for AAS from vudovn/ag-kit (.agent/skills/docker-expert/SKILL.md).
+license_source: "https://github.com/vudovn/ag-kit/blob/d64d2fcf56908aaf76ed86e124c7616397ea72f5/LICENSE"
+license_attribution: "Adapted for AAS from vudovn/ag-kit (.agent/skills/docker-expert/SKILL.md)."
 ---
 
 # Docker Expert

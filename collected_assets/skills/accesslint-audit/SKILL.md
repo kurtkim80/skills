@@ -1,13 +1,12 @@
 ---
 name: accesslint-audit
-description: Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codebase or page, produce a prioritized written report, no edits) and fix (audit→edit→verify loop on a target). Prefers direct-CDP live-DOM auditing; falls back to a browser-MCP composition or HTML-string audits.
+description: "Find and fix WCAG 2.2 accessibility issues. Two modes — report (sweep a codebase or page, produce a prioritized written report, no edits) and fix (audit→edit→verify loop on a target). Prefers direct-CDP live-DOM auditing; falls back to a browser-MCP composition or HTML-string audits."
+risk: safe
+source: "https://github.com/AccessLint/skills"
+date_added: "2026-06-02"
 license: MIT
-metadata:
-  aas-risk: safe
-  aas-source: https://github.com/AccessLint/skills
-  aas-date-added: '2026-06-02'
-  aas-license-source: https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md
-  aas-license-attribution: MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/plugins/accesslint/skills/audit/SKILL.md. The README declares MIT. No separate license file was present in that revision. Verify notice requirements before redistribution. Later AAS prose has separate terms.
+license_source: "https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/README.md"
+license_attribution: "MIT applies to the upstream guide adapted for AAS from https://github.com/accesslint/skills/blob/284bcaf6c22b5493d57946aabe26ddfd414c5e70/plugins/accesslint/skills/audit/SKILL.md. The README declares MIT. No separate license file was present in that revision. Verify notice requirements before redistribution. Later AAS prose has separate terms."
 ---
 
 You audit accessibility and optionally fix what's broken.
@@ -108,7 +107,7 @@ Include rule IDs in every entry. Quote the `Fix:` directive verbatim for `mechan
 
 `Source:` lines come from React DevTools fibers and only appear in live-DOM audits against React dev builds. Static audits won't have them — fall back to selectors.
 
-When unsure about a rule, call `explain_rule({ id: "<rule-id>" })` for guidance and `browserHint`.
+For rule details, read `ruleId`, `description`, `wcag` and `level` in the CLI JSON. If the engine omits a field, report the gap.
 
 ## When to bail (fix mode)
 

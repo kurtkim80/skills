@@ -1,14 +1,13 @@
 ---
 name: office-productivity
-description: Office productivity workflow covering document creation, spreadsheet automation, presentation generation, and integration with LibreOffice and Microsoft Office formats.
+description: "Office productivity workflow covering document creation, spreadsheet automation, presentation generation, and integration with LibreOffice and Microsoft Office formats."
+category: workflow-bundle
+risk: safe
+source: personal
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-category: workflow-bundle
-  aas-risk: safe
-  aas-source: personal
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/6dd1307be6462397eff16f34aeff282eac93cbc3/LICENSE
-  aas-license-attribution: 'Original guide by munir-abbasi, included in PR #121. Retain the MIT notice in LICENSE. Later AAS additions and referenced material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/6dd1307be6462397eff16f34aeff282eac93cbc3/LICENSE"
+license_attribution: "Original guide by munir-abbasi, included in PR #121. Retain the MIT notice in LICENSE. Later AAS additions and referenced material have separate terms."
 ---
 
 # Office Productivity Workflow Bundle

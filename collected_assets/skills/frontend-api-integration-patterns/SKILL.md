@@ -1,17 +1,25 @@
 ---
 name: frontend-api-integration-patterns
-description: Production-ready patterns for integrating frontend applications with backend APIs, including race condition handling, request cancellation, retry strategies, error normalization, and UI state management.
+description: "Production-ready patterns for integrating frontend applications with backend APIs, including race condition handling, request cancellation, retry strategies, error normalization, and UI state management."
+category: frontend
+risk: safe
+source: community
+date_added: "2026-04-23"
+author: avij1109
+tags:
+  - frontend
+  - api-integration
+  - javascript
+  - react
+  - async
+tools:
+  - claude
+  - cursor
+  - gemini
+  - codex
 license: CC-BY-4.0
-metadata:
-  aas-category: frontend
-  aas-risk: safe
-  aas-source: community
-  aas-date-added: '2026-04-23'
-  aas-author: avij1109
-  aas-tags: '["frontend","api-integration","javascript","react","async"]'
-  aas-tools: '["claude","cursor","gemini","codex"]'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/22eba23ca79a8932ccedcc4ef4cc5ba732c2dd8e/LICENSE-CONTENT
-  aas-license-attribution: 'Guide submitted by avij1109 in PR #545. Applies to original written content. Code and third-party material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/22eba23ca79a8932ccedcc4ef4cc5ba732c2dd8e/LICENSE-CONTENT"
+license_attribution: "Guide submitted by avij1109 in PR #545. Applies to original written content. Code and third-party material have separate terms."
 ---
 
 # Frontend API Integration Patterns

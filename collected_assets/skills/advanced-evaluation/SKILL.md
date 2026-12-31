@@ -1,13 +1,12 @@
 ---
 name: advanced-evaluation
-description: Design LLM-as-judge rubrics, direct scores and pairwise comparisons. Use for judge models, evals, position bias and calibration against human labels.
+description: "Design LLM-as-judge rubrics, direct scores and pairwise comparisons. Use for judge models, evals, position bias and calibration against human labels."
+risk: safe
+source: community
+date_added: 2026-03-18
 license: MIT
-metadata:
-  aas-risk: safe
-  aas-source: community
-  aas-date-added: '2026-03-18'
-  aas-license-source: https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/be637bc39f1b1ffeaf91e9981bc884084a01aa6b/LICENSE
-  aas-license-attribution: Adapted for AAS from muratcankoylan/agent-skills-for-context-engineering (skills/advanced-evaluation/SKILL.md).
+license_source: "https://github.com/muratcankoylan/agent-skills-for-context-engineering/blob/be637bc39f1b1ffeaf91e9981bc884084a01aa6b/LICENSE"
+license_attribution: "Adapted for AAS from muratcankoylan/agent-skills-for-context-engineering (skills/advanced-evaluation/SKILL.md)."
 ---
 
 # Advanced Evaluation
@@ -183,6 +182,10 @@ Well-defined rubrics make scoring criteria explicit. Measure their effect on var
 **Domain Adaptation**: Rubrics should use domain-specific terminology. A "code readability" rubric mentions variables, functions, and comments. A "medical accuracy" rubric references clinical terminology and evidence standards.
 
 ## Practical Guidance
+
+### Calibrate automatic approvals
+
+Review a random sample of approvals as well as referred cases. If two bad outputs pass among 20 approvals and there were five bad outputs overall, 10% of approvals were bad and 40% of failures escaped. Report both denominators, the referral rate and results by task type. Before adding a second judge, check whether both judges approve the same failures.
 
 ### Evaluation Pipeline Design
 

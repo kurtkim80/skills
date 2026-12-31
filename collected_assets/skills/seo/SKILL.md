@@ -1,116 +1,116 @@
 ---
 name: seo
-description: 审计、规划并实施SEO改进，涵盖技术SEO、页面优化、结构化数据、核心网页指标和内容策略。当用户希望提升搜索可见性、进行SEO修复、使用架构标记、处理站点地图/robots文件或进行关键词映射时使用。
-origin: ECC
+description: Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web Vitals, and content strategy. Use when the user wants better search visibility, SEO remediation, schema markup, sitemap/robots work, or keyword mapping.
+metadata:
+  origin: ECC
 ---
 
 # SEO
 
-通过技术正确性、性能和内容相关性提升搜索可见性，而非依赖花哨手段。
+Improve search visibility through technical correctness, performance, and content relevance, not gimmicks.
 
-## 使用场景
+## When to Use
 
-在以下情况使用此技能：
+Use this skill when:
+- auditing crawlability, indexability, canonicals, or redirects
+- improving title tags, meta descriptions, and heading structure
+- adding or validating structured data
+- improving Core Web Vitals
+- doing keyword research and mapping keywords to URLs
+- planning internal linking or sitemap / robots changes
 
-* 审计爬取能力、可索引性、规范标签或重定向时
-* 优化标题标签、元描述和标题结构时
-* 添加或验证结构化数据时
-* 优化核心网页指标时
-* 进行关键词研究并将关键词映射到URL时
-* 规划内部链接或站点地图/robots文件变更时
+## How It Works
 
-## 工作原理
+### Principles
 
-### 原则
+1. Fix technical blockers before content optimization.
+2. One page should have one clear primary search intent.
+3. Prefer long-term quality signals over manipulative patterns.
+4. Mobile-first assumptions matter because indexing is mobile-first.
+5. Recommendations should be page-specific and implementable.
 
-1. 先修复技术障碍，再进行内容优化。
-2. 每个页面应有一个明确的主要搜索意图。
-3. 优先采用长期质量信号，而非操纵性模式。
-4. 移动优先假设至关重要，因为索引基于移动端。
-5. 建议应针对具体页面且可执行。
+### Technical SEO checklist
 
-### 技术SEO检查清单
+#### Crawlability
 
-#### 爬取能力
+- `robots.txt` should allow important pages and block low-value surfaces
+- no important page should be unintentionally `noindex`
+- important pages should be reachable within a shallow click depth
+- avoid redirect chains longer than two hops
+- canonical tags should be self-consistent and non-looping
 
-* `robots.txt` 应允许重要页面并屏蔽低价值内容
-* 无重要页面被意外设置为 `noindex`
-* 重要页面应在浅层点击深度内可达
-* 避免超过两次跳转的重定向链
-* 规范标签应自洽且无循环
+#### Indexability
 
-#### 可索引性
+- preferred URL format should be consistent
+- multilingual pages need correct hreflang if used
+- sitemaps should reflect the intended public surface
+- no duplicate URLs should compete without canonical control
 
-* 首选URL格式应保持一致
-* 多语言页面需正确使用hreflang（如适用）
-* 站点地图应反映预期的公开页面
-* 无重复URL在缺乏规范控制的情况下竞争
+#### Performance
 
-#### 性能
+- LCP < 2.5s
+- INP < 200ms
+- CLS < 0.1
+- common fixes: preload hero assets, reduce render-blocking work, reserve layout space, trim heavy JS
 
-* LCP < 2.5秒
-* INP < 200毫秒
-* CLS < 0.1
-* 常见修复：预加载首屏资源、减少渲染阻塞工作、预留布局空间、精简重型JS
+#### Structured data
 
-#### 结构化数据
+- homepage: organization or business schema where appropriate
+- editorial pages: `Article` / `BlogPosting`
+- product pages: `Product` and `Offer`
+- interior pages: `BreadcrumbList`
+- Q&A sections: `FAQPage` only when the content truly matches
 
-* 首页：适当时使用组织或企业架构
-* 编辑页面：`Article` / `BlogPosting`
-* 产品页面：`Product` 和 `Offer`
-* 内部页面：`BreadcrumbList`
-* 问答部分：仅当内容完全匹配时使用 `FAQPage`
+### On-page rules
 
-### 页面规则
+#### Title tags
 
-#### 标题标签
+- aim for roughly 50-60 characters
+- put the primary keyword or concept near the front
+- make the title legible to humans, not stuffed for bots
 
-* 目标长度约50-60个字符
-* 将主要关键词或概念置于靠前位置
-* 标题应易于人类阅读，而非为搜索引擎堆砌
+#### Meta descriptions
 
-#### 元描述
+- aim for roughly 120-160 characters
+- describe the page honestly
+- include the main topic naturally
 
-* 目标长度约120-160个字符
-* 如实描述页面内容
-* 自然包含主要主题
+#### Heading structure
 
-#### 标题结构
+- one clear `H1`
+- `H2` and `H3` should reflect actual content hierarchy
+- do not skip structure just for visual styling
 
-* 一个清晰的 `H1`
-* `H2` 和 `H3` 应反映实际内容层级
-* 不要仅为视觉样式跳过结构层级
+### Keyword mapping
 
-### 关键词映射
+1. define the search intent
+2. gather realistic keyword variants
+3. prioritize by intent match, likely value, and competition
+4. map one primary keyword/theme to one URL
+5. detect and avoid cannibalization
 
-1. 定义搜索意图
-2. 收集实际的关键词变体
-3. 按意图匹配度、潜在价值和竞争程度排序
-4. 将主要关键词/主题映射到单个URL
-5. 检测并避免关键词自相残杀
+### Internal linking
 
-### 内部链接
+- link from strong pages to pages you want to rank
+- use descriptive anchor text
+- avoid generic anchors when a more specific one is possible
+- backfill links from new pages to relevant existing ones
 
-* 从权重高的页面链接到希望排名的页面
-* 使用描述性锚文本
-* 避免在可能使用更具体锚文本时使用通用锚文本
-* 从新页面补充链接到相关现有页面
+## Examples
 
-## 示例
-
-### 标题公式
-
-```text
-主要主题 - 特定修饰词 | 品牌
-```
-
-### 元描述公式
+### Title formula
 
 ```text
-行动 + 主题 + 价值主张 + 一个支撑细节
+Primary Topic - Specific Modifier | Brand
 ```
 
-### JSON-LD示例
+### Meta description formula
+
+```text
+Action + topic + value proposition + one supporting detail
+```
+
+### JSON-LD example
 
 ```json
 {
@@ -128,28 +128,28 @@ origin: ECC
 }
 ```
 
-### 审计输出格式
+### Audit output shape
 
 ```text
-[HIGH] 产品页面上的重复标题标签
-位置：src/routes/products/[slug].tsx
-问题：动态标题会折叠为相同的默认字符串，这会削弱相关性并产生重复信号。
-修复：使用产品名称和主要类别为每个产品生成唯一的标题。
+[HIGH] Duplicate title tags on product pages
+Location: src/routes/products/[slug].tsx
+Issue: Dynamic titles collapse to the same default string, which weakens relevance and creates duplicate signals.
+Fix: Generate a unique title per product using the product name and primary category.
 ```
 
-## 反模式
+## Anti-Patterns
 
-| 反模式 | 修复方法 |
+| Anti-pattern | Fix |
 | --- | --- |
-| 关键词堆砌 | 优先为用户写作 |
-| 内容单薄的近似重复页面 | 合并或差异化处理 |
-| 为不存在的内容添加架构 | 使架构与实际内容匹配 |
-| 未检查实际页面就提供内容建议 | 先阅读真实页面 |
-| 泛泛的“改进SEO”输出 | 将每条建议与具体页面或资源关联 |
+| keyword stuffing | write for users first |
+| thin near-duplicate pages | consolidate or differentiate them |
+| schema for content that is not actually present | match schema to reality |
+| content advice without checking the actual page | read the real page first |
+| generic “improve SEO” outputs | tie every recommendation to a page or asset |
 
-## 相关技能
+## Related Skills
 
-* `seo-specialist`
-* `frontend-patterns`
-* `brand-voice`
-* `market-research`
+- `seo-specialist`
+- `frontend-patterns`
+- `brand-voice`
+- `market-research`

@@ -1,64 +1,62 @@
-# 构建与修复
+# Build e Correção
 
-以最小、安全的更改逐步修复构建和类型错误。
+Corrija erros de build e de tipos incrementalmente com mudanças mínimas e seguras.
 
-## 步骤 1：检测构建系统
+## Passo 1: Detectar Sistema de Build
 
-识别项目的构建工具并运行构建：
+Identifique a ferramenta de build do projeto e execute o build:
 
-| 指示器 | 构建命令 |
+| Indicator | Build Command |
 |-----------|---------------|
-| `package.json` 包含 `build` 脚本 | `npm run build` 或 `pnpm build` |
-| `tsconfig.json`（仅限 TypeScript） | `npx tsc --noEmit` |
+| `package.json` with `build` script | `npm run build` or `pnpm build` |
+| `tsconfig.json` (TypeScript only) | `npx tsc --noEmit` |
 | `Cargo.toml` | `cargo build 2>&1` |
 | `pom.xml` | `mvn compile` |
 | `build.gradle` | `./gradlew compileJava` |
 | `go.mod` | `go build ./...` |
-| `pyproject.toml` | `python -m py_compile` 或 `mypy .` |
+| `pyproject.toml` | `python -m py_compile` or `mypy .` |
 
-## 步骤 2：解析并分组错误
+## Passo 2: Parsear e Agrupar Erros
 
-1. 运行构建命令并捕获 stderr
-2. 按文件路径对错误进行分组
-3. 按依赖顺序排序（先修复导入/类型错误，再修复逻辑错误）
-4. 统计错误总数以跟踪进度
+1. Execute o comando de build e capture o stderr
+2. Agrupe erros por caminho de arquivo
+3. Ordene por ordem de dependência (corrija imports/tipos antes de erros de lógica)
+4. Conte o total de erros para acompanhamento de progresso
 
-## 步骤 3：修复循环（一次处理一个错误）
+## Passo 3: Loop de Correção (Um Erro por Vez)
 
-对于每个错误：
+Para cada erro:
 
-1. **读取文件** — 使用读取工具查看错误上下文（错误周围的 10 行代码）
-2. **诊断** — 确定根本原因（缺少导入、类型错误、语法错误）
-3. **最小化修复** — 使用编辑工具进行最小的更改以解决错误
-4. **重新运行构建** — 验证错误已消失且未引入新错误
-5. **移至下一个** — 继续处理剩余的错误
+1. **Leia o arquivo** — Use a ferramenta Read para ver o contexto do erro (10 linhas ao redor do erro)
+2. **Diagnostique** — Identifique a causa raiz (import ausente, tipo errado, erro de sintaxe)
+3. **Corrija minimamente** — Use a ferramenta Edit para a menor mudança que resolve o erro
+4. **Rode o build novamente** — Verifique que o erro sumiu e que nenhum novo erro foi introduzido
+5. **Vá para o próximo** — Continue com os erros restantes
 
-## 步骤 4：防护措施
+## Passo 4: Guardrails
 
-在以下情况下停止并询问用户：
+Pare e pergunte ao usuário se:
+- Uma correção introduz **mais erros do que resolve**
+- O **mesmo erro persiste após 3 tentativas** (provavelmente há um problema mais profundo)
+- A correção exige **mudanças arquiteturais** (não apenas correção de build)
+- Os erros de build vêm de **dependências ausentes** (precisa de `npm install`, `cargo add`, etc.)
 
-* 一个修复**引入的错误比它解决的更多**
-* **同一错误在 3 次尝试后仍然存在**（可能是更深层次的问题）
-* 修复需要**架构更改**（不仅仅是构建修复）
-* 构建错误源于**缺少依赖项**（需要 `npm install`、`cargo add` 等）
+## Passo 5: Resumo
 
-## 步骤 5：总结
+Mostre resultados:
+- Erros corrigidos (com caminhos de arquivos)
+- Erros restantes (se houver)
+- Novos erros introduzidos (deve ser zero)
+- Próximos passos sugeridos para problemas não resolvidos
 
-显示结果：
+## Estratégias de Recuperação
 
-* 已修复的错误（包含文件路径）
-* 剩余的错误（如果有）
-* 引入的新错误（应为零）
-* 针对未解决问题的建议后续步骤
-
-## 恢复策略
-
-| 情况 | 操作 |
+| Situation | Action |
 |-----------|--------|
-| 缺少模块/导入 | 检查包是否已安装；建议安装命令 |
-| 类型不匹配 | 读取两种类型定义；修复更窄的类型 |
-| 循环依赖 | 使用导入图识别循环；建议提取 |
-| 版本冲突 | 检查 `package.json` / `Cargo.toml` 中的版本约束 |
-| 构建工具配置错误 | 读取配置文件；与有效的默认配置进行比较 |
+| Missing module/import | Check if package is installed; suggest install command |
+| Type mismatch | Read both type definitions; fix the narrower type |
+| Circular dependency | Identify cycle with import graph; suggest extraction |
+| Version conflict | Check `package.json` / `Cargo.toml` for version constraints |
+| Build tool misconfiguration | Read config file; compare with working defaults |
 
-为了安全起见，一次只修复一个错误。优先使用最小的改动，而不是重构。
+Corrija um erro por vez por segurança. Prefira diffs mínimos em vez de refatoração.

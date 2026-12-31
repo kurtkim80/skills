@@ -1,13 +1,13 @@
 ---
 name: prompt-caching
-description: Caching strategies for LLM prompts including Anthropic prompt caching, response caching, and CAG (Cache Augmented Generation)
+description: Caching strategies for LLM prompts including Anthropic prompt
+  caching, response caching, and CAG (Cache Augmented Generation)
+risk: critical
+source: vibeship-spawner-skills (Apache 2.0)
+date_added: 2026-02-27
 license: Apache-2.0
-metadata:
-  aas-risk: critical
-  aas-source: vibeship-spawner-skills (Apache 2.0)
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/vibeforge1111/vibeship-spawner-skills/blob/70b2e1062fc6a38fce854226c27097a87732cb5f/README.md
-  aas-license-attribution: Adapted from vibeforge1111/vibeship-spawner-skills for AAS. See LICENSE for the upstream terms.
+license_source: "https://github.com/vibeforge1111/vibeship-spawner-skills/blob/70b2e1062fc6a38fce854226c27097a87732cb5f/README.md"
+license_attribution: "Adapted from vibeforge1111/vibeship-spawner-skills for AAS. See LICENSE for the upstream terms."
 ---
 
 # Prompt Caching
@@ -55,7 +55,7 @@ const client = new Anthropic();
 // Cache the stable parts of your prompt
 async function queryWithCaching(userQuery: string) {
     const response = await client.messages.create({
-        model: "claude-sonnet-4-20250514",
+        model: "claude-sonnet-4-6",
         max_tokens: 1024,
         system: [
             {
@@ -173,7 +173,7 @@ class CAGSystem {
     async query(userQuery: string): Promise<string> {
         // Use cached context directly in prompt
         const response = await client.messages.create({
-            model: "claude-sonnet-4-20250514",
+            model: "claude-sonnet-4-6",
             max_tokens: 1024,
             system: [
                 {

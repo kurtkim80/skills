@@ -1,13 +1,12 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
+description: "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup"
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/obra/superpowers/blob/a08f088968d0789a44a4f5f5f7d8d6bbe46a0b44/LICENSE
-  aas-license-attribution: Adapted for AAS from obra/superpowers (skills/finishing-a-development-branch/SKILL.md).
+license_source: "https://github.com/obra/superpowers/blob/a08f088968d0789a44a4f5f5f7d8d6bbe46a0b44/LICENSE"
+license_attribution: "Adapted for AAS from obra/superpowers (skills/finishing-a-development-branch/SKILL.md)."
 ---
 
 # Finishing a Development Branch

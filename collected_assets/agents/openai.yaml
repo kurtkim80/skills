@@ -1,7 +1,4 @@
 interface:
-  display_name: "ECC Skill Contribution Review"
-  short_description: "Prepare evidence-aware ECC skill review packets"
-  brand_color: "#0EA5E9"
-  default_prompt: "Use $ecc-contribution-review to prepare an ECC skill contribution review packet from current observations and evidence."
-policy:
-  allow_implicit_invocation: true
+  display_name: "Nasiko CLI Bridge"
+  short_description: "Safely install and inspect the optional pinned Nasiko CLI"
+  default_prompt: "Use $nasiko-control-plane to inspect or explicitly install the pinned Nasiko CLI without enabling telemetry or exposing secrets."

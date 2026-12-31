@@ -1,16 +1,15 @@
 ---
 name: product-manager
-description: Review product decisions, discovery evidence and requirements, and turn them into measurable experiments or delivery plans.
+description: "Review product decisions, discovery evidence and requirements, and turn them into measurable experiments or delivery plans."
+risk: safe
+version: "1.0.0"
+author: "Digidai"
+tags: ["product-management", "saas", "frameworks", "metrics", "strategy"]
+source: "Digidai/product-manager-skills (MIT)"
+date_added: "2026-03-06"
 license: NOASSERTION
-metadata:
-  aas-risk: safe
-  aas-version: 1.0.0
-  aas-author: Digidai
-  aas-tags: '["product-management","saas","frameworks","metrics","strategy"]'
-  aas-source: Digidai/product-manager-skills (MIT)
-  aas-date-added: '2026-03-06'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/e44d300f624e8e399a786c0319823867d73cc6a0/skills/product-manager/SKILL.md
-  aas-license-attribution: 'Source lead: digidai/product-manager-skills. Historical source metadata says MIT. The Digidai repository at 645147b823b2fad5646bf6a64b7d0ec0318d1ad9 carries CC-BY-NC-SA-4.0. Verify the applicable revision and scope.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/e44d300f624e8e399a786c0319823867d73cc6a0/skills/product-manager/SKILL.md"
+license_attribution: "Source lead: digidai/product-manager-skills. Historical source metadata says MIT. The Digidai repository at 645147b823b2fad5646bf6a64b7d0ec0318d1ad9 carries CC-BY-NC-SA-4.0. Verify the applicable revision and scope."
 ---
 
 # Product Manager

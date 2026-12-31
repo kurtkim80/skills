@@ -1,13 +1,12 @@
 ---
 name: apify-market-research
 description: Analyze market conditions, geographic opportunities, pricing, consumer behavior, and product validation across Google Maps, Facebook, Instagram, Booking.com, and TripAdvisor.
+risk: critical
+source: community
+date_added: "2026-03-01"
 license: Apache-2.0
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-03-01'
-  aas-license-source: https://github.com/apify/agent-skills/blob/64aa987a6c6d1609a09aa6ed717c5ba8687e1392/README.md
-  aas-license-attribution: Adapted from apify/agent-skills (skills/apify-market-research/SKILL.md). See LICENSE for terms.
+license_source: "https://github.com/apify/agent-skills/blob/64aa987a6c6d1609a09aa6ed717c5ba8687e1392/README.md"
+license_attribution: "Adapted from apify/agent-skills (skills/apify-market-research/SKILL.md). See LICENSE for terms."
 ---
 
 # Market Research

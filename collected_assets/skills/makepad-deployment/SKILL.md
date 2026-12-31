@@ -1,25 +1,18 @@
 ---
 name: makepad-deployment
-description: 'CRITICAL: Use for Makepad packaging and deployment. Triggers on:
-
+description: |
+  CRITICAL: Use for Makepad packaging and deployment. Triggers on:
   deploy, package, APK, IPA, 打包, 部署,
-
   cargo-packager, cargo-makepad, WASM, Android, iOS,
-
   distribution, installer, .deb, .dmg, .nsis,
-
   GitHub Actions, CI, action, marketplace
-
-  '
+risk: critical
+source: community
+date_added: "2026-03-06"
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-03-06'
-  aas-license-source: https://github.com/zhanghandong/makepad-skills/blob/187342353fd983ac24dc789645739f0e8d0766c6/LICENSE
-  aas-license-attribution: Adapted for AAS from Project Robius, zhanghandong/makepad-skills (skills/makepad-deployment/SKILL.md). Retain the original notice in LICENSE.
+license_source: "https://github.com/zhanghandong/makepad-skills/blob/187342353fd983ac24dc789645739f0e8d0766c6/LICENSE"
+license_attribution: "Adapted for AAS from Project Robius, zhanghandong/makepad-skills (skills/makepad-deployment/SKILL.md). Retain the original notice in LICENSE."
 ---
-
 ## Supporting material availability
 
 This catalog copy contains the inline guidance below, but does not include the following supporting paths. They are external prerequisites, not bundled files:

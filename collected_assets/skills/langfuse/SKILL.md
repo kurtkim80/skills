@@ -1,13 +1,15 @@
 ---
 name: langfuse
-description: Expert in Langfuse - the open-source LLM observability platform. Covers tracing, prompt management, evaluation, datasets, and integration with LangChain, LlamaIndex, and OpenAI. Essential for debugging, monitoring, and improving LLM applications in production.
+description: Expert in Langfuse - the open-source LLM observability platform.
+  Covers tracing, prompt management, evaluation, datasets, and integration with
+  LangChain, LlamaIndex, and OpenAI. Essential for debugging, monitoring, and
+  improving LLM applications in production.
+risk: critical
+source: vibeship-spawner-skills (Apache 2.0)
+date_added: 2026-02-27
 license: Apache-2.0
-metadata:
-  aas-risk: critical
-  aas-source: vibeship-spawner-skills (Apache 2.0)
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/vibeforge1111/vibeship-spawner-skills/blob/70b2e1062fc6a38fce854226c27097a87732cb5f/README.md
-  aas-license-attribution: Adapted from vibeforge1111/vibeship-spawner-skills for AAS. See LICENSE for the upstream terms.
+license_source: "https://github.com/vibeforge1111/vibeship-spawner-skills/blob/70b2e1062fc6a38fce854226c27097a87732cb5f/README.md"
+license_attribution: "Adapted from vibeforge1111/vibeship-spawner-skills for AAS. See LICENSE for the upstream terms."
 ---
 
 # Langfuse

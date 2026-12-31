@@ -1,32 +1,45 @@
 ---
 name: continuous-learning
-description: 自动从Claude Code会话中提取可重复使用的模式，并将其保存为学习到的技能以供将来使用。
-origin: ECC
+description: "[DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor. v2 is a strict superset with instinct-based, project-scoped, hook-reliable learning. Do not invoke v1: when continuous learning, session learning, or pattern extraction is requested, route to continuous-learning-v2 instead."
+metadata:
+  origin: ECC
 ---
 
-# 持续学习技能
+# Continuous Learning Skill - DEPRECATED
 
-自动评估 Claude Code 会话的结尾，以提取可重用的模式，这些模式可以保存为学习到的技能。
+> **DEPRECATED 2026-04-28.** Use `continuous-learning-v2` instead. v2 is a strict superset: stop-hook observation becomes PreToolUse/PostToolUse observation, full skills become atomic instincts with confidence scoring, and global-only storage becomes project-scoped plus global promotion.
+>
+> This file is kept for archival reference and backward compatibility with existing installs.
 
-## 何时激活
+---
 
-* 设置从 Claude Code 会话中自动提取模式
-* 为会话评估配置停止钩子
-* 在 `~/.claude/skills/learned/` 中审查或整理已学习的技能
-* 调整提取阈值或模式类别
-* 比较 v1（本方法）与 v2（基于本能的方法）
+## Original v1 Documentation (archival)
 
-## 工作原理
+Automatically evaluates Claude Code sessions on end to extract reusable patterns that can be saved as learned skills.
 
-此技能作为 **停止钩子** 在每个会话结束时运行：
+## When to Activate
 
-1. **会话评估**：检查会话是否包含足够多的消息（默认：10 条以上）
-2. **模式检测**：从会话中识别可提取的模式
-3. **技能提取**：将有用的模式保存到 `~/.claude/skills/learned/`
+- Setting up automatic pattern extraction from Claude Code sessions
+- Configuring the Stop hook for session evaluation
+- Reviewing or curating learned skills in `~/.claude/skills/learned/`
+- Adjusting extraction thresholds or pattern categories
+- Comparing v1 (this) vs v2 (instinct-based) approaches
 
-## 配置
+## Status
 
-编辑 `config.json` 以进行自定义：
+This v1 skill is still supported, but `continuous-learning-v2` is the preferred path for new installs. Keep v1 when you explicitly want the simpler Stop-hook extraction flow or need compatibility with older learned-skill workflows.
+
+## How It Works
+
+This skill runs as a **Stop hook** at the end of each session:
+
+1. **Session Evaluation**: Checks if session has enough messages (default: 10+)
+2. **Pattern Detection**: Identifies extractable patterns from the session
+3. **Skill Extraction**: Saves useful patterns to `~/.claude/skills/learned/`
+
+## Configuration
+
+Edit `config.json` to customize:
 
 ```json
 {
@@ -49,19 +62,19 @@ origin: ECC
 }
 ```
 
-## 模式类型
+## Pattern Types
 
-| 模式 | 描述 |
+| Pattern | Description |
 |---------|-------------|
-| `error_resolution` | 特定错误是如何解决的 |
-| `user_corrections` | 来自用户纠正的模式 |
-| `workarounds` | 框架/库特殊性的解决方案 |
-| `debugging_techniques` | 有效的调试方法 |
-| `project_specific` | 项目特定的约定 |
+| `error_resolution` | How specific errors were resolved |
+| `user_corrections` | Patterns from user corrections |
+| `workarounds` | Solutions to framework/library quirks |
+| `debugging_techniques` | Effective debugging approaches |
+| `project_specific` | Project-specific conventions |
 
-## 钩子设置
+## Hook Setup
 
-添加到你的 `~/.claude/settings.json` 中：
+Add to your `~/.claude/settings.json`:
 
 ```json
 {
@@ -77,44 +90,75 @@ origin: ECC
 }
 ```
 
-## 为什么使用停止钩子？
+The shell entry above only counts messages and logs to stderr; it never
+delivers a nudge to the model and does not read `stop_nudge_opt_in`.
+Delivery requires the JavaScript evaluator
+(`scripts/hooks/evaluate-session.js`) registered through the plugin
+hooks, which also registers the SessionStart hook that writes the lease
+delivery depends on.
 
-* **轻量级**：仅在会话结束时运行一次
-* **非阻塞**：不会给每条消息增加延迟
-* **完整上下文**：可以访问完整的会话记录
+## Stop Delivery (opt-in)
 
-## 相关
+By default the Stop hook only logs to stderr (the debug log); the model
+never sees the signal. To actually deliver it, set
+`"stop_nudge_opt_in": true` in `config.json`. Delivery then works through
+the native Stop contract (`decision: "block"` + `reason`) and only when
+every gate passes:
 
-* [长篇指南](https://x.com/affaanmustafa/status/2014040193557471352) - 关于持续学习的章节
-* `/learn` 命令 - 在会话中手动提取模式
+- the session reached the message threshold;
+- the session holds a lease written by SessionStart (the registered
+  native lifecycle check: unregistered sessions never deliver);
+- this is a first Stop, not a re-fired one (`stop_hook_active` passes
+  through untouched, so the hook cannot loop);
+- no nudge was already delivered for this session (once per session);
+- the delivery marker was recorded: if the marker cannot be written,
+  delivery is skipped rather than sent without once-per-session
+  protection;
+- the hook is registered synchronously: an async Stop registration cannot
+  block, so the delivery entry must not carry `"async": true`.
 
-***
+Stop fires whenever Claude finishes responding, not only when the session
+closes. Blocking the first eligible Stop gives the model one extra turn
+to extract patterns and save them; later Stops in the same session pass
+through without ending the session by themselves.
 
-## 对比说明（研究：2025年1月）
+## Why Stop Hook?
 
-### 与 Homunculus 的对比
+- **Lightweight**: Runs when Claude finishes responding
+- **Non-blocking**: Doesn't add latency to every message
+- **Complete context**: Has access to full session transcript
 
-Homunculus v2 采用了更复杂的方法：
+## Related
 
-| 功能 | 我们的方法 | Homunculus v2 |
+- [The Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352) - Section on continuous learning
+- `/learn` command - Manual pattern extraction mid-session
+
+---
+
+## Comparison Notes (Research: Jan 2025)
+
+### vs Homunculus
+
+Homunculus v2 takes a more sophisticated approach:
+
+| Feature | Our Approach | Homunculus v2 |
 |---------|--------------|---------------|
-| 观察 | 停止钩子（会话结束时） | PreToolUse/PostToolUse 钩子（100% 可靠） |
-| 分析 | 主上下文 | 后台代理 (Haiku) |
-| 粒度 | 完整技能 | 原子化的“本能” |
-| 置信度 | 无 | 0.3-0.9 加权 |
-| 演进 | 直接到技能 | 本能 → 集群 → 技能/命令/代理 |
-| 共享 | 无 | 导出/导入本能 |
+| Observation | Stop hook (end of session) | PreToolUse/PostToolUse hooks (100% reliable) |
+| Analysis | Main context | Background agent (Haiku) |
+| Granularity | Full skills | Atomic "instincts" |
+| Confidence | None | 0.3-0.9 weighted |
+| Evolution | Direct to skill | Instincts → cluster → skill/command/agent |
+| Sharing | None | Export/import instincts |
 
-**来自 homunculus 的关键见解：**
+**Key insight from homunculus:**
+> "v1 relied on skills to observe. Skills are probabilistic—they fire ~50-80% of the time. v2 uses hooks for observation (100% reliable) and instincts as the atomic unit of learned behavior."
 
-> "v1 依赖技能来观察。技能是概率性的——它们触发的概率约为 50-80%。v2 使用钩子进行观察（100% 可靠），并以本能作为学习行为的原子单元。"
+### Potential v2 Enhancements
 
-### 潜在的 v2 增强功能
+1. **Instinct-based learning** - Smaller, atomic behaviors with confidence scoring
+2. **Background observer** - Haiku agent analyzing in parallel
+3. **Confidence decay** - Instincts lose confidence if contradicted
+4. **Domain tagging** - code-style, testing, git, debugging, etc.
+5. **Evolution path** - Cluster related instincts into skills/commands
 
-1. **基于本能的学习** - 更小、原子化的行为，附带置信度评分
-2. **后台观察者** - Haiku 代理并行分析
-3. **置信度衰减** - 如果被反驳，本能会降低置信度
-4. **领域标记** - 代码风格、测试、git、调试等
-5. **演进路径** - 将相关本能聚类为技能/命令
-
-参见：`docs/continuous-learning-v2-spec.md` 以获取完整规范。
+See: `docs/continuous-learning-v2-spec.md` for full spec.

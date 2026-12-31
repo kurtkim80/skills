@@ -1,14 +1,13 @@
 ---
 name: ethical-hacking-methodology
-description: Master the complete penetration testing lifecycle from reconnaissance through reporting. This skill covers the five stages of ethical hacking methodology, essential tools, attack techniques, and professional reporting for authorized security assessments.
+description: "Master the complete penetration testing lifecycle from reconnaissance through reporting. This skill covers the five stages of ethical hacking methodology, essential tools, attack techniques, and professional reporting for authorized security assessments."
+risk: offensive
+source: community
+author: zebbern
+date_added: "2026-02-27"
 license: MIT
-metadata:
-  aas-risk: offensive
-  aas-source: community
-  aas-author: zebbern
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/zebbern/claude-code-guide/blob/6973429eb503a412a54314c11722671659facdb4/LICENSE
-  aas-license-attribution: Adapted for AAS from zebbern/claude-code-guide (skills/ethical-hacking-methodology/SKILL.md).
+license_source: "https://github.com/zebbern/claude-code-guide/blob/6973429eb503a412a54314c11722671659facdb4/LICENSE"
+license_attribution: "Adapted for AAS from zebbern/claude-code-guide (skills/ethical-hacking-methodology/SKILL.md)."
 ---
 
 > **⚠️ AUTHORIZED USE ONLY**

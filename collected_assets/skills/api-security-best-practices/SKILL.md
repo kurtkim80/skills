@@ -1,13 +1,12 @@
 ---
 name: api-security-best-practices
-description: Implement secure API design patterns including authentication, authorization, input validation, rate limiting, and protection against common API vulnerabilities
+description: "Implement secure API design patterns including authentication, authorization, input validation, rate limiting, and protection against common API vulnerabilities"
+risk: critical
+source: community
+date_added: "2026-02-27"
 license: CC-BY-4.0
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-02-27'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/ff782b590231b3200dc8076a921aa500270faa37/LICENSE-CONTENT
-  aas-license-attribution: 'Original AAS prose in the revised guide, PR #1346. Earlier material, software and supporting files are outside this declaration.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/ff782b590231b3200dc8076a921aa500270faa37/LICENSE-CONTENT"
+license_attribution: "Original AAS prose in the revised guide, PR #1346. Earlier material, software and supporting files are outside this declaration."
 ---
 
 # API Security Best Practices

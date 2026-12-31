@@ -1,189 +1,190 @@
 ---
 name: connections-optimizer
-description: 重新组织用户的X和LinkedIn网络，采用审查优先的修剪策略，提供添加/关注建议，并以用户真实口吻起草针对不同渠道的温和外联。当用户希望清理关注列表、向当前优先事项发展或围绕更高信号的关系重新平衡社交图谱时使用。
-origin: ECC
+description: Reorganize the user's X and LinkedIn network with review-first pruning, add/follow recommendations, and channel-specific warm outreach drafted in the user's real voice. Use when the user wants to clean up following lists, grow toward current priorities, or rebalance a social graph around higher-signal relationships.
+metadata:
+  origin: ECC
 ---
 
-# 连接优化器
+# Connections Optimizer
 
-重新组织用户的社交网络，而非将对外联系视为单向的潜在客户列表。
+Reorganize the user's network instead of treating outbound as a one-way prospecting list.
 
-本技能处理：
+This skill handles:
 
-* X（推特）关注清理与扩展
-* LinkedIn 关注与连接分析
-* 优先审核队列
-* 添加与关注建议
-* 温暖路径识别
-* 以用户真实口吻生成 Apple Mail、X DM 和 LinkedIn 草稿
+- X following cleanup and expansion
+- LinkedIn follow and connection analysis
+- review-first prune queues
+- add and follow recommendations
+- warm-path identification
+- Apple Mail, X DM, and LinkedIn draft generation in the user's real voice
 
-## 何时激活
+## When to Activate
 
-* 用户想要清理其 X 关注列表
-* 用户想要重新平衡关注或保持连接的对象
-* 用户说"清理我的网络"、"我应该取消关注谁"、"我应该关注谁"、"我应该与谁重新建立联系"
-* 外联质量取决于网络结构，而不仅仅是生成冷名单
+- the user wants to prune their X following
+- the user wants to rebalance who they follow or stay connected to
+- the user says "clean up my network", "who should I unfollow", "who should I follow", "who should I reconnect with"
+- outreach quality depends on network structure, not just cold list generation
 
-## 必要输入
+## Required Inputs
 
-收集或推断：
+Collect or infer:
 
-* 当前优先事项和活跃工作
-* 目标角色、行业、地区或生态圈
-* 平台选择：X、LinkedIn 或两者
-* 不可触碰名单
-* 模式：`light-pass`、`default` 或 `aggressive`
+- current priorities and active work
+- target roles, industries, geos, or ecosystems
+- platform selection: X, LinkedIn, or both
+- do-not-touch list
+- mode: `light-pass`, `default`, or `aggressive`
 
-如果用户未指定模式，则使用 `default`。
+If the user does not specify a mode, use `default`.
 
-## 工具要求
+## Tool Requirements
 
-### 首选
+### Preferred
 
-* `x-api` 用于 X 图谱检查与近期活动
-* `lead-intelligence` 用于目标发现与温暖路径排序
-* `social-graph-ranker` 当用户希望独立于更广泛的线索流程评估桥梁价值时
-* Exa / 深度研究用于人物与公司信息丰富
-* `brand-voice` 在起草外联内容之前
+- `x-api` for X graph inspection and recent activity
+- `lead-intelligence` for target discovery and warm-path ranking
+- `social-graph-ranker` when the user wants bridge value scored independently of the broader lead workflow
+- Exa / deep research for person and company enrichment
+- `brand-voice` before drafting outbound
 
-### 备选
+### Fallbacks
 
-* 浏览器控制用于 LinkedIn 分析与起草
-* 当 API 覆盖受限时，使用浏览器控制处理 X
-* 当电子邮件是合适渠道时，通过桌面自动化起草 Apple Mail 或 Mail.app 邮件
+- browser control for LinkedIn analysis and drafting
+- browser control for X if API coverage is constrained
+- Apple Mail or Mail.app drafting via desktop automation when email is the right channel
 
-## 安全默认设置
+## Safety Defaults
 
-* 默认优先审核，绝不盲目自动清理
-* X：仅清理用户关注的对象，绝不清理粉丝
-* LinkedIn：将一级连接的移除视为手动优先审核
-* 不自动发送私信、邀请或电子邮件
-* 在任何执行步骤之前，输出排序后的行动计划与草稿
+- default is review-first, never blind auto-pruning
+- X: prune only accounts the user follows, never followers
+- LinkedIn: treat 1st-degree connection removal as manual-review-first
+- do not auto-send DMs, invites, or emails
+- emit a ranked action plan and drafts before any apply step
 
-## 平台规则
+## Platform Rules
 
 ### X
 
-* 互关比单向关注更稳固
-* 未回关者可更积极清理
-* 长期不活跃或已消失的账号应快速浮现
-* 互动、信号质量与桥梁价值比原始粉丝数更重要
+- mutuals are stickier than one-way follows
+- non-follow-backs can be pruned more aggressively
+- heavily inactive or disappeared accounts should surface quickly
+- engagement, signal quality, and bridge value matter more than raw follower count
 
 ### LinkedIn
 
-* 若用户实际拥有 LinkedIn API 访问权限，优先使用 API
-* 当缺少 API 访问权限时，必须使用浏览器工作流程
-* 区分对外关注与已接受的一级连接
-* 对外关注可更自由地清理
-* 已接受的一级连接应默认审核，而非自动移除
+- API-first if the user actually has LinkedIn API access
+- browser workflow must work when API access is missing
+- distinguish outbound follows from accepted 1st-degree connections
+- outbound follows can be pruned more freely
+- accepted 1st-degree connections should default to review, not auto-remove
 
-## 模式
+## Modes
 
 ### `light-pass`
 
-* 仅清理高置信度、低价值的单向关注
-* 其余内容供审核
-* 生成少量添加/关注列表
+- prune only high-confidence low-value one-way follows
+- surface the rest for review
+- generate a small add/follow list
 
 ### `default`
 
-* 平衡的清理队列
-* 平衡的保留列表
-* 排序的添加/关注队列
-* 在有用时起草温暖介绍或直接外联
+- balanced prune queue
+- balanced keep list
+- ranked add/follow queue
+- draft warm intros or direct outreach where useful
 
 ### `aggressive`
 
-* 更大的清理队列
-* 对过时未回关者的容忍度更低
-* 执行前仍需审核把关
+- larger prune queue
+- lower tolerance for stale non-follow-backs
+- still review-gated before apply
 
-## 评分模型
+## Scoring Model
 
-使用以下正面信号：
+Use these positive signals:
 
-* 互惠性
-* 近期活跃度
-* 与当前优先事项的契合度
-* 网络桥梁价值
-* 角色相关性
-* 真实互动历史
-* 近期存在感与响应度
+- reciprocity
+- recent activity
+- alignment to current priorities
+- network bridge value
+- role relevance
+- real engagement history
+- recent presence and responsiveness
 
-使用以下负面信号：
+Use these negative signals:
 
-* 已消失或废弃的账号
-* 过时的单向关注
-* 偏离优先主题的集群
-* 低价值噪音
-* 反复无响应
-* 存在许多更优替代者时仍未回关
+- disappeared or abandoned account
+- stale one-way follow
+- off-priority topic cluster
+- low-value noise
+- repeated non-response
+- no follow-back when many better replacements exist
 
-互关和真实的温暖路径桥梁应比单向关注受到更宽松的惩罚。
+Mutuals and real warm-path bridges should be penalized less aggressively than one-way follows.
 
-## 工作流程
+## Workflow
 
-1. 获取优先事项、不可触碰约束和选定平台。
-2. 拉取当前关注/连接清单。
-3. 对清理候选者进行评分并附上明确理由。
-4. 对保留候选者进行评分并附上明确理由。
-5. 使用 `lead-intelligence` 结合研究信息对扩展候选者进行排序。
-6. 匹配正确渠道：
-   * X DM 用于温暖、快速的社交接触点
-   * LinkedIn 消息用于职业图谱邻近关系
-   * Apple Mail 草稿用于需要更多上下文的介绍或外联
-7. 在起草消息前运行 `brand-voice`。
-8. 在任何执行步骤前返回审核包。
+1. Capture priorities, do-not-touch constraints, and selected platforms.
+2. Pull the current following / connection inventory.
+3. Score prune candidates with explicit reasons.
+4. Score keep candidates with explicit reasons.
+5. Use `lead-intelligence` plus research surfaces to rank expansion candidates.
+6. Match the right channel:
+   - X DM for warm, fast social touch points
+   - LinkedIn message for professional graph adjacency
+   - Apple Mail draft for higher-context intros or outreach
+7. Run `brand-voice` before drafting messages.
+8. Return a review pack before any apply step.
 
-## 审核包格式
+## Review Pack Format
 
 ```text
-连接优化器报告
+CONNECTIONS OPTIMIZER REPORT
 ============================
 
-模式：
-平台：
-优先级设置：
+Mode:
+Platforms:
+Priority Set:
 
-修剪队列
-- 账号/个人资料
-  原因：
-  置信度：
-  操作：
+Prune Queue
+- handle / profile
+  reason:
+  confidence:
+  action:
 
-审查队列
-- 账号/个人资料
-  原因：
-  风险：
+Review Queue
+- handle / profile
+  reason:
+  risk:
 
-保留/保护
-- 账号/个人资料
-  桥梁价值：
+Keep / Protect
+- handle / profile
+  bridge value:
 
-添加/关注目标
-- 联系人
-  当前原因：
-  预热路径：
-  首选渠道：
+Add / Follow Targets
+- person
+  why now:
+  warm path:
+  preferred channel:
 
-草稿
-- X 私信：
-- LinkedIn：
-- Apple 邮件：
+Drafts
+- X DM:
+- LinkedIn:
+- Apple Mail:
 ```
 
-## 外联规则
+## Outbound Rules
 
-* 默认邮件路径是创建 Apple Mail / Mail.app 草稿。
-* 不自动发送。
-* 根据温暖度、相关性和上下文深度选择渠道。
-* 当电子邮件或不进行外联是正确选择时，不要强制发送私信。
-* 草稿应听起来像用户本人，而非自动化的销售文案。
+- Default email path is Apple Mail / Mail.app draft creation.
+- Do not send automatically.
+- Choose the channel based on warmth, relevance, and context depth.
+- Do not force a DM when an email or no outreach is the right move.
+- Drafts should sound like the user, not like automated sales copy.
 
-## 相关技能
+## Related Skills
 
-* `brand-voice` 用于可复用的语音档案
-* `social-graph-ranker` 用于独立的桥梁评分与温暖路径计算
-* `lead-intelligence` 用于加权目标与温暖路径发现
-* `x-api` 用于 X 图谱访问、起草和可选执行流程
-* `content-engine` 当用户还希望围绕网络变动发布公开内容时
+- `brand-voice` for the reusable voice profile
+- `social-graph-ranker` for the standalone bridge-scoring and warm-path math
+- `lead-intelligence` for weighted target and warm-path discovery
+- `x-api` for X graph access, drafting, and optional apply flows
+- `content-engine` when the user also wants public launch content around network moves

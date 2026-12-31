@@ -1,118 +1,72 @@
 ---
 name: quarkus-patterns
-description: Quarkus 3.x LTS architecture patterns with Camel for messaging, RESTful API design, CDI services, data access with Panache, and async processing. Use for Java Quarkus backend work with event-driven architectures.
-origin: ECC
+description: Quarkus 3.x LTS architecture patterns with Camel for messaging, RESTful API design, CDI services, data access with Panache, and async processing. Use for Java Quarkus backend work with event-driven architectures. Use when building or reviewing a Quarkus service, especially with Camel messaging or Panache data access.
+metadata:
+  origin: ECC
 ---
 
-# Quarkus Geliştirme Desenleri
+# Quarkus Development Patterns
 
-Apache Camel ile bulut-native, event-driven servisler için Quarkus 3.x mimari ve API desenleri.
+Quarkus 3.x architecture and API patterns for cloud-native, event-driven services with Apache Camel.
 
-## When to Use
+## When to Activate
 
-- JAX-RS veya RESTEasy Reactive ile REST API'leri oluşturma
-- Resource → service → repository katmanlarını yapılandırma
-- Apache Camel ve RabbitMQ ile event-driven desenler uygulama
-- Hibernate Panache, caching veya reaktif akışları yapılandırma
-- Validation, exception mapping veya sayfalama ekleme
-- Dev/staging/production ortamları için profiller kurma (YAML yapılandırma)
-- LogContext ve Logback/Logstash encoder ile özel loglama
-- Async işlemler için CompletableFuture ile çalışma
-- Koşullu akış işleme uygulama
-- GraalVM native derleme ile çalışma
+- Building REST APIs with JAX-RS or RESTEasy Reactive
+- Structuring resource → service → repository layers
+- Implementing event-driven patterns with Apache Camel and RabbitMQ
+- Configuring Hibernate Panache, caching, or reactive streams
+- Adding validation, exception mapping, or pagination
+- Setting up profiles for dev/staging/production environments (YAML config)
+- Custom logging with LogContext and Logback/Logstash encoder
+- Working with CompletableFuture for async operations
+- Implementing conditional flow processing
+- Working with GraalVM native compilation
 
-## How It Works
-
-Quarkus servislerinde Resource -> service -> repository akışını CDI scope'ları,
-`@Transactional` sınırları, Panache/Hibernate veri erişimi ve Camel/RabbitMQ
-entegrasyonlarıyla birlikte uygulayın. Aşağıdaki örnekler event üretimi,
-dosya işleme, özel logging context ve async yayınlama için kopyalanabilir
-başlangıç noktaları sağlar.
-
-## Examples
-
-### Birden Fazla Bağımlılıklı Service Katmanı (Lombok)
+## Service Layer with Multiple Dependencies
 
 ```java
 @Slf4j
 @ApplicationScoped
 @RequiredArgsConstructor
-public class As2ProcessingService {
+public class OrderProcessingService {
 
-    private final InvoiceFlowValidator invoiceFlowValidator;
+    private final OrderValidator orderValidator;
     private final EventService eventService;
-    private final DocumentJobService documentJobService;
-    private final BusinessRulesPublisher businessRulesPublisher;
-    private final FileStorageService fileStorageService;
+    private final OrderRepository orderRepository;
+    private final FulfillmentPublisher fulfillmentPublisher;
+    private final AuditPublisher auditPublisher;
 
-    public void processFile(Path filePath) throws Exception {
-        LogContext logContext = CustomLog.getCurrentContext();
-        try (SafeAutoCloseable ignored = CustomLog.startScope(logContext)) {
-
-            String structureIdPartner = logContext.get(As2Constants.STRUCTURE_ID);
-
-            // Koşullu akış mantığı
-            boolean isChorusFlow = Boolean.parseBoolean(logContext.get(As2Constants.CHORUS_FLOW));
-            log.info("Is CHORUS_FLOW message: {}", isChorusFlow);
-
-            ValidationFlowConfig validationFlowConfig = isChorusFlow
-                    ? ValidationFlowConfig.xsdOnly()
-                    : ValidationFlowConfig.allValidations();
-
-            InvoiceValidationResult invoiceValidationResult = this.invoiceFlowValidator
-                    .validateFlowWithConfig(filePath, validationFlowConfig,
-                        EInvoiceSyntaxFormat.UBL, logContext);
-
-            FlowProfile flowProfile = isChorusFlow ?
-                    FlowProfile.EXTENDED_CTC_FR :
-                    this.invoiceFlowValidator.computeFlowProfile(invoiceValidationResult,
-                        invoiceValidationResult.getInvoiceDetails().invoiceFormat().getProfile());
-
-            log.info("Invoice validation completed. Message is valid");
-
-            // CompletableFuture async işlemi
-            try(InputStream inputStream = Files.newInputStream(filePath)) {
-                CompletableFuture<StoredDocumentInfo> documentInfoCompletableFuture =
-                    fileStorageService.uploadOriginalFile(inputStream,
-                        invoiceValidationResult.getSize(), logContext,
-                        invoiceValidationResult.getInvoiceFormat());
-
-                StoredDocumentInfo documentInfo = documentInfoCompletableFuture.join();
-                log.info("File uploaded successfully: {}", documentInfo.getPath());
-
-                if (StringUtils.isBlank(documentInfo.getPath())) {
-                    String errorMsg = "File path is empty after upload";
-                    log.error(errorMsg);
-                    this.eventService.createErrorEvent(documentInfo, "FILE_UPLOAD_FAILED", errorMsg);
-                    throw new As2ServerProcessingException(errorMsg);
-                }
-
-                this.eventService.createSuccessEvent(documentInfo, "PERSISTENCE_BLOB_EVENT_TYPE");
-
-                String originalFileName = documentInfo.getOriginalFileName();
-                BusinessRulesPayload payload = this.documentJobService.createDocumentAndJobEntities(
-                    documentInfo, originalFileName, structureIdPartner,
-                    flowProfile, invoiceValidationResult.getDocumentHash());
-
-                // Async Camel yayınlama
-                businessRulesPublisher.publishAsync(payload);
-                this.eventService.createSuccessEvent(payload, "BUSINESS_RULES_MESSAGE_SENT");
-            }
+    @Transactional
+    public OrderReceipt process(CreateOrderCommand command) {
+        ValidationResult validation = orderValidator.validate(command);
+        if (!validation.valid()) {
+            eventService.createErrorEvent(command, "ORDER_REJECTED", validation.message());
+            throw new WebApplicationException(validation.message(), Response.Status.BAD_REQUEST);
         }
+
+        Order order = Order.from(command);
+        orderRepository.persist(order);
+
+        OrderReceipt receipt = OrderReceipt.from(order);
+        fulfillmentPublisher.publishAsync(receipt);
+        auditPublisher.publish("ORDER_ACCEPTED", receipt);
+        eventService.createSuccessEvent(receipt, "ORDER_ACCEPTED");
+
+        log.info("Processed order {}", order.id);
+        return receipt;
     }
 }
 ```
 
-**Temel Desenler:**
-- Constructor injection için Lombok üzerinden `@RequiredArgsConstructor`
-- Logback loglama için `@Slf4j`
-- try-with-resources ile kapsamlı LogContext
-- Runtime parametrelerine dayalı koşullu akış mantığı
-- Async işlemler için `.join()` ile CompletableFuture
-- Başarı/hata senaryoları için event takibi
-- Async Camel mesaj yayınlama
+**Key Patterns:**
+- `@RequiredArgsConstructor` for constructor injection via Lombok
+- `@Slf4j` for Logback logging
+- `@Transactional` on service methods that write through Panache or repositories
+- Validate input before persistence or message publication
+- Event tracking for success/error scenarios
+- Async Camel message publishing
 
-## Özel Loglama Bağlamı Deseni (Logback)
+## Custom Logging Context Pattern (Logback)
 
 ```java
 @ApplicationScoped
@@ -121,14 +75,14 @@ public class ProcessingService {
     public void processDocument(Document doc) {
         LogContext logContext = CustomLog.getCurrentContext();
         try (SafeAutoCloseable ignored = CustomLog.startScope(logContext)) {
-            // Tüm log ifadelerine bağlam ekle
+            // Add context to all log statements
             logContext.put("documentId", doc.getId().toString());
             logContext.put("documentType", doc.getType());
             logContext.put("userId", SecurityContext.getUserId());
 
             log.info("Starting document processing");
 
-            // Bu kapsam içindeki tüm loglar bağlamı devralır
+            // All logs within this scope inherit the context
             processInternal(doc);
 
             log.info("Document processing completed");
@@ -140,7 +94,7 @@ public class ProcessingService {
 }
 ```
 
-**Logback Yapılandırması (logback.xml):**
+**Logback Configuration (logback.xml):**
 
 ```xml
 <configuration>
@@ -158,7 +112,7 @@ public class ProcessingService {
 </configuration>
 ```
 
-### Event Service Deseni
+## Event Service Pattern
 
 ```java
 @Slf4j
@@ -206,24 +160,14 @@ public class EventService {
 }
 ```
 
-## Camel Mesaj Yayınlama (RabbitMQ)
+## Camel Message Publishing (RabbitMQ)
 
 ```java
+@Slf4j
 @ApplicationScoped
 @RequiredArgsConstructor
 public class BusinessRulesPublisher {
     private final ProducerTemplate producerTemplate;
-
-    @ConfigProperty(name = "camel.rabbitmq.queue.business-rules")
-    String businessRulesQueue;
-
-    public void publishAsync(BusinessRulesPayload payload) {
-        producerTemplate.asyncSendBody(
-            "direct:business-rules-publisher",
-            payload
-        );
-        log.info("Message published to business rules queue: {}", payload.getDocumentId());
-    }
 
     public void publishSync(BusinessRulesPayload payload) {
         producerTemplate.sendBody(
@@ -234,7 +178,7 @@ public class BusinessRulesPublisher {
 }
 ```
 
-**Camel Route Yapılandırması:**
+**Camel Route Configuration:**
 
 ```java
 @ApplicationScoped
@@ -261,7 +205,7 @@ public class BusinessRulesRoute extends RouteBuilder {
 }
 ```
 
-## Camel Direct Route'ları (Bellek İçi)
+## Camel Direct Routes (In-Memory)
 
 ```java
 @ApplicationScoped
@@ -269,13 +213,13 @@ public class DocumentProcessingRoute extends RouteBuilder {
 
     @Override
     public void configure() {
-        // Hata yönetimi
+        // Error handling
         onException(ValidationException.class)
             .handled(true)
             .to("direct:validation-error-handler")
             .log("Validation error: ${exception.message}");
 
-        // Ana işleme route'u
+        // Main processing route
         from("direct:process-document")
             .routeId("document-processing")
             .log("Processing document: ${header.documentId}")
@@ -297,7 +241,7 @@ public class DocumentProcessingRoute extends RouteBuilder {
 }
 ```
 
-## Camel Dosya İşleme
+## Camel File Processing
 
 ```java
 @ApplicationScoped
@@ -321,13 +265,13 @@ public class FileMonitoringRoute extends RouteBuilder {
             .to("direct:process-file");
 
         from("direct:process-file")
-            .bean(As2ProcessingService.class, "processFile")
+            .bean(OrderProcessingService.class, "processFile")
             .log("File processing completed");
     }
 }
 ```
 
-## Camel Bean Çağrısı
+## Camel Bean Invocation
 
 ```java
 @ApplicationScoped
@@ -347,7 +291,7 @@ public class InvoiceRoute extends RouteBuilder {
 }
 ```
 
-## REST API Yapısı
+## REST API Structure
 
 ```java
 @Path("/api/documents")
@@ -386,7 +330,7 @@ public class DocumentResource {
 }
 ```
 
-## Repository Deseni (Panache Repository)
+## Repository Pattern (Panache Repository)
 
 ```java
 @ApplicationScoped
@@ -408,7 +352,7 @@ public class DocumentRepository implements PanacheRepository<Document> {
 }
 ```
 
-## Transaction'lı Service Katmanı
+## Service Layer with Transactions
 
 ```java
 @ApplicationScoped
@@ -444,7 +388,7 @@ public class DocumentService {
 }
 ```
 
-## DTO'lar ve Validation
+## DTOs and Validation
 
 ```java
 public record CreateDocumentRequest(
@@ -461,7 +405,7 @@ public record DocumentResponse(Long id, String referenceNumber, DocumentStatus s
 }
 ```
 
-## Exception Eşleme
+## Exception Mapping
 
 ```java
 @Provider
@@ -492,7 +436,7 @@ public class GenericExceptionMapper implements ExceptionMapper<Exception> {
 }
 ```
 
-## CompletableFuture Async İşlemleri
+## CompletableFuture Async Operations
 
 ```java
 @Slf4j
@@ -502,7 +446,8 @@ public class FileStorageService {
     private final S3Client s3Client;
     private final ExecutorService executorService;
 
-    @ConfigProperty(name = "storage.bucket-name") String bucketName;
+    @ConfigProperty(name = "storage.bucket-name")
+    String bucketName;
 
     public CompletableFuture<StoredDocumentInfo> uploadOriginalFile(
             InputStream inputStream,
@@ -555,17 +500,17 @@ public class DocumentCacheService {
 }
 ```
 
-## YAML Yapılandırması
+## Configuration as YAML
 
 ```yaml
-# application.yml (uygulama yapılandırması)
+# application.yml
 "%dev":
   quarkus:
     datasource:
       jdbc:
         url: jdbc:postgresql://localhost:5432/dev_db
       username: dev_user
-      password: dev_pass
+      password: ${DB_PASSWORD}
     hibernate-orm:
       database:
         generation: drop-and-create
@@ -573,8 +518,8 @@ public class DocumentCacheService {
   rabbitmq:
     host: localhost
     port: 5672
-    username: guest
-    password: guest
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASSWORD}
 
 "%test":
   quarkus:
@@ -602,7 +547,7 @@ public class DocumentCacheService {
     username: ${RABBITMQ_USER}
     password: ${RABBITMQ_PASSWORD}
 
-# Camel yapılandırması
+# Camel configuration
 camel:
   rabbitmq:
     queue:
@@ -610,7 +555,7 @@ camel:
       invoice-processing: invoice-processing-queue
 ```
 
-## Sağlık Kontrolleri
+## Health Checks
 
 ```java
 @Readiness
@@ -648,7 +593,7 @@ public class CamelHealthCheck implements HealthCheck {
 }
 ```
 
-## Bağımlılıklar (Maven)
+## Dependencies (Maven)
 
 ```xml
 <properties>
@@ -679,7 +624,7 @@ public class CamelHealthCheck implements HealthCheck {
 </dependencyManagement>
 
 <dependencies>
-    <!-- Quarkus Çekirdek -->
+    <!-- Quarkus Core -->
     <dependency>
         <groupId>io.quarkus</groupId>
         <artifactId>quarkus-arc</artifactId>
@@ -689,7 +634,7 @@ public class CamelHealthCheck implements HealthCheck {
         <artifactId>quarkus-config-yaml</artifactId>
     </dependency>
 
-    <!-- Camel Uzantıları -->
+    <!-- Camel Extensions -->
     <dependency>
         <groupId>org.apache.camel.quarkus</groupId>
         <artifactId>camel-quarkus-spring-rabbitmq</artifactId>
@@ -711,7 +656,7 @@ public class CamelHealthCheck implements HealthCheck {
         <scope>provided</scope>
     </dependency>
 
-    <!-- Loglama -->
+    <!-- Logging -->
     <dependency>
         <groupId>io.quarkiverse.logging.logback</groupId>
         <artifactId>quarkus-logging-logback</artifactId>
@@ -723,56 +668,56 @@ public class CamelHealthCheck implements HealthCheck {
 </dependencies>
 ```
 
-## En İyi Uygulamalar
+## Best Practices
 
-### Mimari
-- Constructor injection için Lombok üzerinden `@RequiredArgsConstructor` kullanın
-- Service katmanını ince tutun; karmaşık mantığı uzmanlaşmış sınıflara devredin
-- Mesaj yönlendirme ve entegrasyon desenleri için Camel route'larını kullanın
-- Veri erişimi için Panache Repository desenini tercih edin
+### Architecture
+- Use `@RequiredArgsConstructor` with Lombok for constructor injection
+- Keep service layer thin; delegate complex logic to specialized classes
+- Use Camel routes for message routing and integration patterns
+- Prefer Panache Repository pattern for data access
 
 ### Event-Driven
-- EventService ile işlemleri her zaman takip edin (başarı/hata eventleri)
-- Bellek içi yönlendirme için Camel `direct:` endpoint'leri kullanın
-- RabbitMQ entegrasyonu için `spring-rabbitmq` bileşenini kullanın
-- `ProducerTemplate.asyncSendBody()` ile async yayınlama uygulayın
+- Always track operations with EventService (success/error events)
+- Use Camel `direct:` endpoints for in-memory routing
+- Use `spring-rabbitmq` component for RabbitMQ integration
+- Implement async publishing with `ProducerTemplate.asyncSendBody()`
 
-### Loglama
-- Yapılandırılmış loglama için Logstash encoder ile Logback kullanın
-- LogContext'i `SafeAutoCloseable` ile servis çağrıları boyunca yayın
-- İstek takibi için LogContext'e bağlamsal bilgi ekleyin
-- Manuel logger oluşturma yerine `@Slf4j` kullanın
+### Logging
+- Use Logback with Logstash encoder for structured logging
+- Propagate LogContext through service calls with `SafeAutoCloseable`
+- Add contextual information to LogContext for request tracing
+- Use `@Slf4j` instead of manual logger instantiation
 
-### Async İşlemler
-- Bloklamayan I/O işlemleri için CompletableFuture kullanın
-- Tamamlanmayı beklemek gerektiğinde `.join()` çağırın
-- CompletableFuture'dan gelen exception'ları düzgün şekilde ele alın
-- Takip için async işlemlere LogContext geçirin
+### Async Operations
+- Use CompletableFuture for non-blocking I/O operations
+- Call `.join()` when you need to wait for completion
+- Handle exceptions from CompletableFuture properly
+- Pass LogContext to async operations for tracing
 
-### Yapılandırma
-- YAML yapılandırmasını kullanın (`quarkus-config-yaml`)
-- Dev/test/prod ortamları için profil-duyarlı yapılandırma
-- Hassas yapılandırmayı ortam değişkenlerine dışsallaştırın
-- Tip-güvenli yapılandırma injection için `@ConfigProperty` kullanın
+### Configuration
+- Use YAML configuration (`quarkus-config-yaml`)
+- Profile-aware configuration for dev/test/prod environments
+- Externalize sensitive configuration to environment variables
+- Use `@ConfigProperty` for type-safe config injection
 
 ### Validation
-- Resource katmanında `@Valid` ile doğrulayın
-- DTO'larda Bean Validation annotasyonları kullanın
-- Exception'ları `@Provider` ile uygun HTTP yanıtlarına eşleyin
+- Validate at resource layer with `@Valid`
+- Use Bean Validation annotations on DTOs
+- Map exceptions to proper HTTP responses with `@Provider`
 
-### Transaction'lar
-- Veri değiştiren service metodlarında `@Transactional` kullanın
-- Transaction'ları kısa ve odaklı tutun
-- Transaction'lar içinden async işlem çağırmaktan kaçının
+### Transactions
+- Use `@Transactional` on service methods that modify data
+- Keep transactions short and focused
+- Avoid calling async operations within transactions
 
-### Test
-- Route testi için `camel-quarkus-junit5` kullanın
-- Assertion'lar için AssertJ kullanın
-- Tüm harici bağımlılıkları mock'layın
-- Koşullu akış mantığını kapsamlı biçimde test edin
+### Testing
+- Use `camel-quarkus-junit5` for route testing
+- Use AssertJ for assertions
+- Mock all external dependencies
+- Test conditional flow logic thoroughly
 
-### Quarkus'a Özgü
-- En son LTS sürümünde kalın (3.x)
-- Hot reload için Quarkus dev modunu kullanın
-- Production hazırlığı için sağlık kontrolleri ekleyin
-- Native derleme uyumluluğunu periyodik olarak test edin
+### Quarkus-Specific
+- Stay on latest LTS version (3.x)
+- Use Quarkus dev mode for hot reload
+- Add health checks for production readiness
+- Test native compilation compatibility periodically

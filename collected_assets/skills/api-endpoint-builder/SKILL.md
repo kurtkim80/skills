@@ -1,14 +1,13 @@
 ---
 name: api-endpoint-builder
-description: Builds reviewable REST API endpoint scaffolds with validation, error handling, authentication, and documentation. Follows best practices for security and scalability.
+description: "Builds reviewable REST API endpoint scaffolds with validation, error handling, authentication, and documentation. Follows best practices for security and scalability."
+category: development
+risk: critical
+source: community
+date_added: "2026-03-05"
 license: MIT
-metadata:
-  aas-category: development
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-03-05'
-  aas-license-source: https://github.com/sickn33/agentic-awesome-skills/blob/5373ac6484f93f9748125a012d0cb7bcefc035d4/LICENSE
-  aas-license-attribution: 'Guide submitted by Mohammad-Faiz-Cloud-Engineer in PR #205. Retain LICENSE for the original contribution. Later AAS additions and third-party material have separate terms.'
+license_source: "https://github.com/sickn33/agentic-awesome-skills/blob/5373ac6484f93f9748125a012d0cb7bcefc035d4/LICENSE"
+license_attribution: "Guide submitted by Mohammad-Faiz-Cloud-Engineer in PR #205. Retain LICENSE for the original contribution. Later AAS additions and third-party material have separate terms."
 ---
 
 # API Endpoint Builder

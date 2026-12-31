@@ -1,78 +1,97 @@
 ---
 name: video-editing
-description: AI辅助的视频编辑工作流程，用于剪辑、构建和增强实拍素材。涵盖从原始拍摄到FFmpeg、Remotion、ElevenLabs、fal.ai，再到Descript或CapCut最终润色的完整流程。适用于用户想要编辑视频、剪辑素材、制作vlog或构建视频内容的情况。
-origin: ECC
+description: AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pipeline from raw capture through FFmpeg, Remotion, ElevenLabs, fal.ai, and final polish in Descript or CapCut. Use when the user wants to edit video, cut footage, create vlogs, or build video content.
+metadata:
+  origin: ECC
 ---
 
-# 视频编辑
+# Video Editing
 
-针对真实素材的AI辅助编辑。非根据提示生成。快速编辑现有视频。
+AI-assisted editing for real footage. Not generation from prompts. Editing existing video fast.
 
-## 何时激活
+## When to Activate
 
-* 用户想要编辑、剪辑或构建视频素材
-* 将长录制内容转化为短视频内容
-* 从原始素材构建vlog、教程或演示视频
-* 为现有视频添加叠加层、字幕、音乐或画外音
-* 为不同平台（YouTube、TikTok、Instagram）重新构图视频
-* 用户提到“编辑视频”、“剪辑这个素材”、“制作vlog”或“视频工作流”
+- User wants to edit, cut, or structure video footage
+- Turning long recordings into short-form content
+- Building vlogs, tutorials, or demo videos from raw capture
+- Adding overlays, subtitles, music, or voiceover to existing video
+- Reframing video for different platforms (YouTube, TikTok, Instagram)
+- User says "edit video", "cut this footage", "make a vlog", or "video workflow"
 
-## 核心理念
+## Core Thesis
 
-当你不再要求AI创建整个视频，而是开始使用它来压缩、构建和增强真实素材时，AI视频编辑就变得有用了。价值不在于生成。价值在于压缩。
+AI video editing is useful when you stop asking it to create the whole video and start using it to compress, structure, and augment real footage. The value is not generation. The value is compression.
 
-## 处理流程
+## The Pipeline
+
+For measured reference-driven work, chain `taste-distillation` into
+`taste-application`, then return here for the editor and final-output review.
+The standalone taste skills can use existing footage; generation is optional.
+
+Before live editor or DAW changes, save a versioned project checkpoint and
+verify the file exists. Save and verify another checkpoint after the changes.
+An API readback proves the current in-memory state, not that it was saved.
+Keep rendered media, editable projects, and creative approval as separate
+states in the handoff.
+
+For MIDI-driven audio, check pitches against the receiving rack's note mapping
+and audition the result; successful clip creation can still produce silence.
+For reconstructed projects, validate through native load and save, sort events
+in timeline order, verify sample links and mute states, then check and audition
+the exact exported audio for unintended silence. XML parsing alone does not
+prove that the DAW accepted every clip or produced audible output.
+Check a bridge's capability handshake before invoking newer commands. Do not
+enable upload or training-data telemetry as a side effect of a creative task;
+use a supported local control path when consent or capability is absent.
 
 ```
-Screen Studio / 原始素材
+Screen Studio / raw footage
   → Claude / Codex
   → FFmpeg
   → Remotion
   → ElevenLabs / fal.ai
-  → Descript 或 CapCut
+  → Descript or CapCut
 ```
 
-每个层级都有特定的工作。不要跳过层级。不要试图让一个工具完成所有事情。
+Each layer has a specific job. Do not skip layers. Do not try to make one tool do everything.
 
-## 层级 1：采集（Screen Studio / 原始素材）
+## Layer 1: Capture (Screen Studio / Raw Footage)
 
-收集源材料：
+Collect the source material:
+- **Screen Studio**: polished screen recordings for app demos, coding sessions, browser workflows
+- **Raw camera footage**: vlog footage, interviews, event recordings
+- **Desktop capture via VideoDB**: session recording with real-time context (see `videodb` skill)
 
-* **Screen Studio**：用于应用演示、编码会话、浏览器工作流程的精致屏幕录制
-* **原始摄像机素材**：vlog素材、采访、活动录制
-* **通过VideoDB的桌面采集**：具有实时上下文的会话录制（参见 `videodb` 技能）
+Output: raw files ready for organization.
 
-输出：准备进行组织的原始文件。
+## Layer 2: Organization (Claude / Codex)
 
-## 层级 2：组织（Claude / Codex）
-
-使用Claude Code或Codex进行：
-
-* **转录和标记**：生成转录稿，识别主题和要点
-* **规划结构**：决定保留内容、剪切内容、确定顺序
-* **识别无效片段**：查找停顿、离题、重复拍摄
-* **生成编辑决策列表**：用于剪辑的时间戳、保留的片段
-* **搭建FFmpeg和Remotion代码**：生成命令和合成
+Use Claude Code or Codex to:
+- **Transcribe and label**: generate transcript, identify topics and themes
+- **Plan structure**: decide what stays, what gets cut, what order works
+- **Identify dead sections**: find pauses, tangents, repeated takes
+- **Generate edit decision list**: timestamps for cuts, segments to keep
+- **Scaffold FFmpeg and Remotion code**: generate the commands and compositions
 
 ```
-示例提示词：
-"这是一份4小时录音的文字记录。找出最适合制作24分钟vlog的8个精彩片段。
-为每个片段提供FFmpeg剪辑命令。"
+Example prompt:
+"Here's the transcript of a 4-hour recording. Identify the 8 strongest segments
+for a 24-minute vlog. Give me FFmpeg cut commands for each segment."
 ```
 
-此层级关乎结构，而非最终的创意品味。
+This layer is about structure, not final creative taste.
 
-## 层级 3：确定性剪辑（FFmpeg）
+## Layer 3: Deterministic Cuts (FFmpeg)
 
-FFmpeg处理枯燥但关键的工作：分割、修剪、连接和预处理。
+FFmpeg handles the boring but critical work: splitting, trimming, concatenating, and preprocessing.
 
-### 按时间戳提取片段
+### Extract segment by timestamp
 
 ```bash
 ffmpeg -i raw.mp4 -ss 00:12:30 -to 00:15:45 -c copy segment_01.mp4
 ```
 
-### 根据编辑决策列表批量剪辑
+### Batch cut from edit decision list
 
 ```bash
 #!/bin/bash
@@ -82,7 +101,7 @@ while IFS=, read -r start end label; do
 done < cuts.txt
 ```
 
-### 连接片段
+### Concatenate segments
 
 ```bash
 # Create file list
@@ -90,37 +109,37 @@ for f in segments/*.mp4; do echo "file '$f'"; done > concat.txt
 ffmpeg -f concat -safe 0 -i concat.txt -c copy assembled.mp4
 ```
 
-### 创建代理文件以加速编辑
+### Create proxy for faster editing
 
 ```bash
 ffmpeg -i raw.mp4 -vf "scale=960:-2" -c:v libx264 -preset ultrafast -crf 28 proxy.mp4
 ```
 
-### 提取音频用于转录
+### Extract audio for transcription
 
 ```bash
 ffmpeg -i raw.mp4 -vn -acodec pcm_s16le -ar 16000 audio.wav
 ```
 
-### 标准化音频电平
+### Normalize audio levels
 
 ```bash
 ffmpeg -i segment.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:v copy normalized.mp4
 ```
 
-## 层级 4：可编程合成（Remotion）
+## Layer 4: Programmable Composition (Remotion)
 
-Remotion将编辑问题转化为可组合的代码。用它来处理传统编辑器让工作变得痛苦的事情：
+Remotion turns editing problems into composable code. Use it for things that traditional editors make painful:
 
-### 何时使用Remotion
+### When to use Remotion
 
-* 叠加层：文本、图像、品牌标识、下三分之一字幕
-* 数据可视化：图表、统计数据、动画数字
-* 动态图形：转场、解说动画
-* 可组合场景：跨视频可重复使用的模板
-* 产品演示：带注释的截图、UI高亮
+- Overlays: text, images, branding, lower thirds
+- Data visualizations: charts, stats, animated numbers
+- Motion graphics: transitions, explainer animations
+- Composable scenes: reusable templates across videos
+- Product demos: annotated screenshots, UI highlights
 
-### 基本的Remotion合成
+### Basic Remotion composition
 
 ```tsx
 import { AbsoluteFill, Sequence, Video, useCurrentFrame } from "remotion";
@@ -160,19 +179,19 @@ export const VlogComposition: React.FC = () => {
 };
 ```
 
-### 渲染输出
+### Render output
 
 ```bash
 npx remotion render src/index.ts VlogComposition output.mp4
 ```
 
-有关详细模式和API参考，请参阅[Remotion文档](https://www.remotion.dev/docs)。
+See the [Remotion docs](https://www.remotion.dev/docs) for detailed patterns and API reference.
 
-## 层级 5：生成资产（ElevenLabs / fal.ai）
+## Layer 5: Generated Assets (ElevenLabs / fal.ai)
 
-仅生成所需内容。不要生成整个视频。
+Generate only what you need. Do not generate the whole video.
 
-### 使用ElevenLabs进行画外音
+### Voiceover with ElevenLabs
 
 ```python
 import os
@@ -194,59 +213,55 @@ with open("voiceover.mp3", "wb") as f:
     f.write(resp.content)
 ```
 
-### 使用fal.ai生成音乐和音效
+### Music and SFX with fal.ai
 
-使用 `fal-ai-media` 技能进行：
+Use the `fal-ai-media` skill for:
+- Background music generation
+- Sound effects (ThinkSound model for video-to-audio)
+- Transition sounds
 
-* 背景音乐生成
-* 音效（用于视频转音频的ThinkSound模型）
-* 转场音效
+### Generated visuals with fal.ai
 
-### 使用fal.ai生成视觉效果
-
-用于不存在的插入镜头、缩略图或B-roll素材：
-
+Use for insert shots, thumbnails, or b-roll that doesn't exist:
 ```
 generate(app_id: "fal-ai/nano-banana-pro", input_data: {
-  "prompt": "专业科技视频缩略图，深色背景，屏幕上显示代码",
+  "prompt": "professional thumbnail for tech vlog, dark background, code on screen",
   "image_size": "landscape_16_9"
 })
 ```
 
-### VideoDB生成式音频
+### VideoDB generative audio
 
-如果配置了VideoDB：
-
+If VideoDB is configured:
 ```python
 voiceover = coll.generate_voice(text="Narration here", voice="alloy")
 music = coll.generate_music(prompt="lo-fi background for coding vlog", duration=120)
 sfx = coll.generate_sound_effect(prompt="subtle whoosh transition")
 ```
 
-## 层级 6：最终润色（Descript / CapCut）
+## Layer 6: Final Polish (Descript / CapCut)
 
-最后一层由人工完成。使用传统编辑器进行：
+The last layer is human. Use a traditional editor for:
+- **Pacing**: adjust cuts that feel too fast or slow
+- **Captions**: auto-generated, then manually cleaned
+- **Color grading**: basic correction and mood
+- **Final audio mix**: balance voice, music, and SFX levels
+- **Export**: platform-specific formats and quality settings
 
-* **节奏调整**：调整感觉太快或太慢的剪辑
-* **字幕**：自动生成，然后手动清理
-* **色彩分级**：基本校正和氛围调整
-* **最终音频混音**：平衡人声、音乐和音效的电平
-* **导出**：平台特定的格式和质量设置
+This is where taste lives. AI clears the repetitive work. You make the final calls.
 
-品味体现在此。AI清理重复性工作。你做出最终决定。
+## Social Media Reframing
 
-## 社交媒体重新构图
+Different platforms need different aspect ratios:
 
-不同平台需要不同的宽高比：
-
-| 平台 | 宽高比 | 分辨率 |
+| Platform | Aspect Ratio | Resolution |
 |----------|-------------|------------|
 | YouTube | 16:9 | 1920x1080 |
 | TikTok / Reels | 9:16 | 1080x1920 |
 | Instagram Feed | 1:1 | 1080x1080 |
-| X / Twitter | 16:9 或 1:1 | 1280x720 或 720x720 |
+| X / Twitter | 16:9 or 1:1 | 1280x720 or 720x720 |
 
-### 使用FFmpeg重新构图
+### Reframe with FFmpeg
 
 ```bash
 # 16:9 to 9:16 (center crop)
@@ -256,7 +271,7 @@ ffmpeg -i input.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" vertical.mp4
 ffmpeg -i input.mp4 -vf "crop=ih:ih,scale=1080:1080" square.mp4
 ```
 
-### 使用VideoDB重新构图
+### Reframe with VideoDB
 
 ```python
 from videodb import ReframeMode
@@ -265,52 +280,58 @@ from videodb import ReframeMode
 reframed = video.reframe(start=0, end=60, target="vertical", mode=ReframeMode.smart)
 ```
 
-## 场景检测与自动剪辑
+## Scene Detection and Auto-Cut
 
-### FFmpeg场景检测
+### FFmpeg scene detection
 
 ```bash
 # Detect scene changes (threshold 0.3 = moderate sensitivity)
 ffmpeg -i input.mp4 -vf "select='gt(scene,0.3)',showinfo" -vsync vfr -f null - 2>&1 | grep showinfo
 ```
 
-### 用于自动剪辑的静音检测
+### Silence detection for auto-cut
 
 ```bash
 # Find silent segments (useful for cutting dead air)
 ffmpeg -i input.mp4 -af silencedetect=noise=-30dB:d=2 -f null - 2>&1 | grep silence
 ```
 
-### 精彩片段提取
+### Highlight extraction
 
-使用Claude分析转录稿 + 场景时间戳：
-
+Use Claude to analyze transcript + scene timestamps:
 ```
-"根据这份带时间戳的转录稿和这些场景转换点，找出最适合社交媒体发布的5段30秒最吸引人的剪辑片段。"
+"Given this transcript with timestamps and these scene change points,
+identify the 5 most engaging 30-second clips for social media."
 ```
 
-## 每个工具最擅长什么
+## What Each Tool Does Best
 
-| 工具 | 优势 | 劣势 |
+| Tool | Strength | Weakness |
 |------|----------|----------|
-| Claude / Codex | 组织、规划、代码生成 | 不是创意品味层 |
-| FFmpeg | 确定性剪辑、批量处理、格式转换 | 无可视化编辑UI |
-| Remotion | 可编程叠加层、可组合场景、可重复使用模板 | 对非开发者有学习曲线 |
-| Screen Studio | 即时获得精致的屏幕录制 | 仅限屏幕采集 |
-| ElevenLabs | 人声、旁白、音乐、音效 | 不是工作流程的核心 |
-| Descript / CapCut | 最终节奏调整、字幕、润色 | 手动操作，不可自动化 |
+| Claude / Codex | Organization, planning, code generation | Not the creative taste layer |
+| FFmpeg | Deterministic cuts, batch processing, format conversion | No visual editing UI |
+| Remotion | Programmable overlays, composable scenes, reusable templates | Learning curve for non-devs |
+| Screen Studio | Polished screen recordings immediately | Only screen capture |
+| ElevenLabs | Voice, narration, music, SFX | Not the center of the workflow |
+| Descript / CapCut | Final pacing, captions, polish | Manual, not automatable |
 
-## 关键原则
+## Key Principles
 
-1. **编辑，而非生成。** 此工作流程用于剪辑真实素材，而非根据提示创建。
-2. **先结构，后风格。** 在接触任何视觉元素之前，先在层级2确定好故事结构。
-3. **FFmpeg是支柱。** 枯燥但关键。长素材在此变得易于管理。
-4. **Remotion用于可重复性。** 如果你会多次执行某项操作，就将其制作成Remotion组件。
-5. **选择性生成。** 仅对不存在的资产使用AI生成，而非所有内容。
-6. **品味是最后一层。** AI清理重复性工作。你做出最终的创意决定。
+1. **Edit, don't generate.** This workflow is for cutting real footage, not creating from prompts.
+2. **Structure before style.** Get the story right in Layer 2 before touching anything visual.
+3. **FFmpeg is the backbone.** Boring but critical. Where long footage becomes manageable.
+4. **Remotion for repeatability.** If you'll do it more than once, make it a Remotion component.
+5. **Generate selectively.** Only use AI generation for assets that don't exist, not for everything.
+6. **Taste is the last layer.** AI clears repetitive work. You make the final creative calls.
 
-## 相关技能
+## Native Fusion Presets
 
-* `fal-ai-media` — AI图像、视频和音频生成
-* `videodb` — 服务器端视频处理、索引和流媒体
-* `content-engine` — 平台原生内容分发
+[ITO Production v1](assets/fusion/ito-production-v1/README.md) provides restrained highlight bloom, opposing RGB spatial offsets and a luminance/edge halo. The exact files passed prior native import, save/reopen and short motion-render checks after two-source visual review. These are starting values requiring shot-specific review; the halo does not detect or track subjects.
+
+[ITO V28](assets/fusion/ito-v28/README.md) contains preserved, native-verified Fusion graph snippets and an idempotent Lua installer. These are technical compatibility examples, **not recommended production defaults**: their documented visual limitations require tuning and taste review before use. See the bundle provenance for the scope of prior import and render checks.
+
+## Related Skills
+
+- `fal-ai-media` — AI image, video, and audio generation
+- `videodb` — Server-side video processing, indexing, and streaming
+- `content-engine` — Platform-native content distribution

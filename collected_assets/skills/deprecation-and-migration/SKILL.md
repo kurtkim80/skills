@@ -1,14 +1,13 @@
 ---
 name: deprecation-and-migration
 description: Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another. Use when deciding whether to maintain or sunset existing code.
+risk: critical
+source: https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration
+source_repo: addyosmani/agent-skills
+source_type: community
+date_added: 2026-07-01
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration
-  aas-source-repo: addyosmani/agent-skills
-  aas-source-type: community
-  aas-date-added: '2026-07-01'
-  aas-license-source: https://github.com/addyosmani/agent-skills/blob/main/LICENSE
+license_source: https://github.com/addyosmani/agent-skills/blob/main/LICENSE
 ---
 
 # Deprecation and Migration
@@ -73,6 +72,10 @@ Before deprecating anything, answer these questions:
 **Default to advisory.** Use compulsory only when the maintenance cost or risk justifies forcing migration. Compulsory deprecation requires providing migration tooling, documentation, and support — you can't just announce a deadline.
 
 ## The Migration Process
+
+### Check the rollback boundary
+
+For a column rename, keep both columns populated until readers have migrated. Make the old column nullable before stopping writes if it has a `NOT NULL` constraint. Rows created after that cutover may lack the old value. Test a backfill and a restore from backup before authorizing a separate drop. A down migration that recreates the column cannot recover its contents.
 
 ### Step 1: Build the Replacement
 

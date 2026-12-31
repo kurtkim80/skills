@@ -1,13 +1,12 @@
 ---
 name: pr-writer
-description: Create pull requests following Sentry's engineering practices.
+description: "Create pull requests following Sentry's engineering practices."
+risk: critical
+source: community
+date_added: "2026-01-30"
 license: Apache-2.0
-metadata:
-  aas-risk: critical
-  aas-source: community
-  aas-date-added: '2026-01-30'
-  aas-license-source: https://github.com/getsentry/skills/blob/360070a6ed7a7530ff1df26adb285807f4483ffa/LICENSE
-  aas-license-attribution: Adapted for AAS from getsentry/skills (plugins/sentry-skills/skills/pr-writer/SKILL.md).
+license_source: "https://github.com/getsentry/skills/blob/360070a6ed7a7530ff1df26adb285807f4483ffa/LICENSE"
+license_attribution: "Adapted for AAS from getsentry/skills (plugins/sentry-skills/skills/pr-writer/SKILL.md)."
 ---
 
 # PR Writer

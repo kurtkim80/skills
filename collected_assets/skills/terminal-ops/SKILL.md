@@ -1,109 +1,110 @@
 ---
 name: terminal-ops
-description: 基于证据优先的仓库执行工作流，适用于ECC。当用户需要运行命令、检查仓库、调试CI失败或推送带有精确执行和验证证明的窄修复时使用。
-origin: ECC
+description: Evidence-first repo execution workflow for ECC. Use when the user wants a command run, a repo checked, a CI failure debugged, or a narrow fix pushed with exact proof of what was executed and verified.
+metadata:
+  origin: ECC
 ---
 
-# 终端操作
+# Terminal Ops
 
-当用户需要真实的仓库执行时使用此技能：运行命令、检查 git 状态、调试 CI 或构建、进行窄幅修复，并准确报告更改和验证的内容。
+Use this when the user wants real repo execution: run commands, inspect git state, debug CI or builds, make a narrow fix, and report exactly what changed and what was verified.
 
-此技能有意比通用编码指导更窄。它是一种以证据为先的终端执行操作工作流。
+This skill is intentionally narrower than general coding guidance. It is an operator workflow for evidence-first terminal execution.
 
-## 技能栈
+## Skill Stack
 
-在相关时，将这些 ECC 原生技能引入工作流：
+Pull these ECC-native skills into the workflow when relevant:
 
-* `verification-loop` 用于更改后的精确验证步骤
-* `tdd-workflow` 当正确的修复需要回归覆盖时
-* `security-review` 当涉及密钥、认证或外部输入时
-* `github-ops` 当任务依赖于 CI 运行、PR 状态或发布状态时
-* `knowledge-ops` 当需要将验证结果捕获到持久的项目上下文中时
+- `verification-loop` for exact proving steps after changes
+- `tdd-workflow` when the right fix needs regression coverage
+- `security-review` when secrets, auth, or external inputs are involved
+- `github-ops` when the task depends on CI runs, PR state, or release status
+- `knowledge-ops` when the verified outcome needs to be captured into durable project context
 
-## 使用时机
+## When to Use
 
-* 用户说"修复"、"调试"、"运行这个"、"检查仓库"或"推送它"
-* 任务依赖于命令输出、git 状态、测试结果或已验证的本地修复
-* 答案必须区分：本地已更改、本地已验证、已提交和已推送
+- user says "fix", "debug", "run this", "check the repo", or "push it"
+- the task depends on command output, git state, test results, or a verified local fix
+- the answer must distinguish changed locally, verified locally, committed, and pushed
 
-## 安全护栏
+## Guardrails
 
-* 先检查再编辑
-* 如果用户仅要求审计/审查，则保持只读
-* 优先使用仓库本地的脚本和辅助工具，而非即兴的临时封装
-* 在验证命令重新运行之前，不得声称已修复
-* 除非分支确实已推送到上游，否则不得声称已推送
+- inspect before editing
+- stay read-only if the user asked for audit/review only
+- prefer repo-local scripts and helpers over improvised ad hoc wrappers
+- do not claim fixed until the proving command was rerun
+- do not claim pushed unless the branch actually moved upstream
 
-## 工作流
+## Workflow
 
-### 1. 确定工作表面
+### 1. Resolve the working surface
 
-明确：
+Settle:
 
-* 确切的仓库路径
-* 分支
-* 本地差异状态
-* 请求的模式：
-  * 检查
-  * 修复
-  * 验证
-  * 推送
+- exact repo path
+- branch
+- local diff state
+- requested mode:
+  - inspect
+  - fix
+  - verify
+  - push
 
-### 2. 首先读取失败表面
+### 2. Read the failing surface first
 
-在更改任何内容之前：
+Before changing anything:
 
-* 检查错误
-* 检查文件或测试
-* 检查 git 状态
-* 在盲目重新读取之前，使用任何已提供的日志或上下文
+- inspect the error
+- inspect the file or test
+- inspect git state
+- use any already-supplied logs or context before re-reading blindly
 
-### 3. 保持修复的窄幅
+### 3. Keep the fix narrow
 
-一次解决一个主要失败：
+Solve one dominant failure at a time:
 
-* 首先使用最小的有用验证命令
-* 仅在本地失败解决后，才升级到更大的构建/测试流程
-* 如果某个命令持续以相同特征失败，停止广泛重试并缩小范围
+- use the smallest useful proving command first
+- only escalate to a bigger build/test pass after the local failure is addressed
+- if a command keeps failing with the same signature, stop broad retries and narrow scope
 
-### 4. 报告确切的执行状态
+### 4. Report exact execution state
 
-使用确切的状态词：
+Use exact status words:
 
-* 已检查
-* 本地已更改
-* 本地已验证
-* 已提交
-* 已推送
-* 已阻塞
+- inspected
+- changed locally
+- verified locally
+- committed
+- pushed
+- blocked
 
-## 输出格式
+## Output Format
 
 ```text
-表面
-- 仓库
-- 分支
-- 请求模式
+SURFACE
+- repo
+- branch
+- requested mode
 
-证据
-- 失败的命令 / 差异 / 测试
+EVIDENCE
+- failing command / diff / test
 
-操作
-- 变更内容
+ACTION
+- what changed
 
-状态
-- 已检查 / 本地已更改 / 本地已验证 / 已提交 / 已推送 / 已阻止
+STATUS
+- inspected / changed locally / verified locally / committed / pushed / blocked
 ```
 
-## 陷阱
+## Pitfalls
 
-* 当可以读取实时仓库状态时，不要依赖过时的记忆
-* 不要将窄幅修复扩大为仓库范围的变动
-* 不要使用破坏性的 git 命令
-* 不要忽略不相关的本地工作
+- do not work from stale memory when the live repo state can be read
+- do not widen a narrow fix into repo-wide churn
+- do not use destructive git commands
+- do not ignore unrelated local work
 
-## 验证
+## Verification
 
-* 响应中需指明验证命令或测试
-* 与 git 相关的工作需指明仓库路径和分支
-* 任何推送声明需包含目标分支和确切结果
+- the response names the proving command or test
+- git-related work names the repo path and branch
+- any push claim includes the target branch and exact result

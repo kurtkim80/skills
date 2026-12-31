@@ -1,18 +1,23 @@
 ---
 name: seo-hreflang
-description: 'Hreflang and international SEO audit, validation, and generation. Detects common mistakes, validates language/region codes, and generates correct hreflang implementations. Use when user says "hreflang", "i18n SEO", "international SEO", "multi-language", "multi-region", or "language tags".
-
-  '
+description: >
+  Hreflang and international SEO audit, validation, and generation. Detects
+  common mistakes, validates language/region codes, and generates correct
+  hreflang implementations. Use when user says "hreflang", "i18n SEO",
+  "international SEO", "multi-language", "multi-region", or "language tags".
+risk: critical
+source: "https://github.com/AgriciDaniel/claude-seo"
+date_added: "2026-03-21"
+user-invokable: true
+argument-hint: "[url]"
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
+  - WebFetch
 license: MIT
-metadata:
-  aas-risk: critical
-  aas-source: https://github.com/AgriciDaniel/claude-seo
-  aas-date-added: '2026-03-21'
-  aas-user-invokable: 'true'
-  aas-argument-hint: '[url]'
-  aas-license-source: https://github.com/agricidaniel/claude-seo/blob/eba939c1a390fca5551bf5b1daa269206bde00f7/LICENSE
-  aas-license-attribution: Adapted for AAS from agricidaniel/claude-seo (skills/seo-hreflang/SKILL.md).
-allowed-tools: Read Grep Glob WebFetch
+license_source: "https://github.com/agricidaniel/claude-seo/blob/eba939c1a390fca5551bf5b1daa269206bde00f7/LICENSE"
+license_attribution: "Adapted for AAS from agricidaniel/claude-seo (skills/seo-hreflang/SKILL.md)."
 ---
 
 # Hreflang & International SEO
