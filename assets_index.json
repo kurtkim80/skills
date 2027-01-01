@@ -41236,7 +41236,7 @@
     "didyouread": {
       "name": "didyouread",
       "type": "skill",
-      "description": "Use when the user types 'didyouread' or asks to set up or refresh a START HERE file so the AI reads and follows all project context every session.",
+      "description": "Use when the user types 'didyouread' or 'didyouread refresh', or asks to set up or refresh a START HERE file so the AI reads and follows all project context every session.",
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/didyouread"
@@ -48667,6 +48667,14 @@
       "path": "collected_assets/skills/mercury-mcp",
       "description_ko": "Mercury(양성자) MCP 도구에 대한 치트시트입니다. Mercury MCP 서버에 연결할 때 메시징 팀원, 스레드, 작업, 자동화 또는 관리 팀 그래프 편집을 호출할 mercury_* 도구를 조회하는 데 사용합니다."
     },
+    "unslop-dashboard": {
+      "name": "unslop-dashboard",
+      "type": "skill",
+      "description": "Restyle existing dashboards and kanban boards with Fintrack components while preserving every metric, status, navigation item and action.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/unslop-dashboard"
+    },
     "minicut-film-studio": {
       "name": "minicut-film-studio",
       "type": "skill",
@@ -48675,6 +48683,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/minicut-film-studio"
     },
+    "kokoro-82m-local-shorts-voiceover": {
+      "name": "kokoro-82m-local-shorts-voiceover",
+      "type": "skill",
+      "description": "Run hexgrad/kokoro (Apache-2.0, 82M params) locally on laptops for fast zero-subscription YouTube Shorts voiceovers, then concatenate and master 24 kHz WAVs to 48 kHz -14 LUFS via FFmpeg.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/kokoro-82m-local-shorts-voiceover"
+    },
     "agentcost-local": {
       "name": "agentcost-local",
       "type": "skill",
@@ -48682,6 +48698,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agentcost-local"
+    },
+    "bangla-humanizer": {
+      "name": "bangla-humanizer",
+      "type": "skill",
+      "description": "Rewrite robotic Bengali AI text and Banglish into natural Bangladeshi Bangla (bn-BD) across casual, professional, and formal registers.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bangla-humanizer"
     },
     "ai-cli-doctor": {
       "name": "ai-cli-doctor",
@@ -48716,6 +48740,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/task-archive"
     },
+    "blotato-post-scheduler": {
+      "name": "blotato-post-scheduler",
+      "type": "skill",
+      "description": "Schedule a finished post to social accounts connected in Blotato through its hosted MCP server. Shows the exact plan and waits for a yes before anything is sent.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/blotato-post-scheduler"
+    },
     "stageshow": {
       "name": "stageshow",
       "type": "skill",
@@ -48732,6 +48764,14 @@
       "source_name": "github/awesome-copilot",
       "path": "collected_assets/skills/gh-attach",
       "description_ko": "GitHub 사용자 첨부 파일에 로컬 파일(스크린샷, 이미지, PDF, zip, 비디오)을 업로드하고, GitHub 사용자 첨부 파일을 다운로드하며, PR, 이슈 또는 댓글에 로컬 파일을 포함합니다. \"PR에 스크린샷 첨부\", \"이슈에 이미지 추가\", \"스크린샷 전후 삽입\", \"이 파일 첨부\" 또는 \"이 GitHub 첨부 파일 다운로드\"를 묻는 메시지가 표시될 때 사용합니다. 'gh-attach'에 의해 구동됩니다."
+    },
+    "alice-and-bot": {
+      "name": "alice-and-bot",
+      "type": "skill",
+      "description": "Build cross-owner E2E encrypted agent rooms, self-hosted website chat widgets, and room access controls via the Alice&Bot Node.js SDK or pinned MCP server.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/alice-and-bot"
     },
     "unship": {
       "name": "unship",
@@ -48768,6 +48808,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/membridge"
     },
+    "a1lane-social-publishing": {
+      "name": "a1lane-social-publishing",
+      "type": "skill",
+      "description": "Draft, schedule, and publish social posts and videos across 12 platforms plus 8 community connectors via A1 Lane MCP, with per-destination delivery receipts.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/a1lane-social-publishing"
+    },
     "odw": {
       "name": "odw",
       "type": "skill",
@@ -48795,6 +48843,14 @@
       "path": "collected_assets/skills/tools-page-seo-optimizer",
       "description_ko": "여러 도구, 제품 또는 기능 페이지가 있는 모든 사이트에 대한 프레임워크에 구애받지 않는 SEO 워크플로우입니다. 중복 콘텐츠, 고유 메타 태그, 제목 계층 구조, 내부 연결, URL 슬러그, E-E-A-T, 50~500페이지 확장을 위한 콘텐츠 레지스트리 패턴, 위치 50~68 키워드에 대한 블로그 콘텐츠 전략을 다룹니다."
     },
+    "openingsfirst-job-search": {
+      "name": "openingsfirst-job-search",
+      "type": "skill",
+      "description": "Find new jobs read from US and India employers' own career pages through OpeningsFirst's MCP server, check a posting and compare pay. Account needed; paid after a free first run.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/openingsfirst-job-search"
+    },
     "agy-auto": {
       "name": "agy-auto",
       "type": "skill",
@@ -48803,6 +48859,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agy-auto",
       "description_ko": "--dangerously-skip-permissions 대신 계층화된 정책 제어를 사용하여 Antigravity CLI(agy)를 무인으로 실행하려면 agy-auto PreToolUse 보안 게이트를 구성합니다."
+    },
+    "ecommerce-image-whitebg-slicer-preflight": {
+      "name": "ecommerce-image-whitebg-slicer-preflight",
+      "type": "skill",
+      "description": "Preflight e-commerce product images for opaque RGB(255,255,255) borders, transparent PNG halo edges, ICC/EXIF/XMP hygiene, and bounded detail-page slicing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/ecommerce-image-whitebg-slicer-preflight"
     },
     "agent-skill-security-audit": {
       "name": "agent-skill-security-audit",
@@ -48820,6 +48884,22 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/longbridge"
     },
+    "lifecycle": {
+      "name": "lifecycle",
+      "type": "skill",
+      "description": "Keep AI agents executing bounded, authorized work without idle stalling while enforcing explicit approval gates, handoff logs, and anti-bot compliance.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/lifecycle"
+    },
+    "oss-contributor": {
+      "name": "oss-contributor",
+      "type": "skill",
+      "description": "Pre-flight workflow for high-signal open-source pull requests using Git and gh CLI: exact-repo collision checks, policy vetting, surgical diffs, and verification.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/oss-contributor"
+    },
     "session-reels": {
       "name": "session-reels",
       "type": "skill",
@@ -48827,6 +48907,14 @@
       "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/session-reels"
+    },
+    "agentpulse-office-mcp": {
+      "name": "agentpulse-office-mcp",
+      "type": "skill",
+      "description": "Generate native editable .pptx, safe .xlsx, Word .docx with OMML math, API specs, and data dictionaries locally via zero-dependency MCP tools.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/agentpulse-office-mcp"
     },
     "cursor-delegate": {
       "name": "cursor-delegate",
@@ -48854,6 +48942,14 @@
       "path": "collected_assets/skills/anywrite",
       "description_ko": "Anytype 로컬 API의 52개 엔드포인트(객체, 속성, 태그, 검색, 채팅, 파일)를 모두 포괄하는 컴파일된 CLI - 하나의 바이너리, MCP 서버가 필요하지 않습니다."
     },
+    "planlock-guardrails": {
+      "name": "planlock-guardrails",
+      "type": "skill",
+      "description": "Enforce Git-tracked approved product plans, protected-file hashes, test-tamper checks, static import drift detection, and verifiable launch receipts before merge.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/planlock-guardrails"
+    },
     "scribiz": {
       "name": "scribiz",
       "type": "skill",
@@ -48879,6 +48975,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/frontend-slides-frontend-slides",
       "description_ko": "처음부터 또는 PowerPoint 파일을 변환하여 멋진 애니메이션이 풍부한 HTML 프레젠테이션을 만드세요. 사용자가 프레젠테이션을 작성하거나, PPT/PPTX를 웹으로 변환하거나, 강연/피칭을 위한 슬라이드를 만들고 싶을 때 사용하세요."
+    },
+    "serialized-episode-production": {
+      "name": "serialized-episode-production",
+      "type": "skill",
+      "description": "Produce and publish recurring narrated audio or video episodes with voice, narration-quality, and account preflight checks before release.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/serialized-episode-production"
     },
     "tokenwise": {
       "name": "tokenwise",
@@ -48949,6 +49053,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/agy-powerline"
     },
+    "shipskeptic": {
+      "name": "shipskeptic",
+      "type": "skill",
+      "description": "Audit a public GitHub repository before launch for visitor clarity, proof, first-run friction, trust gaps, and launch blockers, without executing target code.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/shipskeptic"
+    },
     "polis-protocol": {
       "name": "polis-protocol",
       "type": "skill",
@@ -48957,6 +49069,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/polis-protocol",
       "description_ko": "다중 공급업체 AI 에이전트를 자체 개선 팀으로 조정합니다. 학습 라우터는 실적에 따라 작업을 할당하고 시민들은 프로토콜의 자체 규칙을 수정할 수 있습니다."
+    },
+    "flagrelease-entrance-flagos": {
+      "name": "flagrelease-entrance-flagos",
+      "type": "skill",
+      "description": "Orchestrate multi-chip LLM deployment, environment smoke and run-status checks and benchmarks inside a GPU container, with gates and a final report.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/flagrelease-entrance-flagos"
     },
     "codex-fable5": {
       "name": "codex-fable5",
@@ -48975,6 +49095,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/screenstudio-alt",
       "description_ko": "오픈 소스 헤드리스 Screen Studio 대안: 유휴 상태의 자동 속도 향상, 클릭 클러스터의 자동 확대/축소, 키 입력 오버레이 칩, 부드러운 합성 커서 및 작업을 따르는 9:16 수직 내보내기(CLI에서 화면 녹화를 위한 포스트 프로덕션)."
+    },
+    "reverse-dcf": {
+      "name": "reverse-dcf",
+      "type": "skill",
+      "description": "Work backwards from a stock price to the growth it implies, then stress-test that growth. Use when asked what expectations are priced into a stock or to run a reverse DCF / implied-growth analysis.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/reverse-dcf"
     },
     "gh-image": {
       "name": "gh-image",
@@ -49029,6 +49157,14 @@
       "path": "collected_assets/skills/claude-in-chrome-troubleshooting",
       "description_ko": "Chrome MCP 확장 연결 문제에서 Claude를 진단하고 수정합니다. mcp__claude-in-chrome__* 도구가 실패할 때 사용하거나 \"브라우저 확장이 연결되지 않았습니다\"를 반환하거나 비정상적으로 동작합니다."
     },
+    "story-short-video-pipeline": {
+      "name": "story-short-video-pipeline",
+      "type": "skill",
+      "description": "End-to-end serialized story short-video pipeline: topic ledger, script, scene images, image-to-video, narration, subtitles, publishing.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/story-short-video-pipeline"
+    },
     "cowork-to-code-bridge": {
       "name": "cowork-to-code-bridge",
       "type": "skill",
@@ -49037,6 +49173,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/cowork-to-code-bridge",
       "description_ko": "이미 설치되어 있고 독립적으로 검증된 동료-코드 브리지를 사용하여 로컬 파일 대기열을 통해 사용자 자신의 macOS, Linux 또는 WSL2 시스템에서 제한적으로 승인된 작업을 실행하세요."
+    },
+    "mobile-design-android": {
+      "name": "mobile-design-android",
+      "type": "skill",
+      "description": "Design and build Android 16+ Jetpack Compose interfaces using Material 3 Expressive: spring motion tokens (MaterialTheme.motionScheme), shape variety and morphing, 48-role color hierarchy, emphasized typography, and adaptive edge-to-edge layouts.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/mobile-design-android"
     },
     "ward-audit": {
       "name": "ward-audit",
@@ -49054,6 +49198,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/atlas-ledger",
       "description_ko": "아틀라스 계약의 동반자. 적발된 드리프트에 대한 최종 감사를 통해 자동 호출됩니다. 또한 게시물 리뷰 또는 사용자가 실수를 기록하도록 요청한 후에도 사용합니다. WHEN/DON'T/INSTEAD 절로 드리프트를 추출하고 확인 후 Atlas.md에 씁니다."
+    },
+    "promql-alert-noise-auditor": {
+      "name": "promql-alert-noise-auditor",
+      "type": "skill",
+      "description": "Audit a Prometheus alert rule for noisy pages, unstable label sets and silent failures. Trace PromQL results across evaluations and propose a minimal change with regression cases.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/promql-alert-noise-auditor"
     },
     "diary": {
       "name": "diary",
@@ -49088,6 +49240,14 @@
       "source_name": "sickn33/agentic-awesome-skills",
       "path": "collected_assets/skills/gemini-deep-research",
       "description_ko": "Google의 Gemini Deep Research Agent를 사용하여 자율적인 다단계 연구를 실행하세요. 쿼리를 시작하고, 진행 상황을 조사하고, 시장 분석 또는 문헌 검토를 위해 인용 보고서를 수집합니다."
+    },
+    "bilingual-picture-book-publishing": {
+      "name": "bilingual-picture-book-publishing",
+      "type": "skill",
+      "description": "Produce a bilingual illustrated picture book with narration and publish ebook and paperback editions with consistency and preflight checks.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/bilingual-picture-book-publishing"
     },
     "socialclaw": {
       "name": "socialclaw",
@@ -49186,6 +49346,14 @@
       "path": "collected_assets/skills/audit-skills",
       "description_ko": "AI 기술 및 번들에 대한 전문 보안 감사자입니다. 비침해적 정적 분석을 수행하여 Windows, macOS, Linux/Unix 및 모바일(Android/iOS) 전반에 걸쳐 악성 패턴, 데이터 유출, 시스템 안정성 위험 및 난독화된 페이로드를 식별합니다."
     },
+    "scientific-critical-thinking": {
+      "name": "scientific-critical-thinking",
+      "type": "skill",
+      "description": "Appraise a scientific claim against a specific study result. Check design, confounding, attrition and uncertainty, then state the strongest conclusion the evidence supports.",
+      "source_repo": "https://github.com/sickn33/agentic-awesome-skills.git",
+      "source_name": "sickn33/agentic-awesome-skills",
+      "path": "collected_assets/skills/scientific-critical-thinking"
+    },
     "skill-issue": {
       "name": "skill-issue",
       "type": "skill",
@@ -49212,6 +49380,14 @@
       "path": "collected_assets/skills/apple-notes-search",
       "description_ko": "apple-notes MCP 서버를 통해 사용자 자신의 Apple Notes 전반에 걸쳐 의미론적 + 키워드 검색 및 연결 검색이 가능합니다. 사용자가 자신의 노트에서 무언가를 찾고, 회상하고, 종합하고 싶거나 명확하지 않은 연결/관련 노트를 표면화하려는 경우에 사용하세요. macOS, 온디바이스."
     },
+    "typescript-build": {
+      "name": "typescript-build",
+      "type": "skill",
+      "description": "Run a JavaScript or TypeScript package's own build script with its package manager through the JSTSUpgradeAssistant MCP server, and compare the result against a pre-change baseline when a workflow is active. Use this to check that a JavaScript or TypeScript project's bundler build still works, or when a Modernizer scenario delegates its build check.",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/typescript-build"
+    },
     "typescript-dependencies-upgrade": {
       "name": "typescript-dependencies-upgrade",
       "type": "skill",
@@ -49228,6 +49404,38 @@
       "source_name": "microsoft/upgrade-agent-plugins",
       "path": "collected_assets/skills/typescript-runtime-validation",
       "description_ko": "빌드 또는 유형 확인, 테스트 실행, 프로젝트 시작, 엔드포인트 프로브 및 브라우저 흐름 연습을 수행할 수 있는 평가 계획을 작성 및 재생하여 JavaScript 또는 TypeScript 프로젝트의 유효성을 검사합니다. 이를 직접 사용하거나 다른 Modernizer 기술이 필요한 검증을 위임할 때 사용하십시오."
+    },
+    "typescript-compile": {
+      "name": "typescript-compile",
+      "type": "skill",
+      "description": "Type-check a JavaScript or TypeScript package with the TypeScript compiler through the JSTSUpgradeAssistant MCP server, and compare the errors against a pre-change baseline when a workflow is active. Use this to check whether a JavaScript or TypeScript project compiles, or when a Modernizer scenario delegates its compile check.",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/typescript-compile"
+    },
+    "typescript-dependency-scan": {
+      "name": "typescript-dependency-scan",
+      "type": "skill",
+      "description": "Scan a JavaScript or TypeScript repository for outdated npm dependencies through the JSTSUpgradeAssistant MCP server, returning dependency groups, package manager, monorepo layout, TypeScript migration status, and the framework guidance that applies. Use this when the user asks which dependencies are outdated or what an upgrade would involve, before bumping packages, or when a Modernizer scenario delegates its dependency scan.",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/typescript-dependency-scan"
+    },
+    "typescript-install": {
+      "name": "typescript-install",
+      "type": "skill",
+      "description": "Install a JavaScript or TypeScript project's npm dependencies with the project's own package manager (npm, yarn, or pnpm) through the JSTSUpgradeAssistant MCP server. Use this when a JavaScript or TypeScript project needs its dependencies installed or its lockfile restored, or when a Modernizer scenario delegates its install step.",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/typescript-install"
+    },
+    "typescript-framework-guidance": {
+      "name": "typescript-framework-guidance",
+      "type": "skill",
+      "description": "Reference library of static migration knowledge, breaking changes, and codemods for JavaScript/TypeScript frameworks, libraries, and TypeScript compiler major-version transitions.",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/typescript-framework-guidance"
     },
     "jsts-framework-migration": {
       "name": "jsts-framework-migration",
@@ -49832,6 +50040,15 @@
       "path": "collected_assets/skills/migrating-csharp-nullable-references",
       "description_ko": ">"
     },
+    "resolving-trim-aot-warnings": {
+      "name": "resolving-trim-aot-warnings",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/resolving-trim-aot-warnings",
+      "description_ko": ">"
+    },
     "recovering-from-blocked-dependency-resolution": {
       "name": "recovering-from-blocked-dependency-resolution",
       "type": "skill",
@@ -49848,6 +50065,15 @@
       "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
       "source_name": "microsoft/upgrade-agent-plugins",
       "path": "collected_assets/skills/modernizing-csharp-version",
+      "description_ko": ">"
+    },
+    "resolving-dotnet-version-breaking-changes": {
+      "name": "resolving-dotnet-version-breaking-changes",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/resolving-dotnet-version-breaking-changes",
       "description_ko": ">"
     },
     "managing-legacy-dotnet-packages": {
@@ -50145,6 +50371,15 @@
       "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
       "source_name": "microsoft/upgrade-agent-plugins",
       "path": "collected_assets/skills/nuget-package-upgrade",
+      "description_ko": ">"
+    },
+    "dotnet-aot-compatibility": {
+      "name": "dotnet-aot-compatibility",
+      "type": "skill",
+      "description": ">",
+      "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
+      "source_name": "microsoft/upgrade-agent-plugins",
+      "path": "collected_assets/skills/dotnet-aot-compatibility",
       "description_ko": ">"
     },
     "sqlclient-migration": {
@@ -62858,6 +63093,14 @@
       "source_name": "affaan-m/ECC",
       "path": "collected_assets/skills/leanrea"
     },
+    "audio-plugin-state-recall": {
+      "name": "audio-plugin-state-recall",
+      "type": "skill",
+      "description": "Use when building, changing or reviewing an audio plug-in (VST3, with JUCE, DPF or another kit) to make sure its knobs and its sound come back after a project is saved, closed and reopened.",
+      "source_repo": "https://github.com/affaan-m/ECC.git",
+      "source_name": "affaan-m/ECC",
+      "path": "collected_assets/skills/audio-plugin-state-recall"
+    },
     "growth-log": {
       "name": "growth-log",
       "type": "skill",
@@ -71673,11 +71916,10 @@
     "task-breaker.agent": {
       "name": "task-breaker.agent",
       "type": "agent",
-      "description": "Decides how to split one task that is too coarse to execute in a single pass, and registers the subtasks itself. Dispatched mid-execution when a task proves too coarse, or when the user asks for a specific task to be split.",
+      "description": "Decides how to split one task that is too coarse to execute in a single pass, and registers the subtasks itself.",
       "source_repo": "https://github.com/microsoft/upgrade-agent-plugins.git",
       "source_name": "microsoft/upgrade-agent-plugins",
-      "path": "collected_assets/agents/task-breaker.agent.md",
-      "description_ko": "단일 패스로 실행하기에는 너무 성가신 하나의 작업을 분할하는 방법을 결정하고 하위 작업 자체를 등록합니다. 작업이 너무 거친 것으로 판명되거나 사용자가 특정 작업 분할을 요청할 때 실행 중간에 전달됩니다."
+      "path": "collected_assets/agents/task-breaker.agent.md"
     },
     "error-fixer.agent": {
       "name": "error-fixer.agent",
